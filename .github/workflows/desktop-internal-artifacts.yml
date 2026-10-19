@@ -52,15 +52,23 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           printf 'Source SHA: %s\nWorkflow run: %s/attempt %s\n' "$EXPECTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-      # pnpm v11 has no standalone Intel macOS binary; Node 24 must precede pnpm setup.
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24'
           package-manager-cache: false
+      # pnpm v11 publishes no Intel macOS standalone executable; install the exact
+      # repo-pinned JS CLI under Node instead of using a mismatched self-installer.
+      - name: Install exact pnpm on Intel macOS
+        if: matrix.target == 'mac-x64'
+        shell: bash
+        run: npm install --global pnpm@11.28.5
       - uses: pnpm/action-setup@v6.1.0
+        if: matrix.target != 'mac-x64'
       - name: Install locked dependencies
         shell: bash
-        run: pnpm install --frozen-lockfile
+        run: |
+          test "$(pnpm --version)" = '11.28.5'
+          pnpm install --frozen-lockfile
       # Upstream Windows unsigned mode still requires file-owned policy settings.
       # These .invalid HTTPS origins are inert test metadata, not working auth/update endpoints.
       - name: Configure isolated Windows preview policy
