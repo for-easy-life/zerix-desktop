@@ -48,16 +48,17 @@ describe('desktop macOS release signature', () => {
   it('loads release identifiers from the environment and requires code signing', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig(RELEASE_ENVIRONMENT, 'darwin', 'arm64')
-    expect(config.protocols).toEqual([{ name: 'DeepSeek Harness', schemes: ['dsh'] }])
+    expect(config.protocols).toEqual([{ name: 'Zerix Chat', schemes: ['dsh'] }])
     expect(portablePath(config.directories.output)).toContain('/.desktop-build/targets/mac-arm64/artifacts')
     expect(config.mac.extendInfo.NSMicrophoneUsageDescription).toContain('microphone')
+    expect(config.mac.extendInfo.CFBundleLocalizations).toEqual(['en', 'zh_CN'])
     expect(config.mac.entitlementsInherit).toBe(config.mac.entitlements)
     const entitlements = readFileSync(config.mac.entitlements, 'utf8')
     for (const key of ['com.apple.security.cs.allow-jit', 'com.apple.security.cs.allow-unsigned-executable-memory',
       'com.apple.security.cs.disable-library-validation', 'com.apple.security.device.audio-input']) {
       expect(entitlements).toContain(`<key>${key}</key>\n    <true/>`)
     }
-    expect(config.extraResources).toHaveLength(2)
+    expect(config.extraResources).toHaveLength(4)
     expect(config.extraResources[0]?.to).toBe('runtime')
     expect(portablePath(config.extraResources[0]?.from ?? '')).toContain('/.desktop-build/targets/mac-arm64/runtime')
     const [dshFiles, dshNodeModules] = config.files.slice(-2)
@@ -92,6 +93,24 @@ describe('desktop macOS release signature', () => {
       }],
     })
     expect(typeof config.artifactBuildCompleted).toBe('function')
+  })
+
+  it('renames the displayed product while keeping installation identity, update artifacts, and upstream notices', async () => {
+    const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
+    const config = createElectronBuilderConfig(RELEASE_ENVIRONMENT, 'darwin', 'arm64')
+    expect(config.productName).toBe('Zerix Chat')
+    expect(config.appId).toBe(RELEASE_ENVIRONMENT.DSH_DESKTOP_APP_ID)
+    expect(config.artifactName).toMatch(/^deepseek-harness-\$\{version\}-/u)
+    const license = readFileSync(new URL('../../../LICENSE', import.meta.url), 'utf8')
+    expect(license).toContain('Copyright (c) 2026 DeepSeek')
+    expect(config.copyright).toContain('Copyright (c) 2026 DeepSeek')
+    expect(config.copyright).toContain('MIT License')
+    const notices = config.extraResources.filter(resource => resource.to.startsWith('licenses/'))
+    expect(notices.map(resource => resource.to)).toEqual(['licenses/LICENSE', 'licenses/THIRD_PARTY_NOTICES.md'])
+    expect(notices.map(resource => readFileSync(resource.from, 'utf8'))).toEqual([
+      license,
+      readFileSync(new URL('../../../THIRD_PARTY_NOTICES.md', import.meta.url), 'utf8'),
+    ])
   })
 
   it('accepts LZMA DMGs through builder validation while rejecting unknown formats', async () => {
