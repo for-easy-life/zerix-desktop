@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.2/desktop-product-rename/guide.md
+/:
+  en: 63b364de8fae174b
+  zh: 986a9bc01f3b214d
+/desktop-is-renamed-zerix-chat:
+  en: 3632feebf92444c9
+  zh: 905f0a2da458d22b
+/desktop-is-renamed-zerix-chat/change:
+  en: 12f82155605d5138
+  zh: c7792ffc57fddf0c
+/desktop-is-renamed-zerix-chat/migration:
+  en: 1875c50ceb516cbd
+  zh: 37eba81311d7efea
