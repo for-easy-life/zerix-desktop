@@ -1,0 +1,90 @@
+# Internal, unsigned previews only. This workflow never dispatches a publish/release path.
+name: Desktop internal artifacts
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-internal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: ${{ matrix.target }} (unsigned)
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: win-x64
+            runner: windows-2025
+            script: package:desktop:win:x64:unsigned
+            extension: exe
+          - target: mac-x64
+            runner: macos-15-intel
+            script: package:desktop:mac:x64:unsigned
+            extension: dmg
+          - target: mac-arm64
+            runner: macos-15
+            script: package:desktop:mac:arm64:unsigned
+            extension: dmg
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      DSH_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    steps:
+      - name: Checkout exact source commit without stored credentials
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source provenance
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          printf 'Source SHA: %s\nWorkflow run: %s/attempt %s\n' "$EXPECTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+      - uses: pnpm/action-setup@v6.1.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile
+      # Upstream Windows unsigned mode still requires file-owned policy settings.
+      # These .invalid HTTPS origins are inert test metadata, not working auth/update endpoints.
+      - name: Configure isolated Windows preview policy
+        if: matrix.target == 'win-x64'
+        shell: bash
+        run: node .github/scripts/configure-windows-internal-preview.mjs
+      - name: Validate target configuration and toolchain
+        shell: bash
+        run: pnpm run ${{ matrix.script }} --check
+      - name: Package and smoke-test unsigned desktop
+        shell: bash
+        run: pnpm run ${{ matrix.script }}
+      - name: Stage only installer, provenance, and SHA-256
+        shell: bash
+        env:
+          DESKTOP_TARGET: ${{ matrix.target }}
+          DESKTOP_EXTENSION: ${{ matrix.extension }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node .github/scripts/stage-desktop-artifact.mjs
+      - name: Upload private internal artifact (14 days)
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: desktop-${{ matrix.target }}-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/desktop-internal-artifact/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: false
+          compression-level: 0
