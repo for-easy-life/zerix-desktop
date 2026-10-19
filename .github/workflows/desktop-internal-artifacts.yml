@@ -52,11 +52,12 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           printf 'Source SHA: %s\nWorkflow run: %s/attempt %s\n' "$EXPECTED_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-      - uses: pnpm/action-setup@v6.1.0
+      # pnpm v11 has no standalone Intel macOS binary; Node 24 must precede pnpm setup.
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '24'
           package-manager-cache: false
+      - uses: pnpm/action-setup@v6.1.0
       - name: Install locked dependencies
         shell: bash
         run: pnpm install --frozen-lockfile
