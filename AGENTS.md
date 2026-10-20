@@ -183,3 +183,17 @@ Docs accompany every code change: update affected README and JSDoc contracts tog
 ## Vendoring policy
 
 `vendor/` packages are pinned source copies (manifest with upstream SHAs in [vendor/README.md](vendor/README.md)). Update via the sync procedure there; re-apply or retire the logged local modifications; rerun `pnpm run test && pnpm run build`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as GitHub issues in `albasyir-group/zerix-desktop`. See `.agents/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical triage labels map to this repo's tracker. See `.agents/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `docs/glossary.md` plus Agent Notes under `.agents/notes/implemented/`. See `.agents/agents/domain.md`.
