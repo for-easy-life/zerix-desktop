@@ -1,16 +1,18 @@
-# DeepSeek Harness
+# Zerix Desktop
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+Zerix Desktop 基于 DeepSeek Harness 构建。
 
-它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。For Easy Life 依照 [MIT License](LICENSE) 将其以 Zerix Desktop 的名义重新发布，并以二进制形式分发。
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+DeepSeek Harness 构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+
+DeepSeek Harness 文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
 
 ## 开发者预览
 
-DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
+Zerix Desktop 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
 
 运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
 
@@ -18,12 +20,12 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 ## 运行
 
-### 通过 `npm` 运行
+### 通过安装的二进制运行
 
-安装 `Node.js`，然后运行：
+从 Zerix 网站安装 Zerix Desktop。终端命令为 `zerix`，并注册有指向同一入口的短别名 `zrx`；如果命令不在 `PATH` 中，可在应用中打开 **Manage zerix Command…** 注册。启动 Web UI：
 
 ```sh
-npx @deepseek-ai/dsh web
+zerix web
 ```
 
 该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
@@ -35,20 +37,20 @@ npx @deepseek-ai/dsh web
 如需从仓库源码运行：
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/albasyir-group/zerix-desktop.git
+cd zerix-desktop
 pnpm install
 pnpm run build
-pnpm dsh web
+pnpm zerix web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+`pnpm run build` 会准备仓库产物。`pnpm zerix web` 会直接使用这些已构建产物，不会重新构建。
 
 ## 社区与支持
 
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
+- 通过 [GitHub Issues](https://github.com/albasyir-group/zerix-desktop/issues) 提交 Zerix Desktop 的反馈或 bug 报告。
+- 为你的插件仓库添加上游的 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于在 DeepSeek Harness 生态中被发现。
+- 欢迎加入上游项目 DeepSeek Harness 的企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
 
 <table>
   <thead>
@@ -79,6 +81,8 @@ pnpm dsh web
 
 ## 引用
 
+Zerix Desktop 衍生自 DeepSeek Harness。引用上游项目时请使用：
+
 ```bibtex
 @misc{deepseek-harness2026,
   title={DeepSeek Harness: Everything is a Plugin},
@@ -93,4 +97,4 @@ pnpm dsh web
 
 [MIT](LICENSE)
 
-第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Zerix Desktop 依照 [MIT License](LICENSE) 分发，并保留上游的版权与许可声明。第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -1,12 +1,12 @@
 ---
 name: Feature
-about: 新增或有意改变可观察行为
+about: 为 Zerix Desktop 新增或有意改变可观察行为
 type: Feature
 ---
 
 ## Motivation
 
-<!-- 说明当前问题、受影响的用户，以及为什么需要这项变化。 -->
+<!-- 说明当前 Zerix Desktop 的问题、受影响的用户，以及为什么需要这项变化。 -->
 
 ## Behavior
 
