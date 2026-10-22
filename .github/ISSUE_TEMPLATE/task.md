@@ -1,12 +1,12 @@
 ---
 name: Task
-about: 明确的非 Feature、非 Bug 工作
+about: Zerix Desktop 明确的非 Feature、非 Bug 工作
 type: Task
 ---
 
 ## Summary
 
-<!-- 简要说明需要完成的工作。 -->
+<!-- 简要说明 Zerix Desktop 需要完成的工作。 -->
 
 ## Deliverables
 
