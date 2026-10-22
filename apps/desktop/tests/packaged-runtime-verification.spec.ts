@@ -9,6 +9,10 @@ vi.mock('../scripts/windows-asar-unpack.mjs', async importOriginal => ({
   ...await importOriginal<typeof import('../scripts/windows-asar-unpack.mjs')>(),
   verifyWindowsAsarUnpack: async () => undefined,
 }))
+vi.mock('../scripts/packaged-licenses.mjs', async importOriginal => ({
+  ...await importOriginal<typeof import('../scripts/packaged-licenses.mjs')>(),
+  verifyPackagedLicenses: async () => undefined,
+}))
 
 const ENVIRONMENT = {
   DSH_DESKTOP_APP_ID: 'com.example.installer',
