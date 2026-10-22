@@ -54,13 +54,13 @@ describe('packaged license files', () => {
     await expect(packageWith(await builtOutput())).resolves.toBeUndefined()
   })
 
-  it.each(PACKAGED_LICENSE_FILES)('rejects a built output without licenses/%s', async (name) => {
+  it.each(PACKAGED_LICENSE_FILES)('rejects a built output without licenses/%s', async (name: string) => {
     const resourcesDir = await builtOutput()
     await rm(join(resourcesDir, 'licenses', name))
     await expect(packageWith(resourcesDir)).rejects.toThrow(`missing from the built output: licenses/${name}`)
   })
 
-  it.each(PACKAGED_LICENSE_FILES)('rejects a built output whose licenses/%s differs from the repository file', async (name) => {
+  it.each(PACKAGED_LICENSE_FILES)('rejects a built output whose licenses/%s differs from the repository file', async (name: string) => {
     const resourcesDir = await builtOutput()
     await writeFile(join(resourcesDir, 'licenses', name), 'not the repository file\n')
     await expect(packageWith(resourcesDir)).rejects.toThrow(`bytes changed: licenses/${name}`)
