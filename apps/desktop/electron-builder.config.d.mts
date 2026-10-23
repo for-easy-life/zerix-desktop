@@ -4,8 +4,8 @@ import type { AfterPackContext, BeforePackContext } from 'app-builder-lib'
 export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly artifactName: string
-  readonly productName: 'Zerix Chat'
-  readonly protocols: readonly [{ readonly name: 'Zerix Chat'; readonly schemes: readonly ['dsh'] }]
+  readonly productName: 'Zerix Desktop'
+  readonly protocols: readonly [{ readonly name: 'Zerix Desktop'; readonly schemes: readonly ['dsh'] }]
   readonly directories: {
     readonly output: string
   }

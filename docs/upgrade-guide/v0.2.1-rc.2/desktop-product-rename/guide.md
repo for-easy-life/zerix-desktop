@@ -1,22 +1,22 @@
 ---
 kind: upgrade-guide
-description: "Desktop is renamed Zerix Chat, which changes its application and executable names and the macOS crash-report directory."
+description: "Desktop is renamed Zerix Desktop, which changes its application and executable names and the macOS crash-report directory."
 ---
 
-# Desktop is renamed Zerix Chat
+# Desktop is renamed Zerix Desktop
 
 English | [中文](guide.zh.md)
 
 ## Change
 
-The Desktop product name changes from DeepSeek Harness to Zerix Chat. New installations use `Zerix Chat.app` on macOS and `Zerix Chat.exe` on Windows, and menus, the tray, dialogs, the installer, and shortcuts show Zerix Chat. macOS writes new crash reports to `~/Library/Logs/Zerix Chat` instead of `~/Library/Logs/DeepSeek Harness`. The macOS application bundle now declares English and Simplified Chinese, so macOS can choose the initial application language from your preferred languages. The `dsh` command, the `dsh://` scheme, the application ID, Electron user data, and `DSH_HOME` are unchanged; no data is moved or deleted. Updating an installation from before the rename in place is unverified, and a macOS installation updated in place may keep its `DeepSeek Harness.app` folder name.
+The Desktop product name changes from DeepSeek Harness to Zerix Desktop. New installations use `Zerix Desktop.app` on macOS and `Zerix Desktop.exe` on Windows, and menus, the tray, dialogs, the installer, and shortcuts show Zerix Desktop. macOS writes new crash reports to `~/Library/Logs/Zerix Desktop` instead of `~/Library/Logs/DeepSeek Harness`. The macOS application bundle now declares English and Simplified Chinese, so macOS can choose the initial application language from your preferred languages. The `dsh` command, the `dsh://` scheme, the application ID, Electron user data, and `DSH_HOME` are unchanged; no data is moved or deleted. Updating an installation from before the rename in place is unverified, and a macOS installation updated in place may keep its `DeepSeek Harness.app` folder name.
 
 This affects Desktop users and scripts that launch Desktop by application path or executable name, or that read its macOS crash reports.
 
 ## Migration
 
-1. Replace `DeepSeek Harness.app` and `DeepSeek Harness.exe` with `Zerix Chat.app` and `Zerix Chat.exe` in scripts and shortcuts that launch Desktop. Check the installed path first, because an updated macOS installation may keep its old folder name.
-2. On Windows, pin Zerix Chat to the taskbar again if an existing DeepSeek Harness pin no longer opens Desktop; the update replaces Start menu and desktop shortcuts but not taskbar pins.
-3. Read new macOS crash reports in `~/Library/Logs/Zerix Chat`. Earlier reports remain in `~/Library/Logs/DeepSeek Harness`.
+1. Replace `DeepSeek Harness.app` and `DeepSeek Harness.exe` with `Zerix Desktop.app` and `Zerix Desktop.exe` in scripts and shortcuts that launch Desktop. Check the installed path first, because an updated macOS installation may keep its old folder name.
+2. On Windows, pin Zerix Desktop to the taskbar again if an existing DeepSeek Harness pin no longer opens Desktop; the update replaces Start menu and desktop shortcuts but not taskbar pins.
+3. Read new macOS crash reports in `~/Library/Logs/Zerix Desktop`. Earlier reports remain in `~/Library/Logs/DeepSeek Harness`.
 4. If Desktop opens in an unexpected language, choose English or Chinese in Settings; a saved language preference takes precedence over the system order.
-5. After installing, open **Manage dsh Command…** and choose **Repair** if the command was registered from the earlier application path. Confirm that **About Zerix Chat** shows the installed version and that `dsh --version` runs in a new terminal.
+5. After installing, open **Manage dsh Command…** and choose **Repair** if the command was registered from the earlier application path. Confirm that **About Zerix Desktop** shows the installed version and that `dsh --version` runs in a new terminal.
