@@ -8,16 +8,16 @@ import { afterEach, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@deepseek-ai/dsh-tools'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import CommandRuntime from '@foreasylife/zerix-commands'
+import LocalFileSystem from '@foreasylife/zerix-fs-local'
+import WorkingDirectory from '@foreasylife/zerix-working-directory'
+import LlmRuntime, { createUserMessage } from '@foreasylife/zerix-llm'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@foreasylife/zerix-tools'
 import * as ClaudeCodeMods from '../src/index.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -37,17 +37,17 @@ it('loads from cordis.yml, counts the model\'s tool calls, and answers /tally th
   root = await mkdtemp(join(tmpdir(), 'dsh-cc-mods-composition-'))
   const configPath = join(root, 'cordis.yml')
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectory],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-commands', CommandRuntime],
-    ['@deepseek-ai/dsh-experimental-claude-code-mods', ClaudeCodeMods],
+    ['@foreasylife/zerix-llm', LlmRuntime],
+    ['@foreasylife/zerix-session', SessionStore],
+    ['@foreasylife/zerix-session-projection', SessionProjectionRegistry],
+    ['@foreasylife/zerix-system-prompt', SystemPrompt],
+    ['@foreasylife/zerix-fs-local', LocalFileSystem],
+    ['@foreasylife/zerix-working-directory', WorkingDirectory],
+    ['@foreasylife/zerix-tools', ToolRuntime],
+    ['@foreasylife/zerix-agent', AgentRegistry],
+    ['@foreasylife/zerix-agent-loop', AgentLoop],
+    ['@foreasylife/zerix-commands', CommandRuntime],
+    ['@foreasylife/zerix-experimental-claude-code-mods', ClaudeCodeMods],
   ])
   // A mod is a plugin like any other: here the tutorial mod's `defineMod` wrapper, mounted by file URL after the bridge.
   const firstMod = pathToFileURL(resolve(FIXTURES, 'first-mod.ts')).href

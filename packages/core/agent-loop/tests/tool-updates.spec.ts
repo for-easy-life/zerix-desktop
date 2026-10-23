@@ -1,14 +1,14 @@
 /** The loop logs tool changes as developer messages and carries session tool history to the runtime. */
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@deepseek-ai/dsh-tools'
+import AgentRegistry, { type Agent } from '@foreasylife/zerix-agent'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import LlmRuntime, { createUserMessage } from '@foreasylife/zerix-llm'
+import type { GenerateOptions } from '@foreasylife/zerix-llm'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@foreasylife/zerix-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 const contexts: Context[] = []

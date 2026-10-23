@@ -1,12 +1,12 @@
 /** Scoped tool that declares filesystem deliveries in their owning Session. */
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@foreasylife/zerix-working-directory'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import { defineTool, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { FsError } from '@foreasylife/zerix-fs'
+import { defineTool, type ToolExecution } from '@foreasylife/zerix-tools'
+import type {} from '@foreasylife/zerix-agent'
+import type {} from '@foreasylife/zerix-session-projection'
+import type { Session } from '@foreasylife/zerix-session'
 import type { PresentedFile } from './types.ts'
 
 /** Stable Loader identity. */

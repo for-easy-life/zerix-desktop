@@ -32,9 +32,9 @@ kind: "package-reference"
 先加载后端，再加载本插件，最后加载工具。策略监听器应当是 `fs/*` 意图 slot 上第一个注册的决策器。
 
 ```yaml
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-fs-observation-policy'
-- name: '@deepseek-ai/dsh-tool-fs'
+- name: '@foreasylife/zerix-fs-local'
+- name: '@foreasylife/zerix-fs-observation-policy'
+- name: '@foreasylife/zerix-tool-fs'
 ```
 
 ### 对模型而言的变化

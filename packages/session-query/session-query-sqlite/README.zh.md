@@ -34,8 +34,8 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-session-query-sqlite'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-query-sqlite'
   config:
     path: /absolute/path/to/session-search.db
 ```

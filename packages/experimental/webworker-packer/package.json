@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-webworker-packer",
+  "name": "@foreasylife/zerix-experimental-webworker-packer",
   "description": "Build-time packer for the browser runtime's base VFS image and ordered data-overlay archives",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -34,11 +34,11 @@
   "license": "MIT",
   "dependencies": {
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-experimental-webworker-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/dsh-session-format-catalog": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v3-to-v4": "workspace:*",
+    "@foreasylife/zerix-app-boot": "workspace:*",
+    "@foreasylife/zerix-experimental-webworker-runtime": "workspace:*",
+    "@foreasylife/zerix-session-format": "workspace:*",
+    "@foreasylife/zerix-session-format-catalog": "workspace:*",
+    "@foreasylife/zerix-session-format-v3-to-v4": "workspace:*",
     "js-yaml": "^4.3.2",
     "picomatch": "^4.0.7"
   },

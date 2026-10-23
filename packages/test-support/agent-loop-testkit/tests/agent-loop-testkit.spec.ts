@@ -3,10 +3,10 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
+import FsLocal from '@foreasylife/zerix-fs-local'
+import { createUserMessage } from '@foreasylife/zerix-llm'
+import { Session, SessionId, SessionSeq } from '@foreasylife/zerix-session'
+import { renderPrompt } from '@foreasylife/zerix-system-prompt'
 import {
   createInboxStub,
   mountAgentLoopTestDependencies,

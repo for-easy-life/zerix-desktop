@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import * as tmuxContext from '@deepseek-ai/dsh-tmux-context'
-import type { Config } from '@deepseek-ai/dsh-tmux-context'
-import { unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Session, SessionId } from '@foreasylife/zerix-session'
+import AgentRegistry, { agentEvents, type Agent } from '@foreasylife/zerix-agent'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import { createUserMessage } from '@foreasylife/zerix-llm'
+import { ShellExecutor } from '@foreasylife/zerix-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@foreasylife/zerix-shell'
+import * as tmuxContext from '@foreasylife/zerix-tmux-context'
+import type { Config } from '@foreasylife/zerix-tmux-context'
+import { unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 
 /** Empty offset readers for fakes that never produce output. */
 const silentReader = { readFrom: (fromByte: number) => ({ text: '', nextOffset: fromByte, lossy: false }) }

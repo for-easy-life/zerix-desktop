@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { carrierKeyOf, createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import SessionStore, { Session, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ApprovalService, { ApprovalOutcome, ApprovalRequest, setApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
+import type { Agent } from '@foreasylife/zerix-agent'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import { carrierKeyOf, createScope } from '@foreasylife/zerix-scope'
+import type { Scope } from '@foreasylife/zerix-scope'
+import SessionStore, { Session, SessionId } from '@foreasylife/zerix-session'
+import type { SessionEvent } from '@foreasylife/zerix-session'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ApprovalService, { ApprovalOutcome, ApprovalRequest, setApprovalPolicy } from '@foreasylife/zerix-user-approval'
 
 /**
  * A minimal Agent stand-in — the service only reaches `agent.session.append`

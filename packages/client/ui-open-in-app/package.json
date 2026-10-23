@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-open-in-app",
+  "name": "@foreasylife/zerix-client-ui-open-in-app",
   "description": "Web \"Open In...\" controls: the Session-header split button opening the workspace directory in an installed application, and the document preview's default-application controls for one file",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -40,16 +40,16 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-shortcuts",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+        "@foreasylife/zerix-api-gateway",
+        "@foreasylife/zerix-api-remotes",
+        "@foreasylife/zerix-api-session-controller",
+        "@foreasylife/zerix-client-locale",
+        "@foreasylife/zerix-client-shortcuts",
+        "@foreasylife/zerix-client-ui-conversation",
+        "@foreasylife/zerix-client-ui-layout",
+        "@foreasylife/zerix-client-ui-renderer",
+        "@foreasylife/zerix-client-ui-session",
+        "@foreasylife/zerix-client-ui-sidebar-documentpreview"
       ],
       "platform": "web"
     }
@@ -59,25 +59,25 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-documentpreview": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-files": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-host-open-in-app": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
+    "@foreasylife/zerix-api-gateway": "workspace:*",
+    "@foreasylife/zerix-api-remotes": "workspace:*",
+    "@foreasylife/zerix-api-session-controller": "workspace:*",
+    "@foreasylife/zerix-client-locale": "workspace:*",
+    "@foreasylife/zerix-client-store": "workspace:*",
+    "@foreasylife/zerix-client-test-runtime": "workspace:*",
+    "@foreasylife/zerix-client-ui-conversation": "workspace:*",
+    "@foreasylife/zerix-client-ui-layout": "workspace:*",
+    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
+    "@foreasylife/zerix-client-ui-renderer": "workspace:*",
+    "@foreasylife/zerix-client-ui-session": "workspace:*",
+    "@foreasylife/zerix-client-ui-sidebar-documentpreview": "workspace:*",
+    "@foreasylife/zerix-client-ui-sidebar-files": "workspace:*",
+    "@foreasylife/zerix-client-ui-slots": "workspace:*",
+    "@foreasylife/zerix-host-open-in-app": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-client-ui-deliverables": "workspace:*",
-    "@deepseek-ai/dsh-native-command": "workspace:*",
-    "@deepseek-ai/dsh-client-shortcuts": "workspace:*"
+    "@foreasylife/zerix-client-ui-deliverables": "workspace:*",
+    "@foreasylife/zerix-native-command": "workspace:*",
+    "@foreasylife/zerix-client-shortcuts": "workspace:*"
   }
 }

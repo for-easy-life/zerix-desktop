@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-shortcuts",
+  "name": "@foreasylife/zerix-client-shortcuts",
   "description": "Application keyboard command registry and physical-key routing",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -33,7 +33,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale"
+        "@foreasylife/zerix-client-locale"
       ],
       "platform": "web"
     }
@@ -48,12 +48,12 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*"
+    "@foreasylife/zerix-client-locale": "workspace:*",
+    "@foreasylife/zerix-client-store": "workspace:*",
+    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
+    "@foreasylife/zerix-brand": "workspace:*",
+    "@foreasylife/zerix-client-test-runtime": "workspace:*",
+    "@foreasylife/zerix-host-webserver": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -63,8 +63,8 @@
     "lib/types/**/*.d.ts"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@foreasylife/zerix-util-crypto": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~"
   }
 }

@@ -34,7 +34,7 @@ Mount this provider when `@file` completion should discover the Harness host's o
 The defaults suit a typical workspace, so the minimal mount needs no configuration:
 
 ```yaml
-- name: '@deepseek-ai/dsh-file-reference-local'
+- name: '@foreasylife/zerix-file-reference-local'
   config:
     maxResults: 20
 ```

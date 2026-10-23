@@ -38,9 +38,9 @@ Use it when agents should discover and load skills during a session. Skip it whe
 Load the plugin together with the skill registry and at least one provider. The only configuration caps the normalized description length rendered in the catalog.
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
-- name: '@deepseek-ai/dsh-skill-filesystem'
-- name: '@deepseek-ai/dsh-tool-skill'
+- name: '@foreasylife/zerix-skill'
+- name: '@foreasylife/zerix-skill-filesystem'
+- name: '@foreasylife/zerix-tool-skill'
 ```
 
 | Field | Default | Meaning |

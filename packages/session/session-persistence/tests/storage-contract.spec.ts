@@ -4,8 +4,8 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, SessionId } from '@foreasylife/zerix-session'
+import type { SessionEvent } from '@foreasylife/zerix-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,

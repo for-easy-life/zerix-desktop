@@ -36,8 +36,8 @@ Titles come from three sources, newest wins. The built-in fallback derives from 
 All limits are required; the library supplies no defaults. Mount the service with the three bounds:
 
 ```yaml
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-session-title'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-title'
   config:
     fallbackMaxWords: 8
     fallbackMaxBytes: 96

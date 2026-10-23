@@ -37,7 +37,7 @@ To build a profile on the shared core, create a profile with a `package.json` th
   "private": true,
   "dsh": {
     "profile": {
-      "bundles": ["@deepseek-ai/dsh-base"]
+      "bundles": ["@foreasylife/zerix-base"]
     }
   }
 }
@@ -56,7 +56,7 @@ The built-in `working_directory` tool changes the directory for subsequent opera
 ```yaml
 - insert:
     - id: tool-str-replace-editor
-      name: '@deepseek-ai/dsh-tool-str-replace-editor'
+      name: '@foreasylife/zerix-tool-str-replace-editor'
       config:
         maxOutputChars: 16000
 ```

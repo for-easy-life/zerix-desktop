@@ -2,10 +2,10 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, PreparingToolCall, StartedToolCall,
   ToolCallBlock, ToolResultNode,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { isAppendSurfaceEvent } from '@deepseek-ai/dsh-session/surface'
-import type {} from '@deepseek-ai/dsh-tools/types'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+} from '@foreasylife/zerix-client-ui-conversation/client'
+import { isAppendSurfaceEvent } from '@foreasylife/zerix-session/surface'
+import type {} from '@foreasylife/zerix-tools/types'
+import { PartialArguments } from '@foreasylife/zerix-util-values'
 import type { ChatNode, ToolChatData } from '../contract/chat-nodes.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode, contextLocation } from './common.ts'
 

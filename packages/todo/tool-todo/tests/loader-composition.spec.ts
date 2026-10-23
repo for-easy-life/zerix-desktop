@@ -9,15 +9,15 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import { unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import { Session, SessionId } from '@foreasylife/zerix-session'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import type { Agent } from '@foreasylife/zerix-agent'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime from '@foreasylife/zerix-tools'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import * as ToolTodo from '@foreasylife/zerix-tool-todo'
+import { unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -57,11 +57,11 @@ async function boot(configLines: readonly string[]): Promise<Context> {
   root = await mkdtemp(join(tmpdir(), 'dsh-todo-loader-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-agent'",
-    "- name: '@deepseek-ai/dsh-system-prompt'",
-    "- name: '@deepseek-ai/dsh-tools'",
-    "- name: '@deepseek-ai/dsh-session-projection'",
-    "- name: '@deepseek-ai/dsh-tool-todo'",
+    "- name: '@foreasylife/zerix-agent'",
+    "- name: '@foreasylife/zerix-system-prompt'",
+    "- name: '@foreasylife/zerix-tools'",
+    "- name: '@foreasylife/zerix-session-projection'",
+    "- name: '@foreasylife/zerix-tool-todo'",
     ...configLines.length > 0 ? ['  config:', ...configLines] : [],
     '',
   ].join('\n'))
@@ -72,11 +72,11 @@ async function boot(configLines: readonly string[]): Promise<Context> {
   await ctx.plugin(Loader)
   ctx.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-tool-todo', ToolTodo],
+    ['@foreasylife/zerix-agent', AgentRegistry],
+    ['@foreasylife/zerix-system-prompt', SystemPrompt],
+    ['@foreasylife/zerix-tools', ToolRuntime],
+    ['@foreasylife/zerix-session-projection', SessionProjectionRegistry],
+    ['@foreasylife/zerix-tool-todo', ToolTodo],
   ])
   ctx.loader.internal = {
     version: 'v2',

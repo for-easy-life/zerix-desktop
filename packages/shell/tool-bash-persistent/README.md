@@ -38,9 +38,9 @@ Choose the persistent tool when work depends on cross-call state: a one-shot `ds
 The default `shell` backend starts an interactive bash through `dsh-terminal-bash`; deployments may register another PTY backend and select it by name.
 
 ```yaml
-- name: '@deepseek-ai/dsh-terminal'
-- name: '@deepseek-ai/dsh-terminal-bash'
-- name: '@deepseek-ai/dsh-tool-bash-persistent'
+- name: '@foreasylife/zerix-terminal'
+- name: '@foreasylife/zerix-terminal-bash'
+- name: '@foreasylife/zerix-tool-bash-persistent'
 ```
 
 | Field | Default | Meaning |

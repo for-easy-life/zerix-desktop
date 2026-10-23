@@ -34,13 +34,13 @@ kind: "package-reference"
 常用路径是执行器提供方、环境注册表与本工具；当 agent 需要后台运行命令时，再添加任务运行时。
 
 ```yaml
-- name: '@deepseek-ai/dsh-bash-local'
-- name: '@deepseek-ai/dsh-shell-env'
-- name: '@deepseek-ai/dsh-tool-bash'
+- name: '@foreasylife/zerix-bash-local'
+- name: '@foreasylife/zerix-shell-env'
+- name: '@foreasylife/zerix-tool-bash'
 
 # Optional: background jobs
-- name: '@deepseek-ai/dsh-jobs-local'
-- name: '@deepseek-ai/dsh-tool-jobs'
+- name: '@foreasylife/zerix-jobs-local'
+- name: '@foreasylife/zerix-tool-jobs'
 ```
 
 配置字段决定后台能力面。

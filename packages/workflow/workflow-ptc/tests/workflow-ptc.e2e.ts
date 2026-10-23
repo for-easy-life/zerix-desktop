@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@foreasylife/zerix-session'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import * as Spawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import SubagentRuntime from '@foreasylife/zerix-subagent'
+import * as Spawn from '@foreasylife/zerix-subagent-spawn-in-process'
 import PtcWorkflowEngine from '../src/index.ts'
 import { mountPtcRuntime } from './setup.ts'
 

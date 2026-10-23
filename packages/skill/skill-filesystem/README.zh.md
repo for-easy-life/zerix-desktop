@@ -60,8 +60,8 @@ skill 可以是被扫描根目录顶层的目录 bundle `<name>/SKILL.md`，也�
 与 skill 注册表一起加载该插件；它需要 `ctx.skills`。
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
-- name: '@deepseek-ai/dsh-skill-filesystem'
+- name: '@foreasylife/zerix-skill'
+- name: '@foreasylife/zerix-skill-filesystem'
 ```
 
 | 字段 | 默认值 | 含义 |

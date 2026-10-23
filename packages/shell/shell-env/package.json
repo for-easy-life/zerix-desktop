@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-shell-env",
+  "name": "@foreasylife/zerix-shell-env",
   "description": "Tool-independent managed DSH_* shell environment registry",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -30,21 +30,21 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@foreasylife/zerix-app-boot": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-shell": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-app-boot": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-shell": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*"
   }
 }

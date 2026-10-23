@@ -32,7 +32,7 @@ In the default composition, images and generic files attached to prompts or comm
 Mount the plugin with no required configuration. The defaults below define what you can attach; the generated configuration catalog is the exhaustive source for every field.
 
 ```yaml
-- name: '@deepseek-ai/dsh-attachment-local'
+- name: '@foreasylife/zerix-attachment-local'
 ```
 
 | Field | Default | Meaning |

@@ -32,7 +32,7 @@ kind: "package-reference"
 挂载插件，无需任何必填配置。下列默认值规定了可以附加的内容；生成的配置目录完整列出了所有字段。
 
 ```yaml
-- name: '@deepseek-ai/dsh-attachment-local'
+- name: '@foreasylife/zerix-attachment-local'
 ```
 
 | 字段 | 默认值 | 含义 |

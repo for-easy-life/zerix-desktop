@@ -3,25 +3,25 @@
  * Provider lifecycle controls tool registration and context-sensitive schema
  * wording. Every delegation starts a managed activation and returns its child
  * id; the subagent runtime owns result delivery and resource cleanup.
- * @module @deepseek-ai/dsh-tool-subagent
+ * @module @foreasylife/zerix-tool-subagent
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { scopeChainOf, scopeOf } from '@deepseek-ai/dsh-scope'
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { Agent, AgentOptions } from '@deepseek-ai/dsh-agent'
-import { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { scopeChainOf, scopeOf } from '@foreasylife/zerix-scope'
+import { defineTool } from '@foreasylife/zerix-tools'
+import type { ToolDefinition } from '@foreasylife/zerix-tools'
+import type { Agent, AgentOptions } from '@foreasylife/zerix-agent'
+import { ReasoningEffortId } from '@foreasylife/zerix-llm'
+import type { ContentBlock } from '@foreasylife/zerix-llm'
+import { SessionSeq } from '@foreasylife/zerix-session'
+import type { Session } from '@foreasylife/zerix-session'
 import {
   assertSubagentMaxDepth,
   delegationDepthOf,
   parentAgentOptionsForDelegation,
-} from '@deepseek-ai/dsh-subagent'
-import type { SubagentProvider } from '@deepseek-ai/dsh-subagent'
+} from '@foreasylife/zerix-subagent'
+import type { SubagentProvider } from '@foreasylife/zerix-subagent'
 import {
   assertAllowedModelSelection,
   hasConfiguredLlmSelection,
@@ -407,7 +407,7 @@ export async function apply(ctx: Context, config: Config, session?: Session): Pr
   if (modelSelectionCapable && settings === undefined) {
     throw new Error(
       'tool-subagent: `modelSelectionSettings` requires '
-      + '@deepseek-ai/dsh-tool-subagent/model-selection-settings in the Host scope',
+      + '@foreasylife/zerix-tool-subagent/model-selection-settings in the Host scope',
     )
   }
   const selectForSession = (target: Session): ModelSelectionPolicy | undefined => {

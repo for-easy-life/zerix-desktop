@@ -1,7 +1,7 @@
 /** Durable Session-message acceptance checks for teammate provisioning. */
 
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import type { UserMessage } from '@foreasylife/zerix-llm'
+import type { SessionEvent } from '@foreasylife/zerix-session'
 
 type InboxProjection = Record<'next-turn' | 'next-step', UserMessage[]>
 

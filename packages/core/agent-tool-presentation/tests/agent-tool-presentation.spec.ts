@@ -8,18 +8,18 @@
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { apply, Config, inject, name } from '@deepseek-ai/dsh-agent-tool-presentation'
+import { createScope } from '@foreasylife/zerix-scope'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import { PtcRuntime } from '@foreasylife/zerix-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@foreasylife/zerix-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@foreasylife/zerix-tools'
+import type { Agent } from '@foreasylife/zerix-agent'
+import { SessionId } from '@foreasylife/zerix-session'
+import { apply, Config, inject, name } from '@foreasylife/zerix-agent-tool-presentation'
 
 /** A runtime that never runs anything: presentation never dispatches. */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@foreasylife/zerix-ptc-runtime').PtcRunRequest): import('@foreasylife/zerix-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language = 'typescript'
   readonly isolation = 'stub'

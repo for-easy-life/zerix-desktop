@@ -4,14 +4,14 @@ import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { basename, join, relative } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import Storage from '@deepseek-ai/dsh-storage'
-import type { StorageBackend } from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import type { DomainChanged } from '@deepseek-ai/dsh-storage-domain'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import { SessionPersistenceRevision } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
+import Storage from '@foreasylife/zerix-storage'
+import type { StorageBackend } from '@foreasylife/zerix-storage'
+import { DomainFacility } from '@foreasylife/zerix-storage-domain'
+import type { DomainChanged } from '@foreasylife/zerix-storage-domain'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@foreasylife/zerix-session'
+import type { SessionHeader } from '@foreasylife/zerix-session'
+import { SessionPersistenceRevision } from '@foreasylife/zerix-session-persistence'
+import type { SessionPersistenceSnapshot } from '@foreasylife/zerix-session-persistence'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import WorkspaceRegistry, {
   WorkspaceId,
@@ -1538,7 +1538,7 @@ describe('first-use Workspace preparation', () => {
 })
 
 // The registry knows no family: the providers merge theirs, and this suite merges its own.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@foreasylife/zerix-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
     'probe-items': true

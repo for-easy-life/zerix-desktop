@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-message-feedback",
+  "name": "@foreasylife/zerix-client-ui-message-feedback",
   "description": "The Web feedback surface: per-message Like/Dislike in the assistant-message action strip and the feedback dialog behind both ratings and /feedback, backed by the messageFeedback and sessionFeedback Host Remotes",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -29,11 +29,11 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-commands"
+        "@foreasylife/zerix-api-remotes",
+        "@foreasylife/zerix-client-locale",
+        "@foreasylife/zerix-client-ui-conversation",
+        "@foreasylife/zerix-client-ui-renderer",
+        "@foreasylife/zerix-client-ui-commands"
       ],
       "platform": "web"
     }
@@ -47,27 +47,27 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@foreasylife/zerix-api-remotes": "workspace:*",
+    "@foreasylife/zerix-client-connection": "workspace:*",
+    "@foreasylife/zerix-client-locale": "workspace:*",
+    "@foreasylife/zerix-client-test-runtime": "workspace:*",
+    "@foreasylife/zerix-client-ui-conversation": "workspace:*",
+    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
+    "@foreasylife/zerix-client-ui-renderer": "workspace:*",
+    "@foreasylife/zerix-client-ui-slots": "workspace:*",
+    "@foreasylife/zerix-message-feedback": "workspace:*",
+    "@foreasylife/zerix-remote-mock": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-typert-protocol": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@testing-library/react": "^16.3.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-commands": "workspace:*",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*"
+    "@foreasylife/zerix-client-ui-chat": "workspace:*",
+    "@foreasylife/zerix-client-ui-session": "workspace:*",
+    "@foreasylife/zerix-client-ui-commands": "workspace:*",
+    "@foreasylife/zerix-command-feedback": "workspace:*",
+    "@foreasylife/zerix-client-store": "workspace:*"
   },
   "files": [
     "locale/*.json",

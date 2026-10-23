@@ -43,7 +43,7 @@ Call `get_goal` before `update_goal` and copy the exact `goal_id` and `revision`
 
 ```yaml
 - id: tool-goal
-  name: '@deepseek-ai/dsh-tool-goal'
+  name: '@foreasylife/zerix-tool-goal'
   config:
     blockedAfterConsecutiveRounds: 3
 ```

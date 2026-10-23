@@ -32,7 +32,7 @@ kind: "package-reference"
 插件配置定义预设表与新会话的默认值。每个预设名称把一个沙箱模式与一个审批策略捆绑为一组；`name` 与 `description` 是可选的客户端呈现。保留名称 `custom` 与 `auto` 不能出现在该表中。
 
 ```yaml
-- name: '@deepseek-ai/dsh-permission-presets'
+- name: '@foreasylife/zerix-permission-presets'
   config:
     presets:
       workspace-write:

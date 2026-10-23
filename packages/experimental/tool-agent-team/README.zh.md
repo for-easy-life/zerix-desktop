@@ -37,7 +37,7 @@ kind: "package-reference"
 
 ```yaml
 - id: tool-agent-team
-  name: '@deepseek-ai/dsh-experimental-tool-agent-team'
+  name: '@foreasylife/zerix-experimental-tool-agent-team'
   config:
     freshProvider: spawn
     forkProvider: fork

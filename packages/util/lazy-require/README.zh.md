@@ -28,7 +28,7 @@ kind: "package-library"
 传入依赖的字面量 specifier 与调用方的 `import.meta.url`：
 
 ```ts
-import { createLazyRequire } from '@deepseek-ai/dsh-lazy-require'
+import { createLazyRequire } from '@foreasylife/zerix-lazy-require'
 
 interface NativeModule { open(): void }
 const requireNative = createLazyRequire<NativeModule>('native-package', import.meta.url)

@@ -37,7 +37,7 @@ kind: "package-reference"
 
 ```yaml
 - id: bash
-  name: '@deepseek-ai/dsh-pwsh-local'
+  name: '@foreasylife/zerix-pwsh-local'
   config:
     cwd: C:\path\to\workspace
     timeoutMs: 120000

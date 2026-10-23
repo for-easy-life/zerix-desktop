@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-cordis-host-runner'
+- name: '@foreasylife/zerix-cordis-host-runner'
   config:
     vmTimeoutMs: 5000
 ```

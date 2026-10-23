@@ -29,11 +29,11 @@ kind: "package-reference"
 
 ```yaml
 - id: agent-preset-registry
-  name: '@deepseek-ai/dsh-agent-preset-registry'
+  name: '@foreasylife/zerix-agent-preset-registry'
   config:
     default: standard
 - id: preset-standard
-  name: '@deepseek-ai/dsh-agent-preset'
+  name: '@foreasylife/zerix-agent-preset'
   config:
     id: standard
     plugins: []

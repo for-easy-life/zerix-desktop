@@ -6,13 +6,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import * as CommandFeedback from '@deepseek-ai/dsh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import type { Agent, AgentStatus } from '@foreasylife/zerix-agent'
+import CommandRuntime from '@foreasylife/zerix-commands'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import * as CommandFeedback from '@foreasylife/zerix-command-feedback'
+import { getOrCreateAnonymousUserId } from '@foreasylife/zerix-anonymous-user-id'
+import { unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -56,10 +56,10 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('DSH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-session'",
-      "- name: '@deepseek-ai/dsh-commands'",
-      "- name: '@deepseek-ai/dsh-command-feedback'",
+      "- name: '@foreasylife/zerix-agent'",
+      "- name: '@foreasylife/zerix-session'",
+      "- name: '@foreasylife/zerix-commands'",
+      "- name: '@foreasylife/zerix-command-feedback'",
       '',
     ].join('\n'))
 
@@ -68,10 +68,10 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-commands', CommandRuntime],
-      ['@deepseek-ai/dsh-command-feedback', CommandFeedback],
+      ['@foreasylife/zerix-agent', AgentRegistry],
+      ['@foreasylife/zerix-session', SessionStore],
+      ['@foreasylife/zerix-commands', CommandRuntime],
+      ['@foreasylife/zerix-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',

@@ -32,8 +32,8 @@ kind: "package-reference"
 挂载 spill 后端，并以估算 token 数设置 `maxInlineTokens`：
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@foreasylife/zerix-spill-local'
+- name: '@foreasylife/zerix-spill-policy'
   config:
     maxInlineTokens: 12500
 ```
