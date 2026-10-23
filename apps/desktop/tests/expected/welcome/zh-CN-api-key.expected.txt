@@ -1,4 +1,4 @@
-Zerix Chat
+Zerix Desktop
 Zerix
 添加一个 API Key 开始使用
 配置 DeepSeek 官方模型，即可开始使用

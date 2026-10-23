@@ -48,7 +48,7 @@ describe('desktop macOS release signature', () => {
   it('loads release identifiers from the environment and requires code signing', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig(RELEASE_ENVIRONMENT, 'darwin', 'arm64')
-    expect(config.protocols).toEqual([{ name: 'Zerix Chat', schemes: ['dsh'] }])
+    expect(config.protocols).toEqual([{ name: 'Zerix Desktop', schemes: ['dsh'] }])
     expect(portablePath(config.directories.output)).toContain('/.desktop-build/targets/mac-arm64/artifacts')
     expect(config.mac.extendInfo.NSMicrophoneUsageDescription).toContain('microphone')
     expect(config.mac.extendInfo.CFBundleLocalizations).toEqual(['en', 'zh_CN'])
@@ -98,7 +98,8 @@ describe('desktop macOS release signature', () => {
   it('renames the displayed product while keeping installation identity, update artifacts, and upstream notices', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig(RELEASE_ENVIRONMENT, 'darwin', 'arm64')
-    expect(config.productName).toBe('Zerix Chat')
+    expect(config.productName).toBe('Zerix Desktop')
+    expect(JSON.stringify(config)).not.toContain('Zerix Chat')
     expect(config.appId).toBe(RELEASE_ENVIRONMENT.DSH_DESKTOP_APP_ID)
     expect(config.artifactName).toMatch(/^deepseek-harness-\$\{version\}-/u)
     const license = readFileSync(new URL('../../../LICENSE', import.meta.url), 'utf8')

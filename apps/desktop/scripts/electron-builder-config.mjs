@@ -105,7 +105,7 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Zerix Chat', schemes: ['dsh'] }],
+    protocols: [{ name: 'Zerix Desktop', schemes: ['dsh'] }],
     extraMetadata: {
       dshDesktopAppId: appId,
       dshDesktopUpdateChannel: update?.channel ?? 'nightly',
@@ -116,9 +116,9 @@ export function createElectronBuilderConfig(
     // The display identity names the bundle, executable, shortcuts and installer. appId, the package name behind
     // userData, the updater cache and the artifact prefix stay fixed so updates keep targeting existing installations;
     // the installer also recognizes the legacy executable (scripts/installer.nsh). Installed upgrades remain unqualified.
-    productName: 'Zerix Chat',
+    productName: 'Zerix Desktop',
     // The Windows version resource and the macOS bundle show this line; it keeps the notice from the repository LICENSE.
-    copyright: 'Zerix Chat by Zerix. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, licensed under the MIT License.',
+    copyright: 'Zerix Desktop by Zerix. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, licensed under the MIT License.',
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
     artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
     directories: { output: output.directory },
@@ -170,7 +170,7 @@ export function createElectronBuilderConfig(
       // macOS matches the application locale against this bundle, not Electron Framework resources.
       extendInfo: {
         CFBundleLocalizations: ['en', 'zh_CN'],
-        NSMicrophoneUsageDescription: 'Zerix Chat uses your microphone to transcribe speech into message drafts.',
+        NSMicrophoneUsageDescription: 'Zerix Desktop uses your microphone to transcribe speech into message drafts.',
       },
       // Ad-hoc signing keeps the modified Electron executable runnable without a Developer ID.
       identity: unsigned ? '-' : macOSSigning?.signingIdentity,
