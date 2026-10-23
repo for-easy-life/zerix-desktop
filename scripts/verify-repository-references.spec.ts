@@ -161,7 +161,18 @@ describe('maintained repository reference policy', () => {
     expect(scanRepositoryReferences(fixture.root)).toEqual([])
   })
 
-  it('excludes only ignored new files, vendored sources, frozen notes, and deleted files', (test) => {
+  it('reads generated dependency lockfiles as artifact pins, not commit references', (test) => {
+    const fixture = repository(test)
+    fixture.write('python/sdk/uv.lock', `size = ${fixture.commit.slice(0, 7)}\n${organizationUrl}\n`)
+    fixture.write('pnpm-lock.yaml', `${fixture.commit}\n`)
+    fixture.write('scripts/dependency-catalog/package-lock.json', fixture.commit)
+
+    expect(scanRepositoryReferences(fixture.root)).toEqual([
+      { file: 'python/sdk/uv.lock', line: 2, kind: 'organization-url' },
+    ])
+  })
+
+  it('excludes ignored new files, vendored sources, frozen notes, and deleted files', (test) => {
     const fixture = repository(test)
     fixture.write('.gitignore', 'ignored.md\ntracked-ignore.md\n')
     fixture.write('ignored.md', fixture.commit)

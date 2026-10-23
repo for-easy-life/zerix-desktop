@@ -8,6 +8,7 @@ import {
   extendArchiveManifest,
   parseArchiveManifest,
   renderArchiveManifest,
+  resealArchiveManifest,
   validateArchiveArtifacts,
   validateArchiveManifestExtension,
   type ArchiveManifest,
@@ -68,11 +69,11 @@ function runGit(args: string[]): string {
 function readBaselineManifest(ref: string): ArchiveManifest {
   runGit(['cat-file', '-e', `${ref}^{commit}`])
   const manifestEntry = runGit(['ls-tree', '--name-only', ref, '--', manifestRepoPath]).trim()
-  if (manifestEntry === '') return { version: 1, files: {} }
+  if (manifestEntry === '') return { version: 2, files: {} }
   return parseArchiveManifest(runGit(['show', `${ref}:${manifestRepoPath}`]))
 }
 
-let manifest: ArchiveManifest = { version: 1, files: {} }
+let manifest: ArchiveManifest = { version: 2, files: {} }
 if (existsSync(manifestPath)) {
   try {
     manifest = parseArchiveManifest(readFileSync(manifestPath, 'utf8'))
@@ -85,16 +86,23 @@ if (existsSync(manifestPath)) {
 
 // CI supplies its trusted pre-change commit; local writes compare with committed HEAD.
 const baselineRef = process.env.DSH_ARCHIVE_BASE_REF ?? 'HEAD'
+let baseline: ArchiveManifest = { version: 2, files: {} }
 try {
-  const baseline = readBaselineManifest(baselineRef)
-  errors.push(...validateArchiveManifestExtension(baseline, manifest))
+  baseline = readBaselineManifest(baselineRef)
 } catch (error: unknown) {
   errors.push(`archived/manifest.json: cannot read baseline ${JSON.stringify(baselineRef)}: ${error instanceof Error ? error.message : String(error)}`)
 }
 
-const extended = extendArchiveManifest(manifest, artifacts)
-errors.push(...extended.errors)
-if (!writeMode) {
+// The write path re-seals every artifact from its content: appends land, and the
+// v1→v2 translation-removal migration is the only seal rewrite it ever accepts.
+const resealed = resealArchiveManifest(artifacts)
+const next: ArchiveManifest = { version: 2, files: resealed.files }
+if (writeMode) {
+  errors.push(...validateArchiveManifestExtension(baseline, next))
+} else {
+  errors.push(...validateArchiveManifestExtension(baseline, manifest))
+  const extended = extendArchiveManifest(manifest, artifacts)
+  errors.push(...extended.errors)
   for (const path of extended.added) errors.push(`${path}: archived artifact is not sealed in manifest.json`)
 }
 
@@ -105,11 +113,10 @@ if (errors.length > 0) {
 }
 
 if (writeMode) {
-  const rendered = renderArchiveManifest(extended.files)
-  if (!existsSync(manifestPath) || readFileSync(manifestPath, 'utf8') !== rendered) {
-    writeFileSync(manifestPath, rendered)
-  }
-  console.log(`verify-archived-agent-notes: sealed ${extended.added.length} new artifact(s); existing seals unchanged.`)
+  const rendered = renderArchiveManifest(next.files)
+  const rewritten = !existsSync(manifestPath) || readFileSync(manifestPath, 'utf8') !== rendered
+  if (rewritten) writeFileSync(manifestPath, rendered)
+  console.log(`verify-archived-agent-notes: ${artifacts.size} artifact(s) sealed across ${kinds.size} kind(s); manifest ${rewritten ? 'rewritten' : 'unchanged'}.`)
 } else {
   console.log(`verify-archived-agent-notes: ${artifacts.size} frozen artifact(s) checked across ${kinds.size} kind(s).`)
 }

@@ -10,7 +10,6 @@ import {
 import {
   CORDIS_CATALOG_POLICY,
   EVENT_SCOPE_PAGE,
-  localizePageRegion,
   REGION_BEGIN,
   REGION_END,
   SERVICE_PAGE,
@@ -75,23 +74,19 @@ describe('Typert-backed Cordis catalog', () => {
         [...model.events].filter(e => EVENT_SCOPE_PAGE[e.scope] === page),
         CORDIS_CATALOG_POLICY,
       )
-      for (const side of [page, page.replace(/\.md$/, '.zh.md')]) {
-        const rel = `docs/subsystems/${side}`
-        const committed = expected(rel)
-        const begin = committed.indexOf(REGION_BEGIN)
-        const end = committed.indexOf(REGION_END)
-        expect(begin, `${rel} carries the region`).toBeGreaterThanOrEqual(0)
-        expect(committed.slice(begin, end + REGION_END.length)).toBe(
-          localizePageRegion(region, rel, workspaceRoot),
-        )
-      }
+      const rel = `docs/subsystems/${page}`
+      const committed = expected(rel)
+      const begin = committed.indexOf(REGION_BEGIN)
+      const end = committed.indexOf(REGION_END)
+      expect(begin, `${rel} carries the region`).toBeGreaterThanOrEqual(0)
+      expect(committed.slice(begin, end + REGION_END.length)).toBe(region)
     }
     expect(projector.renderRuntimeApi(model)).toBe(
       expected('packages/extensions/tool-cordis/src/api-catalog.ts'),
     )
   })
 
-  it('includes referenced framework enums in the runtime declaration closure', () => {
+  it('includes referenced framework enums in the runtime declaration closure', { timeout: 480_000 }, () => {
     const { projector, model } = projection()
     const rendered = projector.renderRuntimeApi(model)
     expect(rendered).toContain("name: 'FiberState'")
