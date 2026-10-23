@@ -5,8 +5,6 @@ description: "Desktop is renamed Zerix Desktop, which changes its application an
 
 # Desktop is renamed Zerix Desktop
 
-English | [中文](guide.zh.md)
-
 ## Change
 
 The Desktop product name changes from DeepSeek Harness to Zerix Desktop. New installations use `Zerix Desktop.app` on macOS and `Zerix Desktop.exe` on Windows, and menus, the tray, dialogs, the installer, and shortcuts show Zerix Desktop. macOS writes new crash reports to `~/Library/Logs/Zerix Desktop` instead of `~/Library/Logs/DeepSeek Harness`. The macOS application bundle now declares English and Simplified Chinese, so macOS can choose the initial application language from your preferred languages. The `dsh` command, the `dsh://` scheme, the application ID, Electron user data, and `DSH_HOME` are unchanged; no data is moved or deleted. Updating an installation from before the rename in place is unverified, and a macOS installation updated in place may keep its `DeepSeek Harness.app` folder name.

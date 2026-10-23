@@ -1,7 +1,5 @@
 # Safety
 
-English | [中文](SAFETY.zh.md)
-
 Zerix Desktop is built on DeepSeek Harness.
 
 ## Experimental status
