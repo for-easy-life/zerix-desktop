@@ -1,53 +1,53 @@
 {
   "darwin:en-US": {
     "menu": [
-      { "label": "About Zerix Chat", "role": "about" },
+      { "label": "About Zerix Desktop", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Chat",
+      "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Chat by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
+      "copyright": "Zerix Desktop by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
       "iconPath": "<app icon>"
     }
   },
   "darwin:zh-CN": {
     "menu": [
-      { "label": "关于 Zerix Chat", "role": "about" },
+      { "label": "关于 Zerix Desktop", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Chat",
+      "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Chat 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix Desktop 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
       "iconPath": "<app icon>"
     }
   },
   "win32:zh-CN": {
     "menu": [
-      { "label": "关于 Zerix Chat" },
+      { "label": "关于 Zerix Desktop" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Chat",
+      "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Chat 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix Desktop 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
       "iconPath": "<app icon>"
     }
   },
   "win32:en-US": {
     "menu": [
-      { "label": "About Zerix Chat" },
+      { "label": "About Zerix Desktop" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Chat",
+      "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Chat by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
+      "copyright": "Zerix Desktop by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
       "iconPath": "<app icon>"
     }
   }
