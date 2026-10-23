@@ -2,6 +2,8 @@
 
 English | [中文](BRAND_GUIDELINES.zh.md)
 
+Zerix Desktop is built on DeepSeek Harness. Zerix Desktop is a distribution of DeepSeek Harness, republished by For Easy Life under the MIT License, and it does not imply endorsement, cooperation, or authorization by DeepSeek. The DeepSeek Harness brand assets and the "DeepSeek Harness" trademark belong to DeepSeek, and the upstream brand-usage guidelines below apply to Zerix Desktop and to every project in the ecosystem:
+
 To maintain the long\-term healthy development of the DeepSeek Harness ecosystem, avoid user confusion, and facilitate the retrieval and identification of related resources, we have established these specifications and hope that everyone will adhere to them:
 
 - In your project's descriptive text, you may use "DeepSeek Harness" to truthfully and accurately describe your project's relationship with DeepSeek Harness, for example, "built on DeepSeek Harness" or "compatible with DeepSeek Harness\." Such descriptions comply with license requirements and help users understand your project's positioning\.

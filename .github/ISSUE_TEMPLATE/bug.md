@@ -1,12 +1,12 @@
 ---
 name: Bug
-about: 记录现有预期行为的失效
+about: 记录 Zerix Desktop 现有预期行为的失效
 type: Bug
 ---
 
 ## Summary
 
-<!-- 简要说明发生了什么错误，以及受影响的用户或场景。 -->
+<!-- 简要说明 Zerix Desktop 发生了什么错误，以及受影响的用户或场景。 -->
 
 ## Reproduction
 
