@@ -87,7 +87,7 @@ export function restoreReleasedV4Artifact(artifact: SessionFormatArtifact, known
  * @returns the active delivery's nonempty Session id, or undefined for other events and generations.
  */
 export function validateDeliveryAccepted(event: SessionFormatEvent, currentVersion: 3 | 4): string | undefined {
-  if (event.type !== 'session-log-deepseek/delivery-accepted') return undefined
+  if (event.type !== 'session-log-zerix/delivery-accepted') return undefined
   const data = event.data
   if (!isSessionFormatJsonObject(data)) throw new SessionFormatError('delivery-accepted data must be an object')
   const version = sessionFormatCount(data['sessionFormatVersion'] === undefined ? 0 : data['sessionFormatVersion'], 'delivery sessionFormatVersion')

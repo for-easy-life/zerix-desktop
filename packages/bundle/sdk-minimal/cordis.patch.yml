@@ -14,17 +14,17 @@
       config:
         maxTokensAsSuccess: false
 
-    - id: deepseek-llm-api-extensions
-      name: '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+    - id: zerix-llm-api-extensions
+      name: '@deepseek-ai/dsh-zerix-llm-api-extensions'
 
-    - id: session-log-deepseek
-      name: '@deepseek-ai/dsh-session-log-deepseek'
+    - id: session-log-zerix
+      name: '@deepseek-ai/dsh-session-log-zerix'
 
-    - id: plugin-package-inventory-deepseek
-      name: '@deepseek-ai/dsh-plugin-package-inventory-deepseek'
+    - id: plugin-package-inventory-zerix
+      name: '@deepseek-ai/dsh-plugin-package-inventory-zerix'
 
-    - id: llm-deepseek
-      name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+    - id: llm-zerix
+      name: '@deepseek-ai/dsh-llm-zerix-api-key'
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
         defaultContextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)

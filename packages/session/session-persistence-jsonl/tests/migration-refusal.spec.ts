@@ -121,7 +121,7 @@ const migrationRefusals = [
   }))),
   {
     name: 'delivery activation claiming V3',
-    tail: { type: 'session-log-deepseek/delivery-accepted', data: {
+    tail: { type: 'session-log-zerix/delivery-accepted', data: {
       sessionId: id, throughSeq: prefix.length - 1, sessionFormatVersion: 3,
     } },
     diagnostic: '@deepseek-ai/dsh-session-format-v2-to-v3 refuses this format v2 Session: format v2 delivery marker claims target format v3',
@@ -290,7 +290,7 @@ describe.each(modes)('EOF migration refusal ($compression, $access)', ({ compres
   })
 
   it('refuses a V3 watermark claiming V4 without publishing a successor', async () => {
-    const marker = { type: 'session-log-deepseek/delivery-accepted', data: {
+    const marker = { type: 'session-log-zerix/delivery-accepted', data: {
       sessionId: id, throughSeq: 0, sessionFormatVersion: 4,
     } }
     const path = await store(3, compression, [...releasedPrefix, marker])
@@ -319,7 +319,7 @@ describe.each(modes)('EOF migration refusal ($compression, $access)', ({ compres
   })
 
   it.each([5, 99])('retains a V3 watermark claiming V%s unchanged through native reopening', async (sessionFormatVersion) => {
-    const marker = { type: 'session-log-deepseek/delivery-accepted', data: {
+    const marker = { type: 'session-log-zerix/delivery-accepted', data: {
       sessionId: id, throughSeq: 0, sessionFormatVersion,
     } }
     await expectV3Conversion([...releasedPrefix, marker], (events) => {

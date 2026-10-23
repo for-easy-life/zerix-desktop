@@ -2,11 +2,11 @@
  * The web-search settings page, browser half: the switch between DeepSeek
  * Messages search and the Search and Fetch APIs, which writes the `web`
  * provider selection, and the selected API's key, endpoint, and per-search
- * limit over the `web-search-deepseek` or `web-deepseek-api` namespace. The
+ * limit over the `web-search-zerix` or `web-zerix-api` namespace. The
  * page registers into the Plugins page's `plugins.item` slot while the Host
- * serves `web-search-deepseek`, so a deployment without that provider shows no
+ * serves `web-search-zerix`, so a deployment without that provider shows no
  * trace of it; the switch appears only while the Host also serves `web` and
- * `web-deepseek-api`.
+ * `web-zerix-api`.
  */
 
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).

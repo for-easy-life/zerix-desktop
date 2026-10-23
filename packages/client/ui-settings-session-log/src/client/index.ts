@@ -24,7 +24,7 @@ export const inject = ['slots', 'locale', 'configForms']
  */
 export function apply(ctx: Context): void {
   const locale = 'settings.sessionLog'
-  const namespace = 'session-log-deepseek'
+  const namespace = 'session-log-zerix'
   ctx.effect(() => ctx.locale.register(locale, { en, zh }))
   const form = ctx.configForms.get<UploadSettings>(namespace)
   const preference = new UploadPreference(form)

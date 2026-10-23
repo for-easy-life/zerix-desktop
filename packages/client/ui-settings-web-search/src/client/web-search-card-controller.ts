@@ -1,7 +1,7 @@
 /**
  * The web-search page's staged form over three settings namespaces: `web`,
- * whose provider selection the Search API switch writes, `web-search-deepseek`
- * for Messages search, and `web-deepseek-api` for the Search and Fetch APIs.
+ * whose provider selection the Search API switch writes, `web-search-zerix`
+ * for Messages search, and `web-zerix-api` for the Search and Fetch APIs.
  *
  * The switch selects `deepseek-search-api` and `deepseek-fetch-api` together, or
  * Messages search with local HTTP fetch. A selection equal to the deployment's
@@ -27,9 +27,9 @@ import {
  * Namespaces this page edits. Spelled here rather than imported: a client
  * package must not depend on a Host package.
  */
-export const WEB_SEARCH_NS = 'web-search-deepseek'
+export const WEB_SEARCH_NS = 'web-search-zerix'
 /** Namespace of the DeepSeek Search and Fetch API providers. */
-export const WEB_API_NS = 'web-deepseek-api'
+export const WEB_API_NS = 'web-zerix-api'
 /** Namespace of the web service's provider selection. */
 export const WEB_NS = 'web'
 

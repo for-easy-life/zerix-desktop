@@ -1,0 +1,88 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/web/web-search-zerix/README.md
+/:
+  en: d3ed4f8639422b9d
+  zh: 35c2ac10b0158bd3
+/deepseek-ai-dsh-web-search-zerix:
+  en: 53a0b8d777677785
+  zh: d97c591ed392de84
+/deepseek-ai-dsh-web-search-zerix/summary:
+  en: c501e5b7eff4ad7b
+  zh: 8d9651f057ad667b
+/deepseek-ai-dsh-web-search-zerix/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-web-search-zerix/use-this-package:
+  en: e0d352d6402d9d3b
+  zh: a449234557ef8bd6
+/deepseek-ai-dsh-web-search-zerix/use-this-package/when-to-choose-it:
+  en: 0187c8af8d2d98c5
+  zh: 1c9607b3a662bcaa
+/deepseek-ai-dsh-web-search-zerix/use-this-package/minimal-configuration:
+  en: 8cbdf2fe5e691b67
+  zh: 6469249766caf476
+/deepseek-ai-dsh-web-search-zerix/use-this-package/authentication:
+  en: 5401f8a97244bfec
+  zh: 482ecf398b282a0f
+/deepseek-ai-dsh-web-search-zerix/use-this-package/what-a-search-returns:
+  en: e30442c90365357b
+  zh: 9c9e2f1182963a8a
+/deepseek-ai-dsh-web-search-zerix/use-this-package/request-logging:
+  en: 467b8238cf7e140c
+  zh: 85a519c8811557aa
+/deepseek-ai-dsh-web-search-zerix/use-this-package/failures-and-recovery:
+  en: 3f4af70e4e48357d
+  zh: 33ebb836f89be0da
+/deepseek-ai-dsh-web-search-zerix/understand-the-implementation:
+  en: 9842c69ad3636bb3
+  zh: 3cdc3f816cbdd0cb
+/deepseek-ai-dsh-web-search-zerix/understand-the-implementation/design-philosophy:
+  en: 1b1760efbf4568c1
+  zh: fca06c959e51ce16
+/deepseek-ai-dsh-web-search-zerix/understand-the-implementation/source-map:
+  en: 680941350c454325
+  zh: 939225eb3a483bb8
+/deepseek-ai-dsh-web-search-zerix/understand-the-implementation/request-flow:
+  en: d6469ab9ac915762
+  zh: 07ddf7b12c748eaf
+/deepseek-ai-dsh-web-search-zerix/further-exploration:
+  en: 8ff86ef6f9162bfe
+  zh: 0d16295190506e1f
+/deepseek-ai-dsh-web-search-zerix/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-web-search-zerix/model-experience/auxiliary-deepseek-search-request:
+  en: 722e4bf02953e236
+  zh: b3432958beb7b60f
+/deepseek-ai-dsh-web-search-zerix/model-experience/auxiliary-deepseek-search-request/what-the-model-sees:
+  en: 6b2b2909347efee8
+  zh: 664c3e210ec75cfd
+/deepseek-ai-dsh-web-search-zerix/model-experience/auxiliary-deepseek-search-request/token-effect:
+  en: 9b079b978c305dd8
+  zh: af2c3f39976b34de
+/deepseek-ai-dsh-web-search-zerix/model-experience/auxiliary-deepseek-search-request/kv-cache-effect:
+  en: 2bac9662f1792a79
+  zh: 556d9baabd79f9cb
+/deepseek-ai-dsh-web-search-zerix/model-experience/conversation-tool-result-indirectly:
+  en: 666f5753c99783ab
+  zh: b44328e99bcc45c9
+/deepseek-ai-dsh-web-search-zerix/model-experience/conversation-tool-result-indirectly/what-the-model-sees:
+  en: 0764d19c9b82aa98
+  zh: 88b0ba22ef64225b
+/deepseek-ai-dsh-web-search-zerix/model-experience/conversation-tool-result-indirectly/token-effect:
+  en: 01ec43a9b616139d
+  zh: 0a5b7c28fde34bcf
+/deepseek-ai-dsh-web-search-zerix/model-experience/conversation-tool-result-indirectly/kv-cache-effect:
+  en: f5d5f97a153f7c70
+  zh: f681f89596f500f5
+/deepseek-ai-dsh-web-search-zerix/known-limitations-and-deferred-work:
+  en: 8def681444018a21
+  zh: 9800ddf87fe3709f
+/deepseek-ai-dsh-web-search-zerix/known-limitations-and-deferred-work/dev-note:
+  en: 7f775cc79dbce94b
+  zh: 12b8f68f9e7c48ca
+/deepseek-ai-dsh-web-search-zerix/known-limitations-and-deferred-work/dev-note/dedicated-retrieval-endpoint:
+  en: 240bb166da249ce8
+  zh: 250e27e4d309a9f6

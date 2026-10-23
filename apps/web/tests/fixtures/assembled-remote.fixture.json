@@ -35,7 +35,7 @@
       "hasDocument": true,
       "namespaces": [
         {
-          "ns": "llm-deepseek",
+          "ns": "llm-zerix",
           "schema": {},
           "value": {
             "apiKeyEnv": "DEEPSEEK_API_KEY"

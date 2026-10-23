@@ -80,14 +80,14 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with rea
     const callsPath = join(root, 'calls.txt')
     const patch = join(root, 'dynamic-tool-cache.patch.yml')
     await writeFile(patch, JSON.stringify([
-      { id: 'llm-deepseek', config: {
+      { id: 'llm-zerix', config: {
         apiKeyEnv: 'DEEPSEEK_API_KEY', thinking: 'disabled', maxTokens: 1024,
         retryPolicy: { mode: 'normal', maxRetries: 0 } satisfies RetryPolicyConfig,
         models: [{ id: 'deepseek-flash', systemPromptUpdate: 'in-history', toolUpdate: 'addition-only' }],
       } },
       { id: 'tools', config: { mode: 'native' } },
-      { id: 'session-log-deepseek', disabled: true },
-      { id: 'plugin-package-inventory-deepseek', disabled: true },
+      { id: 'session-log-zerix', disabled: true },
+      { id: 'plugin-package-inventory-zerix', disabled: true },
       { insert: [{ id: 'sdk-dynamic-tool-cache-fixture', name: fixturePath, config: { evidencePath, callsPath, sampleLabel, updatePrompt } }] },
     ]))
     const harness = new DeepSeekHarness({

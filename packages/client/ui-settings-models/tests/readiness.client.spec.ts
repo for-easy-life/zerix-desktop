@@ -11,7 +11,7 @@ function row(overrides: Partial<ProviderRow> = {}): ProviderRow {
     entry: {
       provider: 'deepseek-official',
       displayName: 'DeepSeek',
-      settingsNs: 'llm-deepseek',
+      settingsNs: 'llm-zerix',
       settingsPath: [],
       active: true,
     },

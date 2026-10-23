@@ -28,10 +28,10 @@ describe('dsh-sdk-minimal bundle', () => {
     expect(rows.map(row => [row.id, row.name])).toEqual([
       ['sdk-app-startup', '@deepseek-ai/dsh-sdk-app'],
       ['sdk-jsonrpc-server', '@deepseek-ai/dsh-sdk-jsonrpc-server'],
-      ['deepseek-llm-api-extensions', '@deepseek-ai/dsh-deepseek-llm-api-extensions'],
-      ['session-log-deepseek', '@deepseek-ai/dsh-session-log-deepseek'],
-      ['plugin-package-inventory-deepseek', '@deepseek-ai/dsh-plugin-package-inventory-deepseek'],
-      ['llm-deepseek', '@deepseek-ai/dsh-llm-deepseek-api-key'],
+      ['zerix-llm-api-extensions', '@deepseek-ai/dsh-zerix-llm-api-extensions'],
+      ['session-log-zerix', '@deepseek-ai/dsh-session-log-zerix'],
+      ['plugin-package-inventory-zerix', '@deepseek-ai/dsh-plugin-package-inventory-zerix'],
+      ['llm-zerix', '@deepseek-ai/dsh-llm-zerix-api-key'],
       ['sandbox', '@deepseek-ai/dsh-sandbox-local'],
       ['filesystem', '@deepseek-ai/dsh-fs-local'],
       ['attachment-local', '@deepseek-ai/dsh-attachment-local'],
@@ -67,7 +67,7 @@ describe('dsh-sdk-minimal bundle', () => {
       inject: ['sdkAppStartup', 'loader'],
       config: { maxTokensAsSuccess: false },
     })
-    expect(rows.find(row => row.id === 'llm-deepseek')?.config).toEqual({
+    expect(rows.find(row => row.id === 'llm-zerix')?.config).toEqual({
       apiKeyEnv: 'DEEPSEEK_API_KEY',
       defaultContextWindow: { __jsExpr: 'Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)' },
       streamIdleTimeoutMs: 172800000,

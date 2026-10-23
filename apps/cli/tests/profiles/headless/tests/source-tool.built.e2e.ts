@@ -33,7 +33,7 @@ describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('dsh SOURCE 
       await writeFile(patch, JSON.stringify([
         { id: 'headless-startup', disabled: true },
         { id: 'headless-runner', disabled: true },
-        { id: 'llm-deepseek', disabled: true },
+        { id: 'llm-zerix', disabled: true },
         { id: 'agent-default-model', config: { provider: 'cli-mock', model: 'cli-mock' } },
         { insert: [
           {

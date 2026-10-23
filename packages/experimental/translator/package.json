@@ -57,12 +57,12 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/dsh-credentials": "workspace:*",
     "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-llm-api-extensions": "workspace:*",
-    "@deepseek-ai/dsh-session-log-deepseek": "workspace:*",
+    "@deepseek-ai/dsh-llm-zerix": "workspace:*",
+    "@deepseek-ai/dsh-llm-zerix-api-key": "workspace:*",
+    "@deepseek-ai/dsh-llm-zerix-account": "workspace:*",
+    "@deepseek-ai/dsh-zerix-account": "workspace:*",
+    "@deepseek-ai/dsh-zerix-llm-api-extensions": "workspace:*",
+    "@deepseek-ai/dsh-session-log-zerix": "workspace:*",
     "@deepseek-ai/dsh-session-query-sqlite": "workspace:*"
   }
 }

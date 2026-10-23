@@ -31,15 +31,15 @@ it('adds the last General row only while served and removes all contributions on
     await ctx.configForms.describe().ensure()
     expect(slots.entries('settings.general.item')).toHaveLength(0)
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [{
-      ns: 'session-log-deepseek', schema: {}, value: { enabled: true }, applies: 'live', secrets: [], revision: 1,
+      ns: 'session-log-zerix', schema: {}, value: { enabled: true }, applies: 'live', secrets: [], revision: 1,
     }] } })
-    remote.emit('settings/document-updated', ['session-log-deepseek', 1])
+    remote.emit('settings/document-updated', ['session-log-zerix', 1])
     await vi.waitFor(() => { expect(slots.entries('settings.general.item')).toHaveLength(1) })
-    expect(slots.entries('settings.general.item')[0]!.options).toMatchObject({ id: 'session-log-deepseek', order: 90 })
+    expect(slots.entries('settings.general.item')[0]!.options).toMatchObject({ id: 'session-log-zerix', order: 90 })
     expect(slots.entries('shell.overlay')).toHaveLength(1)
     const row = slots.entries('settings.general.item')[0]!
     const face = row.inject!() as UploadInjected & Record<string, unknown>
-    const form = ctx.configForms.get('session-log-deepseek')
+    const form = ctx.configForms.get('session-log-zerix')
     const set = vi.spyOn(form, 'set').mockResolvedValue(false)
     await face.setEnabled(false)
     expect(set).toHaveBeenCalledWith('enabled', false)
@@ -49,7 +49,7 @@ it('adds the last General row only while served and removes all contributions on
     toast.dismiss()
     expect(face.hooks.mutation.getSnapshot().notice).toBeNull()
     describe.mockResolvedValue({ ok: true, value: { writable: true, hasDocument: true, namespaces: [] } })
-    remote.emit('settings/document-updated', ['session-log-deepseek', 2])
+    remote.emit('settings/document-updated', ['session-log-zerix', 2])
     await vi.waitFor(() => { expect(slots.entries('settings.general.item')).toHaveLength(0) })
     await fiber.dispose()
     expect(slots.entries('shell.overlay')).toHaveLength(0)

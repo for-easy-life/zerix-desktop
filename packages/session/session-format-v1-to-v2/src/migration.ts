@@ -178,7 +178,7 @@ function assertChunkEnvelope(event: SessionFormatEvent): void {
 }
 
 function assertSourceDeliveryMarker(state: ReleasedV1ToV2State, event: SessionFormatEvent): void {
-  if (event.type !== 'session-log-deepseek/delivery-accepted') return
+  if (event.type !== 'session-log-zerix/delivery-accepted') return
   const data = record(event.data)
   const inherited = state.sourceHeader.parentSession !== undefined && event.seq < state.sourceCut
   if (data['sessionFormatVersion'] === 1 && !inherited && data['sessionId'] !== state.sourceHeader.id) {

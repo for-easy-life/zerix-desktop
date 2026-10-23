@@ -515,7 +515,7 @@ export function normalizeSessionFormatMetadata(rawLog: string, sourceVersion?: n
     const record = JSON.parse(line) as Record<string, unknown>
     if (record.type === 'session' && Object.hasOwn(record, 'version')) {
       delete record.version
-    } else if (sourceVersion !== undefined && record.type === 'session-log-deepseek/delivery-accepted') {
+    } else if (sourceVersion !== undefined && record.type === 'session-log-zerix/delivery-accepted') {
       const data = record.data as Record<string, unknown> | undefined
       if (data?.sessionFormatVersion !== sourceVersion) return line
       data.sessionFormatVersion = SOURCE_SESSION_FORMAT

@@ -8,7 +8,7 @@ const retained = Object.fromEntries(
   Object.entries(RELEASED_V0_EVENT_DISPOSITIONS).filter(([type]) => (
     type !== 'assistant/chunk'
     && type !== 'assistant/message'
-    && type !== 'session-log-deepseek/delivery-accepted'
+    && type !== 'session-log-zerix/delivery-accepted'
     && type !== 'session/end-seed'
   )),
 )
@@ -21,7 +21,7 @@ export const RELEASED_V2_EVENT_DISPOSITIONS: Readonly<Record<string, ReleasedV0P
     ['turn', 'step', 'message', 'stream'],
     ['usage', 'interrupted'],
   ),
-  'session-log-deepseek/delivery-accepted': defineReleasedPayloadDisposition(
+  'session-log-zerix/delivery-accepted': defineReleasedPayloadDisposition(
     ['sessionId', 'throughSeq'],
     ['sessionFormatVersion'],
   ),

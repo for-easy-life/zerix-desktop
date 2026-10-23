@@ -39,5 +39,5 @@
 - id: authorization
   disabled: true
 
-- id: deepseek-account
+- id: zerix-account
   disabled: true

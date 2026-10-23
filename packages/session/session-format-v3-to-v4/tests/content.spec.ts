@@ -194,7 +194,7 @@ describe('unknown V3 event identities', () => {
 
   it('leaves incomplete delivery payloads for generation validation', () => {
     for (const data of [null, {}, { sessionFormatVersion: '4' }]) {
-      const row = event('session-log-deepseek/delivery-accepted', data)
+      const row = event('session-log-zerix/delivery-accepted', data)
       expect(namespaceV3OpaqueEvent(row)).toBe(row)
     }
   })

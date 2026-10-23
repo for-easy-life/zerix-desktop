@@ -20,7 +20,7 @@ def test_account_provider_signout_snapshot(tmp_path: Path) -> None:
         cwd=str(tmp_path),
         profile='sdk',
         patches=(str(ROOT / 'snapshots' / 'sdk' / 'account-provider-signout' / 'cordis.yml'),),
-        provider='deepseek-account',
+        provider='zerix-account',
         model='deepseek-v4-flash',
         env={'DSH_TELEMETRY_DISABLED': '1', 'DSH_SNAPSHOT': 'replay'},
     ) as harness:

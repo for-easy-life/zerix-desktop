@@ -52,7 +52,7 @@ const useSessionStatus: DeepSeekOnboardingDialogProps['useSessionStatus'] = sele
 function deepSeekNamespace(apiKeyEnv: string | null): SettingsNamespaceView {
   const value = apiKeyEnv === null ? {} : { apiKeyEnv }
   return {
-    ns: 'llm-deepseek',
+    ns: 'llm-zerix',
     schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
     value,
     base: value,
@@ -106,7 +106,7 @@ function harness(options: {
           : [{
             provider: 'deepseek-official',
             displayName: 'DeepSeek',
-            settingsNs: options.providerSettingsNs ?? 'llm-deepseek',
+            settingsNs: options.providerSettingsNs ?? 'llm-zerix',
             settingsPath: [],
           }],
       )),

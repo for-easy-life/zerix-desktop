@@ -1,7 +1,7 @@
 /** Account Remote delegation preserves provider results, failures, and stream lifetime. */
 import { Context } from '@deepseek-ai/cordis'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountUserId } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { DeepSeekAccount } from '@deepseek-ai/dsh-zerix-account'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountUserId } from '@deepseek-ai/dsh-zerix-account/types'
 import type { AccountView, SignInAttemptId } from '../src/types.ts'
 import { afterEach, expect, it, vi } from 'vitest'
 import AccountController from '../src/index.ts'
@@ -77,11 +77,11 @@ it('passes the subscriber lifetime to the provider and returns its state stream'
 
 it('delivers expiry only to current subscribers and stops on disconnect', async () => {
   const { ctx, controller } = fixture()
-  ctx.emit('deepseek-account/session-expired')
+  ctx.emit('zerix-account/session-expired')
   const lifetime = new AbortController()
   const iterator = controller.watchExpiry(lifetime.signal)[Symbol.asyncIterator]()
   const first = iterator.next()
-  ctx.emit('deepseek-account/session-expired')
+  ctx.emit('zerix-account/session-expired')
   expect(await first).toEqual({ done: false, value: 'session-expired' })
   const next = iterator.next()
   lifetime.abort()

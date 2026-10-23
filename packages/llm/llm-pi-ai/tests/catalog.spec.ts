@@ -1226,7 +1226,7 @@ describe('configurable-provider directory', () => {
   it('keeps the previous directory when a route collides with another adapter family', async () => {
     const ctx = await bootWithSettings({})
     ctx.llm.registerConfigurableProviders([
-      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-deepseek', settingsPath: [] },
+      { provider: 'deepseek-official', displayName: 'DeepSeek', settingsNs: 'llm-zerix', settingsPath: [] },
     ])
     const before = ctx.llm.listConfigurableProviders().length
     expect(before).toBeGreaterThan(30)
@@ -1245,7 +1245,7 @@ describe('configurable-provider directory', () => {
     // page needs is still declared.
     expect(ctx.llm.listConfigurableProviders()).toHaveLength(before)
     expect(ctx.llm.listConfigurableProviders().find(entry => entry.provider === 'deepseek-official')?.settingsNs)
-      .toBe('llm-deepseek')
+      .toBe('llm-zerix')
   })
 
   it('replaces its entries atomically as declared routes come and go', async () => {

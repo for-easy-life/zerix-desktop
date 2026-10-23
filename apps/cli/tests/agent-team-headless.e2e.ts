@@ -41,7 +41,7 @@ describe('dsh run with Agent Teams enabled', () => {
         },
       }, undefined, 2) + '\n')
       await writeFile(join(profileDir, 'cordis.patch.yml'), [
-        '- id: llm-deepseek',
+        '- id: llm-zerix',
         '  disabled: true',
         '- id: session-persistence-jsonl',
         '  config:',
