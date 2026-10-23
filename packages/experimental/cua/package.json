@@ -93,7 +93,7 @@
     "@deepseek-ai/dsh-settings": "workspace:*",
     "@deepseek-ai/dsh-app-boot": "workspace:*",
     "@deepseek-ai/dsh-config-editor": "workspace:*",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
+    "@deepseek-ai/zerix-hmr": "workspace:*",
     "@deepseek-ai/cordis-plugin-timer": "workspace:~"
   }
 }

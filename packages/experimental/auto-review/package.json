@@ -77,7 +77,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "dsh": {
+  "zerix": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

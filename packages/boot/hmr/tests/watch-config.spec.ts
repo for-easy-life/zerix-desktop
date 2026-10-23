@@ -84,7 +84,7 @@ describe('HMR exact config paths', () => {
   })
 
   it.for([false, true])('excludes siblings while observing config replacement through an alias (missing parents: %s)', async (missingParents, test) => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-hmr-config-scope-'))
+    const root = mkdtempSync(join(tmpdir(), 'zerix-hmr-config-scope-'))
     onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
     const target = join(root, 'target')
     const dir = join(root, 'alias')
@@ -120,7 +120,7 @@ describe('HMR exact config paths', () => {
   })
 
   it.each(['relative', 'absolute'])('observes %s module roots through a filesystem alias', { timeout: 30_000 }, async (rootKind) => {
-    const target = mkdtempSync(join(tmpdir(), 'dsh-hmr-module-canonical-'))
+    const target = mkdtempSync(join(tmpdir(), 'zerix-hmr-module-canonical-'))
     const alias = `${target}-alias`
     const aliasFilename = join(alias, 'module.ts')
     symlinkSync(target, alias, process.platform === 'win32' ? 'junction' : 'dir')
@@ -155,7 +155,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('collapses filesystem aliases before registering an exact watch', async () => {
-    const target = mkdtempSync(join(tmpdir(), 'dsh-hmr-canonical-'))
+    const target = mkdtempSync(join(tmpdir(), 'zerix-hmr-canonical-'))
     const alias = `${target}-alias`
     symlinkSync(target, alias, process.platform === 'win32' ? 'junction' : 'dir')
     const ctx = await bootHmr(alias)
@@ -171,7 +171,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('observes add, change, and unlink outside its module roots', { timeout: 20_000 }, async ({ task, onTestFailed }) => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-hmr-config-'))
+    const dir = mkdtempSync(join(tmpdir(), 'zerix-hmr-config-'))
     hmrRoots.push(dir)
     const filename = join(dir, 'plugins.yml')
     const ctx = await bootHmr(dir)
@@ -201,7 +201,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('observes creation when the config parent did not exist at registration', { timeout: 20_000 }, async ({ task, onTestFailed }) => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-hmr-config-'))
+    const root = mkdtempSync(join(tmpdir(), 'zerix-hmr-config-'))
     hmrRoots.push(root)
     const dir = join(root, 'later')
     const filename = join(dir, 'plugins.yml')
@@ -223,7 +223,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('processes native events for a watcher registered during a transaction', { timeout: 20_000 }, async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-hmr-transaction-watch-'))
+    const dir = mkdtempSync(join(tmpdir(), 'zerix-hmr-transaction-watch-'))
     const filename = join(dir, 'plugins.yml')
     onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
     const ctx = await bootHmr(dir)
@@ -241,7 +241,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('serializes refreshes and waits for them during disposal', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-hmr-config-'))
+    const dir = mkdtempSync(join(tmpdir(), 'zerix-hmr-config-'))
     hmrRoots.push(dir)
     const filename = join(dir, 'plugins.yml')
     const ctx = await bootHmr(dir)
@@ -282,7 +282,7 @@ describe('HMR exact config paths', () => {
   })
 
   it('observes consecutive writes after the previous configuration was applied', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-hmr-consecutive-'))
+    const dir = mkdtempSync(join(tmpdir(), 'zerix-hmr-consecutive-'))
     hmrRoots.push(dir)
     const filename = join(dir, 'package.json')
     writeFileSync(filename, 'initial')
@@ -429,7 +429,7 @@ describe('HMR exact config paths', () => {
 
 
 it('reports inaccessible configuration paths and missing filesystem roots', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-hmr-path-error-'))
+  const dir = mkdtempSync(join(tmpdir(), 'zerix-hmr-path-error-'))
   const ctx = await bootHmr(dir)
   onTestFinished(async () => { await ctx.fiber.dispose(); rmSync(dir, { recursive: true, force: true }) })
   const native = await vi.importActual<typeof import('node:fs')>('node:fs')

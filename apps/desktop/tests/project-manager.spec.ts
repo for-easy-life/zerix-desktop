@@ -17,14 +17,14 @@ function seedPlugin(manager: DesktopProjectManager): void {
   const path = join(manager.paths.profile, 'package.json')
   const manifest = JSON.parse(readFileSync(path, 'utf8')) as {
     dependencies: Record<string, string>
-    dsh: { profile: { bundles: string[] } }
+    zerix: { profile: { bundles: string[] } }
   }
   manifest.dependencies.plugin = '1.0.0'
-  manifest.dsh.profile.bundles.push('plugin')
+  manifest.zerix.profile.bundles.push('plugin')
   writeFileSync(path, JSON.stringify(manifest))
   const directory = join(manager.paths.profile, 'node_modules/plugin')
   mkdirSync(directory, { recursive: true })
-  writeFileSync(join(directory, 'package.json'), JSON.stringify({ name: 'plugin', version: '1.0.0', dsh: { bundle: { patch: 'bundle.yml' } } }))
+  writeFileSync(join(directory, 'package.json'), JSON.stringify({ name: 'plugin', version: '1.0.0', zerix: { bundle: { patch: 'bundle.yml' } } }))
   writeFileSync(join(directory, 'bundle.yml'), '[]\n')
 }
 function plugins(manager: DesktopProjectManager) {
@@ -95,8 +95,8 @@ describe('desktop external plugin profile', () => {
     unlinkSync(patch)
     await manager.disableAllPlugins()
     expect((JSON.parse(readFileSync(join(manager.paths.profile, 'package.json'), 'utf8')) as {
-      dsh: { profile: { bundles: string[] } }
-    }).dsh.profile.bundles).not.toContain('plugin')
+      zerix: { profile: { bundles: string[] } }
+    }).zerix.profile.bundles).not.toContain('plugin')
     expect(existsSync(join(manager.paths.profile, 'node_modules/plugin/package.json'))).toBe(true)
     await expect(manager.applyRelease()).resolves.toBeUndefined()
   })
@@ -117,11 +117,11 @@ describe('desktop external plugin profile', () => {
     expect(existsSync(join(manager.paths.profile, 'node_modules/plugin/package.json'))).toBe(true)
     const manifest = JSON.parse(readFileSync(join(manager.paths.profile, 'package.json'), 'utf8')) as {
       dependencies: Record<string, string>
-      dsh: { profile: { bundles: string[] } }
+      zerix: { profile: { bundles: string[] } }
     }
     expect(manifest.dependencies.plugin).toBe('1.0.0')
-    expect(manifest.dsh.profile.bundles).not.toContain('plugin')
-    expect(manifest.dsh.profile.bundles).toContain('@deepseek-ai/dsh-web-app')
+    expect(manifest.zerix.profile.bundles).not.toContain('plugin')
+    expect(manifest.zerix.profile.bundles).toContain('@deepseek-ai/dsh-web-app')
     await manager.applyRelease()
     expect(readFileSync(patch, 'utf8')).toContain('[]')
   })
@@ -311,21 +311,21 @@ describe.each(['applyRelease', 'disableAllPlugins'] as const)('desktop profile l
 })
 
 describe('desktop link-backend projections', () => {
-  it('removes .dsh-module-fallback projections when preparing a launch', async () => {
+  it('removes .zerix-module-fallback projections when preparing a launch', async () => {
     const { manager } = setup()
     await manager.applyRelease()
     const profile = manager.paths.profile
     const target = join(profile, 'node_modules', 'my-bundle', 'node_modules', 'bridge')
     mkdirSync(target, { recursive: true })
     writeFileSync(join(target, 'package.json'), JSON.stringify({ name: 'bridge', version: '1.0.0' }))
-    const owned = join(profile, '.dsh-module-fallback', 'node_modules', 'bridge')
+    const owned = join(profile, '.zerix-module-fallback', 'node_modules', 'bridge')
     mkdirSync(dirname(owned), { recursive: true })
     symlinkSync(target, owned, process.platform === 'win32' ? 'junction' : 'dir')
     symlinkSync(owned, join(profile, 'node_modules', 'bridge'), process.platform === 'win32' ? 'junction' : 'dir')
 
     await manager.applyRelease()
 
-    expect(existsSync(join(profile, '.dsh-module-fallback'))).toBe(false)
+    expect(existsSync(join(profile, '.zerix-module-fallback'))).toBe(false)
     expect(lstatSync(join(profile, 'node_modules', 'bridge'), { throwIfNoEntry: false })).toBeUndefined()
     expect(existsSync(join(target, 'package.json'))).toBe(true)
   })

@@ -43,7 +43,7 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "dsh": {
+  "zerix": {
     "bundle": {
       "patch": [
         "./cordis.patch.yml",

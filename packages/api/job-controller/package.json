@@ -38,7 +38,7 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "external": [
         "@deepseek-ai/dsh-api-gateway/client"

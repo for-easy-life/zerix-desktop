@@ -26,7 +26,7 @@
 
     # Profile configuration reloads by default; module roots are opt-in.
     - id: hmr
-      name: '@deepseek-ai/dsh-hmr'
+      name: '@deepseek-ai/zerix-hmr'
       disabled: !!js "!ctx.get('profileContext')"
       config:
         root: []

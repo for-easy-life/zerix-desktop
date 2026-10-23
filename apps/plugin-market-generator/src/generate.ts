@@ -14,7 +14,7 @@ export interface GeneratedVersion {
   readonly version: string
   readonly publishTimestamp: number
   readonly source: Readonly<Record<string, string>>
-  readonly engines?: { readonly dsh: string }
+  readonly engines?: { readonly zerix: string }
 }
 
 /** One generated plugin, in the field order of the format. */
@@ -135,7 +135,7 @@ function releaseOf(
   const range = dshRange(manifest)
   const release = {
     name,
-    version: { version, publishTimestamp, source, ...typeof range === 'string' ? { engines: { dsh: range } } : {} },
+    version: { version, publishTimestamp, source, ...typeof range === 'string' ? { engines: { zerix: range } } : {} },
   }
   const problem = range instanceof Error ? range.message : invalid([entryOf(name, [release])])?.replace('$.plugins[0]', 'entry')
   if (problem === undefined) return release
@@ -169,7 +169,7 @@ async function readNpm(source: Extract<Source, { kind: 'npm' }>, options: Genera
   })
   const highest = entryOf(source.name, releases).versions[0]?.version
   if (highest === undefined) {
-    warn('no published version declares dsh.bundle')
+    warn('no published version declares zerix.bundle')
     return []
   }
   const file = cache.file('npm', options.registry, options.inlineIconBytes, source.name, releases.map(release => release.version.version).sort())
@@ -287,7 +287,7 @@ async function readGit(source: Extract<Source, { kind: 'git' }>, options: Genera
 /** Names of the bundle packages on the default branch, by package directory. */
 async function headPackages(files: PackageFiles, warn: (message: string) => void): Promise<{ path: string; name: string }[]> {
   const paths = await findBundlePackages(files, warn)
-  if (paths.length === 0) warn('no package declares dsh.bundle')
+  if (paths.length === 0) warn('no package declares zerix.bundle')
   const packages: { path: string; name: string }[] = []
   for (const path of paths) {
     const name = (await readManifest(files.within(path), ''))?.name

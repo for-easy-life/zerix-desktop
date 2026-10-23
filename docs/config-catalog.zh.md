@@ -1452,29 +1452,6 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-headless -->
 
-<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-hmr -->
-<a id="deepseek-aidsh-hmr"></a>
-
-## `@deepseek-ai/dsh-hmr`
-
-- `refs`: `ChokidarOptions` (`chokidar`)
-- `source`: [`packages/boot/hmr/src/index.ts:56`](../packages/boot/hmr/src/index.ts)
-
-```ts config-catalog
-/** Module roots and watcher timing, with Chokidar deployment options. */
-export interface HmrConfig extends ChokidarOptions {
-  /** Directory resolved against the owning context's base URL. */
-  base?: string
-  /** Module watch roots; an empty list leaves only explicit configuration watches. */
-  root: string[]
-  /** Milliseconds for combining module changes. */
-  debounce: number
-  /** Glob patterns excluded from module watching. */
-  ignored: string[]
-}
-```
-<!-- END GENERATED config-catalog:@deepseek-ai/dsh-hmr -->
-
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-hooks-claude-code -->
 <a id="deepseek-aidsh-hooks-claude-code"></a>
 
@@ -4584,6 +4561,29 @@ export interface Config {
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-workspace-changes -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/zerix-hmr -->
+<a id="deepseek-aizerix-hmr"></a>
+
+## `@deepseek-ai/zerix-hmr`
+
+- `refs`: `ChokidarOptions` (`chokidar`)
+- `source`: [`packages/boot/hmr/src/index.ts:56`](../packages/boot/hmr/src/index.ts)
+
+```ts config-catalog
+/** Module roots and watcher timing, with Chokidar deployment options. */
+export interface HmrConfig extends ChokidarOptions {
+  /** Directory resolved against the owning context's base URL. */
+  base?: string
+  /** Module watch roots; an empty list leaves only explicit configuration watches. */
+  root: string[]
+  /** Milliseconds for combining module changes. */
+  debounce: number
+  /** Glob patterns excluded from module watching. */
+  ignored: string[]
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/zerix-hmr -->
 
 ## 无配置的可加载插件
 

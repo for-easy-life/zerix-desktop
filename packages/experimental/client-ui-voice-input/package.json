@@ -59,7 +59,7 @@
     "@deepseek-ai/dsh-client-store": "workspace:*",
     "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@deepseek-ai/dsh-api-remotes",

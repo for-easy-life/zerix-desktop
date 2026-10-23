@@ -1,4 +1,4 @@
-/** Plugin dsh requirement checks prefer engines.dsh, retain exact mismatches, and never inherit exemption entries. */
+/** Plugin dsh requirement checks prefer engines.zerix, retain exact mismatches, and never inherit exemption entries. */
 
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -85,7 +85,7 @@ describe('plugin compatibility', () => {
   it('ignores unrelated names and dependency fields', () => {
     expect(check({
       '@deepseek-ai/cordis': 'broken', '@deepseek-ai/cordis-plugin-loader': '^99',
-      '@other/dsh': '^99', '@deepseek-ai/dshx': '^99', dsh: '^99',
+      '@other/dsh': '^99', '@deepseek-ai/dshx': '^99', zerix: '^99',
       constructor: '^99', hasOwnProperty: '^99', ['__proto__']: '^99',
     })).toBeUndefined()
     expect(evaluatePluginCompatibility({ dependencies: { '@deepseek-ai/dsh': '^99' } }, {}, runtime)).toBeUndefined()
@@ -128,11 +128,11 @@ describe('plugin compatibility', () => {
   })
 })
 
-describe('engines.dsh', () => {
+describe('engines.zerix', () => {
   const failingPeers = { '@deepseek-ai/dsh': '^0.2.0' }
   const passingPeers = { '@deepseek-ai/dsh': '*' }
-  function engines(dsh: unknown, peerDependencies: object = {}) {
-    return evaluatePluginCompatibility({ ...identity, engines: { dsh }, peerDependencies }, {}, runtime)
+  function engines(zerix: unknown, peerDependencies: object = {}) {
+    return evaluatePluginCompatibility({ ...identity, engines: { zerix: zerix }, peerDependencies }, {}, runtime)
   }
 
   it.each(['^0.1.0', '>=0.1.7-alpha.0', '0.1.x', runtime])('decides alone when satisfied by %s, ignoring failing peers', (range) => {
@@ -141,36 +141,44 @@ describe('engines.dsh', () => {
 
   it('decides alone when unsatisfied, ignoring passing peers', () => {
     expect(engines('^0.2.0', passingPeers)).toEqual({
-      ...identity, runtimeVersion: runtime, requirements: { 'engines.dsh': '^0.2.0' }, exempted: false,
+      ...identity, runtimeVersion: runtime, requirements: { 'engines.zerix': '^0.2.0' }, exempted: false,
     })
   })
 
   it.each(['', ' ', 'broken', 'workspace:^', 'workspace:*', 'workspace:~'])('treats %j as an unmet range', (range) => {
-    expect(engines(range, passingPeers)?.requirements).toEqual({ 'engines.dsh': range })
+    expect(engines(range, passingPeers)?.requirements).toEqual({ 'engines.zerix': range })
   })
 
   it.each([null, [], 'bad', 1, false, undefined])('rejects malformed engines: %j', (value) => {
     expect(() => evaluatePluginCompatibility({ ...identity, engines: value }, {}, runtime)).toThrow('Plugin manifest engines must be an object')
   })
 
-  it.each([null, [], {}, 1, false, undefined])('rejects a non-string engines.dsh: %j', (value) => {
-    expect(() => engines(value, passingPeers)).toThrow('Plugin manifest engines.dsh must be a string')
+  it.each([null, [], {}, 1, false, undefined])('rejects a non-string engines.zerix: %j', (value) => {
+    expect(() => engines(value, passingPeers)).toThrow('Plugin manifest engines.zerix must be a string')
+  })
+
+  it('ignores the pre-cutover engines.dsh member, falling back to peers', () => {
+    for (const engines of [{ dsh: '^0.2.0' }, { dsh: '*' }]) {
+      expect(evaluatePluginCompatibility({ ...identity, engines, peerDependencies: passingPeers }, {}, runtime)).toBeUndefined()
+      expect(evaluatePluginCompatibility({ ...identity, engines, peerDependencies: failingPeers }, {}, runtime)?.requirements)
+        .toEqual(failingPeers)
+    }
   })
 
   it('falls back to peers when engines has no own dsh member', () => {
-    const inherited = Object.create({ dsh: '*' }) as object
+    const inherited = Object.create({ zerix: '*' }) as object
     for (const value of [{}, { node: '>=99' }, inherited]) {
       expect(evaluatePluginCompatibility({ ...identity, engines: value, peerDependencies: failingPeers }, {}, runtime)?.requirements)
         .toEqual(failingPeers)
       expect(evaluatePluginCompatibility({ ...identity, engines: value, peerDependencies: passingPeers }, {}, runtime)).toBeUndefined()
     }
-    expect(evaluatePluginCompatibility(Object.create({ engines: { dsh: '^0.2.0' } }) as object, {}, runtime)).toBeUndefined()
+    expect(evaluatePluginCompatibility(Object.create({ engines: { zerix: '^0.2.0' } }) as object, {}, runtime)).toBeUndefined()
   })
 
   it('applies exact-version exemptions to an engines mismatch', () => {
-    const manifest = { ...identity, engines: { dsh: '^0.2.0' } }
+    const manifest = { ...identity, engines: { zerix: '^0.2.0' } }
     expect(evaluatePluginCompatibility(manifest, { '@example/plugin@2.0.0': [runtime] }, runtime)).toMatchObject({
-      requirements: { 'engines.dsh': '^0.2.0' }, exempted: true,
+      requirements: { 'engines.zerix': '^0.2.0' }, exempted: true,
     })
   })
 })

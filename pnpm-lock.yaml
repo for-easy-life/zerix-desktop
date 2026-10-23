@@ -347,7 +347,7 @@ importers:
       '@deepseek-ai/dsh-headless':
         specifier: workspace:*
         version: link:../../packages/bundle/headless
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../packages/boot/hmr
       '@deepseek-ai/dsh-home-paths':
@@ -1978,7 +1978,7 @@ importers:
       '@deepseek-ai/dsh-app-boot':
         specifier: workspace:*
         version: link:../app-boot
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../hmr
       '@types/js-yaml':
@@ -2073,7 +2073,7 @@ importers:
       '@deepseek-ai/dsh-brand':
         specifier: workspace:*
         version: link:../../util/brand
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../hmr
       '@deepseek-ai/dsh-host-plugin-inventory':
@@ -2285,7 +2285,7 @@ importers:
       '@deepseek-ai/dsh-goal-round-driver':
         specifier: workspace:*
         version: link:../../goal/goal-round-driver
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../boot/hmr
       '@deepseek-ai/dsh-jobs-local':
@@ -8522,7 +8522,7 @@ importers:
       '@deepseek-ai/dsh-fs-local':
         specifier: workspace:*
         version: link:../../fs/fs-local
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../boot/hmr
       '@deepseek-ai/dsh-llm':
@@ -8625,7 +8625,7 @@ importers:
       '@deepseek-ai/dsh-fs-local':
         specifier: workspace:*
         version: link:../../fs/fs-local
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../boot/hmr
       '@deepseek-ai/dsh-llm':
@@ -11660,7 +11660,7 @@ importers:
       '@deepseek-ai/dsh-atomic-write':
         specifier: workspace:*
         version: link:../../util/atomic-write
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../boot/hmr
       '@deepseek-ai/dsh-llm':
@@ -12858,7 +12858,7 @@ importers:
       '@deepseek-ai/dsh-brand':
         specifier: workspace:*
         version: link:../../util/brand
-      '@deepseek-ai/dsh-hmr':
+      '@deepseek-ai/zerix-hmr':
         specifier: workspace:*
         version: link:../../boot/hmr
       '@deepseek-ai/dsh-session':

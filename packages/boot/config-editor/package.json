@@ -31,7 +31,7 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
+    "@deepseek-ai/zerix-hmr": "workspace:*",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/dsh-app-boot": "workspace:*"
   },
@@ -43,13 +43,13 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
+    "@deepseek-ai/zerix-hmr": "workspace:*",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@types/js-yaml": "^4.0.9",
     "@deepseek-ai/dsh-app-boot": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-hmr": {
+    "@deepseek-ai/zerix-hmr": {
       "optional": true
     }
   }

@@ -69,7 +69,7 @@
     "@deepseek-ai/dsh-session-query": "workspace:*",
     "react": "^18.2.0"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-locale",

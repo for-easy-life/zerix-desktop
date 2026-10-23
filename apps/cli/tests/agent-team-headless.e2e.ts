@@ -30,7 +30,7 @@ describe('dsh run with Agent Teams enabled', () => {
         dependencies: {
           '@deepseek-ai/dsh-experimental-agent-team-profile': 'workspace:^',
         },
-        dsh: {
+        zerix: {
           profile: {
             bundles: [
               '@deepseek-ai/dsh-base',

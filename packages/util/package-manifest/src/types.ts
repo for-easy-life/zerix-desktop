@@ -23,10 +23,10 @@ export interface DshPackageManifest {
   /** Runtime requirements; DSH compatibility is declarative until a reader enforces it. */
   engines?: DshEnginesManifest
   /** DSH-specific author declarations. */
-  dsh?: DshManifest
+  zerix?: DshManifest
 }
 
-/** Public author fields under `package.json.dsh`; a package may declare several roles. */
+/** Public author fields under `package.json.zerix`; a package may declare several roles. */
 export interface DshManifest {
   /** Manifest format version, independent of the npm package and Session format versions. */
   manifestVersion?: 1
@@ -56,7 +56,7 @@ export interface PluginLocalizedMeta {
 /** Runtime version requirements under `package.json.engines`. */
 export interface DshEnginesManifest {
   /** Compatible DSH versions as a SemVer range, including an exact version. */
-  dsh?: string
+  zerix?: string
   /** Compatible Node.js versions. */
   node?: string
   /** Compatible npm versions. */

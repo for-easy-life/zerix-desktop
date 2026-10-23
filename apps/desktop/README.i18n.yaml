@@ -24,8 +24,8 @@
   en: cfb8d120849663dd
   zh: 6ea8f6c636438b6a
 /zerix-desktop/key-technical-decisions:
-  en: 0ec84075110b0370
-  zh: d64e91881078be01
+  en: 94baa3c4a4a0754b
+  zh: a9431381ff02d87a
 /zerix-desktop/key-technical-decisions/bundled-workspace-dependencies:
   en: 3368ff9b955ada69
   zh: e9209ef6ad4fd305
@@ -33,11 +33,11 @@
   en: 372297005b57a08b
   zh: 074a635ac17e4362
 /zerix-desktop/installation-ownership:
-  en: 22153a298a6662e1
-  zh: 3600803c8c9d0274
+  en: 2e9cc39a25ae5577
+  zh: 5c3e9feb9d174c56
 /zerix-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: 06a30406375101d4
-  zh: 640c462c9d624ffb
+  en: 62b68fd3a54168bd
+  zh: 3b19ceafcd3b605c
 /zerix-desktop/installation-ownership/host-environment:
   en: 98cf848762482d48
   zh: 74f9100a39ec8c2f
