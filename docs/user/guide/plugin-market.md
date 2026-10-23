@@ -43,7 +43,7 @@ This is a minimal index with one npm plugin and one plugin from a Git monorepo:
 ```json
 {
   "format": 1,
-  "title": { "en": "Team plugins", "zh": "团队插件" },
+  "title": { "en": "Team plugins", "id": "Plugin tim" },
   "plugins": [
     {
       "name": "dsh-plugin-foo",
@@ -102,7 +102,7 @@ The generator only downloads and reads files; it never installs packages or runs
 <a id="index-format"></a>
 ## Index format reference
 
-Text fields marked `LocalizedText` are a string or an object of strings keyed by lowercase language ids, such as `{ "en": "Foo", "zh": "甲" }`; an object must contain `en`. Members DSH does not know are ignored.
+Text fields marked `LocalizedText` are a string or an object of strings keyed by lowercase language ids, such as `{ "en": "Foo", "id": "Bar" }`; an object must contain `en`. Members DSH does not know are ignored.
 
 | Index field | Required | Meaning |
 |---|---|---|
