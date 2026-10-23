@@ -3,52 +3,8 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'job'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'count.live.one': '{count} 个后台任务运行中',
-  'count.live.other': '{count} 个后台任务运行中',
-  'count.idle.one': '{count} 个后台任务',
-  'count.idle.other': '{count} 个后台任务',
-  'list.aria': '后台任务',
-  'section.live': '进行中',
-  'section.settledCount': '已结束 {count}',
-  'section.clear': '清空',
-  'row.expandAria': '展开 {label} 的实时输出',
-  'row.collapseAria': '收起 {label} 的实时输出',
-  'kill.stop': '停止任务 {label}',
-  'kill.confirm': '再次点击确认停止',
-  'kill.confirmAction': '确认停止',
-  'kill.failed': '停止失败',
-  'status.running': '运行中',
-  'status.stopping': '正在停止',
-  'status.completed': '已完成',
-  'status.killed': '已取消',
-  'status.failed': '已失败',
-  'duration.seconds': '{seconds}秒',
-  'duration.minutes': '{minutes}分{seconds}秒',
-  'duration.hours': '{hours}小时{minutes}分',
-  'duration.title.live': '已运行 {duration}',
-  'duration.title.done': '耗时 {duration}',
-  'output.gap': '……较早的输出已丢弃……',
-  'output.error': '实时输出流中断：{error}',
-  'terminal.signal': '信号 {signal}',
-  'terminal.exitCode': '退出码 {code}',
-  'terminal.noExitCode': '未正常退出',
-  'terminal.commandLine': '命令第 {n} 行',
-  'terminal.running': '运行中',
-  'terminal.failed': '已失败',
-  'terminal.done': '已完成',
-  'terminal.copy': '复制',
-  'terminal.copied': '已复制',
-  'terminal.noOutput': '（无输出）',
-  'terminal.collapse': '收起',
-  'terminal.collapseAria': '收起输出',
-  'terminal.expand': '展开其余 {n} 行',
-  'terminal.expandAria': '展开被折叠的 {n} 行输出',
-} as const
-
-/** English dictionary, key-identical to the Chinese source of truth. */
-export const en: Record<JobKey, string> = {
+/** English dictionary (the key-set source of truth). */
+export const en = {
   'count.live.one': '{count} background job running',
   'count.live.other': '{count} background jobs running',
   'count.idle.one': '{count} background job',
@@ -89,7 +45,51 @@ export const en: Record<JobKey, string> = {
   'terminal.collapseAria': 'Collapse output',
   'terminal.expand': 'Show {n} more lines',
   'terminal.expandAria': 'Expand {n} collapsed output lines',
-}
+} satisfies Record<string, string>
 
-/** Key domain of the `job` namespace (zh is the source of truth). */
-export type JobKey = keyof typeof zh
+/** Key domain of the `job` namespace (en is the source of truth). */
+export type JobKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the en key set. */
+export const id = {
+  'count.live.one': '{count} tugas latar belakang berjalan',
+  'count.live.other': '{count} tugas latar belakang berjalan',
+  'count.idle.one': '{count} tugas latar belakang',
+  'count.idle.other': '{count} tugas latar belakang',
+  'list.aria': 'Tugas latar belakang',
+  'section.live': 'Berjalan',
+  'section.settledCount': 'Selesai {count}',
+  'section.clear': 'Bersihkan',
+  'row.expandAria': 'Tampilkan output langsung {label}',
+  'row.collapseAria': 'Sembunyikan output langsung {label}',
+  'kill.stop': 'Hentikan tugas {label}',
+  'kill.confirm': 'Klik lagi untuk mengonfirmasi',
+  'kill.confirmAction': 'Konfirmasi penghentian',
+  'kill.failed': 'Gagal menghentikan',
+  'status.running': 'berjalan',
+  'status.stopping': 'menghentikan',
+  'status.completed': 'selesai',
+  'status.killed': 'dibatalkan',
+  'status.failed': 'gagal',
+  'duration.seconds': '{seconds} dtk',
+  'duration.minutes': '{minutes} mnt {seconds} dtk',
+  'duration.hours': '{hours} jam {minutes} mnt',
+  'duration.title.live': 'Berjalan selama {duration}',
+  'duration.title.done': 'Memakan waktu {duration}',
+  'output.gap': '… output terdahulu dibuang …',
+  'output.error': 'aliran output langsung terputus: {error}',
+  'terminal.signal': 'sinyal {signal}',
+  'terminal.exitCode': 'kode keluar {code}',
+  'terminal.noExitCode': 'tanpa kode keluar',
+  'terminal.commandLine': 'Baris perintah {n}',
+  'terminal.running': 'berjalan',
+  'terminal.failed': 'gagal',
+  'terminal.done': 'selesai',
+  'terminal.copy': 'Salin',
+  'terminal.copied': 'Disalin',
+  'terminal.noOutput': '(tidak ada output)',
+  'terminal.collapse': 'Ciutkan',
+  'terminal.collapseAria': 'Ciutkan output',
+  'terminal.expand': 'Tampilkan {n} baris lagi',
+  'terminal.expandAria': 'Perluas {n} baris output yang diciutkan',
+} satisfies Record<JobKey, string>

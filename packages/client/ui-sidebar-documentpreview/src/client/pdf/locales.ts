@@ -1,23 +1,8 @@
-import { zoomEn, zoomZh } from '../zoom/locales.ts'
+import { zoomEn, zoomId } from '../zoom/locales.ts'
 
 /** Copy owned by the PDF renderer. */
-export const zh = {
-  ...zoomZh,
-  title: 'PDF',
-  pageImage: 'PDF 第 {page} 页',
-  loading: '文档渲染中...',
-  rendering: '正在绘制页面…',
-  failed: '无法显示 PDF：{message}',
-  password: '此 PDF 需要密码，暂不支持预览',
-  workerFailed: 'PDF 渲染进程无法继续，请重试',
-  unsupported: 'PDF 预览需要完整文件内容',
-  retry: '重试',
-} satisfies Record<string, string>
 
-/** PDF translation keys shared by both dictionaries. */
-export type PdfLocaleKey = keyof typeof zh
-
-/** English PDF-renderer dictionary. */
+/** English PDF-renderer dictionary (the key-set source of truth). */
 export const en = {
   ...zoomEn,
   title: 'PDF',
@@ -29,6 +14,23 @@ export const en = {
   workerFailed: 'The PDF rendering process could not continue. Please retry.',
   unsupported: 'PDF preview requires the complete file contents.',
   retry: 'Retry',
+} satisfies Record<string, string>
+
+/** PDF translation keys shared by both dictionaries. */
+export type PdfLocaleKey = keyof typeof en
+
+/** Indonesian PDF-renderer dictionary. */
+export const id = {
+  ...zoomId,
+  title: 'PDF',
+  pageImage: 'Halaman PDF {page}',
+  loading: 'Merender dokumen...',
+  rendering: 'Merender halaman…',
+  failed: 'Tidak dapat menampilkan PDF: {message}',
+  password: 'PDF ini memerlukan kata sandi; pratinjau untuk PDF berkata sandi tidak didukung.',
+  workerFailed: 'Proses render PDF tidak dapat dilanjutkan. Silakan coba lagi.',
+  unsupported: 'Pratinjau PDF memerlukan isi file yang lengkap.',
+  retry: 'Coba lagi',
 } satisfies Record<PdfLocaleKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
