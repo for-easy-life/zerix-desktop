@@ -43,10 +43,11 @@ describe('DesktopQuitConfirmation', () => {
     const f = setup('darwin', async () => ({ activeTasks: true, scheduledTasks: true }))
     expect(await f.confirmation.confirm()).toBe(true)
     expect(f.shown).toEqual([{
-      type: 'warning', title: 'Zerix Chat', message: '退出 Zerix Chat？',
+      type: 'warning', title: 'Zerix Desktop', message: '退出 Zerix Desktop？',
       detail: '当前正在运行的任务将会中断，且应用关闭期间，定时任务不会运行',
       buttons: ['退出', '取消'], defaultId: 0, cancelId: 1, noLink: true,
     }])
+    expect(JSON.stringify(f.shown)).not.toContain('Zerix Chat')
   })
 
   it('shows the Windows task dialog with the application icon and plain buttons in English', async () => {
@@ -54,10 +55,11 @@ describe('DesktopQuitConfirmation', () => {
     f.answer(1)
     expect(await f.confirmation.confirm()).toBe(false)
     expect(f.shown).toEqual([{
-      type: 'none', icon: f.icon, title: 'Zerix Chat', message: 'Quit Zerix Chat?',
+      type: 'none', icon: f.icon, title: 'Zerix Desktop', message: 'Quit Zerix Desktop?',
       detail: 'Scheduled tasks will not run while the app is closed.',
       buttons: ['Quit', 'Cancel'], defaultId: 0, cancelId: 1, noLink: true,
     }])
+    expect(JSON.stringify(f.shown)).not.toContain('Zerix Chat')
   })
 
   it('warns about running tasks when the inspection fails', async () => {

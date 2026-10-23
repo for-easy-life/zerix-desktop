@@ -53,6 +53,7 @@ describe('desktop welcome presentation', () => {
     expect(view.document.documentElement.lang).toBe(language)
     expect(view.document.querySelector('img')!.getAttribute('src')).toBe('assets/welcome-brand.svg')
     await expect(view.copy()).toMatchFileSnapshot(`./expected/welcome/${language}.expected.txt`)
+    expect(view.copy()).not.toContain('Zerix Chat')
     fireEvent.click(view.button('#api-key'))
     expect(view.document.activeElement).toBe(view.input)
     expect(view.input.type).toBe('password')

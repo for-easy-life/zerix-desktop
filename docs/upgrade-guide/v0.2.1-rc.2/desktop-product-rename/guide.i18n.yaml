@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.2/desktop-product-rename/guide.md
 /:
-  en: 63b364de8fae174b
-  zh: 986a9bc01f3b214d
-/desktop-is-renamed-zerix-chat:
-  en: 3632feebf92444c9
-  zh: 905f0a2da458d22b
-/desktop-is-renamed-zerix-chat/change:
-  en: 12f82155605d5138
-  zh: c7792ffc57fddf0c
-/desktop-is-renamed-zerix-chat/migration:
-  en: 1875c50ceb516cbd
-  zh: 37eba81311d7efea
+  en: 6b3b10fbfac18680
+  zh: 96d5b693e427ec22
+/desktop-is-renamed-zerix-desktop:
+  en: ba41875aa3d03154
+  zh: d41536fb2e7f69cf
+/desktop-is-renamed-zerix-desktop/change:
+  en: 4b3e45154770b10f
+  zh: bbcb3af7a8b4f1db
+/desktop-is-renamed-zerix-desktop/migration:
+  en: 8f7b26cd7db80844
+  zh: 7b514354ecb0bd23
