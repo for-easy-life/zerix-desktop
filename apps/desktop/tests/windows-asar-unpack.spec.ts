@@ -1,4 +1,4 @@
-import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
+import { chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -102,6 +102,11 @@ async function fixture(external: boolean) {
 }
 
 async function packageFixture(input: Awaited<ReturnType<typeof fixture>>) {
+  // extraResources place the repository license files in every packaged output.
+  await mkdir(join(input.resources, 'licenses'), { recursive: true })
+  for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+    await cp(new URL(`../../../${name}`, import.meta.url), join(input.resources, 'licenses', name))
+  }
   const destination = join(input.resources, 'app')
   const matchers = getFileMatchers(input.config, 'asarUnpack', destination, {
     defaultSrc: input.appDir, globalOutDir: dirname(input.resources), customBuildOptions: {},
