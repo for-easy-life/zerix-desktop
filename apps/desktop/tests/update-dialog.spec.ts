@@ -12,7 +12,7 @@ const fixture = await vi.hoisted(async () => {
     destroyed = false
     readonly webContents = Object.assign(new EventEmitter(), {
       send: vi.fn(),
-      mainFrame: { url: 'dsh-app://shell/update-dialog.html' },
+      mainFrame: { url: 'zerix-app://shell/update-dialog.html' },
       setWindowOpenHandler: vi.fn(),
       insertCSS: vi.fn(async () => 'blur'),
       removeInsertedCSS: vi.fn(async () => {}),
@@ -145,7 +145,7 @@ it('denies navigation away from the owned document', async () => {
   const event = { preventBawaan: vi.fn() }
   window.webContents.emit('will-navigate', event, 'https://example.com')
   expect(event.preventBawaan).toHaveBeenCalledOnce()
-  window.webContents.emit('will-navigate', event, 'dsh-app://shell/update-dialog.html')
+  window.webContents.emit('will-navigate', event, 'zerix-app://shell/update-dialog.html')
   expect(event.preventBawaan).toHaveBeenCalledOnce()
   dialogs!.cancel()
   await pending

@@ -67,8 +67,8 @@ describe('submitted plan identity', () => {
       const child = { session: { kind: 'subagent' as const, parentSessionId: target.session.sessionId, childSessionId: 'child / 中文' as SessionId, mode }, callId: plan.callId }
       expect(parsePlanAddress(planAddress(child))).toEqual(child)
     }
-    for (const address of ['file:///plan.md', 'dsh-resource://plan/s/c/extra', 'dsh-resource://plan/s/%XX', 'dsh-resource://plan/s/c?text=x',
-      'dsh-resource://plan//c', 'dsh-resource://plan/subagent/p/c/invalid/call', 'dsh-resource://plan/subagent/p/c/one-shot']) {
+    for (const address of ['file:///plan.md', 'dsh-resource://plan/s/c', 'zerix-resource://plan/s/c/extra', 'zerix-resource://plan/s/%XX', 'zerix-resource://plan/s/c?text=x',
+      'zerix-resource://plan//c', 'zerix-resource://plan/subagent/p/c/invalid/call', 'zerix-resource://plan/subagent/p/c/one-shot']) {
       expect(parsePlanAddress(address)).toBeUndefined()
     }
   })
@@ -285,6 +285,7 @@ describe('plan entry points and document', () => {
     const address = reviewPreviewAddress(target.session.sessionId, 'window:question:1')
     expect(isReviewPreviewAddress(address)).toBe(true)
     expect(isReviewPreviewAddress(planAddress(target))).toBe(false)
+    expect(isReviewPreviewAddress('dsh-resource://plan-review/session/window%3Aquestion%3A1')).toBe(false)
     const props = { t, useResource: () => ({ status: 'none' }),
       useTabInfo: () => ({ tab: { title: 'Plan', navigation: { address, params: { planReview: { title: plan.title, markdown } } } } }),
     }
