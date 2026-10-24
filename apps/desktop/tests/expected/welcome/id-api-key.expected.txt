@@ -1,0 +1,9 @@
+Zerix Desktop
+Zerix
+Tambahkan kunci API untuk memulai
+Konfigurasi model DeepSeek resmi untuk mulai menggunakan Zerix Desktop
+Masukkan kunci API [password]
+Simpan dan lanjutkan [disabled]
+Atur nanti 
+Kembali ke halaman masuk 
+ 

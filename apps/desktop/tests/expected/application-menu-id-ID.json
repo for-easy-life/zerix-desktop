@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Periksa Pembaruan…"
+  },
+  {
+    "label": "Kelola Perintah dsh…"
+  },
+  {
+    "role": "hide",
+    "label": "Sembunyikan Zerix Desktop"
+  },
+  {
+    "role": "hideOthers",
+    "label": "Sembunyikan yang Lain"
+  },
+  {
+    "role": "unhide",
+    "label": "Tampilkan Semua"
+  },
+  {
+    "role": "quit",
+    "label": "Keluar dari Zerix Desktop"
+  }
+]

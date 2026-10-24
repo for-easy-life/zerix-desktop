@@ -1,0 +1,9 @@
+Zerix Desktop tidak tersedia
+Aplikasi tidak dapat dimulai atau berhenti tak terduga.
+Desktop Host failed
+Plugin initialization failed
+
+Jika file aplikasi hilang atau rusak, tutup aplikasi lalu pasang ulang. Tugas Anda disimpan terpisah.
+Keluar
+Mulai ulang
+Nonaktifkan plugin pihak ketiga, cadangkan tambalan profil, dan mulai ulang

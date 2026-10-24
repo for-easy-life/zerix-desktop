@@ -45,7 +45,7 @@ function messagesResponse(text: string, complete = true): string {
     { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 1 } },
     { type: 'message_stop' },
   )
-  return events.map(event => `data: ${JSON.stringify(event)}\n\n`).join('')
+  return events.map(event => `data: ${JSON.stringify(event)}\n\n`).join(' ')
 }
 
 /** Exchange a printed process token once for Node-side HTTP/WebSocket probes. */
@@ -71,7 +71,7 @@ const comboMapUrl = (url: string): string => url.replace(/\/client\.js(?=,|&rev=
 
 function waitForReadyLine(child: ChildProcess): Promise<string> {
   return new Promise((resolveReady, reject) => {
-    let out = ''
+    let out = ' '
     const timer = setTimeout(() => { reject(new Error(`dsh web not ready in 90s; output:\n${out}`)) }, 90_000)
     const onData = (chunk: Buffer): void => {
       out += chunk.toString()
@@ -292,7 +292,7 @@ async function firstTrack(page: Page): Promise<string> {
 async function detailsTrack(page: Page): Promise<number> {
   const cols = await page.locator('[class*="frame"]').evaluate(
     el => getComputedStyle(el).gridTemplateColumns)
-  return Number(cols.split(' ').pop()!.replace('px', ''))
+  return Number(cols.split(' ').pop()!.replace('px', ' '))
 }
 
 // Readiness gate: `dsh web` serves every production manifest plugin; until every UI
@@ -422,7 +422,7 @@ describe('dsh web keyless CLI smoke', () => {
       resolveProviderRequests = resolve
     })
     const provider = createServer((request, response) => {
-      let body = ''
+      let body = ' '
       request.setEncoding('utf8')
       request.on('data', (chunk: string) => { body += chunk })
       request.on('end', () => {
@@ -522,7 +522,7 @@ describe('dsh web keyless CLI smoke', () => {
     const recoveredMarker = 'WEB_RETRY_RECOVERED'
     let mainAttempts = 0
     const provider = createServer((request, response) => {
-      let body = ''
+      let body = ' '
       request.setEncoding('utf8')
       request.on('data', (chunk: string) => { body += chunk })
       request.on('end', () => {
@@ -617,7 +617,7 @@ describe('dsh web keyless CLI smoke', () => {
       resolveProviderRequest = resolve
     })
     const provider = createServer((request, response) => {
-      let body = ''
+      let body = ' '
       request.setEncoding('utf8')
       request.on('data', (chunk: string) => { body += chunk })
       request.on('end', () => {
@@ -851,7 +851,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY || notReady.length > 0)('web smoke
     // gesture is owned by settings-chrome.e2e.ts — drive the attribute
     // directly here.
     const dark = await page.evaluate(() => {
-      document.body.setAttribute('data-ds-dark-theme', '')
+      document.body.setAttribute('data-ds-dark-theme', ' ')
       return getComputedStyle(document.body).backgroundColor
     })
     await screen(page, '11-dark-mode')

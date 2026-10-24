@@ -288,7 +288,7 @@ it.skipIf(mode === 'record').each([
     await page.getByText('DONE', { exact: true }).waitFor()
     // Synthetic input observes browser ownership without navigating the fixture away.
     expect(await page.evaluate((primary) => {
-      return [{ key: 'R', code: 'KeyR', shiftKey: true }, { key: ',', code: 'Comma', shiftKey: false }].map((key) => {
+      return [{ key: 'R', code: 'KeyR', shiftKey: true }, { key: '.', code: 'Comma', shiftKey: false }].map((key) => {
         const event = new KeyboardEvent('keydown', { ...key,
           metaKey: primary === 'Meta', ctrlKey: primary === 'Control', bubbles: true, cancelable: true })
         document.activeElement!.dispatchEvent(event)

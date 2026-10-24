@@ -130,7 +130,7 @@ describe('web e2e: queue row actions', () => {
       expect(await pending.getByRole('button').count()).toBe(3)
       expect(await pending.getByRole('button').evaluateAll(buttons =>
         buttons.every(button => (button as HTMLButtonElement).disabled))).toBe(true)
-      expect(await input.textContent()).toBe('')
+      expect(await input.textContent()).toBe(' ')
       expect(await input.getAttribute('contenteditable')).toBe('true')
       const sending = await captureStableAria(page, '[class*="centerCol"]', scaffold.workspaceCwd)
       await compareOrRefreshGolden(SENDING_EXPECTED, sending, MODE)

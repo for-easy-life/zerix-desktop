@@ -14,7 +14,7 @@ import { excelDrawingFixture } from '../../../packages/client/ui-sidebar-documen
 import { xlsFixture } from '../../../packages/client/ui-sidebar-documentpreview/tests/xls-fixture.ts'
 import { pdfFixture, selectionPdfFixture } from '../../../packages/client/ui-sidebar-documentpreview/tests/pdf-fixture.ts'
 import { assertFixtureInventory, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { openSettings, connectFreshWorkspace, connectFreshWorkspaceZh, newEnglishPage, saveFailureShot, scrollIntoView } from './support.ts'
+import { openSettings, connectFreshWorkspace, connectFreshWorkspaceId, newEnglishPage, saveFailureShot, scrollIntoView } from './support.ts'
 
 const FIXTURE = fileURLToPath(new URL('../../../snapshots/web/lifecycle-chrome/session.v3.jsonl', import.meta.url))
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/document-preview', import.meta.url))
@@ -180,7 +180,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     const consoleErrors = watchConsole(page)
     onTestFailed(async () => { await saveFailureShot(page, `screenshots/0908-document-preview/excel-resize-${locale}-${process.pid}`) })
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await (locale === 'zh-CN' ? connectFreshWorkspaceZh : connectFreshWorkspace)(page, scaffold.workspaceCwd)
+    await (locale === 'zh-CN' ? connectFreshWorkspaceId : connectFreshWorkspace)(page, scaffold.workspaceCwd)
     const settled = scaffold.whenTurnSettled()
     const input = page.locator('[data-composer-input]').first()
     await input.fill(PROMPT)
@@ -245,7 +245,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     expect(await selection.innerText()).toBe('A1:B1')
     await successShot(page, `excel-resize-narrow-${locale}`)
     await page.setViewportSize(viewport!)
-    await layout.evaluate((node) => { node.textContent = '' })
+    await layout.evaluate((node) => { node.textContent = ' ' })
     await expect.poll(async () => Math.round((await canvas.boundingBox())!.width)).toBe(Math.round(original.width))
     expect(await formula.innerText()).toBe('46281')
     expect(await selection.innerText()).toBe('A1:B1')
@@ -262,7 +262,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     await expect.poll(() => zoom.innerText()).toBe('150%')
     await zoom.click()
     await excel.locator('.fortune-zoom-ratio-item').getByText('100%', { exact: true }).click()
-    const filesTab = column.locator('[data-dockkit-tab]').filter({ has: page.getByText(locale === 'zh-CN' ? '文件' : 'Files', { exact: true }) })
+    const filesTab = column.locator('[data-dockkit-tab]').filter({ has: page.getByText(locale === 'zh-CN' ? 'File' : 'Files', { exact: true }) })
     const preview = column.locator('[data-textpreview-url]')
     await openPreviewFile(column, filesTab, preview, 'meeting.xlsx')
     const tabScroller = excel.locator('.fortune-sheettab-container-c')
@@ -278,7 +278,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     await expect.poll(() => overlay.evaluate(node => document.activeElement === node)).toBe(true)
     await page.keyboard.press('ArrowRight')
     await expect.poll(() => selection.innerText()).toBe('B1')
-    await expect.poll(() => formula.innerText()).toBe('')
+    await expect.poll(() => formula.innerText()).toBe(' ')
     await page.keyboard.press('ArrowLeft')
     await expect.poll(() => selection.innerText()).toBe('A1')
     await expect.poll(() => formula.innerText()).toBe('会议纪要')
@@ -330,11 +330,11 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     expect(await activeSheet.innerText()).toBe('会议信息')
     await expectExcelLayout(excel)
     await successShot(page, `excel-navigation-zoom-${locale}`)
-    await layout.evaluate((node) => { node.textContent = '' })
+    await layout.evaluate((node) => { node.textContent = ' ' })
     await meetingCanvas.dispose()
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
-      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? '' : null)
+      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? ' ' : null)
       for (const name of ['budget.xlsx', 'meeting.xlsx', 'legacy.xls', 'values.csv', 'values.tsv']) {
         await openPreviewFile(column, filesTab, preview, name)
         await excel.locator('.fortune-sheet-overlay').waitFor()
@@ -358,7 +358,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
           await page.mouse.wheel(400, 0)
           await expect.poll(() => formula.evaluate(node => node.scrollLeft)).toBeGreaterThan(0)
           await successShot(page, `excel-formula-single-line-${locale}-${colorScheme}`)
-          await layout.evaluate((node) => { node.textContent = '' })
+          await layout.evaluate((node) => { node.textContent = ' ' })
           await expectExcelLayout(excel)
         }
         await successShot(page, `excel-controls-${name}-${locale}-${colorScheme}`)
@@ -490,7 +490,7 @@ it.skipIf(MODE === 'record').each([1, 2])('keeps frozen headings without divider
     const layout = await page.addStyleTag({ content: '[data-sidebar-right-panel] { width: 360px !important; }' })
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
-      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? '' : null)
+      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? ' ' : null)
       await expectExcelLayout(excel)
       await successShot(page, `excel-freeze-narrow-${colorScheme}-${deviceScaleFactor}`)
     }
@@ -512,11 +512,11 @@ describe.skipIf(MODE === 'record')('web e2e: document preview through Files', ()
   let tripwire: ReturnType<typeof watchConsole>
   let outsideRoot: string | undefined
   let nativeRoot: string | undefined
-  let openLog = ''
-  let launchLog = ''
-  let appsCatalog = ''
-  let linuxMimeDefault = ''
-  let launchTarget = ''
+  let openLog = ' '
+  let launchLog = ' '
+  let appsCatalog = ' '
+  let linuxMimeDefault = ' '
+  let launchTarget = ' '
   const opened = async (): Promise<Array<{ path: string; action: 'open' | 'reveal' | 'application' }>> =>
     (await readFile(openLog, 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line) as { path: string; action: 'open' | 'reveal' | 'application' })
   /** The application each `open -a` gesture named; the opened log keeps only the file path. */
@@ -531,8 +531,8 @@ describe.skipIf(MODE === 'record')('web e2e: document preview through Files', ()
       openLog = join(nativeRoot, 'opened.jsonl')
       launchLog = join(nativeRoot, 'launched.jsonl')
       appsCatalog = join(nativeRoot, 'applications.json')
-      await writeFile(openLog, '')
-      await writeFile(launchLog, '')
+      await writeFile(openLog, ' ')
+      await writeFile(launchLog, ' ')
       const command = process.platform === 'darwin' ? 'open' : 'xdg-open'
       await writeFile(join(nativeRoot, command), `#!/usr/bin/env node
 const fs = require('node:fs');
@@ -564,7 +564,7 @@ if (process.argv[2] === '-a') fs.appendFileSync(${JSON.stringify(launchLog)}, JS
 const fs = require('node:fs');
 const preferred = fs.readFileSync(${JSON.stringify(linuxMimeDefault)}, 'utf8').trim();
 if (process.argv[2] === 'info') process.stdout.write('standard::content-type: video/mp4');
-else if (process.argv[2] === 'mime') process.stdout.write((preferred.length > 0 ? 'Default application for video/mp4: ' + preferred + '\\n' : '') + 'Registered applications:\\n  test.desktop\\n  other.desktop\\n');
+else if (process.argv[2] === 'mime') process.stdout.write((preferred.length > 0 ? 'Default application for video/mp4: ' + preferred + '\\n' : ' ') + 'Registered applications:\\n  test.desktop\\n  other.desktop\\n');
 else if (process.argv[2] === 'launch') {
   fs.appendFileSync(${JSON.stringify(openLog)}, JSON.stringify({ path: process.argv[4], action: 'application' }) + '\\n');
   fs.appendFileSync(${JSON.stringify(launchLog)}, JSON.stringify({ app: process.argv[3], path: process.argv[4] }) + '\\n');
@@ -573,9 +573,9 @@ else process.exit(1);
 `, { mode: 0o700 })
         launchTarget = testDesktop
         vi.stubEnv('XDG_DATA_HOME', data)
-        vi.stubEnv('XDG_DATA_DIRS', '')
+        vi.stubEnv('XDG_DATA_DIRS', ' ')
       }
-      vi.stubEnv('PATH', `${nativeRoot}${delimiter}${process.env.PATH ?? ''}`)
+      vi.stubEnv('PATH', `${nativeRoot}${delimiter}${process.env.PATH ?? ' '}`)
     }
     // The Open In rows carry the default-application controls; the SSH marker
     // keeps the host's application catalog empty, so the Session-header split
@@ -638,12 +638,12 @@ else process.exit(1);
       await route.fulfill({ status: 200, contentType: 'text/html', body: 'ESCAPED' })
     })
     const markdownText = [
-      '# Markdown smoke', '', 'Rendered from the workspace.', '',
-      ...Array.from({ length: (PAGE_LINES - 4) / 2 }, (_, index) => [`Paragraph ${index + 1}: ${'visible prefix '.repeat(20)}`, '']).flat(),
+      '# Markdown smoke', ' ', 'Rendered from the workspace.', ' ',
+      ...Array.from({ length: (PAGE_LINES - 4) / 2 }, (_, index) => [`Paragraph ${index + 1}: ${'visible prefix '.repeat(20)}`, ' ']).flat(),
       '# Markdown tail',
-      '', '![relative image](preview-images/local%20image.png)',
-      '', `![absolute image](<${join(cwd, 'tiny.png').replaceAll('\\', '/')}>)`,
-      '', '![reference image][local-image]', '', '[local-image]: preview-images/local%20image.png',
+      ' ', '![relative image](preview-images/local%20image.png)',
+      ' ', `![absolute image](<${join(cwd, 'tiny.png').replaceAll('\\', '/')}>)`,
+      ' ', '![reference image][local-image]', ' ', '[local-image]: preview-images/local%20image.png',
     ].join('\n')
     await mkdir(join(cwd, 'preview-images'))
     const codeLines = [
@@ -686,7 +686,7 @@ else process.exit(1);
         '<script>parent.document.documentElement.setAttribute("data-image-preview-escape","true")</script>',
         '<rect width="1200" height="1600" fill="#2463eb"/>',
         '</svg>',
-      ].join('')),
+      ].join(' ')),
       writeFile(join(cwd, 'smoke.pdf'), pdfFixture()),
       writeFile(join(cwd, 'user-unit.pdf'), pdfFixture(2)),
       ...[90, 180, 270].map(rotation => writeFile(join(cwd, `rotated-${rotation}.pdf`), pdfFixture(4, rotation))),
@@ -745,7 +745,7 @@ else process.exit(1);
     const body = preview.locator('[data-textpreview-body]')
     const sections = ['# Document preview']
     sections.push([
-      '## Sidebar tabs', '',
+      '## Sidebar tabs', ' ',
       `- Default tab: ${defaultTitle}`,
       `- Files close buttons (alone -> with guide -> restored): ${[initialFilesClose, filesCloseWithGuide, restoredFilesClose].join(' -> ')}`,
       `- Manual guide close buttons: ${guideClose}`,
@@ -771,7 +771,7 @@ else process.exit(1);
       const image = preview.getByRole('img', { name: alt, exact: true })
       await scrollIntoView(image)
       await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true)
-      const source = new URL(await image.getAttribute('src') ?? '')
+      const source = new URL(await image.getAttribute('src') ?? ' ')
       expect(source.pathname).toBe('/api/file')
       markdownImages.push(alt)
     }
@@ -804,7 +804,7 @@ else process.exit(1);
     }
     expect(sourceFonts[1]).toEqual(sourceFonts[0])
     sections.push([
-      '## Markdown', '',
+      '## Markdown', ' ',
       `- Heading: ${heading}`,
       `- Tail loaded by scrolling: ${tailHeading}`,
       `- Loaded images: ${markdownImages.join(' | ')}`,
@@ -835,7 +835,7 @@ else process.exit(1);
     await expect.poll(() => viewer.innerText()).toBe('HTML')
     const iframe = preview.locator('[data-html-preview]')
     await iframe.waitFor({ timeout: 15_000 })
-    expect(await iframe.getAttribute('sandbox')).toBe('')
+    expect(await iframe.getAttribute('sandbox')).toBe(' ')
     const basicHtml = page.frameLocator('[data-html-preview]')
     await basicHtml.getByRole('heading', { name: 'HTML smoke', exact: true }).waitFor()
     expect(await basicHtml.locator('#result').innerText()).toBe('pending')
@@ -843,7 +843,7 @@ else process.exit(1);
     expect(previewNetworkRequests).toBe(0)
     await successShot(page, 'html-basic')
     sections.push([
-      '## Basic HTML', '',
+      '## Basic HTML', ' ',
       '- Developer tools: disabled for this scenario',
       '- Sandbox: no permissions',
       `- Inline script: ${await basicHtml.locator('#result').innerText()}`,
@@ -893,14 +893,14 @@ else process.exit(1);
     await page.getByRole('tab', { name: /Trajectory/ }).click()
     await scaffold.ctx.settings.update('ui-settings', { enabled: false })
     await expect.poll(() => page.getByRole('tab', { name: /Trajectory/ }).count()).toBe(0)
-    await expect.poll(() => iframe.getAttribute('sandbox')).toBe('')
+    await expect.poll(() => iframe.getAttribute('sandbox')).toBe(' ')
     expect(await page.getByText('LIGHTHOUSE', { exact: true }).count()).toBeGreaterThan(0)
     await scaffold.ctx.settings.update('ui-settings', { enabled: true })
     await expect.poll(() => iframe.getAttribute('sandbox')).toBe('allow-scripts')
     await expect.poll(() => html.locator('#result').innerText()).toBe('INLINE_OK')
     await successShot(page, 'html')
     sections.push([
-      '## HTML', '',
+      '## HTML', ' ',
       `- Viewer: ${await viewer.innerText()}`,
       `- Sandbox: ${await iframe.getAttribute('sandbox')}`,
       `- Inline script: ${await html.locator('#result').innerText()}`,
@@ -951,7 +951,7 @@ else process.exit(1);
     expect(secondColor).toBe('blue')
     for (const colorScheme of ['dark', 'light'] as const) {
       await page.emulateMedia({ colorScheme })
-      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? '' : null)
+      await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? ' ' : null)
       await expectPdfPageSpacing(preview)
       await copyPdfText(page, preview, 'Selectable PDF text')
       await successShot(page, `pdf-spacing-${colorScheme}`)
@@ -972,7 +972,7 @@ else process.exit(1);
     await copyPdfText(page, preview, 'Selectable PDF text')
     await successShot(page, 'pdf')
     sections.push([
-      '## PDF', '',
+      '## PDF', ' ',
       `- Viewer menu hidden: ${String(await viewer.count() === 0)}`,
       `- Worker: ${workerNames.find(name => name === 'dsh-pdf')}`,
       `- Continuous pages: ${await preview.locator('[data-pdf-page]').count()}`,
@@ -1040,7 +1040,7 @@ else process.exit(1);
       try {
         if (through !== undefined) await page.mouse.move(through.x, through.y, { steps: 15 })
         await page.mouse.move(to.x, to.y, { steps: 15 })
-        return await page.evaluate(() => window.getSelection()?.toString() ?? '')
+        return await page.evaluate(() => window.getSelection()?.toString() ?? ' ')
       } finally { await page.mouse.up() }
     }
     const priority = { x: end.x, y: priorityBox.y + priorityBox.height / 2 }
@@ -1150,7 +1150,7 @@ else process.exit(1);
     expect(await imageScrollport.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(false)
     expect(await page.locator('html').getAttribute('data-image-preview-escape')).toBeNull()
     sections.push([
-      '## Image zoom', '',
+      '## Image zoom', ' ',
       '- Small PNG fit width remains at intrinsic size; 200% doubles it',
       '- SVG fit width -> 100% -> fit width toggles horizontal overflow: false -> true -> false',
       '- Image and Blob identities remain stable while zoom changes',
@@ -1238,16 +1238,16 @@ else process.exit(1);
       }
     })).toEqual({ scrollTop, scrollportBelowBanner: true, firstLineAbove: true })
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin })
-    await page.evaluate(() => navigator.clipboard.writeText(''))
+    await page.evaluate(() => navigator.clipboard.writeText(' '))
     const copyCode = codeBlock.getByRole('button', { name: 'Copy', exact: true })
     expect(await codeBlock.getByRole('button').count()).toBe(1)
-    expect(await copyCode.textContent()).toBe('')
+    expect(await copyCode.textContent()).toBe(' ')
     await copyCode.hover()
     await page.getByRole('tooltip', { name: 'Copy', exact: true }).waitFor()
     await copyCode.click()
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(codeLines.join('\n'))
     sections.push([
-      '## Code paging', '',
+      '## Code paging', ' ',
       `- Viewer: ${await viewer.innerText()}`,
       `- Initial reading indicator: ${initialReading}`,
       '- Loading feedback: centered 28px spinner with "Rendering document..."',
@@ -1268,7 +1268,7 @@ else process.exit(1);
     }
     await successShot(page, 'office-unavailable')
     sections.push([
-      '## Office unavailable', '',
+      '## Office unavailable', ' ',
       `- DOC, DOCX, PPT, PPTX viewer menus: ${officeMenus.join(' | ')}`,
       `- Guidance: ${configurationGuide}`,
       '- Binary text shown: false',
@@ -1358,7 +1358,7 @@ else process.exit(1);
       await preview.getByText(invalidExcel, { exact: true }).waitFor()
     }
     sections.push([
-      '## Browser Excel preview', '',
+      '## Browser Excel preview', ' ',
       '- Opens without the Office conversion service',
       '- Sheets: 季度预算 | 公式与格式; hidden worksheet omitted',
       '- Formula workbooks use a compact warning beside fx; notice rows absent',
@@ -1399,7 +1399,7 @@ else process.exit(1);
       await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('00999\n')
       await successShot(page, `excel-${extension}`)
     }
-    sections.push(['## Delimited spreadsheets', '',
+    sections.push(['## Delimited spreadsheets', ' ',
       '- CSV and TSV default to Spreadsheet; Plain text remains selectable',
       '- Copied ID: 00123; copied literal formula: =SUM(1,2)',
       '- Plain-text round trip retains complete source lines',
@@ -1413,7 +1413,7 @@ else process.exit(1);
     expect(await viewer.count()).toBe(0)
     const fallback = (await plainLines.allTextContents()).map(line => line.trim())
     expect(fallback).toEqual(['UNKNOWN_SUFFIX', 'Plain fallback.'])
-    sections.push(['## Unknown suffix', '', `- Viewer menu hidden: ${String(await viewer.count() === 0)}`, `- Text: ${fallback.join(' | ')}`].join('\n'))
+    sections.push(['## Unknown suffix', ' ', `- Viewer menu hidden: ${String(await viewer.count() === 0)}`, `- Text: ${fallback.join(' | ')}`].join('\n'))
 
     await filesTab.click()
     await column.locator('[data-files-entry="file"]').getByRole('button', { name: 'clip.mp4', exact: true }).click()
@@ -1434,10 +1434,10 @@ else process.exit(1);
     expect((await unsupported.locator('[data-open-path]').boundingBox())?.height).toBe(24)
     await successShot(page, 'unsupported')
     sections.push([
-      '## Unviewable binary', '',
+      '## Unviewable binary', ' ',
       '- State: unsupported',
       `- Line: ${unsupportedLine.trim()}`,
-      `- Header control has no text: ${String(await headerOpen.innerText() === '')}`,
+      `- Header control has no text: ${String(await headerOpen.innerText() === ' ')}`,
       `- Empty-state control has text: ${String((await emptyOpen.innerText()).length > 0)}`,
     ].join('\n'))
     if (STUB_OPENER) {
@@ -1467,7 +1467,7 @@ else process.exit(1);
         // The reported defect: the Shell lists applications but marks none as the OS default.
         // Clear the OS default marker for this platform: LaunchServices reports it inside the
         // catalog on macOS, while `gio mime` owns it on Linux.
-        if (process.platform === 'linux') await writeFile(linuxMimeDefault, '')
+        if (process.platform === 'linux') await writeFile(linuxMimeDefault, ' ')
         else await writeFile(appsCatalog, JSON.stringify([
           { id: '/Applications/Test Player.app', name: 'Test Player', default: false, icon: `data:image/png;base64,${TINY_PNG.toString('base64')}` },
           { id: '/Applications/Other Player.app', name: 'Other Player', default: false, icon: null },
@@ -1567,7 +1567,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       await column.locator('[data-files-entry="file"]').getByRole('button', { name: 'chinese.docx', exact: true }).click()
       for (const colorScheme of ['dark', 'light'] as const) {
         await page.emulateMedia({ colorScheme })
-        await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? '' : null)
+        await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? ' ' : null)
         await expectDocumentLoading(preview)
         await successShot(page, `office-loading-${colorScheme}`)
       }
@@ -1623,7 +1623,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       expect(workerNames.some(name => /libreoffice|soffice/i.test(name))).toBe(false)
       await copyPdfText(page, preview, 'Office preview')
       await copyPdfText(page, preview, '中文文档')
-      expect((await preview.locator('[data-pdf-text]').allTextContents()).join('')).toContain('中文文档')
+      expect((await preview.locator('[data-pdf-text]').allTextContents()).join(' ')).toContain('中文文档')
       const zoomMenu = await revealDocumentZoom(page, preview)
       const initialWidth = (await canvas.boundingBox())!.width
       const intrinsicWidth = await canvas.evaluate(node => Number.parseFloat(node.style.getPropertyValue('--pdf-page-width')))
@@ -1712,7 +1712,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       expect(topInset).toBe(12)
       await expectPdfPageSpacing(preview)
       await compareOrRefreshGolden(fileURLToPath(new URL('./expected/office-font-notice.md', import.meta.url)), [
-        '# Office font warning', '',
+        '# Office font warning', ' ',
         '- Document preparation: centered 28px spinner with visible rendering status in both themes',
         '- Text selection: translucent blue with transparent overlay text in both themes; Chinese text copies unchanged',
         '- Document backdrop: cool light grey in light mode; matte black in dark mode',
@@ -1733,7 +1733,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       for (const extension of ['doc', 'ppt', 'pptx']) {
         await openPreviewFile(column, filesTab, preview, `chinese.${extension}`)
         await preview.getByRole('img', { name: 'PDF page 1', exact: true }).waitFor({ state: 'visible', timeout: 60_000 })
-        await expect.poll(async () => (await preview.locator('[data-pdf-text]').allTextContents()).join(''), { timeout: 30_000 }).toContain('中文文档')
+        await expect.poll(async () => (await preview.locator('[data-pdf-text]').allTextContents()).join(' '), { timeout: 30_000 }).toContain('中文文档')
         if (extension === 'pptx') await expectPdfPageSpacing(preview)
         const officeZoom = await revealDocumentZoom(page, preview)
         await officeZoom.click()
@@ -1748,7 +1748,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
           })
           for (const colorScheme of ['dark', 'light'] as const) {
             await page.emulateMedia({ colorScheme })
-            await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? '' : null)
+            await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(colorScheme === 'dark' ? ' ' : null)
             await expectPdfPageSpacing(preview)
             await successShot(page, `office-pptx-spacing-${colorScheme}`)
           }

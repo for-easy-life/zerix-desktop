@@ -235,7 +235,7 @@ function seededFixture(id: string, bodyParagraphs: number): ChatScrollFixture {
     { type: 'turn/end', data: { turn: SEEDED_TURNS, reason: { kind: 'completed' } } },
   )
   return { ...base, log: [parsed.headerLine,
-    ...drafts.map((event, seq) => JSON.stringify({ ...event, seq, time: seq + 1 })), ''].join('\n') }
+    ...drafts.map((event, seq) => JSON.stringify({ ...event, seq, time: seq + 1 })), ' '].join('\n') }
 }
 
 function finish(kind: 'stop' | 'tool-calls'): StreamChunk[] {
@@ -356,7 +356,7 @@ function anchorTop(page: Page, root: string, marker: string): Promise<number | n
   return page.evaluate(([selector, text]) => {
     const host = document.querySelector<HTMLElement>(selector)!
     const row = [...host.querySelectorAll<HTMLElement>('[data-chat-flow-key], [data-streaming]')]
-      .filter(candidate => candidate.closest('[hidden]') === null && (candidate.textContent ?? '').includes(text))
+      .filter(candidate => candidate.closest('[hidden]') === null && (candidate.textContent ?? ' ').includes(text))
       .sort((left, right) => left.getBoundingClientRect().height - right.getBoundingClientRect().height)[0]
     return row === undefined ? null : row.getBoundingClientRect().top - host.getBoundingClientRect().top
   }, [root, marker] as const)
@@ -379,7 +379,7 @@ async function placeReader(page: Page, root: string, reader: Reader): Promise<vo
     const viewport = host.getBoundingClientRect()
     const composerTop = host.querySelector<HTMLElement>('[data-composer-seat]')!.getBoundingClientRect().top
     const rows = [...host.querySelectorAll<HTMLElement>('[data-chat-flow-key], [data-streaming]')]
-      .filter(row => row.closest('[hidden]') === null && (row.textContent ?? '').includes(marker))
+      .filter(row => row.closest('[hidden]') === null && (row.textContent ?? ' ').includes(marker))
       .sort((left, right) => left.getBoundingClientRect().height - right.getBoundingClientRect().height)
     const row = rows[0]
     if (row === undefined) throw new Error(`reader anchor is absent: ${marker}`)
@@ -458,7 +458,7 @@ function holdFinishOf(scaffold: WebScaffold, session: SessionId, marker: string)
     for await (const chunk of next()) {
       if (chunk.type === 'block-end' && chunk.block.type === 'text' && chunk.block.text.includes(marker)) matched = true
       if (chunk.type === 'finish') {
-        calls[index] = `${calls[index] ?? ''} finish=${chunk.reason.kind}${matched ? ` ${marker}` : ''}`
+        calls[index] = `${calls[index] ?? ' '} finish=${chunk.reason.kind}${matched ? ` ${marker}` : ' '}`
         if (!held && matched && options.sessionId === session) {
           held = true
           reached.resolve(undefined)
@@ -561,7 +561,7 @@ async function openWorld(browser: Browser, scenario: Case, replayDir: string): P
  */
 async function launchScaffold(scenario: Case, replayDir: string): Promise<WebScaffold> {
   if (scenario.origin === 'error') {
-    const header = seededFixture(scenario.id, scenario.bodyParagraphs).log.split('\n')[0] ?? ''
+    const header = seededFixture(scenario.id, scenario.bodyParagraphs).log.split('\n')[0] ?? ' '
     const fixture = join(replayDir, sessionFixtureName(0, SESSION_FORMAT_VERSION))
     await writeFile(fixture, `${header}\n`)
     return launchWebScaffold({ replayFixture: fixture, replayProvidersOnly: true })

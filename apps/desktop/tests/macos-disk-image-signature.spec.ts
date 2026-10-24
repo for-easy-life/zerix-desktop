@@ -20,7 +20,7 @@ const environment = {
 
 function toolResult(details = `Authority=Developer ID Application: ${signingIdentity}\nTeamIdentifier=${teamId}`) {
   vi.mocked(spawnSync).mockReturnValue({
-    pid: 1, output: [null, '', details], stdout: '', stderr: details, status: 0, signal: null,
+    pid: 1, output: [null, ' ', details], stdout: ' ', stderr: details, status: 0, signal: null,
   })
 }
 
@@ -42,8 +42,8 @@ it('rejects an unnotarized DMG signed by another team', () => {
 
 it('rejects a corrupt unnotarized DMG before inspecting its identity', () => {
   toolResult()
-  vi.mocked(spawnSync).mockReturnValueOnce({ pid: 1, output: [null, '', 'invalid signature'],
-    stdout: '', stderr: 'invalid signature', status: 1, signal: null })
+  vi.mocked(spawnSync).mockReturnValueOnce({ pid: 1, output: [null, ' ', 'invalid signature'],
+    stdout: ' ', stderr: 'invalid signature', status: 1, signal: null })
   const config = createElectronBuilderConfig(environment, 'darwin', 'arm64')
   expect(() => config.artifactBuildCompleted({ file: '/fixture/debug.dmg' })).toThrow(/invalid signature/u)
   expect(spawnSync).toHaveBeenCalledOnce()

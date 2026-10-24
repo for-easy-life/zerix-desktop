@@ -9,7 +9,7 @@ import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold,
   watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
-import { openSettings, saveFailureShot, ZH_BROWSER_LOCALE } from './support.ts'
+import { openSettings, saveFailureShot, ID_BROWSER_LOCALE } from './support.ts'
 
 const EXPECTED = fileURLToPath(new URL('./expected/models-settings-recovery/stored-error.expected.md', import.meta.url))
 const FAILURE = 'llm-pi-ai: provider "openrouter" model "111" needs an api; '
@@ -30,16 +30,16 @@ describe('web e2e: repairs a stored provider after catalog drift', () => {
     await writeFile(join(home, 'profiles', 'scaffold', 'cordis.patch.yml'), [
       '- id: llm-pi-ai', '  config:', '    providers:', '      openrouter:', '        models:',
       '          - id: "111"', '      zai: {}', '      acme-gateway:',
-      '        baseURL: https://gateway.example/v1', '        models:', '          - id: "custom-model"', '',
+      '        baseURL: https://gateway.example/v1', '        models:', '          - id: "custom-model"', ' ',
     ].join('\n'))
     scaffold = await launchWebScaffold({ harnessHome: home })
     browser = await chromium.launch()
-    page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await openSettings(page, 'zh')
-    const dialog = page.getByRole('dialog', { name: '设置' })
-    await dialog.getByRole('button', { name: '模型', exact: true }).click()
+    await openSettings(page, 'id')
+    const dialog = page.getByRole('dialog', { name: 'Pengaturan' })
+    await dialog.getByRole('button', { name: 'Model', exact: true }).click()
     await dialog.getByText(FAILURE, { exact: true }).waitFor()
   }, 120_000)
 
@@ -57,7 +57,7 @@ describe('web e2e: repairs a stored provider after catalog drift', () => {
 
   it('shows the failed provider beside healthy providers and keeps the add action usable', async () => {
     onTestFailed(() => saveFailureShot(page, 'models-settings-recovery'))
-    const dialog = page.getByRole('dialog', { name: '设置' })
+    const dialog = page.getByRole('dialog', { name: 'Pengaturan' })
     expect(await dialog.getByRole('button', { name: '编辑 openrouter', exact: true }).count()).toBe(1)
     expect(await dialog.getByRole('button', { name: '编辑 zai', exact: true }).count()).toBe(1)
     expect(await dialog.getByRole('button', { name: '编辑 acme-gateway', exact: true }).count()).toBe(1)
@@ -70,23 +70,23 @@ describe('web e2e: repairs a stored provider after catalog drift', () => {
     // third-party mode with the custom-API segment enabled.
     expect(await dialog.getByRole('tab', { name: '自定义模型 API' }).isEnabled()).toBe(true)
     await dialog.getByLabel('提供商', { exact: true }).selectOption('minimax-cn')
-    await dialog.getByRole('button', { name: '保存', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Simpan', exact: true }).click()
     await dialog.getByText('已保存 minimax-cn。', { exact: true }).waitFor()
     expect(await readFile(join(home, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toContain('minimax-cn: {}')
     expect(await dialog.getByText(FAILURE, { exact: true }).count()).toBe(1)
   })
 
   it('rejects an invalid edit without persisting and accepts removal of the obsolete model', async () => {
-    const dialog = page.getByRole('dialog', { name: '设置' })
+    const dialog = page.getByRole('dialog', { name: 'Pengaturan' })
     await dialog.getByRole('button', { name: '编辑 openrouter', exact: true }).click()
     await dialog.getByText('自定义设置', { exact: true }).click()
     await dialog.getByLabel('API 地址', { exact: true }).fill('https://gateway.example/v1')
     const before = await readFile(join(home, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')
-    await dialog.getByRole('button', { name: '保存', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Simpan', exact: true }).click()
     await expect.poll(() => dialog.getByText(FAILURE, { exact: true }).count()).toBe(2)
     expect(await readFile(join(home, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')).toBe(before)
     await dialog.getByRole('button', { name: '删除模型 1', exact: true }).click()
-    await dialog.getByRole('button', { name: '保存', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Simpan', exact: true }).click()
     await dialog.getByText('已保存 openrouter。', { exact: true }).waitFor()
     expect(await dialog.getByText(FAILURE, { exact: true }).count()).toBe(0)
     const repaired = await readFile(join(home, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8')

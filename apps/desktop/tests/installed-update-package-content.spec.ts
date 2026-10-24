@@ -211,7 +211,7 @@ describe('installed update verification records', () => {
       expect(() => validateInstalledUpdateArchivePaths(`Path = ${path}\n`)).toThrow('unsafe path')
     })
 
-  it.each(['', 'Path = a\nPath = A\n', 'Path = a\nSymbolic Link = ../outside\n', 'Path = a\nHard Link = b\n'])(
+  it.each([' ', 'Path = a\nPath = A\n', 'Path = a\nSymbolic Link = ../outside\n', 'Path = a\nHard Link = b\n'])(
     'rejects missing, duplicate, or link entries %j', (listing) => {
       expect(() => validateInstalledUpdateArchivePaths(listing)).toThrow()
     })
@@ -240,14 +240,14 @@ describe('installed update verification records', () => {
           expect(command).toBe(tool)
           expect(args.at(-1)).toBe(installer)
           expect(Object.keys(options.env).some(key => /KEY|SECRET|TOKEN|PASSWORD/iu.test(key))).toBe(false)
-          if (args[0] === 'l') return { stdout: `Path = ${failure === 'unsafe-path' ? '../outside' : 'resources/app.asar'}\n`, stderr: '' }
+          if (args[0] === 'l') return { stdout: `Path = ${failure === 'unsafe-path' ? '../outside' : 'resources/app.asar'}\n`, stderr: ' ' }
           if (failure === 'extraction') throw new Error('fixture extraction failure')
           const target = args.find(arg => arg.startsWith('-o'))!.slice(2)
           expect(target).toBe(join(options.cwd, 'payload'))
           await cp(payload, target, { recursive: true })
           if (failure === 'content') await writeFile(join(target, 'resources/app-update.yml'), '{}')
           if (failure === 'changed-input') await writeFile(installer, 'modified installer')
-          return { stdout: '', stderr: '' }
+          return { stdout: ' ', stderr: ' ' }
         })
         const operation = verifyInstalledUpdatePackage(manifest, version, certificate, tool)
         if (failure === 'success') await expect(operation).resolves.toMatch(/result\.json$/u)

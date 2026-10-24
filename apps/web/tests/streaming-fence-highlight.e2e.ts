@@ -86,7 +86,7 @@ async function fenceTree(block: ReturnType<Page['locator']>): Promise<FenceTree>
     const pre = element.querySelector<HTMLPreElement>('pre.shiki')
     if (pre === null) throw new Error('streaming fence did not render through the shiki arm')
     return {
-      language: element.querySelector('[data-code-block-banner] [class*="language"]')?.textContent ?? '',
+      language: element.querySelector('[data-code-block-banner] [class*="language"]')?.textContent ?? ' ',
       pre: {
         className: pre.className,
         style: pre.style.cssText,
@@ -94,7 +94,7 @@ async function fenceTree(block: ReturnType<Page['locator']>): Promise<FenceTree>
       },
       lines: [...pre.querySelectorAll('.line')].map(line =>
         [...line.querySelectorAll('span')].map(span => ({
-          text: span.textContent ?? '',
+          text: span.textContent ?? ' ',
           style: span.style.cssText,
         })),
       ),

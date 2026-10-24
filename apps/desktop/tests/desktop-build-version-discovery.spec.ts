@@ -15,7 +15,7 @@ const directories: string[] = []
 async function artifactsWith(names: readonly string[]): Promise<string> {
   const directory = await mkdtemp(join(tmpdir(), 'dsh-discovery-'))
   directories.push(directory)
-  for (const name of names) await writeFile(join(directory, name), '')
+  for (const name of names) await writeFile(join(directory, name), ' ')
   return directory
 }
 

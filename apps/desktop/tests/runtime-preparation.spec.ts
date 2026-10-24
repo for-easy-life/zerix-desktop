@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
-  root: '',
+  root: ' ',
   target: 'mac-arm64' as 'mac-arm64' | 'mac-x64' | 'win-x64',
   pnpm: '11.7.0' as string | undefined,
   failure: undefined as 'electron' | 'primary' | 'cli' | undefined,
@@ -59,7 +59,7 @@ beforeEach(() => {
     const root = join(state.root, 'runtime', 'primary-runtime')
     const pnpm = join(root, 'dependencies', 'pnpm', 'bin')
     mkdirSync(pnpm, { recursive: true })
-    writeFileSync(join(pnpm, 'pnpm.mjs'), '')
+    writeFileSync(join(pnpm, 'pnpm.mjs'), ' ')
     writeFileSync(join(root, 'runtime.json'), JSON.stringify({
       desktopVersion: '1.0.0', platform: state.target === 'win-x64' ? 'win32' : 'darwin',
       arch: state.target === 'mac-arm64' ? 'arm64' : 'x64',

@@ -35,7 +35,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   browserSession = makeSession(); window = makeWindow()
   native.partition.mockReturnValue(browserSession); native.create.mockReturnValue(window)
-  auth = new DesktopPolicyTestAuth('https://policy.example.com', ['https://login.example.com'], resolveDesktopLocale('zh'), () => undefined, record)
+  auth = new DesktopPolicyTestAuth('https://policy.example.com', ['https://login.example.com'], resolveDesktopLocale('id'), () => undefined, record)
 })
 afterEach(async () => { await auth.dispose() })
 
@@ -55,11 +55,11 @@ it('opens a sandboxed window on explicit action and coalesces logins without aut
   const pending = auth.login()
   expect(auth.login()).toBe(pending)
   expect(native.create).toHaveBeenCalledTimes(1)
-  expect(native.create.mock.calls[0]![0]).toMatchObject({ title: '登录测试环境', webPreferences: {
+  expect(native.create.mock.calls[0]![0]).toMatchObject({ title: 'Masuk ke lingkungan uji', webPreferences: {
     session: browserSession, nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true,
     webviewTag: false, devTools: true } })
   expect(native.create.mock.calls[0]![0].webPreferences?.preload).toBeUndefined()
-  expect(window.loadFile).toHaveBeenCalledWith('renderer/policy-login-loading.html', { query: { label: '正在加载登录页面…' } })
+  expect(window.loadFile).toHaveBeenCalledWith('renderer/policy-login-loading.html', { query: { label: 'Memuat halaman masuk…' } })
   // The placeholder is the first document: the remote page waits for it.
   expect(window.loadURL).not.toHaveBeenCalled()
   await vi.waitFor(() => { expect(window.loadURL).toHaveBeenCalledWith('https://policy.example.com/') })
@@ -74,17 +74,17 @@ it('opens a sandboxed window on explicit action and coalesces logins without aut
 
 it('opens only the Feishu login window DevTools on a single F12 keydown', () => {
   void auth.login()
-  const preventDefault = vi.fn()
+  const preventBawaan = vi.fn()
   const press = (type: string, key: string, isAutoRepeat = false) => {
-    window.webContents.emit('before-input-event', { preventDefault }, { type, key, isAutoRepeat })
+    window.webContents.emit('before-input-event', { preventBawaan }, { type, key, isAutoRepeat })
   }
   press('keyDown', 'F11')
   press('keyUp', 'F12')
   press('keyDown', 'F12', true)
   expect(window.webContents.openDevTools).not.toHaveBeenCalled()
-  expect(preventDefault).not.toHaveBeenCalled()
+  expect(preventBawaan).not.toHaveBeenCalled()
   press('keyDown', 'F12')
-  expect(preventDefault).toHaveBeenCalledOnce()
+  expect(preventBawaan).toHaveBeenCalledOnce()
   expect(window.webContents.openDevTools).toHaveBeenCalledExactlyOnceWith({ mode: 'detach' })
 })
 
@@ -120,24 +120,24 @@ it('cancels a login closed while the placeholder is still loading, without start
 
 it.each(['will-navigate', 'will-redirect'])('refuses unapproved %s targets without logging OAuth data', async (eventName) => {
   const pending = auth.login()
-  const event = { preventDefault: vi.fn() }
+  const event = { preventBawaan: vi.fn() }
   window.webContents.emit(eventName, event, 'https://login.example.com.evil.example/?code=secret')
-  expect(event.preventDefault).toHaveBeenCalledOnce()
+  expect(event.preventBawaan).toHaveBeenCalledOnce()
   expect(await pending).toBe('failed')
   expect(record.mock.calls).toEqual([['opened'], ['failed']])
 })
 
 it('rejects child-frame escapes, permissions, downloads, new windows and HTTP authentication', async () => {
   const pending = auth.login()
-  const preventDefault = vi.fn(), callback = vi.fn()
+  const preventBawaan = vi.fn(), callback = vi.fn()
   browserSession.setPermissionRequestHandler.mock.calls[0]![0](null, 'camera', callback)
   expect(callback).toHaveBeenCalledWith(false)
   expect(browserSession.setPermissionCheckHandler.mock.calls[0]![0]()).toBe(false)
   expect(browserSession.setDevicePermissionHandler.mock.calls[0]![0]()).toBe(false)
-  browserSession.emit('will-download', { preventDefault })
-  expect(preventDefault).toHaveBeenCalledOnce()
+  browserSession.emit('will-download', { preventBawaan })
+  expect(preventBawaan).toHaveBeenCalledOnce()
   expect(window.webContents.setWindowOpenHandler.mock.calls[0]![0]()).toEqual({ action: 'deny' })
-  window.webContents.emit('login', { preventDefault }, {}, {}, callback)
+  window.webContents.emit('login', { preventBawaan }, {}, {}, callback)
   expect(callback).toHaveBeenLastCalledWith()
   browserSession.webRequest.onBeforeRequest.mock.calls[0]![0]({ resourceType: 'subFrame', url: 'file:///secret' }, callback)
   expect(callback).toHaveBeenLastCalledWith({ cancel: true })

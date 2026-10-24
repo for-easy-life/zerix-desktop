@@ -17,7 +17,7 @@ async function fixture(t: TestContext) {
     evidenceDirectory, thumbprint: 'A'.repeat(40),
     sign: async (file) => { state.hardware++; await writeFile(file, 'signed:input') },
     timestamp: async (file) => { state.requests.push(await readFile(file, 'utf8')); await writeFile(file, 'signed:input:timestamp') },
-    normalize: async (file) => { await writeFile(file, (await readFile(file, 'utf8')).replace(':timestamp', '')) },
+    normalize: async (file) => { await writeFile(file, (await readFile(file, 'utf8')).replace(':timestamp', ' ')) },
     inspect: async file => ({ status: 'Valid', timestamped: (await readFile(file, 'utf8')).endsWith(':timestamp'), thumbprint: 'A'.repeat(40) }),
     record: (event) => { state.events.push(event) },
     wait: async () => {},
@@ -60,7 +60,7 @@ it('exhausted timestamp attempts retain evidence and leave the original untouche
 it('retains staging when failure evidence cannot be stored', async (t) => {
   const f = await fixture(t)
   f.options.evidenceDirectory = f.path
-  let staging = ''
+  let staging = ' '
   f.options.sign = async (path) => { staging = dirname(path); throw new Error('hardware failed') }
   t.onTestFinished(async () => { if (staging) await rm(staging, { recursive: true, force: true }) })
   await expect(completeWindowsSignature(f.path, f.options)).rejects.toThrow('evidence could not be retained')

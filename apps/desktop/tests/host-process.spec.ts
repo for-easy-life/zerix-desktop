@@ -42,7 +42,7 @@ process.on('message', message => {
   }
   if (message.type !== 'shutdown') return
   server.close(() => {
-    writeFileSync(join(process.argv[3], 'stopped'), '')
+    writeFileSync(join(process.argv[3], 'stopped'), ' ')
     process.send({ type: 'shutdown-complete' }, () => process.disconnect())
   })
   server.closeAllConnections()
@@ -227,7 +227,7 @@ it.each([null, 'stable-account'])('carries Platform identity %s over private IPC
   expect(changed).toHaveBeenLastCalledWith(null)
 })
 
-it.each([undefined, '', 7])('rejects malformed Platform account identity %s on private IPC', async (userId) => {
+it.each([undefined, ' ', 7])('rejects malformed Platform account identity %s on private IPC', async (userId) => {
   const session = { origin: 'https://platform.deepseek.com', token: 'fixture-secret', userId }
   const runtime = projectWithHost(HTTP_HOST.replace("process.send({ type: 'ready'",
     `process.send({ type: 'platform-session', session: ${JSON.stringify(session)} }); process.send({ type: 'ready'`))

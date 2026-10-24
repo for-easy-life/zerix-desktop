@@ -28,7 +28,7 @@ async function fixture(t: TestContext) {
       execArgv: [], stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
     })
     const events: string[] = []
-    let stderr = ''
+    let stderr = ' '
     process.stderr!.on('data', (chunk) => { stderr += String(chunk) })
     const waiters = new Map<string, () => void>()
     process.on('message', (message: { type: string }) => { events.push(message.type); waiters.get(message.type)?.() })

@@ -36,7 +36,7 @@ const PRESET_LABELS = ['Read Only', 'Full access', 'Workspace Write'] as const
 function systemPrompts(events: readonly SessionEvent[]): string[] {
   return events.flatMap((event) => {
     if (event.type !== 'system/message') return []
-    return [event.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')]
+    return [event.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(' ')]
   })
 }
 
@@ -51,7 +51,7 @@ function runtimeContexts(events: readonly SessionEvent[]): string[] {
 function assistantTexts(events: readonly SessionEvent[]): string[] {
   return events.flatMap((event) => {
     if (event.type !== 'assistant/message') return []
-    const text = event.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('').replaceAll('**', '')
+    const text = event.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(' ').replaceAll('**', ' ')
     return text.length === 0 ? [] : [text]
   })
 }
@@ -117,7 +117,7 @@ describe('web e2e: current sandbox policy reaches the model before tools', () =>
     terminalId ??= terminals[0]!.id
     expect(terminals[0]).toMatchObject({ id: terminalId, state: 'running', cwd: sessionWorkspace })
     const outsideFile = join(outsideWorkspace, 'terminal-access.txt')
-    const quotedOutside = `'${outsideFile.replaceAll("'", "'\\''")}'`
+    const quotedOutside = `'${outsideFile.replaceAll("'", "'\\' '")}'`
     const beforeInput = sessionEvents.length
     await page.locator('.xterm-helper-textarea:visible').click()
     await page.keyboard.insertText(`printf '%s' '${preset}' > terminal-access.txt; printf '%s' '${preset}' > ${quotedOutside}`)

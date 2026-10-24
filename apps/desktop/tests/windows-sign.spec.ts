@@ -70,22 +70,22 @@ describe('Windows token signing', () => {
           hardware++
           expect(existsSync(join(stateDirectory, 'attempt.json'))).toBe(true)
           writeFileSync(options.env.DSH_DESKTOP_WINDOWS_SIGN_TARGET!, 'signed:input')
-          callback(null, '', '')
+          callback(null, ' ', ' ')
         } else {
           expect(options.env.DSH_DESKTOP_WINDOWS_TOKEN_PIN).toBeUndefined()
           expect(options.env.DSH_DESKTOP_WINDOWS_KEY_CONTAINER).toBeUndefined()
           if (command === 'powershell.exe') {
             const timestamped = readFileSync(options.env.DSH_RUNTIME_VERIFY_FILE!, 'utf8').endsWith(':timestamp')
             if (!timestamped) expect(existsSync(join(stateDirectory, 'attempt.json'))).toBe(true)
-            callback(null, JSON.stringify({ status: mode === 'invalid-primary' ? 'NotTrusted' : 'Valid', timestamped, thumbprint: 'A'.repeat(40) }), '')
+            callback(null, JSON.stringify({ status: mode === 'invalid-primary' ? 'NotTrusted' : 'Valid', timestamped, thumbprint: 'A'.repeat(40) }), ' ')
           } else if (argv[0] === 'remove') {
             const target = argv.at(-1)!
             const content = readFileSync(target, 'utf8')
             if (mode === 'normalization-corrupt') writeFileSync(target, 'unexpected modification')
-            else writeFileSync(target, content.replace(':timestamp', ''))
+            else writeFileSync(target, content.replace(':timestamp', ' '))
             if (mode === 'normalization-corrupt' || !content.endsWith(':timestamp')) {
               callback(Object.assign(new Error('normalization warning'), { code: 2 }))
-            } else callback(null, '', '')
+            } else callback(null, ' ', ' ')
           } else {
             expect(argv[0]).toBe('timestamp')
             expect(existsSync(join(stateDirectory, 'attempt.json'))).toBe(false)
@@ -97,7 +97,7 @@ describe('Windows token signing', () => {
               callback(Object.assign(new Error('timestamp unavailable'), { code: 1, stderr: 'timestamp unavailable' }))
             } else {
               writeFileSync(target, 'signed:input:timestamp')
-              callback(null, '', '')
+              callback(null, ' ', ' ')
             }
           }
         }
@@ -214,7 +214,7 @@ describe('Windows token signing', () => {
       DSH_DESKTOP_WINDOWS_TOKEN_PIN: 'token-secret!',
       DSH_DESKTOP_WINDOWS_KEY_CONTAINER: 'te-container',
       DSH_DESKTOP_WINDOWS_SIGN_TARGET: 'C:\\release\\DeepSeek Harness.exe',
-      DSH_DESKTOP_WINDOWS_SIGN_APPEND: '',
+      DSH_DESKTOP_WINDOWS_SIGN_APPEND: ' ',
     })
   })
 
@@ -234,7 +234,7 @@ describe('Windows token signing', () => {
     const text = contents.toString('ascii')
     expect(contents.every(byte => byte <= 0x7F)).toBe(true)
     expect(text).toContain('\r\n')
-    expect(text.replaceAll('\r\n', '')).not.toContain('\n')
+    expect(text.replaceAll('\r\n', ' ')).not.toContain('\n')
     expect(text).toContain('setlocal DisableDelayedExpansion\r\n')
     expect(text).toContain('set "DSH_DESKTOP_WINDOWS_CER_FILE="\r\n')
     expect(text).toContain('set "DSH_DESKTOP_WINDOWS_TOKEN_PIN="\r\n')
@@ -274,7 +274,7 @@ describe('Windows token signing', () => {
       expect(() => createWindowsTokenSigner({
         certificateFile,
         signTool,
-        tokenPin: '',
+        tokenPin: ' ',
         keyContainer: 'te-container',
       })).toThrow(/DSH_DESKTOP_WINDOWS_TOKEN_PIN/u)
       expect(() => createWindowsTokenSigner({

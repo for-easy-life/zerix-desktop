@@ -10,7 +10,7 @@ import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { ChangeResult } from '@deepseek-ai/dsh-plugin-manager'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { ID_BROWSER_LOCALE } from './support.ts'
 
 const NAME = 'e2e-hmr-addon'
 
@@ -37,11 +37,11 @@ describe('web e2e: plugin lifecycle with HMR', () => {
   let tracePath: string
 
   /** Write one version of the fixture bundle, whose only row is its own plugin, into a directory of its own. */
-  async function version(label: string, body = ''): Promise<string> {
+  async function version(label: string, body = ' '): Promise<string> {
     const dir = join(scratch, 'sources', label)
     await mkdir(dir, { recursive: true })
     await writeFile(join(dir, 'package.json'), JSON.stringify({
-      name: NAME, version: `${label.replace(/\D/gu, '') || '0'}.0.0`, type: 'module', main: './index.mjs',
+      name: NAME, version: `${label.replace(/\D/gu, ' ') || '0'}.0.0`, type: 'module', main: './index.mjs',
       dsh: { bundle: { patch: './cordis.patch.yml' } },
     }))
     await writeFile(join(dir, 'cordis.patch.yml'), `- insert:\n    - id: ${NAME}\n      name: ${NAME}\n`)
@@ -59,7 +59,7 @@ export function apply(ctx) {
   /** The trace lines since the last call, after the given ones have arrived. */
   async function traced(expected: string[]): Promise<void> {
     await expect.poll(async () => (await readFile(tracePath, 'utf8')).split('\n').filter(Boolean), { timeout: 10_000 }).toEqual(expected)
-    await writeFile(tracePath, '')
+    await writeFile(tracePath, ' ')
   }
 
   /** The running profile's manager, whose methods the agent's plugin_manager tool calls. */
@@ -75,14 +75,14 @@ export function apply(ctx) {
   }
 
   async function openPanel(): Promise<Locator> {
-    if (await page.getByRole('dialog', { name: '设置' }).count() > 0) await page.keyboard.press('Escape')
+    if (await page.getByRole('dialog', { name: 'Pengaturan' }).count() > 0) await page.keyboard.press('Escape')
     const panel = page.locator('[data-plugin-panel]')
-    const list = panel.getByRole('heading', { name: '插件', exact: true })
+    const list = panel.getByRole('heading', { name: 'Plugin', exact: true })
     // The sidebar entry toggles the page, so it is pressed only while the page is closed.
     if (await panel.count() === 0) {
-      await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
+      await page.getByRole('navigation', { name: 'Panel global' }).getByRole('button', { name: 'Plugin', exact: true }).click()
     } else if (!await list.isVisible()) {
-      await panel.getByRole('button', { name: '返回插件', exact: true }).click()
+      await panel.getByRole('button', { name: 'Kembali ke plugin', exact: true }).click()
     }
     await list.waitFor({ timeout: 10_000 })
     return panel
@@ -91,11 +91,11 @@ export function apply(ctx) {
   /** Install a spec through the page's dialog and switch the bundle on from its finished screen. */
   async function installThroughPage(spec: string): Promise<Locator> {
     const panel = await openPanel()
-    await panel.getByRole('button', { name: '添加插件', exact: true }).click()
+    await panel.getByRole('button', { name: 'Tambahkan plugin', exact: true }).click()
     const dialog = page.getByRole('dialog')
-    await dialog.getByRole('textbox', { name: '包名或地址' }).fill(spec)
-    await dialog.getByRole('button', { name: '安装', exact: true }).click()
-    await dialog.getByRole('button', { name: '立即启用', exact: true }).click({ timeout: 30_000 })
+    await dialog.getByRole('textbox', { name: 'Nama paket atau alamat' }).fill(spec)
+    await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Aktifkan sekarang', exact: true }).click({ timeout: 30_000 })
     await dialog.waitFor({ state: 'detached', timeout: 10_000 })
     return panel
   }
@@ -103,9 +103,9 @@ export function apply(ctx) {
   async function uninstallThroughPage(panel: Locator): Promise<void> {
     await panel.getByRole('button', { name: `查看 ${NAME}`, exact: true }).click()
     await panel.getByRole('button', { name: `卸载 ${NAME}`, exact: true }).click()
-    await page.getByRole('dialog', { name: `卸载「${NAME}」？` }).getByRole('button', { name: '卸载', exact: true }).click()
+    await page.getByRole('dialog', { name: `卸载「${NAME}」？` }).getByRole('button', { name: 'Copot', exact: true }).click()
     // The page leaves the removed package's details for the list.
-    await panel.getByRole('heading', { name: '插件', exact: true }).waitFor({ timeout: 30_000 })
+    await panel.getByRole('heading', { name: 'Plugin', exact: true }).waitFor({ timeout: 30_000 })
     await expect.poll(() => panel.locator(`[data-plugin-package="${NAME}"]`).count(), { timeout: 30_000 }).toBe(0)
   }
 
@@ -119,10 +119,10 @@ export function apply(ctx) {
   beforeAll(async () => {
     scratch = await mkdtemp(join(tmpdir(), 'dsh-plugin-hmr-'))
     tracePath = join(scratch, 'trace.log')
-    await writeFile(tracePath, '')
+    await writeFile(tracePath, ' ')
     scaffold = await launchWebScaffold({ profile: { packages: [], packageManager: isolatedPnpm(scratch) } })
     browser = await chromium.launch()
-    page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ID_BROWSER_LOCALE })
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl)
     await page.waitForSelector('[class*="frame"]')
@@ -152,7 +152,7 @@ export function apply(ctx) {
     // The page reads the upgrade from the Host's change announcement.
     await panel.getByRole('button', { name: `查看 ${NAME}`, exact: true }).click()
     await panel.getByText('v2.0.0', { exact: true }).waitFor({ timeout: 10_000 })
-    await panel.getByRole('button', { name: '返回插件' }).click()
+    await panel.getByRole('button', { name: 'Kembali ke plugin' }).click()
   }, 90_000)
 
   it('stops the running version and names the load error when the upgrade cannot load, then applies the fix', async () => {
@@ -168,7 +168,7 @@ export function apply(ctx) {
     await expect.poll(() => toggle.getAttribute('aria-checked')).toBe('false')
     await toggle.click()
     await alertWith(page, 'e2e-hmr-missing-dependency').waitFor({ timeout: 10_000 })
-    expect(await alertWith(page, 'e2e-hmr-missing-dependency').textContent()).not.toContain('重启')
+    expect(await alertWith(page, 'e2e-hmr-missing-dependency').textContent()).not.toContain('Mulai ulang')
     await traced([])
     const fixed = await version('v4')
     expect(await reinstall(`file:${fixed}`)).toMatchObject({ application: 'applied' })
@@ -210,7 +210,7 @@ export function apply(ctx) {
     const moved = await version('v9')
     expect(await reinstall(moved)).toMatchObject({ application: 'applied' })
     await traced(['stop:v8', 'start:v9'])
-    expect(await alertWith(page, '重启').count()).toBe(0)
+    expect(await alertWith(page, 'Mulai ulang').count()).toBe(0)
     expect(tripwire.pageErrors).toEqual([])
   }, 90_000)
 })
@@ -230,16 +230,16 @@ describe('web e2e: plugin installation without HMR', () => {
       await writeFile(join(dir, 'index.mjs'), `export const name = '${NAME}'\nexport function apply() {}\n`)
       scaffold = await launchWebScaffold({ profile: { packages: [], hmr: false, packageManager: isolatedPnpm(scratch) } })
       browser = await chromium.launch()
-      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ID_BROWSER_LOCALE })
       await page.goto(scaffold.authenticatedUrl)
       await page.waitForSelector('[class*="frame"]')
-      if (await page.getByRole('dialog', { name: '设置' }).count() > 0) await page.keyboard.press('Escape')
-      await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
+      if (await page.getByRole('dialog', { name: 'Pengaturan' }).count() > 0) await page.keyboard.press('Escape')
+      await page.getByRole('navigation', { name: 'Panel global' }).getByRole('button', { name: 'Plugin', exact: true }).click()
       const panel = page.locator('[data-plugin-panel]')
-      await panel.getByRole('button', { name: '添加插件', exact: true }).click()
+      await panel.getByRole('button', { name: 'Tambahkan plugin', exact: true }).click()
       const dialog = page.getByRole('dialog')
-      await dialog.getByRole('textbox', { name: '包名或地址' }).fill(`file:${dir}`)
-      await dialog.getByRole('button', { name: '安装', exact: true }).click()
+      await dialog.getByRole('textbox', { name: 'Nama paket atau alamat' }).fill(`file:${dir}`)
+      await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
       await dialog.getByText('已安装，请重启 DSH 加载它。这个 profile 只在启动时应用更改。', { exact: true }).waitFor({ timeout: 30_000 })
     } finally {
       await browser?.close()

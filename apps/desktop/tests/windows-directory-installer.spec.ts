@@ -19,8 +19,8 @@ it('keeps data cleanup out of the upstream template while retaining application 
   expect(adapted).toContain('DeleteRegKey SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY_2}"')
   expect(directoryUninstaller(source.replaceAll('\n', '\r\n'))).toBe(adapted)
   expect(adapted).toContain('RMDir /r "\\\\?\\$INSTDIR"')
-  expect(() => directoryUninstaller(source.replace('  Var /GLOBAL isDeleteAppData\n', ''))).toThrow('template changed')
-  expect(() => directoryUninstaller(source.replace('  DeleteRegKey SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}"', ''))).toThrow('template changed')
+  expect(() => directoryUninstaller(source.replace('  Var /GLOBAL isDeleteAppData\n', ' '))).toThrow('template changed')
+  expect(() => directoryUninstaller(source.replace('  DeleteRegKey SHELL_CONTEXT "${UNINSTALL_REGISTRY_KEY}"', ' '))).toThrow('template changed')
 })
 
 it.each(['allowOnlyOneInstallerInstance.nsh', 'installUtil.nsh'])('cleans staged files before %s exits', (helper) => {
@@ -45,7 +45,7 @@ it('stages before stopping the application and promotes before registering the i
 
 it.each(['!include installer.nsh', '!insertmacro setLinkVars', '!insertmacro installApplicationFiles'])(
   'rejects a missing or duplicate upstream insertion point: %s', (point) => {
-    expect(() => directoryInstallSection(section.replace(point, ''))).toThrow('Desktop NSIS template changed')
+    expect(() => directoryInstallSection(section.replace(point, ' '))).toThrow('Desktop NSIS template changed')
     expect(() => directoryInstallSection(`${section}\n${point}`)).toThrow('Desktop NSIS template changed')
   },
 )

@@ -15,7 +15,7 @@ function fixture(): string {
 
 it('retains target-local storage only when the setting is absent', () => {
   expect(resolveMacOSSignatureCacheDirectory({}, '/build/mac-arm64')).toBe(join('/build/mac-arm64', 'signature-cache'))
-  for (const path of ['', 'relative/cache', '~/ci/cache', '/cache\0invalid']) {
+  for (const path of [' ', 'relative/cache', '~/ci/cache', '/cache\0invalid']) {
     expect(() => resolveMacOSSignatureCacheDirectory({ DSH_DESKTOP_MACOS_SIGNATURE_CACHE_DIR: path }, '/build')).toThrow(/absolute directory/u)
   }
 })
@@ -26,7 +26,7 @@ describe.skipIf(process.platform === 'win32')('private external macOS storage', 
     const root = fixture()
     expect(() => validateMacOSSignatureCacheDirectory(join(root, 'absent'))).toThrow(/ENOENT/u)
     const file = join(root, 'file')
-    writeFileSync(file, '')
+    writeFileSync(file, ' ')
     expect(() => validateMacOSSignatureCacheDirectory(file)).toThrow(/unlinked directory/u)
     const cache = join(root, 'cache')
     mkdirSync(cache, { mode: 0o700 })

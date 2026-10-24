@@ -320,7 +320,7 @@ describe('web e2e: macOS window drag coverage', () => {
       for (const probe of probes) {
         const [x, y] = probe.at()
         const expected = `${probe.row}: ${probe.what} at ${Math.round(x)},${Math.round(y)}`
-          + (probe.gap === undefined ? '' : ` (recorded gap — ${probe.gap})`)
+          + (probe.gap === undefined ? ' ' : ` (recorded gap — ${probe.gap})`)
         expect(isDraggableAt(regions, x, y), expected).toBe(probe.drag)
       }
 

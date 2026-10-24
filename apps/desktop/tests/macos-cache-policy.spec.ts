@@ -14,15 +14,15 @@ const expectedDetails = 'Authority=Developer ID Application: Example (TEAM123456
 let header = 'cffaedfe'
 let details = expectedDetails
 let certificate = 'leaf-certificate'
-let entitlements = ''
+let entitlements = ' '
 let rejectVerify = false
 beforeEach(() => {
-  header = 'cffaedfe'; details = expectedDetails; certificate = 'leaf-certificate'; entitlements = ''; rejectVerify = false
+  header = 'cffaedfe'; details = expectedDetails; certificate = 'leaf-certificate'; entitlements = ' '; rejectVerify = false
   vi.mocked(spawnSync).mockImplementation((command, args, options) => {
     const argv = args as string[]
     if (command === '/usr/bin/plutil') {
       const input = (options as { input: string }).input
-      return { pid: 1, output: [], status: 0, signal: null, stdout: JSON.stringify(input.includes('allow-jit') ? { 'com.apple.security.cs.allow-jit': true } : {}), stderr: '' }
+      return { pid: 1, output: [], status: 0, signal: null, stdout: JSON.stringify(input.includes('allow-jit') ? { 'com.apple.security.cs.allow-jit': true } : {}), stderr: ' ' }
     }
     const extraction = argv.find(arg => arg.startsWith('--extract-certificates='))
     if (extraction) writeFileSync(`${extraction.slice('--extract-certificates='.length)}0`, certificate)
@@ -40,7 +40,7 @@ it.each(['certificate', 'identifier', 'team', 'authority', 'timestamp', 'runtime
   if (field === 'identifier') details = details.replace('com.example.file', 'com.other.file')
   if (field === 'team') details = details.replace('TeamIdentifier=TEAM123456', 'TeamIdentifier=OTHER12345')
   if (field === 'authority') details = details.replace('Authority=Developer', 'Authority=Other')
-  if (field === 'timestamp') details = details.replace('Timestamp=today', '')
+  if (field === 'timestamp') details = details.replace('Timestamp=today', ' ')
   if (field === 'runtime') details = details.replace('flags=0x10000(runtime)', 'flags=0x0(none)')
   if (field === 'entitlements') entitlements = '<key>com.apple.security.cs.allow-jit</key>'
   if (field === 'strict') rejectVerify = true

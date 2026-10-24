@@ -12,7 +12,7 @@ describe('manual Windows CI version', () => {
   it.each(['0.2.1-alpha.1', '0.2.1-alpha.1.20261009.7'])('accepts explicit version %s without run identity', (version) => {
     expect(windowsCiVersion({ PACKAGE_BUILD_VERSION: version }, '0.2.1-alpha.1', now)).toBe(version)
   })
-  it.each(['', 'bad', '0.3.0'])('reports checkout-specific guidance for %s', (version) => {
+  it.each([' ', 'bad', '0.3.0'])('reports checkout-specific guidance for %s', (version) => {
     expect(() => windowsCiVersion({ PACKAGE_BUILD_VERSION: version }, '0.2.1-alpha.1', now))
       .toThrow(/auto, 0\.2\.1-alpha\.1, or e\.g\. 0\.2\.1-alpha\.1\.20261009\.1/u)
   })

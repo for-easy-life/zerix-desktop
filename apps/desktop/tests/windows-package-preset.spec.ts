@@ -100,7 +100,7 @@ it.each(['win32', 'darwin'] as const)('applies an explicit test channel override
     const select = (id: string) => loadDesktopPackageEnvironment(platform,
       { ...env, PACKAGE_TEST_RELEASE_ID: id }, root, { unsigned: true })
     expect(select('b'.repeat(32)).DOWNLOAD_TEST_RELEASE_ID).toBe('b'.repeat(32))
-    expect(select('').DOWNLOAD_TEST_RELEASE_ID).toBe(original)
+    expect(select(' ').DOWNLOAD_TEST_RELEASE_ID).toBe(original)
     expect(select('   ').DOWNLOAD_TEST_RELEASE_ID).toBe(original)
     expect(() => select('../other')).toThrow(/32 lowercase hexadecimal/u)
     expect(() => select('A'.repeat(32))).toThrow(/32 lowercase hexadecimal/u)

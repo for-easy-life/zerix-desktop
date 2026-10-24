@@ -25,7 +25,7 @@ it.skipIf(process.platform !== 'win32')('prepares storage when the inherited pro
   expect(process.env.PSExecutionPolicyPreference).toBe('Restricted')
 })
 
-it.each(['', 'cache', 'C:cache', '\\cache', '\\\\server\\share', '\\\\?\\C:\\cache', 'C:\\cache:stream'])
+it.each([' ', 'cache', 'C:cache', '\\cache', '\\\\server\\share', '\\\\?\\C:\\cache', 'C:\\cache:stream'])
 ('rejects unsupported cache path %j', (path) => {
   expect(() => resolveWindowsSignatureCacheDirectory({ DSH_DESKTOP_WINDOWS_SIGNATURE_CACHE_DIR: path })).toThrow(/absolute local/u)
 })

@@ -7,7 +7,7 @@ import {
   launchWebScaffold, watchConsole, webSnapshotMode, WELCOME_NOTICE_COPY,
   type WebConsoleTripwire, type WebScaffold,
 } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { ID_BROWSER_LOCALE } from './support.ts'
 
 const MODE = webSnapshotMode()
 const MOUNT = '/tools/dsh/'
@@ -28,7 +28,7 @@ describe.skipIf(MODE === 'record')('web e2e: public mount through a prefix-strip
     browser = await chromium.launch()
     page = await browser.newPage({
       viewport: { width: 1440, height: 960 },
-      locale: ZH_BROWSER_LOCALE,
+      locale: ID_BROWSER_LOCALE,
     })
     tripwire = watchConsole(page)
     page.on('request', (request) => { requestUrls.push(request.url()) })
@@ -88,7 +88,7 @@ describe.skipIf(MODE === 'record')('web e2e: public mount through a prefix-strip
   it('keeps relative fetches under the mount after in-page navigation', async () => {
     const observed = await page.evaluate(async (mount) => {
       const initialUrl = location.href
-      history.pushState(null, '', `${mount}session/42`)
+      history.pushState(null, ' ', `${mount}session/42`)
       try {
         const response = await fetch('api/session/create', {
           method: 'POST',
@@ -105,7 +105,7 @@ describe.skipIf(MODE === 'record')('web e2e: public mount through a prefix-strip
           body: await response.json() as { result?: { ok?: boolean } },
         }
       } finally {
-        history.replaceState(null, '', initialUrl)
+        history.replaceState(null, ' ', initialUrl)
       }
     }, MOUNT)
     expect(observed.baseURI).toBe(scaffold.baseUrl)

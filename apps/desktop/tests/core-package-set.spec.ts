@@ -79,7 +79,7 @@ describe('desktop core package set', () => {
       .toThrow(/sorted by name/u)
     writeFileSync(join(root, DESKTOP_PACKAGES_DIR, dsh.file), 'changed')
     expect(() => verifyDesktopCorePackageSet(root, '1.2.3')).toThrow(/integrity check failed/u)
-    writeFileSync(join(root, DESKTOP_PACKAGES_DIR, 'extra.tgz'), '')
+    writeFileSync(join(root, DESKTOP_PACKAGES_DIR, 'extra.tgz'), ' ')
     expect(() => verifyDesktopCorePackageSet(root, '1.2.3')).toThrow(/does not match its descriptor/u)
   })
 

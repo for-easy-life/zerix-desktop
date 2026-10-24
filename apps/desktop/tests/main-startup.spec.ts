@@ -9,7 +9,7 @@ import type { MenuItemConstructorOptions, MessageBoxOptions } from 'electron'
 import { DESKTOP_IPC, type DesktopUpdateState } from '../src/ipc.ts'
 import { MANDATORY_IPC } from '../src/mandatory-update-ipc.ts'
 import { DesktopHostFatalError, DesktopHostUncleanExitError } from '../src/host-process.ts'
-import { en, zh } from '../src/locale.ts'
+import { en, id } from '../src/locale.ts'
 import { DesktopUpdatePreparationError } from '../src/update-error.ts'
 import { writeCrashReport } from '../src/crash-report.ts'
 
@@ -76,8 +76,8 @@ const harness = await vi.hoisted(async () => {
       insertCSS: vi.fn(async () => 'blur'),
       removeInsertedCSS: vi.fn(async () => {}),
       openDevTools: vi.fn(),
-      getURL: () => this.urls.at(-1) ?? '',
-      mainFrame: { url: '' },
+      getURL: () => this.urls.at(-1) ?? ' ',
+      mainFrame: { url: ' ' },
       getZoomFactor: () => 1,
       isDestroyed: () => this.destroyed,
       setIgnoreMenuShortcuts: vi.fn(),
@@ -124,9 +124,9 @@ const harness = await vi.hoisted(async () => {
     setTitle = vi.fn()
     destroy() { this.destroyed = true; this.emit('closed') }
     close() {
-      const event = { preventDefault: vi.fn() }
+      const event = { preventBawaan: vi.fn() }
       this.emit('close', event)
-      if (event.preventDefault.mock.calls.length === 0) this.destroy()
+      if (event.preventBawaan.mock.calls.length === 0) this.destroy()
     }
   }
   class FakeHost {
@@ -162,14 +162,14 @@ const harness = await vi.hoisted(async () => {
     getPath: vi.fn<(name: string) => string>(),
     setAboutPanelOptions: vi.fn<(options: Electron.AboutPanelOptionsOptions) => void>(),
     requestSingleInstanceLock: () => true,
-    setAsDefaultProtocolClient: vi.fn(),
+    setAsBawaanProtocolKlien: vi.fn(),
     exit: vi.fn(),
     relaunch: vi.fn(),
     focus: vi.fn(),
     quit: vi.fn(() => {
-      const event = { preventDefault: vi.fn() }
+      const event = { preventBawaan: vi.fn() }
       app.emit('before-quit', event)
-      if (event.preventDefault.mock.calls.length === 0) {
+      if (event.preventBawaan.mock.calls.length === 0) {
         if (closeWindowsOnQuit) for (const window of [...windows]) if (!window.isDestroyed()) window.close()
         if (!closeWindowsOnQuit || windows.every(window => window.isDestroyed())) quitCompleted.resolve()
       }
@@ -494,7 +494,7 @@ describe('desktop main startup', () => {
       }
       const head = await handler(new Request('dsh-app://shell/update-dialog.html', { method: 'HEAD' }))
       expect(head.status).toBe(200)
-      expect(await head.text()).toBe('')
+      expect(await head.text()).toBe(' ')
       expect((await handler(new Request('dsh-app://shell/update-dialog.html', { method: 'POST' }))).status).toBe(405)
       expect((await handler(new Request('dsh-app://shell/%'))).status).toBe(400)
       expect((await handler(new Request('dsh-app://shell/%2e%2e%2fpackage.json'))).status).toBe(403)
@@ -530,8 +530,8 @@ describe('desktop main startup', () => {
 
   it.each([
     ['darwin', true, 'en-US'],
-    ['darwin', false, 'zh-CN'],
-    ['win32', true, 'zh-CN'],
+    ['darwin', false, 'id-ID'],
+    ['win32', true, 'id-ID'],
     ['win32', false, 'en-US'],
   ] as const)('offers the About command before other commands on %s (packaged=%s, locale=%s)', async (platform, packaged, locale) => {
     vi.stubGlobal('process', { ...process, platform })
@@ -554,13 +554,13 @@ describe('desktop main startup', () => {
     harness.dialog.showMessageBox.mockResolvedValueOnce({ response: 0 })
     ;(about!.click as () => void)()
     await vi.advanceTimersByTimeAsync(0)
-    const zh = locale === 'zh-CN'
+    const indonesian = locale === 'id-ID'
     expect(harness.dialog.showMessageBox).toHaveBeenLastCalledWith(expect.objectContaining({
-      type: 'info', title: zh ? '关于 Zerix Desktop' : 'About Zerix Desktop', message: 'Zerix Desktop',
-      detail: zh
-        ? '版本 V1.0.0\n\nZerix Desktop 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。'
+      type: 'info', title: indonesian ? 'Tentang Zerix Desktop' : 'About Zerix Desktop', message: 'Zerix Desktop',
+      detail: indonesian
+        ? 'Versi V1.0.0\n\nZerix Desktop oleh Zerix. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.'
         : 'Version V1.0.0\n\nZerix Desktop by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
-      buttons: [zh ? '确定' : 'OK'], cancelId: 0,
+      buttons: ['OK'], cancelId: 0,
     }))
     // A dialog that cannot open is logged, not surfaced as an unhandled rejection.
     harness.dialog.showMessageBox.mockRejectedValueOnce(new Error('overlay unavailable'))
@@ -941,15 +941,15 @@ describe('desktop main startup', () => {
     const window = harness.windows[0]!
     const listener = harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.windowsAppearance)![1]
     const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
-    listener({ ...event, senderFrame: { url: 'dsh-app://app/' } }, 'zh-CN', '#ffffff', '#000000')
+    listener({ ...event, senderFrame: { url: 'dsh-app://app/' } }, 'id', '#ffffff', '#000000')
     expect(window.setTitleBarOverlay).not.toHaveBeenCalled()
-    listener(event, 'zh-CN', 'rgb(249, 250, 251)', '#0f1115')
+    listener(event, 'id', 'rgb(249, 250, 251)', '#0f1115')
     expect(window.setTitleBarOverlay).toHaveBeenCalledWith({ color: 'rgb(249, 250, 251)', symbolColor: '#0f1115' })
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
-    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: '复制', accelerator: '' }])
+    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Salin', accelerator: ' ' }])
     listener(event, 'en', '#1b1b1c', '#f9fafb')
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
-    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Copy', accelerator: '' }])
+    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Copy', accelerator: ' ' }])
     window.setTitleBarOverlay.mockClear()
     listener(event, 'en', 'url(file:///bad)', '#fff')
     expect(window.setTitleBarOverlay).not.toHaveBeenCalled()
@@ -957,7 +957,7 @@ describe('desktop main startup', () => {
     expect(window.setTitleBarOverlay).toHaveBeenLastCalledWith({ color: '#fff', symbolColor: '#000' })
     window.setTitleBarOverlay.mockClear()
     window.webContents.mainFrame.url = 'dsh-app://unowned/index.html'
-    listener(event, 'zh-CN', '#fff', '#000')
+    listener(event, 'id', '#fff', '#000')
     expect(window.setTitleBarOverlay).not.toHaveBeenCalled()
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
   })
@@ -969,7 +969,7 @@ describe('desktop main startup', () => {
     const window = harness.windows[0]!
     const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     const appearance = harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.windowsAppearance)![1]
-    appearance(event, 'zh-CN', '#fff', '#000')
+    appearance(event, 'id', '#fff', '#000')
     const handler = harness.handlers.get(DESKTOP_IPC.windowsMenu)!
     const foreignEvent = { ...event, sender: {} }
     expect(() => handler(foreignEvent, 'application', 48, 34)).toThrow('rejected sender')
@@ -977,7 +977,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 Zerix Desktop', 'separator', '检查更新…', '管理 dsh 命令…', 'separator', '退出',
+      'Tentang Zerix Desktop', 'separator', 'Periksa Pembaruan…', 'Kelola Perintah dsh…', 'separator', 'Keluar',
     ])
     expect(JSON.stringify(harness.menu.buildFromTemplate.mock.lastCall![0])).not.toContain('Zerix Chat')
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
@@ -986,7 +986,7 @@ describe('desktop main startup', () => {
     await application
     const edit = handler(event, 'edit', 104, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '撤销', '重做', 'separator', '剪切', '复制', '粘贴', '删除', 'separator', '全选',
+      'Urungkan', 'Ulangi', 'separator', 'Potong', 'Salin', 'Tempel', 'Hapus', 'separator', 'Pilih Semua',
     ])
     const commands = harness.menu.buildFromTemplate.mock.lastCall![0].filter(item => item.type !== 'separator')
     for (const [index, keyCode] of ['Z', 'Y', 'X', 'C', 'V', 'Delete', 'A'].entries()) {
@@ -1020,7 +1020,7 @@ describe('desktop main startup', () => {
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
   })
 
-  it.each(['en-US', 'zh-CN'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
+  it.each(['en-US', 'id-ID'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('darwin')
     vi.spyOn(harness.app, 'getLocale').mockReturnValue(locale)
     vi.spyOn(harness.app, 'getPreferredSystemLanguages').mockReturnValue([locale])
@@ -1031,8 +1031,8 @@ describe('desktop main startup', () => {
       await harness.preparing.promise
       const commands = applicationMenuItems().filter(item =>
         item.role === 'hide' || item.role === 'hideOthers' || item.role === 'unhide' || item.role === 'quit'
-        || item.label === en.checkUpdatesMenu || item.label === zh.checkUpdatesMenu
-        || item.label === en.cliCommandMenu || item.label === zh.cliCommandMenu)
+        || item.label === en.checkUpdatesMenu || item.label === id.checkUpdatesMenu
+        || item.label === en.cliCommandMenu || item.label === id.cliCommandMenu)
       await expect(JSON.stringify(commands, null, 2) + '\n')
         .toMatchFileSnapshot(`./expected/application-menu-${locale}.json`)
       expect(harness.app.name).toBe('@deepseek-ai/dsh-desktop')
@@ -1049,9 +1049,9 @@ describe('desktop main startup', () => {
       ['Zerix Chat', 'Zerix Desktop'],
       ['Plan — draft — Zerix Chat', 'Plan — draft — Zerix Desktop'],
     ] as const) {
-      const event = { preventDefault: vi.fn() }
+      const event = { preventBawaan: vi.fn() }
       window.emit('page-title-updated', event, documentTitle)
-      expect(event.preventDefault).toHaveBeenCalledOnce()
+      expect(event.preventBawaan).toHaveBeenCalledOnce()
       expect(window.setTitle).toHaveBeenLastCalledWith(nativeTitle)
     }
   })
@@ -1160,19 +1160,19 @@ describe('desktop main startup', () => {
 
     window.webContents.emit('context-menu', {}, { isEditable: true, selectionText: 'text', editFlags })
     expect(harness.menu).toHaveBeenLastCalledWith([
-      { role: 'undo', enabled: true, accelerator: '' }, { role: 'redo', enabled: false, accelerator: '' },
-      { type: 'separator', accelerator: '' },
-      { role: 'cut', enabled: true, accelerator: '' }, { role: 'copy', enabled: true, accelerator: '' },
-      { role: 'paste', enabled: true, accelerator: '' }, { type: 'separator', accelerator: '' },
-      { role: 'selectAll', enabled: true, accelerator: '' },
+      { role: 'undo', enabled: true, accelerator: ' ' }, { role: 'redo', enabled: false, accelerator: ' ' },
+      { type: 'separator', accelerator: ' ' },
+      { role: 'cut', enabled: true, accelerator: ' ' }, { role: 'copy', enabled: true, accelerator: ' ' },
+      { role: 'paste', enabled: true, accelerator: ' ' }, { type: 'separator', accelerator: ' ' },
+      { role: 'selectAll', enabled: true, accelerator: ' ' },
     ])
     expect(harness.popup).toHaveBeenCalledWith({ window })
 
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags })
-    expect(harness.menu).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, accelerator: '' }])
+    expect(harness.menu).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, accelerator: ' ' }])
 
     harness.menu.mockClear()
-    window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: '', editFlags })
+    window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: ' ', editFlags })
     expect(harness.menu).not.toHaveBeenCalled()
   })
 
@@ -1185,14 +1185,14 @@ describe('desktop main startup', () => {
     expect(openWindow({ url: source })).toEqual({ action: 'deny' })
     expect(harness.openExternal).toHaveBeenCalledWith(source)
     harness.openExternal.mockClear()
-    const external = { preventDefault: vi.fn() }
+    const external = { preventBawaan: vi.fn() }
     window.webContents.emit('will-navigate', external, 'https://example.com/document')
-    expect(external.preventDefault).toHaveBeenCalledOnce()
+    expect(external.preventBawaan).toHaveBeenCalledOnce()
     expect(harness.openExternal).toHaveBeenCalledWith('https://example.com/document')
     harness.openExternal.mockClear()
-    const internal = { preventDefault: vi.fn() }
+    const internal = { preventBawaan: vi.fn() }
     window.webContents.emit('will-navigate', internal, 'dsh-app://app/session/task-1')
-    expect(internal.preventDefault).not.toHaveBeenCalled()
+    expect(internal.preventBawaan).not.toHaveBeenCalled()
     expect(harness.openExternal).not.toHaveBeenCalled()
   })
 
@@ -1238,7 +1238,7 @@ describe('desktop main startup', () => {
   })
 
   it.each([
-    ['win32', 'zh-CN'], ['win32', 'en-US'], ['darwin', 'zh-CN'], ['darwin', 'en-US'],
+    ['win32', 'id-ID'], ['win32', 'en-US'], ['darwin', 'id-ID'], ['darwin', 'en-US'],
   ] as const)('records the restart confirmation on %s in %s', async (platform, language) => {
     vi.stubGlobal('process', { ...process, platform })
     vi.spyOn(harness.app, 'getPreferredSystemLanguages').mockReturnValue([language])
@@ -1298,7 +1298,7 @@ describe('desktop main startup', () => {
     expect(window.show).toHaveBeenCalledTimes(2)
     // Locale changes relabel the tray together with the application menu.
     const relabels = harness.trays[0]!.setContextMenu.mock.calls.length
-    harness.ipcOn.mock.calls.find(call => call[0] === DESKTOP_IPC.localeChanged)![1]({ sender: window.webContents, senderFrame: window.webContents.mainFrame }, 'zh')
+    harness.ipcOn.mock.calls.find(call => call[0] === DESKTOP_IPC.localeChanged)![1]({ sender: window.webContents, senderFrame: window.webContents.mainFrame }, 'id')
     expect(harness.trays[0]!.setContextMenu.mock.calls.length).toBe(relabels + 1)
   })
 
@@ -1588,7 +1588,7 @@ describe('desktop main startup', () => {
     expect(modal.webContents.send.mock.calls.at(-1)).toMatchObject([MANDATORY_IPC.state, { policy: { blocking: false } }])
     expect(host.stop).not.toHaveBeenCalled()
     expect(request.mock.calls[0]![1]!.headers).toMatchObject({
-      'x-client-bundle-id': '', 'x-client-platform': 'desktop-win', 'x-client-version': '1.2.3',
+      'x-client-bundle-id': ' ', 'x-client-platform': 'desktop-win', 'x-client-version': '1.2.3',
       'x-client-arch': 'x64', 'x-client-update-channel': 'nightly', 'x-client-bundled-dsh-version': '1.0.0',
       'x-client-locale': 'en_US', 'x-client-timezone-offset': String(-new Date().getTimezoneOffset() * 60),
     })
