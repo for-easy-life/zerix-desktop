@@ -10,18 +10,18 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import GoalService, { GoalId, applyGoalProjection, foldGoal, goalProjectionDefinition } from '@deepseek-ai/dsh-goal'
-import type { GoalProjection, GoalProjectionState, GoalRef } from '@deepseek-ai/dsh-goal'
-import { unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentRegistry, { agentEvents } from '@foreasylife/zerix-agent'
+import type { Agent, AgentStatus } from '@foreasylife/zerix-agent'
+import { createUserMessage } from '@foreasylife/zerix-llm'
+import type { ContextFormed } from '@foreasylife/zerix-llm'
+import SessionStore from '@foreasylife/zerix-session'
+import type { Session } from '@foreasylife/zerix-session'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import GoalService, { GoalId, applyGoalProjection, foldGoal, goalProjectionDefinition } from '@foreasylife/zerix-goal'
+import type { GoalProjection, GoalProjectionState, GoalRef } from '@foreasylife/zerix-goal'
+import { unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@foreasylife/zerix-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

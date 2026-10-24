@@ -30,7 +30,7 @@ kind: "package-library"
 ### 运行一条命令
 
 ```ts
-import { runNativeCommand } from '@deepseek-ai/dsh-native-command'
+import { runNativeCommand } from '@foreasylife/zerix-native-command'
 
 declare const script: string
 declare const signal: AbortSignal

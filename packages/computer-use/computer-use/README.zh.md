@@ -28,7 +28,7 @@ kind: "package-reference"
 在 Cordis 组合中，将服务与选定的提供方一起挂载一次：
 
 ```yaml
-- name: '@deepseek-ai/dsh-computer-use'
+- name: '@foreasylife/zerix-computer-use'
 ```
 
 服务没有配置项。提供方插件注入 `computerUse` 并调用 `ctx.computerUse.register(ComputerUseProviderName(name))`；该品牌类型从 `@deepseek-ai/dsh-computer-use/brand` 导出。返回的 effect 清理函数释放此次注册。

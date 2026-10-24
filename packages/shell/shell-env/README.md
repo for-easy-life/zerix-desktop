@@ -37,7 +37,7 @@ Other plugins contribute facts by registering a contributor with a stable name, 
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-shell-env'
+import type {} from '@foreasylife/zerix-shell-env'
 
 export const inject = ['shellEnv']
 

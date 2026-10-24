@@ -34,7 +34,7 @@ kind: "package-library"
 导入双端队列，在尾部追加条目；当条目类型可能包含 `undefined` 时，在移除前检查 `size`：
 
 ```ts
-import { Deque } from '@deepseek-ai/dsh-deque'
+import { Deque } from '@foreasylife/zerix-deque'
 
 const frames = new Deque<string>()
 frames.pushBack('first')

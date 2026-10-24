@@ -3,7 +3,8 @@
  * apply exists so the plugin appears in the host cordis.yml / Loader; the
  * browser half ships via exports["./client"], discovered through the
  * package.json zerix.client declaration. The listing and creation primitives it
- * drives live in `@deepseek-ai/dsh-host-directory-picker-browse`.
+ * drives live in `@foreasylife/zerix-host-directory-picker-browse`.
+
  */
 
 /** Host plugin body — no host-side behavior for this surface plugin. */

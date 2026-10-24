@@ -39,7 +39,7 @@ kind: "package-reference"
 
 ```yaml
 - id: session-projection-cache
-  name: '@deepseek-ai/dsh-session-projection-cache'
+  name: '@foreasylife/zerix-session-projection-cache'
   config:
     writeEveryEvents: 200
     writeIntervalMs: 5000

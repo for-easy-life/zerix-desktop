@@ -36,7 +36,7 @@ kind: "package-reference"
 `allowParallelInProgress` 是必填项、没有默认值：省略它的组合会在加载时失败，非布尔值也会被拒绝。可能并发运行工作的 agent（subagent、后台命令、工作流扇出）设为 `true`，需要单活跃项纪律的设为 `false`。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-todo'
+- name: '@foreasylife/zerix-tool-todo'
   config:
     allowParallelInProgress: true
 ```

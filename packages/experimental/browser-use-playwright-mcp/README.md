@@ -28,8 +28,8 @@ Use Playwright MCP to inspect pages and operate Chromium through its upstream to
 Mount both entries before creating or resuming a Session, in a profile composition that supplies Agents, tools, system prompts, and the working-directory service. Loading or reloading this provider does not adopt Sessions that are already active. Browser installation follows the upstream runtime; select an existing Chromium installation with `executablePath`.
 
 ```yaml
-- name: '@deepseek-ai/dsh-browser-use'
-- name: '@deepseek-ai/dsh-experimental-browser-use-playwright-mcp'
+- name: '@foreasylife/zerix-browser-use'
+- name: '@foreasylife/zerix-experimental-browser-use-playwright-mcp'
   config:
     mode: launch
     headless: true

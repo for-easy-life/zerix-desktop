@@ -36,7 +36,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-hooks-codex'
+- name: '@foreasylife/zerix-hooks-codex'
   config:
     configPath: ./.codex/hooks.json
     model: deepseek-v4

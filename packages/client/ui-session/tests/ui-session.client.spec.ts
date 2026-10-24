@@ -7,11 +7,11 @@ import type {
   SessionReference,
   SessionRetainInfo,
   SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { MutableSessionEventSource } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable, RootStandardSourceContribution } from '@deepseek-ai/dsh-client-ui-slots'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@foreasylife/zerix-api-session-controller/client'
+import { MutableSessionEventSource } from '@foreasylife/zerix-api-session-controller/client'
+import { createSnapshotStore } from '@foreasylife/zerix-client-store'
+import type { HostObservable, RootStandardSourceContribution } from '@foreasylife/zerix-client-ui-slots'
+import type { SessionId } from '@foreasylife/zerix-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apply,

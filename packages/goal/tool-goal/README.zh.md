@@ -43,7 +43,7 @@ kind: "package-reference"
 
 ```yaml
 - id: tool-goal
-  name: '@deepseek-ai/dsh-tool-goal'
+  name: '@foreasylife/zerix-tool-goal'
   config:
     blockedAfterConsecutiveRounds: 3
 ```

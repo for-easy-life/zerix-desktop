@@ -28,7 +28,7 @@ English | [中文](README.zh.md)
 Pass the dependency's literal specifier and the caller's `import.meta.url`:
 
 ```ts
-import { createLazyRequire } from '@deepseek-ai/dsh-lazy-require'
+import { createLazyRequire } from '@foreasylife/zerix-lazy-require'
 
 interface NativeModule { open(): void }
 const requireNative = createLazyRequire<NativeModule>('native-package', import.meta.url)

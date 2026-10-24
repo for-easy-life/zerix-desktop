@@ -37,7 +37,7 @@ kind: "package-bundle"
   "private": true,
   "zerix": {
     "profile": {
-      "bundles": ["@deepseek-ai/dsh-base"]
+      "bundles": ["@foreasylife/zerix-base"]
     }
   }
 }
@@ -56,7 +56,7 @@ kind: "package-bundle"
 ```yaml
 - insert:
     - id: tool-str-replace-editor
-      name: '@deepseek-ai/dsh-tool-str-replace-editor'
+      name: '@foreasylife/zerix-tool-str-replace-editor'
       config:
         maxOutputChars: 16000
 ```

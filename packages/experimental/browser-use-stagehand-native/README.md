@@ -30,8 +30,8 @@ Mount this provider in a profile that supplies Agents, Sessions, the tool regist
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-browser-use'
-- name: '@deepseek-ai/dsh-experimental-browser-use-stagehand-native'
+- name: '@foreasylife/zerix-browser-use'
+- name: '@foreasylife/zerix-experimental-browser-use-stagehand-native'
   config:
     mode: launch
     headless: true

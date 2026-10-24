@@ -10,8 +10,9 @@ import {
   boot, createRuntimeResolution, initProfile, loadProfileDirectory, PluginPackages, ProfileRuntimeResolution,
   readProfileManifest, readProfilePatches, type ProfileContext,
   ResolutionRestartRequired,
-} from '@deepseek-ai/dsh-app-boot'
-import Hmr from '@deepseek-ai/zerix-hmr'
+} from '@foreasylife/zerix-app-boot'
+import Hmr from '@foreasylife/zerix-hmr'
+
 import type { ChokidarOptions } from 'chokidar'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import PluginManager, { type PluginInstallRequestId } from '../src/index.ts'

@@ -9,9 +9,9 @@ import { verifyProductUse } from './verify-product-use.ts'
 import { writeFixtureFile as write } from './fixture-file.ts'
 
 const roots: string[] = []
-const base = '@deepseek-ai/dsh-base'
-const core = '@deepseek-ai/dsh-core'
-const candidate = '@deepseek-ai/dsh-candidate'
+const base = '@foreasylife/zerix-base'
+const core = '@foreasylife/zerix-core'
+const candidate = '@foreasylife/zerix-candidate'
 const candidateDir = 'packages/core/candidate'
 const profile = 'packages/boot/app-boot/src/profile.ts'
 const catalog = 'packages/boot/app-boot/src/official-bundle-packages.ts'
@@ -185,8 +185,8 @@ describe('product package use', () => {
   it('visits nested preset entries only while the preset is enabled', () => {
     const root = fixture()
     pkg(root, candidateDir, candidate)
-    pkg(root, 'packages/preset/agent-preset', '@deepseek-ai/dsh-agent-preset')
-    const entry = { id: 'preset', name: '@deepseek-ai/dsh-agent-preset', config: {
+    pkg(root, 'packages/preset/agent-preset', '@foreasylife/zerix-agent-preset')
+    const entry = { id: 'preset', name: '@foreasylife/zerix-agent-preset', config: {
       id: 'standard', plugins: [{ group: true, config: [{ name: candidate }] }],
     } }
     write(root, patch, [{ insert: [{ name: core }, entry] }])
@@ -197,11 +197,12 @@ describe('product package use', () => {
 
   it.each(['shipped', 'on-demand'])('keeps %s optional selection and its runtime closure separate from default use', (delivery) => {
     const root = fixture()
-    const bundle = '@deepseek-ai/dsh-experimental-feature'
+    const bundle = '@foreasylife/zerix-experimental-feature'
     pkg(root, 'packages/experimental/feature', bundle, { zerix: { bundle: { patch: './cordis.patch.yml' } } })
+
     pkg(root, candidateDir, candidate)
-    pkg(root, 'packages/core/indirect', '@deepseek-ai/dsh-indirect')
-    write(root, `${candidateDir}/src/index.ts`, "import '@deepseek-ai/dsh-indirect'")
+    pkg(root, 'packages/core/indirect', '@foreasylife/zerix-indirect')
+    write(root, `${candidateDir}/src/index.ts`, "import '@foreasylife/zerix-indirect'")
     write(root, 'packages/experimental/feature/cordis.patch.yml', [{ insert: [{ name: candidate }] }])
     profiles(root, delivery === 'shipped' ? [bundle] : [], delivery === 'on-demand' ? [bundle] : [])
     const result = verifyProductUse(root, declarations())
@@ -212,8 +213,9 @@ describe('product package use', () => {
 
   it.each(['shipped', 'on-demand'])('does not count a %s optional patch whose target is absent', (delivery) => {
     const root = fixture()
-    const bundle = '@deepseek-ai/dsh-experimental-feature'
+    const bundle = '@foreasylife/zerix-experimental-feature'
     pkg(root, 'packages/experimental/feature', bundle, { zerix: { bundle: { patch: './cordis.patch.yml' } } })
+
     pkg(root, candidateDir, candidate)
     write(root, 'packages/experimental/feature/cordis.patch.yml', [{ id: 'absent', insert: [{ name: candidate }] }])
     profiles(root, delivery === 'shipped' ? [bundle] : [], delivery === 'on-demand' ? [bundle] : [])
@@ -225,14 +227,14 @@ describe('product package use', () => {
     pkg(root, candidateDir, candidate, { exports: { './remote': {
       types: './lib/typert.remote-client.d.ts', default: './lib/typert.remote-client.js',
     } } })
-    pkg(root, 'packages/core/host-only', '@deepseek-ai/dsh-host-only')
-    write(root, `${candidateDir}/src/index.ts`, "import '@deepseek-ai/dsh-host-only'")
+    pkg(root, 'packages/core/host-only', '@foreasylife/zerix-host-only')
+    write(root, `${candidateDir}/src/index.ts`, "import '@foreasylife/zerix-host-only'")
     write(root, 'apps/web/src/main.ts', `import '${candidate}/remote'`)
     const result = verifyProductUse(root, {})
     expect(result.defaultPackages).toContain(candidateDir)
     expect(result.defaultPackages).not.toContain('packages/core/host-only')
     expect(result.failures).toEqual([
-      'packages/core/host-only (@deepseek-ai/dsh-host-only): no product runtime use; mount it, declare its maintained role, or move it to experimental',
+      'packages/core/host-only (@foreasylife/zerix-host-only): no product runtime use; mount it, declare its maintained role, or move it to experimental',
     ])
   })
 
@@ -260,11 +262,12 @@ describe('product package use', () => {
 
   it('follows explicit directory-picker dynamic mounts and their client face', () => {
     const root = fixture()
-    const picker = '@deepseek-ai/dsh-host-directory-picker-auto'
+    const picker = '@foreasylife/zerix-host-directory-picker-auto'
     pkg(root, 'packages/host/directory-picker-auto', picker)
     pkg(root, candidateDir, candidate, { zerix: { client: { platform: 'web' } } })
-    pkg(root, 'packages/client/indirect', '@deepseek-ai/dsh-client-indirect')
-    write(root, `${candidateDir}/src/client.ts`, "import '@deepseek-ai/dsh-client-indirect'")
+    pkg(root, 'packages/client/indirect', '@foreasylife/zerix-client-indirect')
+    write(root, `${candidateDir}/src/client.ts`, "import '@foreasylife/zerix-client-indirect'")
+
     write(root, 'packages/host/directory-picker-auto/src/index.ts',
       `export const BACKEND_PACKAGES = { native: '${candidate}' }\nexport const SURFACE_PACKAGES = { native: '${candidate}' }\n`)
     write(root, patch, [{ insert: [{ name: core }, { name: picker }] }])
@@ -274,8 +277,8 @@ describe('product package use', () => {
   it('accepts declaration-only infrastructure and rejects missing or miscategorized policy entries', () => {
     const root = fixture()
     const directory = 'packages/util/package-manifest'
-    pkg(root, directory, '@deepseek-ai/dsh-package-manifest')
-    expect(failures(root)).toContain(`${directory} (@deepseek-ai/dsh-package-manifest): no product runtime use`)
+    pkg(root, directory, '@foreasylife/zerix-package-manifest')
+    expect(failures(root)).toContain(`${directory} (@foreasylife/zerix-package-manifest): no product runtime use`)
     expect(failures(root, { [directory]: { category: 'declarations', reason: 'Shared public metadata types.' } })).toBe('')
     pkg(root, candidateDir, candidate)
     expect(failures(root, declarations('declarations'))).toContain('invalid policy category declarations')
@@ -285,7 +288,7 @@ describe('product package use', () => {
   it('requires a declared Web distribution package to remain source-reachable', () => {
     const root = fixture()
     const directory = 'packages/client/web'
-    const name = '@deepseek-ai/dsh-client-web'
+    const name = '@foreasylife/zerix-client-web'
     pkg(root, directory, name)
     const policy = { [directory]: { category: 'web-distribution', reason: 'Browser boot kernel.' } } as const
     expect(failures(root, policy)).toContain('stale web-distribution policy')

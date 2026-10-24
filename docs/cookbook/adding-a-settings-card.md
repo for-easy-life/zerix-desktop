@@ -65,7 +65,8 @@ The built `./client` file must be in the client module system's lazy-CJS factory
     ".": { "types": "./lib/types/index.d.ts", "default": "./lib/index.js" },
     "./client": { "types": "./lib/types/client/index.d.ts", "default": "./lib/client.js" }
   },
-  "zerix": { "client": { "platform": "web", "inject": ["@deepseek-ai/dsh-client-ui-settings"] } }
+  "zerix": { "client": { "platform": "web", "inject": ["@foreasylife/zerix-client-ui-settings"] } }
+
 }
 ```
 

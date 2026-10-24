@@ -65,7 +65,8 @@ ctx.slots.inject('plugins.detail.badge', () => ctx.slots.register({
     ".": { "types": "./lib/types/index.d.ts", "default": "./lib/index.js" },
     "./client": { "types": "./lib/types/client/index.d.ts", "default": "./lib/client.js" }
   },
-  "zerix": { "client": { "platform": "web", "inject": ["@deepseek-ai/dsh-client-ui-settings"] } }
+  "zerix": { "client": { "platform": "web", "inject": ["@foreasylife/zerix-client-ui-settings"] } }
+
 }
 ```
 

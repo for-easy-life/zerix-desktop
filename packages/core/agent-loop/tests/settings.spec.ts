@@ -2,14 +2,14 @@
 
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import LlmRuntime from '@foreasylife/zerix-llm'
+import SessionStore from '@foreasylife/zerix-session'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime from '@foreasylife/zerix-tools'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
 
 async function boot() {
   const ctx = new Context()

@@ -3,26 +3,26 @@
 import { modelAvailable } from './catalog.ts'
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, ModelSelection as AgentModelSelection } from '@deepseek-ai/dsh-agent'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
+import { brandString } from '@foreasylife/zerix-brand'
+import type { Agent, ModelSelection as AgentModelSelection } from '@foreasylife/zerix-agent'
+import { AttachmentError } from '@foreasylife/zerix-attachment'
 import type {
   AttachmentAdmissionPart, FileAttachmentRef, ImageAttachmentRef,
-} from '@deepseek-ai/dsh-attachment'
-import type { FileUploadReceiptId } from '@deepseek-ai/dsh-client-file-upload/types'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
+} from '@foreasylife/zerix-attachment'
+import type { FileUploadReceiptId } from '@foreasylife/zerix-client-file-upload/types'
+import type {} from '@foreasylife/zerix-client-file-upload'
 import {
   ReasoningEffortId, assistantStreamChunks, createUserMessage, freezeMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { SessionTitleInvalidError } from '@deepseek-ai/dsh-session-title'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+} from '@foreasylife/zerix-llm'
+import type { MessageSource } from '@foreasylife/zerix-llm'
+import { buildForkSeed } from '@foreasylife/zerix-session/fork'
+import { SessionLogOffset, SessionSeq } from '@foreasylife/zerix-session'
+import type { SessionEvent, SessionHeader, SessionId, UserMessage } from '@foreasylife/zerix-session'
+import { SessionQueryError, type SessionObservation } from '@foreasylife/zerix-session-query'
+import { SessionTitleInvalidError } from '@foreasylife/zerix-session-title'
+import { assertNever } from '@foreasylife/zerix-util-values'
+import { RemoteError, remoteErrorOf } from '@foreasylife/zerix-typert-protocol'
+import type { Workspace } from '@foreasylife/zerix-workspace'
 import {
   ApiSessionAgentController,
   ApiSessionCwdConflict,

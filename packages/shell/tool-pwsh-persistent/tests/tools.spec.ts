@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@foreasylife/zerix-session'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import type { Agent } from '@foreasylife/zerix-agent'
+import TerminalSessionService from '@foreasylife/zerix-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -15,10 +15,10 @@ import type {
   TerminalSessionStatus,
   TerminalSignal,
   TerminalWaitReason,
-} from '@deepseek-ai/dsh-terminal'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
-import * as ToolPwshPersistent from '@deepseek-ai/dsh-tool-pwsh-persistent'
+} from '@foreasylife/zerix-terminal'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRegistry from '@foreasylife/zerix-tools'
+import * as ToolPwshPersistent from '@foreasylife/zerix-tool-pwsh-persistent'
 
 const contexts: Context[] = []
 let callNumber = 0

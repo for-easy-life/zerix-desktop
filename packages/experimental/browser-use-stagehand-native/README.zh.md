@@ -30,8 +30,8 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-browser-use'
-- name: '@deepseek-ai/dsh-experimental-browser-use-stagehand-native'
+- name: '@foreasylife/zerix-browser-use'
+- name: '@foreasylife/zerix-experimental-browser-use-stagehand-native'
   config:
     mode: launch
     headless: true

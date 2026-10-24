@@ -30,9 +30,9 @@ Mount the plugin beside the session store and the projection registry when clien
 ### Composition
 
 ```yaml
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-session-projection'
-- name: '@deepseek-ai/dsh-session-turn-outline'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-projection'
+- name: '@foreasylife/zerix-session-turn-outline'
 ```
 
 ### What an entry means

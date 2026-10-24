@@ -1,14 +1,14 @@
 /**
  * Event routing for the local registry: subscriptions file by filter, and
  * every commit dispatches once to each matching listener with containment.
- * @module @deepseek-ai/dsh-jobs-local/events
+ * @module @foreasylife/zerix-jobs-local/events
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AnonymousEntries, ScopedLayers, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { ScopeLayer } from '@deepseek-ai/dsh-scope'
-import type { JobEvent, JobEventFilter, JobEventListener } from '@deepseek-ai/dsh-jobs'
+import type { Agent } from '@foreasylife/zerix-agent'
+import { AnonymousEntries, ScopedLayers, scopeOf } from '@foreasylife/zerix-scope'
+import type { ScopeLayer } from '@foreasylife/zerix-scope'
+import type { JobEvent, JobEventFilter, JobEventListener } from '@foreasylife/zerix-jobs'
 
 /** One registered listener and the filter it declared. */
 interface Subscription {

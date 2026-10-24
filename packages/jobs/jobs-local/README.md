@@ -36,7 +36,7 @@ Choose it when jobs should live in the harness process and die with it. Avoid it
 Loading the plugin registers `ctx.jobs`; every field is optional.
 
 ```yaml
-- name: '@deepseek-ai/dsh-jobs-local'
+- name: '@foreasylife/zerix-jobs-local'
 ```
 
 | Field | Default | Meaning |

@@ -72,7 +72,8 @@ const MAX_RANGE_ALTERNATIVES = 256
 
 /**
  * The `engines.zerix` range an index lists for a manifest: its own `engines.zerix` string, otherwise the conjunction of
- * its `@deepseek-ai/dsh` and `@deepseek-ai/dsh-*` peer ranges. A peer of exactly `workspace:*`, `workspace:^`, or
+ * its `@deepseek-ai/dsh` and `@foreasylife/zerix-*` peer ranges. A peer of exactly `workspace:*`, `workspace:^`, or
+
  * `workspace:~` means the running DSH version, and a `*` range admits every version; both impose nothing. A single
  * remaining range is listed as written. Several ranges are combined: the conjunction combines one `||` alternative of
  * each range, keeps each comparator once, and drops combinations that no version satisfies, prereleases included.

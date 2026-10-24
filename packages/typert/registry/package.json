@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-typert-registry",
+  "name": "@foreasylife/zerix-typert-registry",
   "description": "Runtime registry for generated package reflection and Zod schemas",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -60,6 +60,6 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@foreasylife/zerix-typert-protocol": "workspace:*"
   }
 }

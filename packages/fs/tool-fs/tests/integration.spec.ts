@@ -5,23 +5,23 @@
  * messages.
  */
 
-import { mountAgentLoopTestDependencies, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { mountAgentLoopTestDependencies, provideWorkingDirectoryFixture } from '@foreasylife/zerix-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@deepseek-ai/dsh-ptc-runtime'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { FsVersion } from '@deepseek-ai/dsh-fs'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
+import { SessionId } from '@foreasylife/zerix-session'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@foreasylife/zerix-ptc-runtime'
+import SandboxPolicyService from '@foreasylife/zerix-sandbox-policy'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import type { FsVersion } from '@foreasylife/zerix-fs'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@foreasylife/zerix-tools'
+import { LocalFileSystem } from '@foreasylife/zerix-fs-local'
+import * as FsPolicy from '@foreasylife/zerix-fs-observation-policy'
+import * as ToolFs from '@foreasylife/zerix-tool-fs'
 
 const testToolSignal = new AbortController().signal
 

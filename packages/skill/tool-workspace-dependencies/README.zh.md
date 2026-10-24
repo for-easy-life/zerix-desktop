@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-workspace-dependencies'
+- name: '@foreasylife/zerix-tool-workspace-dependencies'
   config:
     source: /path/to/primary-runtime
 ```

@@ -1,11 +1,11 @@
 /**
  * Load-time validation and routed-model policy resolution for compaction-basic.
  *
- * @module @deepseek-ai/dsh-compaction-basic/config
+ * @module @foreasylife/zerix-compaction-basic/config
  */
 
-import type { LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import type { LlmCallConfig } from '@foreasylife/zerix-llm'
+import { deepFreeze } from '@foreasylife/zerix-util-values'
 import type {
   BasicCompactionConfig,
   CompactionPolicyConfig,

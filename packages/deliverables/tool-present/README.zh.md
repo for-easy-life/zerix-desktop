@@ -32,7 +32,7 @@ kind: "package-reference"
 在 Agent 的 Cordis 组合中挂载，并提供 `tools`、`fs` 和 `turnBoundary` Session 投影：
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-present'
+- name: '@foreasylife/zerix-tool-present'
   config:
     maxFiles: 8
 ```

@@ -134,9 +134,9 @@ interface ComposerChainProps {
 业务包仅可在一个 Remote waterfall request pending 期间安装 entry：
 
 ```tsx
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { ChainSelect, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ComposerChainProps } from '@foreasylife/zerix-client-ui-conversation/client'
+import type { ChainSelect, PropsRuntime } from '@foreasylife/zerix-client-ui-slots'
+import type { SessionId } from '@foreasylife/zerix-session/types'
 
 interface Request {
   readonly sessionId: SessionId

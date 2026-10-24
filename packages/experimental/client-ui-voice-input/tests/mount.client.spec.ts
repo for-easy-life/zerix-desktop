@@ -2,19 +2,19 @@
 import assert from 'node:assert/strict'
 import { Recording } from '../src/client/audio.ts'
 import { Context, Service } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { SpeechProviderId } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import { RemoteError, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
+import { SlotRegistry } from '@foreasylife/zerix-client-ui-renderer/client'
+import type { SpeechProviderId } from '@foreasylife/zerix-experimental-speech-to-text/types'
+import { RemoteError, type TypertRemoteContribution } from '@foreasylife/zerix-typert-protocol'
 import { expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import { mountVoiceInput, inject } from '../src/client/mount.ts'
 import { apply as hostApply } from '../src/index.ts'
 import { VoiceInput, type VoiceInputInjected } from '../src/client/VoiceInput.tsx'
 import { captureFixture } from './audio-fixture.client.ts'
 
 const REMOTE: TypertRemoteContribution = {
-  package: '@deepseek-ai/dsh-experimental-api-speech-to-text',
+  package: '@foreasylife/zerix-experimental-api-speech-to-text',
   descriptors: [],
 }
 
@@ -74,7 +74,7 @@ it('withdraws its Remote, localized slot and microphone captures on disposal', a
     const actions = entry!.inject!()
     assertVoiceActions(actions)
     actions.openSettings()
-    expect(b.openBundle).toHaveBeenCalledWith('@deepseek-ai/dsh-experimental-voice-input-bundle')
+    expect(b.openBundle).toHaveBeenCalledWith('@foreasylife/zerix-experimental-voice-input-bundle')
     const finished = actions.createRecording()
     assert(finished instanceof Recording)
     await finished.dispose()

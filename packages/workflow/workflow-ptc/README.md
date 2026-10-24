@@ -32,8 +32,8 @@ Mount this engine in a composition that provides subagents, sandbox policy and t
 With those dependencies available, mount the engine and its model-facing consumer:
 
 ```yaml
-- name: '@deepseek-ai/dsh-workflow-ptc'
-- name: '@deepseek-ai/dsh-tool-workflow'
+- name: '@foreasylife/zerix-workflow-ptc'
+- name: '@foreasylife/zerix-tool-workflow'
 ```
 
 | Field | Default | Meaning |

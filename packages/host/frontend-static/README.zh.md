@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-host-frontend-static'
+- name: '@foreasylife/zerix-host-frontend-static'
   config:
     distIndex: /absolute/path/to/dist/index.html
 ```

@@ -36,7 +36,7 @@ kind: "package-reference"
 唯一必需的配置是 agent 规划期间遵循的引导文本；添加任何其他配置都会在加载时失败。
 
 ```yaml
-- name: '@deepseek-ai/dsh-plan-mode'
+- name: '@foreasylife/zerix-plan-mode'
   config:
     section: |
       You are in plan mode. Explore and design before presenting the complete

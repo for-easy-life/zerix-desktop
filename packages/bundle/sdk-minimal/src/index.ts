@@ -1,9 +1,9 @@
 /**
- * @deepseek-ai/dsh-sdk-minimal — the standalone minimal SDK profile bundle.
+ * @foreasylife/zerix-sdk-minimal — the standalone minimal SDK profile bundle.
  * The package's substance is `cordis.patch.yml`, declared by the
  * `zerix.bundle.patch` manifest field and resolved by the profile composer;
  * this module carries no runtime interface.
- * @module @deepseek-ai/dsh-sdk-minimal
+ * @module @foreasylife/zerix-sdk-minimal
  */
 
 export {}

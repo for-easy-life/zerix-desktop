@@ -36,8 +36,8 @@ kind: "package-reference"
 把后端与策略一起挂载；设置 `maxInlineTokens` 后，过大的图文工具结果都会自动变成预览加定位信息。
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@foreasylife/zerix-spill-local'
+- name: '@foreasylife/zerix-spill-policy'
   config:
     maxInlineTokens: 12500
 ```

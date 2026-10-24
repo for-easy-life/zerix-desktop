@@ -13,9 +13,9 @@ import { tmpdir } from 'node:os'
 import { join, parse, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import { FsVersion } from '@deepseek-ai/dsh-fs'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
+import { LocalFileSystem } from '@foreasylife/zerix-fs-local'
+import { FsVersion } from '@foreasylife/zerix-fs'
+import type { FsTarget } from '@foreasylife/zerix-fs'
 
 let dir: string
 let ctx: Context

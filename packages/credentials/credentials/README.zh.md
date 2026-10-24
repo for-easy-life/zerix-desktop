@@ -36,7 +36,7 @@ kind: "package-reference"
 加载本地存储包并给出文档路径：
 
 ```yaml
-- name: '@deepseek-ai/dsh-credentials-local'
+- name: '@foreasylife/zerix-credentials-local'
   config:
     path: /absolute/path/to/.credentials.yaml
 ```
@@ -47,7 +47,7 @@ kind: "package-reference"
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
+import { credentialRef } from '@foreasylife/zerix-credentials'
 
 declare const ctx: Context
 
@@ -66,7 +66,7 @@ await ctx.credentials.unset(ref)                       // no-op when absent; an 
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
+import { credentialKey } from '@foreasylife/zerix-credentials'
 
 declare const ctx: Context
 

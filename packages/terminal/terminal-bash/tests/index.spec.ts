@@ -1,29 +1,29 @@
 import { describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 import { PassThrough } from 'node:stream'
 import { resolve } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import SandboxProvider from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TerminalSessionService, { TerminalBackendCleanupError, TerminalSessionId } from '@deepseek-ai/dsh-terminal'
-import type { TerminalSendRequest, TerminalWaitReason } from '@deepseek-ai/dsh-terminal'
-import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@deepseek-ai/dsh-terminal-bash'
-import { ENCODING_PREAMBLE } from '@deepseek-ai/dsh-pwsh-local'
-import * as ptyLocal from '@deepseek-ai/dsh-terminal-bash'
-import type { ResolvedConfig } from '@deepseek-ai/dsh-terminal-bash/src/config.ts'
-import type { LocalPtySession } from '@deepseek-ai/dsh-terminal-bash/src/session.ts'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import SessionStore, { SESSION_FORMAT_VERSION, Session, SessionId } from '@foreasylife/zerix-session'
+import AgentRegistry, { type Agent } from '@foreasylife/zerix-agent'
+import SandboxProvider from '@foreasylife/zerix-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@foreasylife/zerix-sandbox'
+import SandboxPolicyService, { setSandboxMode } from '@foreasylife/zerix-sandbox-policy'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import TerminalSessionService, { TerminalBackendCleanupError, TerminalSessionId } from '@foreasylife/zerix-terminal'
+import type { TerminalSendRequest, TerminalWaitReason } from '@foreasylife/zerix-terminal'
+import { BashTerminalBackend, PWSH_PROMPT_SETUP } from '@foreasylife/zerix-terminal-bash'
+import { ENCODING_PREAMBLE } from '@foreasylife/zerix-pwsh-local'
+import * as ptyLocal from '@foreasylife/zerix-terminal-bash'
+import type { ResolvedConfig } from '@foreasylife/zerix-terminal-bash/src/config.ts'
+import type { LocalPtySession } from '@foreasylife/zerix-terminal-bash/src/session.ts'
+import { SubprocessRuntime } from '@foreasylife/zerix-subprocess'
 import type {
   SubprocessHandle,
   SubprocessSpawnSpec,
   SubprocessTerminalHandle,
   SubprocessTerminalSpawnSpec,
-} from '@deepseek-ai/dsh-subprocess'
+} from '@foreasylife/zerix-subprocess'
 
 class EmptySandbox extends SandboxProvider {
   async confine(_argv: readonly string[], _policy: SandboxPolicy): Promise<ConfinedArgv> {

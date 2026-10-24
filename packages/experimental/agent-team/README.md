@@ -39,9 +39,9 @@ The smallest addition to an existing composition is durable session storage plus
 
 ```yaml
 # smallest team setup — durable storage plus both Team packages
-- name: '@deepseek-ai/dsh-session-persistence-jsonl'
-- name: '@deepseek-ai/dsh-experimental-agent-team'
-- name: '@deepseek-ai/dsh-experimental-tool-agent-team'
+- name: '@foreasylife/zerix-session-persistence-jsonl'
+- name: '@foreasylife/zerix-experimental-agent-team'
+- name: '@foreasylife/zerix-experimental-tool-agent-team'
 ```
 
 With the tools installed, the model does the rest on request — for example, "create a teammate named reviewer to check the diff", then "send reviewer the change summary". All limits are optional and validated at startup:

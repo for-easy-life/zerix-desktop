@@ -22,9 +22,9 @@
  * @module dsh-llm-pi-ai/discovery
  */
 
-import { INVALID_CREDENTIAL_CODE, LlmError, normalizeApiKey } from '@deepseek-ai/dsh-llm'
-import type { LlmDiscoveredModel, LlmModelDiscoveryOperation } from '@deepseek-ai/dsh-llm'
-import { attributionHeaders } from '@deepseek-ai/dsh-llm'
+import { INVALID_CREDENTIAL_CODE, LlmError, normalizeApiKey } from '@foreasylife/zerix-llm'
+import type { LlmDiscoveredModel, LlmModelDiscoveryOperation } from '@foreasylife/zerix-llm'
+import { attributionHeaders } from '@foreasylife/zerix-llm'
 import { catalogModels } from './catalog.ts'
 
 /**

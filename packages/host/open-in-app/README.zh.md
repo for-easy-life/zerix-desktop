@@ -34,7 +34,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-host-open-in-app'
+- name: '@foreasylife/zerix-host-open-in-app'
   config:
     probeTimeoutMs: 10000
     iconTimeoutMs: 10000

@@ -38,7 +38,7 @@ kind: "package-reference"
 ```ts
 import { readFile } from 'node:fs/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@foreasylife/zerix-tools'
 
 declare const ctx: Context
 
@@ -68,7 +68,7 @@ ctx.tools.register(defineTool({
 `mode` 配置决定模型看到什么：`native`（每个可见 schema）或 `ptc`（只有 `run_code` 加一份生成 SDK）。运行时通过 `executionInstructions` 提供求值语法、输出方式和状态保留指引；本包负责工具调用规则、SDK 声明和图片结果附加。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tools'
+- name: '@foreasylife/zerix-tools'
   config:
     mode: native
 ```

@@ -7,42 +7,42 @@
  * event ledger with its timing overview, and fiber disposal removes the tab.
  * Timeline projection and inclusive focus edge cases ride along.
  */
-import type { GlobalStandardProps, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots'
+import type { GlobalStandardProps, PropsRenderSlots } from '@foreasylife/zerix-client-ui-slots'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createElement, type ComponentProps, type FC, type ReactNode } from 'react'
-import { allowAllAccess, bindSnapshotSelector, SlotTestRuntime, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
+import { allowAllAccess, bindSnapshotSelector, SlotTestRuntime, stubConfigForm } from '@foreasylife/zerix-client-test-runtime'
+import { resolveSlotLabel } from '@foreasylife/zerix-client-ui-slots'
 import {
   EMPTY_CONVERSATION_SNAPSHOT, UiConversation,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@foreasylife/zerix-client-ui-conversation/client'
 import type {
   ConversationBinding, ConversationSnapshot, ConversationViewSnapshotMap, ConvViewProps,
   InputActions, InputState, RequestView, ViewTab,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { EMPTY_CHAT_SNAPSHOT } from '@deepseek-ai/dsh-client-ui-chat/client'
+} from '@foreasylife/zerix-client-ui-conversation/client'
+import { EMPTY_CHAT_SNAPSHOT } from '@foreasylife/zerix-client-ui-chat/client'
 import type {
   ChatSnapshot, LegacyConversationSlice,
-} from '@deepseek-ai/dsh-client-ui-chat/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@foreasylife/zerix-client-ui-chat/client'
+import { SlotRegistry } from '@foreasylife/zerix-client-ui-renderer/client'
+import { createSnapshotStore } from '@foreasylife/zerix-client-store'
+import type { ObservableSnapshot } from '@foreasylife/zerix-client-store'
 import type {
   SessionBinding, SessionListState, SessionProjectionMap, SessionSnapshot, UseProjection,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session/client'
+} from '@foreasylife/zerix-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@foreasylife/zerix-api-workspace-controller/client'
+import type { SessionId } from '@foreasylife/zerix-session/types'
+import type { SessionStatusSnapshot } from '@foreasylife/zerix-client-ui-session/client'
 import {
   ConversationSession, ConversationSessionHeader,
   type ConversationSessionHeaderProps, type ConversationSessionProps,
-} from '@deepseek-ai/dsh-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
-import { createConversationStore } from '@deepseek-ai/dsh-client-ui-conversation/src/client/stores.ts'
-import { zh as conversationZh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import * as localePlugin from '@deepseek-ai/dsh-client-locale/client'
-import { apply, inject } from '@deepseek-ai/dsh-client-ui-trajectory/client'
-import { apply as nodeApply } from '@deepseek-ai/dsh-client-ui-trajectory'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+} from '@foreasylife/zerix-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
+import { createConversationStore } from '@foreasylife/zerix-client-ui-conversation/src/client/stores.ts'
+import { zh as conversationZh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import * as localePlugin from '@foreasylife/zerix-client-locale/client'
+import { apply, inject } from '@foreasylife/zerix-client-ui-trajectory/client'
+import { apply as nodeApply } from '@foreasylife/zerix-client-ui-trajectory'
+import { PartialArguments } from '@foreasylife/zerix-util-values'
 import type { TrajectoryTurnModel } from '../src/client/layout.ts'
 import { TrajectoryTimeline as LocalizedTrajectoryTimeline } from '../src/client/TrajectoryTimeline.tsx'
 import {

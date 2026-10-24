@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ScheduleCatalogEntry, ScheduleDeleteResult } from '@deepseek-ai/dsh-schedule/client'
-import { ScheduleId } from '@deepseek-ai/dsh-schedule'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bind.ts'
+import { makeTranslate, RemoteError } from '@foreasylife/zerix-client-test-runtime'
+import type { RemoteResult } from '@foreasylife/zerix-api-remotes/client'
+import type { ScheduleCatalogEntry, ScheduleDeleteResult } from '@foreasylife/zerix-schedule/client'
+import { ScheduleId } from '@foreasylife/zerix-schedule'
+import type { SessionId } from '@foreasylife/zerix-session/types'
+import { bindSnapshotSelector } from '@foreasylife/zerix-client-ui-renderer/src/client/bind.ts'
 import { createCatalogSource, type CatalogInjected } from '../src/client/catalog-source.ts'
 import {
   formatScheduleAbsolute, formatScheduleFrequency, formatScheduleRelative,

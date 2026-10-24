@@ -61,7 +61,7 @@ A registered snapshot serializer folds CSS-module class hashes (`_frame_a1b2c3` 
 Script a failure by the code the Host would answer with, and assert the same way production code discriminates — on `code`, never on the class:
 
 ```text
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { RemoteError } from '@foreasylife/zerix-client-test-runtime'
 
 remote.goals.create.mockResolvedValue({
   ok: false,
@@ -76,8 +76,8 @@ The slot tier above mounts one feature against doubles. The whole-client tier bo
 
 ```text
 // @vitest-environment jsdom
-import { createClientTest, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
-import { ok } from '@deepseek-ai/dsh-remote-mock'
+import { createClientTest, webApp } from '@foreasylife/zerix-client-test-runtime/src/assembly/index.ts'
+import { ok } from '@foreasylife/zerix-remote-mock'
 
 const test = createClientTest({ roster: webApp }, { mount: true })
 test('registers into the sidebar', async ({ remote, start }) => {

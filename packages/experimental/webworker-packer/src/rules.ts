@@ -65,8 +65,8 @@ export const PAGE_ASSETS: readonly string[] = [
  * `worker-host.ts`.
  */
 export const IMAGE_ENTRY_SEEDS: readonly string[] = [
-  '@deepseek-ai/dsh-app-boot',
-  '@deepseek-ai/dsh-cmdline',
-  '@deepseek-ai/dsh-launch-environment',
+  '@foreasylife/zerix-app-boot',
+  '@foreasylife/zerix-cmdline',
+  '@foreasylife/zerix-launch-environment',
   '@deepseek-ai/cordis',
 ]

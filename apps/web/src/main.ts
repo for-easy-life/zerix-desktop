@@ -1,6 +1,6 @@
 /** Browser entry for the Web client. */
-import '@deepseek-ai/dsh-client-ui-theme/brand-font.css'
-import { AppWebEntry, applyIndexInjections } from '@deepseek-ai/dsh-client-web'
+import '@foreasylife/zerix-client-ui-theme/brand-font.css'
+import { AppWebEntry, applyIndexInjections } from '@foreasylife/zerix-client-web'
 
 interface DesktopBootGlobal {
   dshDesktopBoot?: {

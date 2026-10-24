@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 把这一行加入 preset
 
 ```yaml
-- name: '@deepseek-ai/dsh-agent-tool-presentation'
+- name: '@foreasylife/zerix-agent-tool-presentation'
   config:
     mode: ptc
 ```

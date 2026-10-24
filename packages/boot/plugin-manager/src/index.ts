@@ -4,22 +4,23 @@ import { existsSync, readFileSync } from 'node:fs'
 import { readFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { withFileLock, writeFileAtomic } from '@foreasylife/zerix-atomic-write'
 import { Context } from '@deepseek-ai/cordis'
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import z from '@deepseek-ai/schemastery'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import { pluginEntryId, readPluginInventory } from '@deepseek-ai/dsh-host-plugin-inventory'
+import { TypertRemoteService, Remote } from '@foreasylife/zerix-typert-protocol'
+import { pluginEntryId, readPluginInventory } from '@foreasylife/zerix-host-plugin-inventory'
 import {
   readPluginMeta, readProfileManifest, resolveBundleDir, loadOverlayPatches, composeEntries,
   readProfilePatches, OPTIONAL_BUNDLES, bundlePatchPaths,
   evaluatePluginCompatibility, readProfileCompatibility, readProfileVersionExemptions,
   setProfileVersionExemption, PROFILE_COMPATIBILITY_FILENAME,
   OFFICIAL_ON_DEMAND_CATALOG, getDshRuntimeVersion, ResolutionRestartRequired,
-} from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/zerix-hmr'
-import type { ProfileContext, ProfileManifest } from '@deepseek-ai/dsh-app-boot'
+} from '@foreasylife/zerix-app-boot'
+import type {} from '@foreasylife/zerix-hmr'
+import type { ProfileContext, ProfileManifest } from '@foreasylife/zerix-app-boot'
+
 import { bundleManifest, readProfileRegistry, registryArguments, runProfilePnpm, saveManifest, viewProfilePackage } from './operations.ts'
 import { classifyInstallFailure } from './install-failure.ts'
 import { officialBundleInstallTarget } from './official-install-target.ts'
@@ -66,15 +67,16 @@ export interface Config {
 const REGISTRY_URL = /^https?:\/\/\S+$/
 
 const protectedModules = new Set([
-  '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/dsh-api-gateway',
-  '@deepseek-ai/dsh-host-webserver', '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-client-ui-settings-plugin-inventory', '@deepseek-ai/dsh-client-ui-plugin-manager',
-  '@deepseek-ai/dsh-host-plugin-inventory', '@deepseek-ai/dsh-typert-registry',
-  '@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-api-remote-access',
-  '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-client-connection',
-  '@deepseek-ai/dsh-host-frontend-static', '@deepseek-ai/dsh-tools',
-  '@deepseek-ai/zerix-hmr',
+  '@foreasylife/zerix-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
+  '@deepseek-ai/cordis-plugin-include', '@foreasylife/zerix-api-gateway',
+  '@foreasylife/zerix-host-webserver', '@foreasylife/zerix-client-modules',
+  '@foreasylife/zerix-client-ui-settings-plugin-inventory', '@foreasylife/zerix-client-ui-plugin-manager',
+  '@foreasylife/zerix-host-plugin-inventory', '@foreasylife/zerix-typert-registry',
+  '@foreasylife/zerix-api-remotes', '@foreasylife/zerix-api-remote-access',
+  '@deepseek-ai/cordis-plugin-timer', '@foreasylife/zerix-client-connection',
+  '@foreasylife/zerix-host-frontend-static', '@foreasylife/zerix-tools',
+  '@foreasylife/zerix-hmr',
+
 ])
 
 /** The profile files an installation writes and a failed or cancelled one restores. */

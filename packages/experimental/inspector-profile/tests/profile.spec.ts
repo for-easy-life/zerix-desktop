@@ -15,17 +15,17 @@ describe('Inspector profile bundle', () => {
     expect(manifest.publishConfig.access).toBe('public')
     expect(manifest.zerix.bundle.patch).toBe('./cordis.patch.yml')
     expect(manifest.dependencies).toEqual({
-      '@deepseek-ai/dsh-experimental-inspector': 'workspace:*',
-      '@deepseek-ai/dsh-experimental-session-inspector': 'workspace:*',
+      '@foreasylife/zerix-experimental-inspector': 'workspace:*',
+      '@foreasylife/zerix-experimental-session-inspector': 'workspace:*',
     })
     expect(yaml.load(readFileSync(new URL(`../${manifest.zerix.bundle.patch}`, import.meta.url), 'utf8'), {
       schema: entryListSchema,
     })).toEqual([{ insert: [
       {
-        id: 'experimental-inspector', name: '@deepseek-ai/dsh-experimental-inspector',
+        id: 'experimental-inspector', name: '@foreasylife/zerix-experimental-inspector',
         disabled: false, config: { captureFetch: true },
       },
-      { id: 'session-inspector', name: '@deepseek-ai/dsh-experimental-session-inspector' },
+      { id: 'session-inspector', name: '@foreasylife/zerix-experimental-session-inspector' },
     ] }])
   })
 })

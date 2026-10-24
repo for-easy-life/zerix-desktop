@@ -34,7 +34,7 @@ kind: "package-reference"
 ### 设置
 
 ```yaml
-- name: '@deepseek-ai/dsh-credentials-local'
+- name: '@foreasylife/zerix-credentials-local'
   config:
     path: /absolute/path/to/.credentials.yaml
 ```
@@ -54,7 +54,7 @@ kind: "package-reference"
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
+import { credentialRef } from '@foreasylife/zerix-credentials'
 
 declare const ctx: Context
 

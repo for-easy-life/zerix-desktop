@@ -16,7 +16,7 @@ kind: "package-bundle"
 ## Skeleton
 
 ```markdown
-# @deepseek-ai/dsh-<name>
+# @foreasylife/zerix-<name>
 
 English | [中文](README.zh.md)
 

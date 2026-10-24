@@ -1,8 +1,8 @@
 /** Browser terminal identities, metadata and screen-stream frames. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { RemoteUplinkWindow } from '@deepseek-ai/dsh-typert-protocol'
+import type { Branded } from '@foreasylife/zerix-brand'
+import type { RemoteUplinkWindow } from '@foreasylife/zerix-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@foreasylife/zerix-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The terminal identity is missing or has begun process cleanup. */
     'terminal/unavailable': Record<string, never>

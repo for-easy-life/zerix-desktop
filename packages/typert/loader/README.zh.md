@@ -32,8 +32,8 @@ kind: "package-reference"
 加载注册表与 loader；loader 默认发现每一个 Loader 配置项：
 
 ```yaml
-- name: '@deepseek-ai/dsh-typert-registry'
-- name: '@deepseek-ai/dsh-typert-loader'
+- name: '@foreasylife/zerix-typert-registry'
+- name: '@foreasylife/zerix-typert-loader'
 ```
 
 | 字段 | 默认值 | 含义 |

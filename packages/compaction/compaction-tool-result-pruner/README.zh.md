@@ -32,9 +32,9 @@ kind: "package-reference"
 按此顺序挂载 token 测量、本包与后端：
 
 ```yaml
-- name: '@deepseek-ai/dsh-token-meter'
-- name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
-- name: '@deepseek-ai/dsh-compaction-basic'
+- name: '@foreasylife/zerix-token-meter'
+- name: '@foreasylife/zerix-compaction-tool-result-pruner'
+- name: '@foreasylife/zerix-compaction-basic'
 ```
 
 有了这些配置行，超大工具结果会在压缩过程中自动被修剪。你可以通过检查后续请求是否显示修剪后的结果来确认成功；完整原始内容仍保留在会话日志中。
