@@ -87,7 +87,7 @@ export const inject = [
  */
 export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { id, en }), 'ui-schedule: dictionaries')
-  ctx.effect(() => ctx.locale.register(MANAGER_NS, { zh: managerId, en: managerEn }), 'ui-schedule: manager dictionaries')
+  ctx.effect(() => ctx.locale.register(MANAGER_NS, { id: managerId, en: managerEn }), 'ui-schedule: manager dictionaries')
   const t = ctx.locale.bind(MANAGER_NS)
   const manager: CatalogInjected<ScheduleCatalogEntry> = createCatalogSource<ScheduleCatalogEntry>({
     list: () => ctx.remote.schedule.catalog(),
