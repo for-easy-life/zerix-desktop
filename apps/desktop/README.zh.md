@@ -84,7 +84,7 @@ Windows 在整个运行期间常驻托盘图标。悬停提示为产品名，单
 
 Zerix 字母标识原稿位于 `resources/icon.svg`、`resources/icon-windows.svg` 和 `resources/icon-macos.svg`，安装器图案位于 `installer/assets/brand.svg`、`brand-dark.svg` 和 `uninstaller-sidebar.svg`；这些源文件都是不含文字、渐变和滤镜的扁平矢量图。`pnpm run render:brand-assets` 按各使用方需要的尺寸渲染全部已提交的 PNG，包括透明的 1024×1024 平台图标和 1× 与 2× 安装器横幅，并打包托盘 ICO。electron-builder 为 Windows 应用、安装程序和卸载程序生成多尺寸 ICO（[Windows 图标要求](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)）。安装页面在两种主题下使用匹配的图案；卸载程序的欢迎和完成页共用 `installer/assets/uninstaller-sidebar.png`，准备阶段将其转换为 164×314 BMP。
 
-打包后的产品名称为 Zerix Desktop，用于 macOS 应用包与可执行文件、Windows 可执行文件、快捷方式、安装程序和卸载条目、`dsh://` 协议注册、原生窗口标题以及 macOS 日志目录。应用 ID、决定 userData 与更新缓存位置的 `@deepseek-ai/dsh-desktop` 包名、`dsh` 命令和 `deepseek-harness-` 制品前缀保持不变，旨在让更新继续指向现有安装。Windows 安装程序在检查运行中的应用和校验已注册的安装目录时会识别更名前的 `DeepSeek Harness.exe`。卸载程序保留 `%APPDATA%\DeepSeek Harness` 目录，因为它可能属于其他安装。更名前的 Windows 安装更新时，electron-builder 安装程序模板会删除其 `DeepSeek Harness` 开始菜单和桌面快捷方式，并为新的可执行文件创建 `Zerix Desktop` 快捷方式；指向旧可执行文件的任务栏固定项不会迁移，需要重新固定。此类安装能否原地更新（包括 macOS 应用包文件夹名）在已安装的 Windows 和 macOS 更新验证完成前仍未确认。打包后的应用在 `resources/licenses/` 下包含未经修改的仓库 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`，其 Windows 版本资源和 macOS 应用包带有保留 DeepSeek 版权声明的版权行。Web 客户端保留共享构建标题；桌面端在原生窗口标题中替换每个文档标题的产品部分。
+打包后的产品名称为 Zerix Desktop，用于 macOS 应用包与可执行文件、Windows 可执行文件、快捷方式、安装程序和卸载条目、`dsh://` 协议注册、原生窗口标题以及 macOS 日志目录。应用 ID 为 `com.zerix.desktop`，由它派生的开发与资格验证标识同样使用产品名：macOS 开发启动器使用 `com.zerix.desktop.dev.<hash>`，更新资格验证使用 `com.zerix.desktop.qualification.q<id>`。决定 userData 与更新缓存位置的 `@deepseek-ai/dsh-desktop` 包名、`dsh` 命令和 `deepseek-harness-` 制品前缀保持不变。应用 ID 在此次切换前为 `com.deepseek.harness`；更早的安装能否原地更新尚未验证，在 Windows 与 macOS 更新验证完成前，此类更新可能与现有安装并存。Windows 安装程序在检查运行中的应用和校验已注册的安装目录时会识别更名前的 `DeepSeek Harness.exe`。卸载程序保留 `%APPDATA%\DeepSeek Harness` 目录，因为它可能属于其他安装。更名前的 Windows 安装更新时，electron-builder 安装程序模板会删除其 `DeepSeek Harness` 开始菜单和桌面快捷方式，并为新的可执行文件创建 `Zerix Desktop` 快捷方式；指向旧可执行文件的任务栏固定项不会迁移，需要重新固定。此类安装能否原地更新（包括 macOS 应用包文件夹名）在已安装的 Windows 和 macOS 更新验证完成前仍未确认。打包后的应用在 `resources/licenses/` 下包含未经修改的仓库 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`，其 Windows 版本资源和 macOS 应用包带有保留 DeepSeek 版权声明的版权行。Web 客户端保留共享构建标题；桌面端在原生窗口标题中替换每个文档标题的产品部分。
 
 快捷键覆盖保存在 `app.getPath('userData')/keybindings.json`，与 `DSH_HOME` 分离。主进程校验并串行保存修改后才发布已接受键位。读取失败保留上次接受的键位并阻止编辑，包括全部恢复；不可读和未来版本的文件保持不变。开发时可通过 `DSH_DESKTOP_USER_DATA_DIR` 隔离这些偏好，启动器会输出解析后的路径。格式和冲突语义见[快捷键服务](../../packages/client/shortcuts/README.zh.md)。
 
@@ -140,7 +140,7 @@ Welcome 加载共享 Toast 的配色和阴影变量，挂载在 body 下的通�
 
 ## 安装归属
 
-Electron 拥有 `$DSH_HOME/profiles/desktop`。其 `dependencies` 包含 pnpm 安装的包；`dsh.profile.bundles` 包含内置 bundle，后接已启用插件。签名应用从 `resources/app.asar/dsh` 提供 dsh、私有 Desktop Host 及其生产依赖。打包应用选择 runtime profile 解析，不创建包链接；开发 profile 使用文件系统链接。宿主与插件在同一个 Electron Node 模式进程中执行；Desktop 不启用 `--preserve-symlinks`。CLI 不能启动此 profile。Desktop 内置命令可在应用退出后管理其插件；npm 安装的 dsh 不能修改它。
+Electron 拥有 `$DSH_HOME/profiles/desktop`。其 `dependencies` 包含 pnpm 安装的包；`zerix.profile.bundles` 包含内置 bundle，后接已启用插件。签名应用从 `resources/app.asar/dsh` 提供 dsh、私有 Desktop Host 及其生产依赖。打包应用选择 runtime profile 解析，不创建包链接；开发 profile 使用文件系统链接。宿主与插件在同一个 Electron Node 模式进程中执行；Desktop 不启用 `--preserve-symlinks`。CLI 不能启动此 profile。Desktop 内置命令可在应用退出后管理其插件；npm 安装的 dsh 不能修改它。
 
 应用 preload 只向 `dsh-app://app` 文档暴露启动就绪、致命启动失败上报、原生目录选择、用于 composer 路径引用的 `__DSH_HOST_PATHS__` 桥接和租约范围内的 Browser 桥接。同一个 preload 通过 `dshDesktop.deviceInfo()` 转发主进程采集的机器描述，按 `name=value` 字段以 `; ` 分隔：`platform`、`os`、`app_arch`（应用二进制实际运行的架构，模拟运行时与硬件架构不同）、`cpu` 和 `memory_gib`（物理内存总量，GiB，保留一位小数）。取值不可用时省略对应字段。该描述不包含主机名、用户名或序列号。产品页面还获得 Desktop 标记、更新展示数据和打开原生确认的操作，不能选择安装产物或授权安装。插件管理使用 Web 应用经过认证的 HTTP API；Electron 在 `dsh-app://shell/` 本地提供更新弹窗文档和资源，不依赖 Host 就绪。Electron 不提供插件管理 IPC 或独立管理页面。任何渲染进程都不会获得文件系统访问、原始 Electron IPC、shell 或任意 pnpm 参数。
 
@@ -165,7 +165,7 @@ macOS 上自定义菜单保留 Electron 的标准 Window 菜单及应用隐藏�
 签名资源中的 `resources/app.asar/dsh/desktop-runtime.json` 绑定 shell 版本、Electron 的 Node 版本、平台、架构、共享包版本和最终文件清单。启动读取元数据，并检查共享包记录。发布 schema、shell 版本、目标兼容性和文件完整性在打包时验证。只有出现打包校验与实际 Host 诊断无法充分解释的具体安装故障，才重新引入启动时的发布信息比较。首次启动不会把核心包复制到 profile 存储或通过 pnpm 安装核心包。
 
 1. 主窗口在 profile 准备或后端启动前，从打包静态资源于屏幕外加载共享 Web 加载页。共享 profile 初始化创建缺失的 manifest、空用户 patch 与 pnpm workspace 文件，不覆盖现有文件。
-2. 启动 Host 前，Desktop 校验运行时描述符并准备 profile，不改动已安装的包、依赖声明与锁文件；只删除早期 Link 后端启动写下的 `.dsh-module-fallback` 投影，启动从不运行 pnpm。profile 内的包保持原生优先级，本体包名通过 runtime resolution 解析（[查找顺序](../../.agents/notes/implemented/architecture/2026-09-19-profile-resolution-lookup-order.zh.md)；[清理移除](../../.agents/notes/implemented/simplification/2026-09-19-remove-desktop-profile-core-cleanup.zh.md)）。
+2. 启动 Host 前，Desktop 校验运行时描述符并准备 profile，不改动已安装的包、依赖声明与锁文件；只删除早期 Link 后端启动写下的 `.zerix-module-fallback` 投影，启动从不运行 pnpm。profile 内的包保持原生优先级，本体包名通过 runtime resolution 解析（[查找顺序](../../.agents/notes/implemented/architecture/2026-09-19-profile-resolution-lookup-order.zh.md)；[清理移除](../../.agents/notes/implemented/simplification/2026-09-19-remove-desktop-profile-core-cleanup.zh.md)）。
 3. Electron 的 Node 版本、平台或架构变化时保留已安装插件。原生兼容性问题在加载时报错，可通过 pnpm 修复。
 4. 主应用的“插件”页面通过共享[插件管理器](../../packages/boot/plugin-manager/README.zh.md)操作 Desktop profile。包操作使用内置 pnpm 及正常的用户和 profile 配置。
 5. 共享管理器负责安装错误、激活和重启要求。即使 Host 无法启动，原生恢复仍可禁用第三方 bundle。

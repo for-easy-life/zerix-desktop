@@ -59,7 +59,7 @@ def main():
         executable.parent.mkdir(parents=True)
         state_file = root / "state.json"
         info = {"CFBundleName": "Capabilities Fixture", "CFBundleDisplayName": "Capabilities Fixture",
-                "CFBundleIdentifier": "test.dsh.cua." + uuid.uuid4().hex,
+                "CFBundleIdentifier": "test.zerix.cua." + uuid.uuid4().hex,
                 "CFBundleExecutable": "CapabilitiesFixture", "CFBundlePackageType": "APPL",
                 "DSHFixtureStatePath": str(state_file)}
         (application / "Contents/Info.plist").write_bytes(plistlib.dumps(info))

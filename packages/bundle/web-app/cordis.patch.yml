@@ -39,7 +39,7 @@
 
 # ── web-only host rows, the transport layer, and the browser roster ─────────
 
-# `dsh.client` rows are the browser roster the modules node half scans into
+# `zerix.client` rows are the browser roster the modules node half scans into
 # window.__DSH_BOOT__; the modules row is simultaneously a host row.
 - insert:
     - id: desktop-product-telemetry
@@ -218,7 +218,7 @@
     - id: client-hmr
       name: '@foreasylife/zerix-client-hmr'
 
-    # ── browser plugin roster (dsh.client rows; node halves are layer-2 hosts) ──
+    # ── browser plugin roster (zerix.client rows; node halves are layer-2 hosts) ──
 
     # Dual-face: the node half scans this tree, composes window.__DSH_BOOT__,
     # and serves /plugins/<id>/client.js; the browser half is the module table
@@ -582,7 +582,7 @@
 
 # The preset selection registry. The shipped preset declarations follow as
 # separate patch files under `presets/`, listed after this file in
-# `package.json` `dsh.bundle.patch`.
+# `package.json` `zerix.bundle.patch`.
 - insert:
     - id: agent-preset-registry
       name: '@foreasylife/zerix-agent-preset-registry'

@@ -89,6 +89,7 @@
     "@foreasylife/zerix-sandbox-policy": "workspace:*",
     "@foreasylife/zerix-user-approval": "workspace:*",
     "@foreasylife/zerix-agent-preset": "workspace:*",
+
     "@types/js-yaml": "^4.0.9"
   }
 }

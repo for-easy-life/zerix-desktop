@@ -9,6 +9,7 @@ import type { Entry, EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@foreasylife/zerix-hmr'
 import { composeEntries, loadProfileDirectory, readProfilePatches, reconcileProfilePatches } from '@foreasylife/zerix-app-boot'
 import { withFileLock, writeFileAtomic } from '@foreasylife/zerix-atomic-write'
+
 import { isMap, isSeq, parseDocument, Scalar, visit } from 'yaml'
 
 declare module '@deepseek-ai/cordis' {

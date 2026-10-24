@@ -30,7 +30,7 @@
     },
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@foreasylife/zerix-client-locale"

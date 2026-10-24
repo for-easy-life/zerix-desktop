@@ -57,7 +57,7 @@
     "@foreasylife/zerix-agent-loop": "workspace:*"
   },
   "icon": "./icon.svg",
-  "dsh": {
+  "zerix": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

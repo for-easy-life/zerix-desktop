@@ -100,6 +100,7 @@ await fiber.dispose()
 
 通过 `cordis.yml` 加载 `@foreasylife/zerix-hmr` 后，修改插件源文件会触发：
 
+
 1. 卸载旧插件（清理所有注册）
 2. 重新加载新代码
 3. 执行新的 `apply`

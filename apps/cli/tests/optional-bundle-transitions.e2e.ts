@@ -19,6 +19,7 @@ import type {} from '@foreasylife/zerix-permission-presets'
 import type {} from '@foreasylife/zerix-session-title-llm'
 import type {} from '@foreasylife/zerix-skill'
 import type {} from '@foreasylife/zerix-tools'
+
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { textResponse, toolCallResponse } from '../../../packages/core/agent-loop/tests/mock-adapter.ts'
 

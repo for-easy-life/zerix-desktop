@@ -35,7 +35,7 @@ kind: "package-bundle"
 {
   "name": "my-profile",
   "private": true,
-  "dsh": {
+  "zerix": {
     "profile": {
       "bundles": ["@foreasylife/zerix-base"]
     }

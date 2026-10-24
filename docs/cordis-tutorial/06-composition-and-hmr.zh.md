@@ -24,6 +24,7 @@ Cordis 配置项除了 `name` 和 `config`，还接受其他元数据：
 
 卸载会释放 effect（[第 2 章](02-lifecycle-and-effects.zh.md)），加载则遵循依赖关系（[第 3 章](03-services.zh.md)），因此 HMR 可以先卸载、再加载，以替换正在运行的插件。`@foreasylife/zerix-hmr` 插件会监视文件，并在保存时执行这一过程。
 
+
 在 `tmp/cordis-tutorial` 中编写 `cordis.yml`：
 
 ```yaml
@@ -33,6 +34,7 @@ Cordis 配置项除了 `name` 和 `config`，还接受其他元数据：
   name: '@deepseek-ai/cordis-plugin-timer'
 - id: hmr
   name: '@foreasylife/zerix-hmr'
+
   config:
     root: ['.']
 - id: hello

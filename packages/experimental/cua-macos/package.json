@@ -81,6 +81,7 @@
     "@foreasylife/zerix-app-boot": "workspace:*",
     "@foreasylife/zerix-config-editor": "workspace:*",
     "@foreasylife/zerix-hmr": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-timer": "workspace:~"
   },
   "scripts": {

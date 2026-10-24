@@ -9,7 +9,7 @@ description: "桌面端更名为 Zerix Desktop，应用与可执行文件名称�
 
 ## 变更
 
-桌面端产品名称由 DeepSeek Harness 改为 Zerix Desktop。新安装在 macOS 上使用 `Zerix Desktop.app`，在 Windows 上使用 `Zerix Desktop.exe`，菜单、托盘、弹窗、安装程序和快捷方式均显示 Zerix Desktop。macOS 将新的崩溃报告写入 `~/Library/Logs/Zerix Desktop`，不再写入 `~/Library/Logs/DeepSeek Harness`。macOS 应用包现在声明英文和简体中文，因此 macOS 可以根据首选语言选择应用的初始语言。`dsh` 命令、`dsh://` 协议、应用 ID、Electron 用户数据和 `DSH_HOME` 保持不变；不会移动或删除任何数据。更名前的安装能否原地更新尚未验证，原地更新的 macOS 安装可能保留 `DeepSeek Harness.app` 文件夹名。
+桌面端产品名称由 DeepSeek Harness 改为 Zerix Desktop。新安装在 macOS 上使用 `Zerix Desktop.app`，在 Windows 上使用 `Zerix Desktop.exe`，菜单、托盘、弹窗、安装程序和快捷方式均显示 Zerix Desktop。macOS 将新的崩溃报告写入 `~/Library/Logs/Zerix Desktop`，不再写入 `~/Library/Logs/DeepSeek Harness`。macOS 应用包现在声明英文和简体中文，因此 macOS 可以根据首选语言选择应用的初始语言。`dsh` 命令、`dsh://` 协议、Electron 用户数据和 `DSH_HOME` 保持不变；不会移动或删除任何数据。应用 ID 在 [profile、清单与应用标识切换](../profile-manifest-identifier-cutover/guide.zh.md)中改用产品标识。更名前的安装能否原地更新尚未验证，原地更新的 macOS 安装可能保留 `DeepSeek Harness.app` 文件夹名。
 
 受影响的是桌面端用户，以及按应用路径或可执行文件名启动桌面端、或读取其 macOS 崩溃报告的脚本。
 

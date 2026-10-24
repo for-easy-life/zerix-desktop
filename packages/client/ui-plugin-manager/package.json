@@ -34,7 +34,7 @@
     },
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@foreasylife/zerix-api-remotes",

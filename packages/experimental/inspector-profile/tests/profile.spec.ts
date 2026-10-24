@@ -9,16 +9,16 @@ describe('Inspector profile bundle', () => {
   it('publishes one layer containing both inspectors', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
       publishConfig: { access: string }
-      dsh: { bundle: { patch: string } }
+      zerix: { bundle: { patch: string } }
       dependencies: Record<string, string>
     }
     expect(manifest.publishConfig.access).toBe('public')
-    expect(manifest.dsh.bundle.patch).toBe('./cordis.patch.yml')
+    expect(manifest.zerix.bundle.patch).toBe('./cordis.patch.yml')
     expect(manifest.dependencies).toEqual({
       '@foreasylife/zerix-experimental-inspector': 'workspace:*',
       '@foreasylife/zerix-experimental-session-inspector': 'workspace:*',
     })
-    expect(yaml.load(readFileSync(new URL(`../${manifest.dsh.bundle.patch}`, import.meta.url), 'utf8'), {
+    expect(yaml.load(readFileSync(new URL(`../${manifest.zerix.bundle.patch}`, import.meta.url), 'utf8'), {
       schema: entryListSchema,
     })).toEqual([{ insert: [
       {

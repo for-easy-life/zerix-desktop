@@ -59,7 +59,7 @@
     "@foreasylife/zerix-client-store": "workspace:*",
     "@foreasylife/zerix-client-ui-plugin-manager": "workspace:*"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@foreasylife/zerix-api-remotes",

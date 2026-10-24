@@ -73,7 +73,8 @@ async function runHeadlessPtySmoke(): Promise<string> {
       name: 'dsh-profile-headless',
       private: true,
       dependencies: {},
-      dsh: { profile: { bundles: ['@foreasylife/zerix-base', '@foreasylife/zerix-headless'] } },
+      zerix: { profile: { bundles: ['@foreasylife/zerix-base', '@foreasylife/zerix-headless'] } },
+
     }, undefined, 2))
     await writeFile(join(profileDir, 'cordis.patch.yml'), [
       '- insert:',
