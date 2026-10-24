@@ -37,7 +37,7 @@
     "watch": "tsdown --watch"
   },
   "license": "MIT",
-  "dsh": {
+  "zerix": {
     "client": {
       "inject": [
         "@foreasylife/zerix-api-gateway",

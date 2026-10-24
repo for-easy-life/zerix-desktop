@@ -37,7 +37,7 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
-  "dsh": {
+  "zerix": {
     "client": {
       "external": [
         "@foreasylife/zerix-api-gateway/client"

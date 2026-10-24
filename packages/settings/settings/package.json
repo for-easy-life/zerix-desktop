@@ -48,6 +48,7 @@
     "@foreasylife/zerix-app-boot": "workspace:*",
     "@foreasylife/zerix-hmr": "workspace:*",
     "@foreasylife/zerix-agent-default-model": "workspace:*",
+
     "yaml": "^2.8.1"
   },
   "dependencies": {

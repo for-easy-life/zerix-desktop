@@ -329,9 +329,10 @@ describe('Python SDK dsh profile keyless smoke', () => {
 
       const profile = JSON.parse(
         await readFile(join(root, '.dsh', 'profiles', 'sdk-minimal', 'package.json'), 'utf8'),
-      ) as { dsh?: { profile?: { bundles?: string[] } } }
-      expect(profile.dsh?.profile).toEqual({
+      ) as { zerix?: { profile?: { bundles?: string[] } } }
+      expect(profile.zerix?.profile).toEqual({
         bundles: ['@foreasylife/zerix-sdk-minimal'],
+
       })
       expect(modelRequests[0]?.tools).toEqual(expect.any(Array))
       const tools = modelRequests[0]?.tools as { name?: string }[]

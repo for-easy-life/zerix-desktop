@@ -15,6 +15,7 @@ flowchart LR
   plugin_dsh_base_timer["timer<br/>@deepseek-ai/cordis-plugin-timer"]
   cfg --> plugin_dsh_base_timer
   plugin_dsh_base_hmr["hmr<br/>@foreasylife/zerix-hmr"]
+
   cfg --> plugin_dsh_base_hmr
   plugin_dsh_base_llm["llm<br/>@foreasylife/zerix-llm"]
   cfg --> plugin_dsh_base_llm
@@ -213,7 +214,7 @@ flowchart LR
 | `tool-plugin-manager` | `@deepseek-ai/dsh-plugin-manager/tools` |
 | `plugin-manager` | `@deepseek-ai/dsh-plugin-manager` |
 | `timer` | `@deepseek-ai/cordis-plugin-timer` |
-| `hmr` | `@deepseek-ai/dsh-hmr` |
+| `hmr` | `@deepseek-ai/zerix-hmr` |
 | `llm` | `@deepseek-ai/dsh-llm` |
 | `zerix-llm-api-extensions` | `@deepseek-ai/dsh-zerix-llm-api-extensions` |
 | `session` | `@deepseek-ai/dsh-session` |

@@ -57,7 +57,8 @@ describe('workspace Bundle discovery and product dependency closures', () => {
       mkdirSync(plainDir, { recursive: true })
       writeFileSync(join(bundleDir, 'package.json'), JSON.stringify({
         name: '@foreasylife/zerix-subagent-example',
-        dsh: { bundle: { patch: './cordis.patch.yml' } },
+        zerix: { bundle: { patch: './cordis.patch.yml' } },
+
       }))
       writeFileSync(join(plainDir, 'package.json'), JSON.stringify({
         name: '@foreasylife/zerix-plain',

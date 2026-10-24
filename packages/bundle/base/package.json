@@ -28,13 +28,14 @@
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",
-  "dsh": {
+  "zerix": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "dependencies": {
     "@foreasylife/zerix-hmr": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-timer": "workspace:~",
     "@foreasylife/zerix-agent": "workspace:*",
     "@foreasylife/zerix-agent-default-model": "workspace:*",

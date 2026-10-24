@@ -42,7 +42,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
   },
-  "dsh": {
+  "zerix": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

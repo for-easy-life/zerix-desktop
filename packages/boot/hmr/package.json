@@ -1,5 +1,6 @@
 {
   "name": "@foreasylife/zerix-hmr",
+
   "description": "Coordinated module and profile configuration hot reload",
   "version": "0.2.1-rc.2",
   "publishConfig": {

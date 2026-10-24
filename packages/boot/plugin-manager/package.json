@@ -83,6 +83,7 @@
   },
   "peerDependenciesMeta": {
     "@foreasylife/zerix-hmr": {
+
       "optional": true
     },
     "@foreasylife/zerix-user-approval": {
@@ -100,6 +101,7 @@
     "@foreasylife/zerix-tools": "workspace:*",
     "@foreasylife/zerix-system-prompt": "workspace:*",
     "@foreasylife/zerix-hmr": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-timer": "workspace:~",
     "@foreasylife/zerix-brand": "workspace:*",
     "@foreasylife/zerix-sandbox-policy": "workspace:*",

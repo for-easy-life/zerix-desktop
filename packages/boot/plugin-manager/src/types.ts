@@ -13,7 +13,7 @@ export interface IncompatiblePlugin {
   name: string
   version: string
   runtimeVersion: string
-  /** Only the requirements the running version does not satisfy, keyed `engines.dsh` or by DSH peer package name. */
+  /** Only the requirements the running version does not satisfy, keyed `engines.zerix` or by DSH peer package name. */
   requirements: Record<string, string>
 }
 

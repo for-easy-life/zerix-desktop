@@ -30,7 +30,7 @@ describe('dsh run with Agent Teams enabled', () => {
         dependencies: {
           '@foreasylife/zerix-experimental-agent-team-profile': 'workspace:^',
         },
-        dsh: {
+        zerix: {
           profile: {
             bundles: [
               '@foreasylife/zerix-base',

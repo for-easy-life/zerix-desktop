@@ -27,6 +27,7 @@
     # Profile configuration reloads by default; module roots are opt-in.
     - id: hmr
       name: '@foreasylife/zerix-hmr'
+
       disabled: !!js "!ctx.get('profileContext')"
       config:
         root: []
