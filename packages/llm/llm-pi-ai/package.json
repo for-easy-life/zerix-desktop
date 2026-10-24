@@ -1,6 +1,7 @@
 {
   "name": "@foreasylife/zerix-llm-pi-ai",
-  "description": "pi-ai-backed DeepSeek adapter for the DeepSeek Harness LLM seam (design-verification twin of dsh-llm-deepseek)",
+  "description": "pi-ai-backed Zerix adapter for the Zerix Desktop LLM seam (design-verification twin of dsh-llm-zerix)",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -53,10 +54,11 @@
     "@foreasylife/zerix-fs": "workspace:*",
     "@foreasylife/zerix-launch-environment": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-timeout": "workspace:*",
     "@foreasylife/zerix-http-proxy": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@foreasylife/zerix-settings": "workspace:*"
   },

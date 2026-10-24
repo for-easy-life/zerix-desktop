@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Button, IconCloseOutlineRegular, IconLoadingOutlineRegular, Modal } from '@foreasylife/zerix-client-ui-primitives'
 import type { AccountSnapshot } from './AccountSection.tsx'
-import type { SignInAttemptId } from '@foreasylife/zerix-deepseek-account/types'
+import type { SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
+
 import type { AccountKey } from './locales.ts'
 import { authorizeUrlWithTheme } from './authorize-url.ts'
 import css from './SignInDialog.module.css'

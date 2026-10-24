@@ -45,7 +45,8 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-llm-pi-ai": "workspace:*",
     "@foreasylife/zerix-agent": "workspace:*",

@@ -122,7 +122,7 @@ function assertSourceDeliveryMarker(
   event: SessionFormatEvent,
   input: SessionFormatMigrationStageInput,
 ): void {
-  if (event.type !== 'session-log-deepseek/delivery-accepted') return
+  if (event.type !== 'session-log-zerix/delivery-accepted') return
   const data = releasedV0Record(event.data, `${event.type} ${event.seq} data`)
   const acceptedVersion = data['sessionFormatVersion'] ?? 0
   const inherited = input.sourceHeader.parentSession !== undefined

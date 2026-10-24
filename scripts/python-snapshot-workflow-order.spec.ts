@@ -10,7 +10,8 @@ import SubagentRuntime from '@foreasylife/zerix-subagent'
 import * as spawn from '@foreasylife/zerix-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../packages/core/agent-loop/tests/mock-adapter.ts'
 import type {} from '@foreasylife/zerix-tool-workflow/types'
-import type {} from '@foreasylife/zerix-session-log-deepseek'
+import type {} from '@foreasylife/zerix-session-log-zerix'
+
 import { afterEach, describe, expect, it, vi } from 'vitest'
 // @ts-expect-error Scenario plugins are runtime JavaScript without declaration artifacts.
 import * as fixtureModule from './fixtures/python-snapshot-workflow-order.mjs'
@@ -123,7 +124,7 @@ describe('advanced Python snapshot workflow ordering', () => {
     h.parent.append('step/start', { turn: 1, step: 2 })
     await Promise.resolve()
     expect(h.next).not.toHaveBeenCalled()
-    h.parent.append('session-log-deepseek/delivery-accepted', {
+    h.parent.append('session-log-zerix/delivery-accepted', {
       sessionId: h.parent.id, sessionFormatVersion: h.parent.header.version, throughSeq: result.seq,
     })
     expect(await pending).toBe(h.decision)

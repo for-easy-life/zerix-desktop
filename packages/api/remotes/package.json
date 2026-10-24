@@ -97,7 +97,8 @@
     "@foreasylife/zerix-client-ui-plugin-manager": "workspace:*",
     "@foreasylife/zerix-office-to-pdf": "workspace:*",
     "@foreasylife/zerix-api-account-controller": "workspace:*",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-client-product-analytics": "workspace:*"
+
   }
 }

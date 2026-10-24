@@ -72,7 +72,7 @@ describe('canonical V4 integration', () => {
   })
 
   it('keeps earlier-generation delivery markers ignored and validates native current ownership', () => {
-    const marker = (version: number): SessionFormatEvent => ({ type: 'session-log-deepseek/delivery-accepted', seq: 0, time: 1, data: { sessionId: 'other', throughSeq: 0, sessionFormatVersion: version } })
+    const marker = (version: number): SessionFormatEvent => ({ type: 'session-log-zerix/delivery-accepted', seq: 0, time: 1, data: { sessionId: 'other', throughSeq: 0, sessionFormatVersion: version } })
     const { type: _type, ...logical } = header
     const artifact = { header: { ...logical, version: 4, isSeeded: false }, inheritedEventCount: 0, events: [marker(3)] }
     expect(restoreReleasedV4Artifact(artifact, new Set([marker(3).type]))).toBe(artifact)

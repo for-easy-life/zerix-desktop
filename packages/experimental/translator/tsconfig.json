@@ -33,13 +33,13 @@
       "path": "../../llm/llm"
     },
     {
-      "path": "../../llm/llm-deepseek"
+      "path": "../../llm/llm-zerix"
     },
     {
-      "path": "../../llm/llm-deepseek-api-key"
+      "path": "../../llm/llm-zerix-api-key"
     },
     {
-      "path": "../../llm/llm-deepseek-account"
+      "path": "../../llm/llm-zerix-account"
     },
     {
       "path": "../../credentials/credentials"

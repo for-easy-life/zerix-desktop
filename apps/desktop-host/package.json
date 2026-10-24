@@ -24,8 +24,9 @@
     "@foreasylife/zerix-schedule": "workspace:*",
     "@foreasylife/zerix-tool-workspace-dependencies": "workspace:*",
     "@foreasylife/zerix-skill-office": "workspace:*",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-workspace": "workspace:*"
+
   },
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",

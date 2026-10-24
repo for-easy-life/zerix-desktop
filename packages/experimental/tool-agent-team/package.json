@@ -57,6 +57,7 @@
     "@foreasylife/zerix-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*"
+    "@foreasylife/zerix-llm-zerix": "workspace:*"
+
   }
 }

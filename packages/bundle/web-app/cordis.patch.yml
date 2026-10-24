@@ -412,8 +412,9 @@
     - id: ui-model-selection
       name: '@foreasylife/zerix-client-ui-model-selection'
 
-    - id: ui-deepseek-model-label-1017
-      name: '@foreasylife/zerix-client-ui-deepseek-model-label-1017'
+    - id: ui-zerix-model-label-1017
+      name: '@foreasylife/zerix-client-ui-zerix-model-label-1017'
+
 
     - id: ui-permission
       name: '@foreasylife/zerix-client-ui-permission-presets'

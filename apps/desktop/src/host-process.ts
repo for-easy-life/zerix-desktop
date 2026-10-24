@@ -2,7 +2,8 @@
 
 import { spawn, type ChildProcess } from 'node:child_process'
 import { join } from 'node:path'
-import type { PlatformSession } from '@foreasylife/zerix-deepseek-account'
+import type { PlatformSession } from '@foreasylife/zerix-zerix-account'
+
 import { desktopNodeEnvironment } from './node-environment.ts'
 
 interface ReadyEvent {

@@ -16,7 +16,8 @@ import type { SessionId, SessionLogOffset } from '@foreasylife/zerix-session'
 import type {} from '@foreasylife/zerix-working-directory'
 import type SubagentRuntime from '@foreasylife/zerix-subagent'
 import type { SubagentRunEndInfo } from '@foreasylife/zerix-subagent'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 import type {
   InitializeParams,
   InitializeResult,

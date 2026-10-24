@@ -301,7 +301,7 @@ def test_snapshot_comparison_preserves_opaque_generation_qualifiers() -> None:
     expected = {
         "header": {"type": "session", "version": 0, "otherVersion": 7},
         "accepted": {
-            "type": "session-log-deepseek/delivery-accepted",
+            "type": "session-log-zerix/delivery-accepted",
             "data": {"sessionId": "s", "throughSeq": 4},
         },
         "source": {
@@ -312,7 +312,7 @@ def test_snapshot_comparison_preserves_opaque_generation_qualifiers() -> None:
     actual = {
         "header": {"type": "session", "version": 1, "otherVersion": 7},
         "accepted": {
-            "type": "session-log-deepseek/delivery-accepted",
+            "type": "session-log-zerix/delivery-accepted",
             "data": {"sessionId": "s", "sessionFormatVersion": 1, "throughSeq": 4},
         },
         "source": {
@@ -542,7 +542,7 @@ def test_snapshot_comparison_accepts_current_output_against_v2_without_rewriting
 
 def native_delivery_snapshot(version: int) -> dict[str, str]:
     event = {
-        "type": "session-log-deepseek/delivery-accepted",
+        "type": "session-log-zerix/delivery-accepted",
         "data": {"sessionId": "s", "throughSeq": 0, "sessionFormatVersion": version},
     }
     return {
@@ -597,7 +597,7 @@ def test_native_writer_comparison_rejects_stale_current_delivery(tmp_path: Path,
 
 def test_native_writer_comparison_preserves_captured_and_nested_delivery_values() -> None:
     delivery = {
-        "type": "session-log-deepseek/delivery-accepted",
+        "type": "session-log-zerix/delivery-accepted",
         "data": {"sessionId": "s", "throughSeq": 0, "sessionFormatVersion": 3},
     }
     captured = {"type": "custom/event", "data": {
@@ -661,7 +661,7 @@ def test_committed_python_native_goldens_compare_current_output_without_rewritin
         if result.get("type") == "session":
             assert result["version"] == source_version
             result["version"] = SESSION_FORMAT_VERSION
-        if result.get("type") == "session-log-deepseek/delivery-accepted":
+        if result.get("type") == "session-log-zerix/delivery-accepted":
             assert result["data"]["sessionFormatVersion"] == source_version
             result["data"]["sessionFormatVersion"] = SESSION_FORMAT_VERSION
         return result

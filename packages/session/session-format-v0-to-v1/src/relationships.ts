@@ -271,7 +271,7 @@ export function assertReleasedArtifactRelationships(
         }
         break
       }
-      case 'session-log-deepseek/delivery-accepted': {
+      case 'session-log-zerix/delivery-accepted': {
         const acceptedVersion = data['sessionFormatVersion'] ?? 0
         if (acceptedVersion === artifact.header.version) {
           const inherited = artifact.header.parentSession !== undefined && event.seq < artifact.inheritedEventCount

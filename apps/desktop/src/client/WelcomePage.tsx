@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Toast } from '@foreasylife/zerix-client-ui-primitives/src/Toast.tsx'
 import { StateDot } from '@foreasylife/zerix-client-ui-primitives/src/StateDot.tsx'
-import type { AccountView } from '@foreasylife/zerix-deepseek-account/types'
+import type { AccountView } from '@foreasylife/zerix-zerix-account/types'
+
 import type { WelcomeApi } from '../welcome-api.ts'
 
 type Page = 'entry' | 'key' | 'account'

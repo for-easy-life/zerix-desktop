@@ -19,7 +19,8 @@
  */
 import type {
   AccountBonusBatch, AccountBonusOrderId, AccountUserId,
-} from '@foreasylife/zerix-deepseek-account/types'
+} from '@foreasylife/zerix-zerix-account/types'
+
 
 /** Notice eligible for display; the message is server-authored for the active locale. */
 export interface BonusNotice {

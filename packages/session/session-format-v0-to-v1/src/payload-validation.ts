@@ -169,7 +169,7 @@ export function assertReleasedPayloadSemantics(event: SessionFormatEvent, versio
     case 'schedule/change':
       scheduleChangeValue(data, label)
       return
-    case 'session-log-deepseek/delivery-accepted':
+    case 'session-log-zerix/delivery-accepted':
       {
         const acceptedVersion = data['sessionFormatVersion'] === undefined
           ? 0

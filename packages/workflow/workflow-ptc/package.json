@@ -47,7 +47,8 @@
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-agent": "workspace:*",
     "@foreasylife/zerix-agent-loop": "workspace:*",

@@ -6,7 +6,8 @@ import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-te
 import LocalFileSystem from '@foreasylife/zerix-fs-local'
 import * as FsPolicy from '@foreasylife/zerix-fs-observation-policy'
 import * as ToolFs from '@foreasylife/zerix-tool-fs'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session
