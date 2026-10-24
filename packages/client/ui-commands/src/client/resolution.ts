@@ -1,7 +1,8 @@
 /** Command identity and localized input spelling over the effective Host catalog. */
 import type { CommandDescriptor } from '@foreasylife/zerix-commands/types'
 import type { TranslateNS } from '@foreasylife/zerix-client-locale/client'
-import { en, zh } from './locales.ts'
+import { en, id } from './locales.ts'
+
 
 const BUILTINS = {
   goal: '@foreasylife/zerix-command-goal',
@@ -38,7 +39,7 @@ export function claimToken(descriptor: CommandDescriptor, t: TranslateNS<'comman
 
 const TOKEN_ALIASES = new Map(
   (Object.keys(BUILTINS) as BuiltinCommandName[]).flatMap(name =>
-    [zh[`token.${name}`], en[`token.${name}`]].map(token => [token, name] as const)),
+    [id[`token.${name}`], en[`token.${name}`]].map(token => [token, name] as const)),
 )
 
 /**

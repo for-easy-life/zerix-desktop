@@ -383,7 +383,7 @@ describe('gate graph validation', () => {
       workers: 8,
       source: '16 available CPU(s), hygiene cap 8',
     })
-    expect(defaultConcurrency('doc-sync', 43, 256, {})).toEqual({
+    expect(defaultConcurrency('doc-sync', 41, 256, {})).toEqual({
       workers: 8,
       source: '12 local default worker(s) of 256 CPU(s), doc-sync cap 8',
     })
@@ -394,7 +394,7 @@ describe('gate graph validation', () => {
 
     expect(ids.slice(0, 11)).toEqual([
       'doc-typecheck', 'docs-site-build', 'doc-graphs', 'cli-help', 'markdown-links', 'type-equivalence',
-      'cordis-catalog', 'cordis-inspect-catalog', 'workflow-guest', 'mermaid', 'translation-pairing',
+      'cordis-catalog', 'cordis-inspect-catalog', 'workflow-guest', 'mermaid', 'markdown-wrap',
     ])
   })
 

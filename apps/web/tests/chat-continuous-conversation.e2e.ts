@@ -89,7 +89,7 @@ function turnSpec(index: number): TurnSpec {
 }
 
 function textStream(spec: TurnSpec): StreamChunk[] {
-  const response = spec.deltas.join('')
+  const response = spec.deltas.join(' ')
   return [
     { type: 'block-start', index: 0, blockType: 'text' },
     ...spec.deltas.map(text => ({ type: 'text-delta' as const, index: 0, text })),
@@ -145,18 +145,18 @@ function userText(event: Extract<SessionEvent, { type: 'user/message' }>): strin
   return event.data.content
     .filter(block => block.type === 'text')
     .map(block => block.text)
-    .join('')
+    .join(' ')
 }
 
 function assistantText(event: Extract<SessionEvent, { type: 'assistant/message' }>): string {
   return event.data.message.content
     .filter(block => block.type === 'text')
     .map(block => block.text)
-    .join('')
+    .join(' ')
 }
 
 function toolResultText(event: Extract<SessionEvent, { type: 'tool/result' }>): string {
-  let text = ''
+  let text = ' '
   for (const block of event.data.message.content) {
     if (block.type === 'text') text += block.text
   }
@@ -225,7 +225,7 @@ describe('web e2e: continuous conversation grown through the composer', () => {
 
     for (const spec of specs) {
       const eventStart = sessionEvents.length
-      expect(await composer.textContent()).toBe('')
+      expect(await composer.textContent()).toBe(' ')
       expect(await composer.isEnabled()).toBe(true)
       await composer.fill(spec.prompt)
       expect(await composer.textContent()).toBe(spec.prompt)
@@ -260,7 +260,7 @@ describe('web e2e: continuous conversation grown through the composer', () => {
 
       await expect.poll(() => page.locator('[data-streaming="true"]').count(), { timeout: 15_000 }).toBe(0)
       await page.getByText(spec.doneMarker, { exact: false }).last().waitFor({ timeout: 15_000 })
-      await expect.poll(() => composer.textContent(), { timeout: 10_000 }).toBe('')
+      await expect.poll(() => composer.textContent(), { timeout: 10_000 }).toBe(' ')
       await expect.poll(() => composer.isEnabled(), { timeout: 10_000 }).toBe(true)
 
       const turnEvents = sessionEvents.slice(eventStart)

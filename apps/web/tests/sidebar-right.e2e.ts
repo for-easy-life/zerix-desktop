@@ -26,7 +26,7 @@ import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { createMessage, createUserMessage } from '@foreasylife/zerix-llm'
 import { acknowledgeReloadConnectionLoss, launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import {
-  connectFreshWorkspace, newEnglishPage, saveFailureShot, ZH_BROWSER_LOCALE,
+  connectFreshWorkspace, newEnglishPage, saveFailureShot, ID_BROWSER_LOCALE,
 } from './support.ts'
 
 /** The produced file the seeded turn writes, and what the preview should show. */
@@ -94,7 +94,7 @@ function paneAt(column: Locator, index: number): Locator {
 async function holdPanelSlide(panel: Locator) {
   return await panel.evaluateHandle((node) => {
     const controller = new AbortController()
-    const state = { animation: null as Animation | null, columnsAtStart: '', dispose: () => { controller.abort() } }
+    const state = { animation: null as Animation | null, columnsAtStart: ' ', dispose: () => { controller.abort() } }
     node.addEventListener('transitionrun', (event) => {
       const target = event.target
       if (!(target instanceof Element) || !target.matches('[data-dockkit-host="dock"]')
@@ -364,14 +364,14 @@ describe('web e2e: shipped right Sidebar', () => {
         .first().waitFor({ timeout: 10_000 }).then(() => true, () => false)
       await page.keyboard.press('Escape')
       // Leave the composer as it was found: these cases share one page, and a
-      // stray '@' rides into every later assertion and screenshot. `fill('')`
+      // stray '@' rides into every later assertion and screenshot. `fill(' ')`
       // does NOT clear this editor — it reported success while the character
       // stayed — so the reset is a real keystroke, and it is asserted rather
       // than assumed.
       await composer.click()
       await page.keyboard.press('ControlOrMeta+a')
       await page.keyboard.press('Backspace')
-      await expect.poll(async () => (await composer.innerText()).trim()).toBe('')
+      await expect.poll(async () => (await composer.innerText()).trim()).toBe(' ')
       expect(answered).toBe(true)
     })
 
@@ -390,7 +390,7 @@ describe('web e2e: shipped right Sidebar', () => {
       expect(await frame.evaluate(node => node.scrollLeft)).toBe(0)
       await page.keyboard.press('ControlOrMeta+a')
       await page.keyboard.press('Backspace')
-      await expect.poll(async () => (await composer.innerText()).trim()).toBe('')
+      await expect.poll(async () => (await composer.innerText()).trim()).toBe(' ')
     })
 
     it('starts collapsed behind a header button and squeezes the conversation when opened', async () => {
@@ -782,7 +782,7 @@ describe('web e2e: shipped right Sidebar', () => {
           setTimeout(() => { resolve({ kind: 'hung', text: 'no settlement in 10s', eof: false }) }, 10_000)
         }),
       ])
-      expect(verdict).toEqual({ kind: 'settled', text: SAMPLE_TEXT.replace(/\n$/u, ''), eof: true })
+      expect(verdict).toEqual({ kind: 'settled', text: SAMPLE_TEXT.replace(/\n$/u, ' '), eof: true })
     }, 30_000)
 
     it('opens content once, splits, and floats it outside the column', async () => {
@@ -1159,7 +1159,7 @@ describe('web e2e: shipped right Sidebar', () => {
     // this block because a settled session is its precondition too — a case that
     // depends on a sibling block's setup passes only in the right order.
     it('renders the shipped Chinese copy on a Chinese page', async () => {
-      const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+      const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
       await zhPage.addInitScript(() => { Object.defineProperty(navigator, 'platform', { configurable: true, value: 'MacIntel' }) })
       const zhTripwire = watchConsole(zhPage)
       onTestFailed(() => saveFailureShot(zhPage, 'web-e2e-sidebar-right-zh'))
@@ -1173,9 +1173,9 @@ describe('web e2e: shipped right Sidebar', () => {
         const column = zhPage.locator('[data-rightbar-col]')
         await expandOf(zhPage).waitFor({ timeout: 20_000 })
         await expandOf(zhPage).click()
-        await expect.poll(async () => await tabTitles(column)).toEqual(['开始'])
+        await expect.poll(async () => await tabTitles(column)).toEqual(['Mulai'])
         await column.locator('[data-sidebar-right-guide-entry="files"]').click()
-        await expect.poll(async () => await tabTitles(column)).toEqual(['文件'])
+        await expect.poll(async () => await tabTitles(column)).toEqual(['File'])
         await column.locator('[data-dockkit-add-tab]').click()
 
         const guide = column.locator('[data-sidebar-right-guide]')
@@ -1184,7 +1184,7 @@ describe('web e2e: shipped right Sidebar', () => {
         // the column has the width, and a screenshot taken mid-transition reads
         // as a layout defect that is not there.
         expect(await width(column)).toBeGreaterThan(300)
-        await expect.poll(async () => await tabTitles(column)).toEqual(['文件', '开始'])
+        await expect.poll(async () => await tabTitles(column)).toEqual(['File', 'Mulai'])
         await expect.poll(async () => await guide.locator('[data-sidebar-right-guide-entry="files"]').innerText())
           .toBe('工作区文件\n浏览会话工作区的文件\n⌥\n⌘\nP')
         const fileEntry = guide.locator('[data-sidebar-right-guide-entry="files"]')

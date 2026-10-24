@@ -42,7 +42,7 @@ describe.skipIf(process.platform === 'win32' || release().toLowerCase().includes
   beforeAll(async () => {
     nativeRoot = await mkdtemp(join(tmpdir(), 'dsh-present-native-'))
     openLog = join(nativeRoot, 'opened.jsonl')
-    await writeFile(openLog, '')
+    await writeFile(openLog, ' ')
     // Exercise the built Host through its actual OS command, replacing only the desktop application.
     const command = process.platform === 'darwin' ? 'open' : 'xdg-open'
     await writeFile(join(nativeRoot, command), `#!${process.execPath}
@@ -51,7 +51,7 @@ const path = process.argv[2] === '-R' ? process.argv[3] : process.argv[2];
 const action = process.argv[2] === '-R' || fs.statSync(path).isDirectory() ? 'reveal' : 'open';
 fs.appendFileSync(${JSON.stringify(openLog)}, JSON.stringify({ path, action, content: action === 'open' ? fs.readFileSync(path, 'utf8') : null }) + '\\n');
 `, { mode: 0o700 })
-    vi.stubEnv('PATH', `${nativeRoot}${delimiter}${process.env.PATH ?? ''}`)
+    vi.stubEnv('PATH', `${nativeRoot}${delimiter}${process.env.PATH ?? ' '}`)
     await mkdir(DIR, { recursive: true })
     scaffold = await launchWebScaffold({
       openInAppEnvironment: createLaunchEnvironmentSnapshot([{ source: 'process', values: { SSH_CONNECTION: '10.0.0.2 55000 10.0.0.9 22' } }]),

@@ -62,9 +62,9 @@ it('opens the window on a single click and routes menu entries to the open and q
 
 it('relabels the menu in the current locale and ignores relabel after disposal', () => {
   const f = setup()
-  f.setLocale('zh')
+  f.setLocale('id')
   f.tray.relabel()
-  expect(labels(native.menus[1]!)).toEqual(['打开 Zerix Desktop', 'separator', '退出 Zerix Desktop'])
+  expect(labels(native.menus[1]!)).toEqual(['Buka Zerix Desktop', 'separator', 'Keluar dari Zerix Desktop'])
   expect(JSON.stringify(labels(native.menus[1]!))).not.toContain('Zerix Chat')
   f.tray.dispose()
   f.tray.dispose()

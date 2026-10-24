@@ -24,7 +24,7 @@ function exited(pid: number): boolean {
     process.kill(pid, 0)
     return false
   } catch (error) {
-    if (['ENOENT', 'ESRCH'].includes((error as NodeJS.ErrnoException).code ?? '')) return true
+    if (['ENOENT', 'ESRCH'].includes((error as NodeJS.ErrnoException).code ?? ' ')) return true
     throw error
   }
 }
@@ -53,7 +53,7 @@ describe('loginShellCandidates', () => {
   it.each([
     ['/opt/homebrew/bin/fish', ['/opt/homebrew/bin/fish', '/bin/zsh', '/bin/bash', '/bin/sh']],
     ['/bin/bash', ['/bin/bash', '/bin/zsh', '/bin/sh']],
-    ['', ['/bin/zsh', '/bin/bash', '/bin/sh']],
+    [' ', ['/bin/zsh', '/bin/bash', '/bin/sh']],
     [null, ['/bin/zsh', '/bin/bash', '/bin/sh']],
   ])('tries account shell %j before distinct system shells', (shell, candidates) => {
     account.userInfo.mockReturnValueOnce({ shell })

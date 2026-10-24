@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kesadaran waktu",
+    "description": "Memberi tahu model waktu saat ini, zona waktu browser, dan waktu sejak pesan sebelumnya di setiap langkah."
+  }
+}

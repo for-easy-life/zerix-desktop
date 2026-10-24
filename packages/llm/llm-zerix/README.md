@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @deepseek-ai/dsh-llm-zerix
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Provide the shared DeepSeek Messages transport, request configuration, and model capabilities. Compose [API-key](../llm-zerix-api-key/README.md) or [account](../llm-zerix-account/README.md) plugins for authentication, model discovery, and provider registration. Valid settings changes affect subsequent calls while in-flight calls retain their configuration. This package can run beside the [pi-ai adapter](../llm-pi-ai/README.md).

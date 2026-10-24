@@ -53,14 +53,14 @@ async function handleSnapshot(page: Page): Promise<string> {
     })))
   return [
     '# AppFrame drag handles',
-    '',
+    ' ',
     ...handles.flatMap(handle => [
       `## ${handle.side}`,
-      '',
+      ' ',
       '- hit strip present: true',
       `- cursor: ${handle.cursor}`,
       `- pill generated: ${String(handle.pillGenerated)}`,
-      '',
+      ' ',
     ]),
   ].join('\n').trimEnd()
 }
@@ -226,12 +226,12 @@ describe.skipIf(MODE === 'record')('web e2e: details panel follows the current S
     expect(scaffold.ctx.terminalController.list(agent.id)).toEqual([])
     await blankColumn.locator('[data-dockkit-tab]').filter({ hasText: 'before-chat.md' }).click()
     await compareOrRefreshGolden(BLANK_EXPECTED, [
-      '# Blank Session workspace sidebar', '',
+      '# Blank Session workspace sidebar', ' ',
       '- No selected Session: expand control absent',
       '- Selected workspace before first message: expand control visible',
       '- Files: before-chat.md opens as a Markdown preview',
       '- Narrow viewport: reopened preview fills the viewport',
-      '- Terminal: writes a file in the selected workspace before any user message or turn', '',
+      '- Terminal: writes a file in the selected workspace before any user message or turn', ' ',
       `\`\`\`json\n${JSON.stringify(await paneSnapshot(page), null, 2)}\n\`\`\``,
     ].join('\n'), MODE)
 

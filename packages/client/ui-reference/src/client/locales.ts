@@ -6,7 +6,7 @@ import type {} from '@foreasylife/zerix-client-ui-slots'
 export const NS = 'reference'
 
 /**
- * Simplified Chinese dictionary (the key-set source of truth).
+ * English dictionary (the key-set source of truth).
  *
  * The `time.*` bucket words are this namespace's own copy of the session-row
  * vocabulary: locale-owned copy keeps the words per plugin, while the
@@ -41,6 +41,7 @@ declare module '@foreasylife/zerix-client-ui-slots' {
 }
 
 /** English dictionary, checked complete against the zh key set. */
+
 export const en = {
   'section.files': 'Files & folders',
   'section.subagents': 'Subagents',
@@ -57,4 +58,33 @@ export const en = {
   'time.days': '{n}d',
   'time.months': '{n}mo',
   'time.years': '{n}y',
+} satisfies Record<string, string>
+
+/** The reference namespace key union (from the English key set). */
+export type ReferenceKey = keyof typeof en
+
+declare module '@deepseek-ai/dsh-client-ui-slots' {
+  interface LocaleNamespaceMap {
+    /** Reference menu and per-file navigation feedback. */
+    reference: ReferenceKey
+  }
+}
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'section.files': 'Berkas & folder',
+  'section.subagents': 'Subagen',
+  'section.sessions': 'Sesi',
+  'candidate.noCwd': '(tidak ada cwd)',
+  'crumb.root': 'Ruang kerja',
+  'fileOpen.title': 'Tidak dapat membuka berkas',
+  'fileOpen.failed': 'Tidak dapat membuka “{path}”. Coba lagi atau tutup pesan ini.',
+  'fileOpen.close': 'Tutup',
+  'fileOpen.retry': 'Coba lagi',
+  'time.now': 'baru saja',
+  'time.minutes': '{n} menit',
+  'time.hours': '{n} jam',
+  'time.days': '{n} hari',
+  'time.months': '{n} bulan',
+  'time.years': '{n} tahun',
 } satisfies Record<ReferenceKey, string>

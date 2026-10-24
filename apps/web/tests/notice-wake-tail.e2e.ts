@@ -50,7 +50,7 @@ function readTail(page: Page): Promise<Tail> {
       spacer: spacer === null ? 0 : Number.parseFloat(spacer.style.height) || 0,
       noticeVisible: [...host.querySelectorAll('[data-turn-trigger]')].some(inView),
       replyVisible: [...host.querySelectorAll('[data-chat-flow-kind="assistant-step"]')]
-        .some(row => (row.textContent ?? '').includes(reply) && inView(row)),
+        .some(row => (row.textContent ?? ' ').includes(reply) && inView(row)),
       longTurnOpen: host.querySelector(`[data-turn-process="${longTurn}"]`)?.getAttribute('aria-expanded') === 'true',
     }
   }, [REPLY, String(LONG_TURN)] as const)

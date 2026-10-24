@@ -100,7 +100,7 @@ it.each([
   try {
     const source = join(root, 'source')
     const output = join(root, 'output')
-    const prefixes = ['', '@example/outer/node_modules/']
+    const prefixes = [' ', '@example/outer/node_modules/']
     const conpty = ['arm64', 'x64'].flatMap(cpu => ['conpty.dll', 'OpenConsole.exe'].map(
       file => `node-pty/third_party/conpty/1.25.260303002/win10-${cpu}/${file}`,
     ))

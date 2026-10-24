@@ -67,7 +67,7 @@ describe.each(MODE === 'record' ? ['button'] as const : ['button', 'keyboard'] a
     await input.fill(CAP_PROBE)
     const composerCap = await input.evaluate(el => el.closest('[data-input-scroll]')?.clientHeight ?? 0)
     expect(composerCap).toBeGreaterThan(0)
-    await input.fill('')
+    await input.fill(' ')
 
     await page.locator('[aria-label^="Access mode"]').click()
     await page.getByRole('menuitem', { name: 'Read Only' }).click()

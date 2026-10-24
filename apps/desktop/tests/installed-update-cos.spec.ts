@@ -60,7 +60,7 @@ function expectedHost(): string {
 describe('qualification COS transport with real SDK serialization over a loopback origin', () => {
   it('sends one streamed PUT with explicit length, MD5, no-store policy and a signed non-overwrite header', async () => {
     const { store: cos, loopback } = await store((_request, response) => {
-      answer(response, 200, '', { 'x-cos-request-id': 'fixture-request' })
+      answer(response, 200, ' ', { 'x-cos-request-id': 'fixture-request' })
     })
     expect(loopback.requests).toHaveLength(0)
     expect(await cos.put(key, { source: { contents: 'bytes' }, size: 5,
@@ -102,7 +102,7 @@ describe('qualification COS transport with real SDK serialization over a loopbac
   })
 
   it.each([
-    ['', true],
+    [' ', true],
     ['<Status>Enabled</Status>', false],
     ['<Status>Suspended</Status>', false],
   ] as const)('reads bucket versioning %j as disabled=%s', async (status, disabled) => {

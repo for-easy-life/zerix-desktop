@@ -48,7 +48,7 @@ it('loads explicit opt-in and opt-out on the next read without changing an earli
   expect(readDesktopSettings(userData).updates.allowTestAuthPopupWindow).toBe(true)
 })
 
-it.each(['', '{', 'null', '[]', '{"updates":null}', '{"updates":[]}',
+it.each([' ', '{', 'null', '[]', '{"updates":null}', '{"updates":[]}',
   '{"updates":{"allowTestAuthPopupWindow":"false"}}', '{"updates":{"allowTestAuthPopupWindow":1}}',
   '{"updates":{"allowTestAuthPopupWindow":null}}'])('reports invalid settings with their path and preserves the original: %s', (raw) => {
   const { userData, path } = fixture()

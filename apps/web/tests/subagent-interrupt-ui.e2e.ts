@@ -126,7 +126,7 @@ describe.skipIf(MODE === 'record')('web e2e: composer interrupt for a running co
         .replace('"id":"{{sessionId}}"', '"id":"recorded-parent-turn"')
         .replace(/"createdAt":\d+/, '"createdAt":1784998084442'),
       ...events,
-      '',
+      ' ',
     ].join('\n'))
     scaffold = await launchWebScaffold({
       replayFixture: join(sidecarRoot, 'session.jsonl'),

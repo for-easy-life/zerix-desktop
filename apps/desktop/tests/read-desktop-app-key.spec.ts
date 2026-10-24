@@ -18,7 +18,7 @@ it('masks multiline key bytes and passes the exact fixture to the token action w
         env: { ...process.env, APP_KEY_FILE: path, GITHUB_OUTPUT: output }, encoding: 'utf8',
       })
     expect(result.stdout).toBe('::add-mask::fixture%25key%0D%0Asecond-line%0A\n')
-    expect(result.stderr).toBe('')
+    expect(result.stderr).toBe(' ')
     const contents = await readFile(output, 'utf8')
     const delimiter = contents.slice('private-key<<'.length, contents.indexOf('\n'))
     expect(contents).toBe(`private-key<<${delimiter}\n${key}\n${delimiter}\n`)

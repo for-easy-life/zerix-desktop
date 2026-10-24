@@ -8,7 +8,7 @@ import { expect, it } from 'vitest'
 import { entryListSchema } from '@deepseek-ai/cordis-plugin-include'
 import yaml from 'js-yaml'
 import { WELCOME_NOTICE_VERSION, launchWebScaffold, watchConsole } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { ID_BROWSER_LOCALE } from './support.ts'
 
 it('imports settings.yaml into the profile once and applies the imported values', async () => {
   const harnessHome = mkdtempSync(join(tmpdir(), 'dsh-settings-import-'))
@@ -16,7 +16,7 @@ it('imports settings.yaml into the profile once and applies the imported values'
     'ui-theme:', '  fontSize: 16',
     'ui-developer-tools:', '  enabled: false',
     'ui-onboarding:', `  welcomeNoticeVersion: '${WELCOME_NOTICE_VERSION}'`,
-    '',
+    ' ',
   ].join('\n'))
   const scaffold = await launchWebScaffold({ harnessHome, welcomeNoticePending: true })
   const browser = await chromium.launch()
@@ -31,7 +31,7 @@ it('imports settings.yaml into the profile once and applies the imported values'
     expect(existsSync(join(harnessHome, 'settings.yaml'))).toBe(false)
     expect(readFileSync(join(harnessHome, 'settings.yaml.imported'), 'utf8')).toContain('fontSize: 16')
 
-    const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
     const tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })

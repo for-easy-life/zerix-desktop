@@ -1,13 +1,13 @@
 ---
 name: Feature
-about: 为 Zerix Desktop 新增或有意改变可观察行为
+about: Add or intentionally change observable behavior in Zerix Desktop
 type: Feature
 ---
 
 ## Motivation
 
-<!-- 说明当前 Zerix Desktop 的问题、受影响的用户，以及为什么需要这项变化。 -->
+<!-- Describe the current Zerix Desktop problem, the users it affects, and why the change is needed. -->
 
 ## Behavior
 
-<!-- 说明预期的用户、模型或系统可观察行为。 -->
+<!-- Describe the expected user, model, or system observable behavior. -->

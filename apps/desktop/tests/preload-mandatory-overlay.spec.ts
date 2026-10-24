@@ -32,7 +32,7 @@ function setup() {
   installMandatoryUpdateOverlay()
   const publish = ipc.on.mock.calls.find(([name]) => name === MANDATORY_IPC.state)![1] as
     (event: unknown, state: MandatoryUpdateView) => void
-  const view: MandatoryUpdateView = { locale: resolveDesktopLocale('zh-CN'), policy: { blocking: true, checking: false },
+  const view: MandatoryUpdateView = { locale: resolveDesktopLocale('id'), policy: { blocking: true, checking: false },
     update: { phase: 'available', version: '2.0.0' }, deferred: false }
   publish({}, view)
   ipc.invoke.mockClear()
@@ -51,9 +51,9 @@ it('uses an in-page frame below the caption and reuses it on updates', () => {
   const f = setup()
   expect(f.host.style.top).toBe('40px')
   expect(f.host.style.bottom).toBe('0px')
-  expect(f.host.style.backdropFilter).toBe('')
+  expect(f.host.style.backdropFilter).toBe(' ')
   expect(f.frame.src).toBe('dsh-app://shell/mandatory-update.html')
-  expect(dom.window.document.body.style.filter).toBe('')
+  expect(dom.window.document.body.style.filter).toBe(' ')
   f.publish({}, { ...f.view, update: { phase: 'downloading', version: '2.0.0', percent: 30 } })
   expect(f.root.querySelector('iframe')).toBe(f.frame)
 })

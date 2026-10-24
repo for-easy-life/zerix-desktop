@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @deepseek-ai/dsh-llm-zerix-api-key
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Register authentication and model discovery for `deepseek-official`. This plugin shares the [Messages transport](../llm-zerix/README.md) and owns credential resolution and catalog availability.

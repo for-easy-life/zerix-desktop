@@ -108,9 +108,9 @@ it('keeps the macOS mandatory overlay stationary and blocks parent keyboard inpu
   try {
     new DesktopUpdateOverlays().create(parent as BrowserWindow, 'owned', 'Update required', false)
     expect(native.create).toHaveBeenLastCalledWith(expect.objectContaining({ modal: false, transparent: true, frame: false }))
-    const event = { preventDefault: vi.fn() }
+    const event = { preventBawaan: vi.fn() }
     parent.webContents.emit('before-input-event', event)
-    expect(event.preventDefault).toHaveBeenCalledOnce()
+    expect(event.preventBawaan).toHaveBeenCalledOnce()
     expect(window.focus).toHaveBeenCalledOnce()
     window.emit('closed')
     expect(parent.listenerCount('focus')).toBe(0)

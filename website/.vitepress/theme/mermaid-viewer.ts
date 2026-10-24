@@ -3,7 +3,7 @@ import { labelButton, type MediaViewer, viewerButton } from './media-viewer.ts'
 
 const messages = {
   en: { open: 'View diagram fullscreen', title: 'Diagram viewer' },
-  zh: { open: '全屏查看图表', title: '图表查看器' },
+  id: { open: 'Lihat diagram layar penuh', title: 'Penampil diagram' },
 }
 
 /** Theme-owned resources; source SVG replacement automatically closes the current view. */
@@ -41,7 +41,7 @@ export function installMermaidViewer(
     active = undefined
   }
   const scan = (): void => {
-    const copy = language().startsWith('zh') ? messages.zh : messages.en
+    const copy = language().startsWith('id') ? messages.id : messages.en
     const containers = new Set(doc.querySelectorAll('.vp-doc .mermaid'))
     for (const [container, entry] of entries) {
       if (!containers.has(container) || container.querySelector('svg:not(.dsh-media-icon)') !== entry.svg || !entry.button.isConnected) {
@@ -65,7 +65,7 @@ export function installMermaidViewer(
         closeActive()
         const size = dimensions(svg)
         if (!size) return
-        const copy = language().startsWith('zh') ? messages.zh : messages.en
+        const copy = language().startsWith('id') ? messages.id : messages.en
         close = viewer.open({
           element: svg.cloneNode(true) as SVGSVGElement,
           ...size,

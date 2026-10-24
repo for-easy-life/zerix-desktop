@@ -3,7 +3,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '../index.ts'
 import type { Config } from '../../config.ts'
 import { LazyExcelBody } from './LazyExcelBody.tsx'
-import { en, zh } from './locales.ts'
+import { en, id as idCopy } from './locales.ts'
 
 /**
  * Register the browser Excel viewer and its lifecycle-owned slot.
@@ -12,7 +12,8 @@ import { en, zh } from './locales.ts'
  */
 export function apply(ctx: Context, limits: Config['excel']): void {
   const id = '@foreasylife/zerix-client-ui-sidebar-documentpreview/excel'
-  ctx.effect(() => ctx.locale.register('sidebarExcel', { zh, en }))
+  ctx.effect(() => ctx.locale.register('sidebarExcel', { id: idCopy, en }))
+
   const t = ctx.locale.bind('sidebarExcel')
   ctx.effect(() => ctx.documentPreviews.register({
     id, extensions: ['xlsx', 'xls', 'csv', 'tsv'], binaryExtensions: ['xlsx', 'xls'], priority: 'builtin',

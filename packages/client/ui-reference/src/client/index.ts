@@ -33,7 +33,8 @@ import { formatFileMention } from '@foreasylife/zerix-file-reference/grammar'
 import type { FileReferenceCandidate } from '@foreasylife/zerix-file-reference/types'
 import type { SessionReferenceMentionCandidate } from '@foreasylife/zerix-session-reference/types'
 import { abbreviateHomePath, fileAddressFor } from '@foreasylife/zerix-util-workspace-path'
-import { en, NS, zh, type ReferenceKey } from './locales.ts'
+import { en, NS, id, type ReferenceKey } from './locales.ts'
+
 
 declare module '@foreasylife/zerix-api-session-controller/client' {
   interface SessionReferenceSourceMap {
@@ -53,7 +54,7 @@ export const inject = [
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-reference: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { id, en }), 'ui-reference: dictionaries')
   const t = ctx.locale.bind(NS)
   const sessions = ctx.get('sessions') as ISessions
   ctx.uiConversation.userText.register(fileReferenceRule)

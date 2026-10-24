@@ -38,7 +38,7 @@ function setup(platform: NodeJS.Platform = 'darwin') {
   const install = vi.fn(async () => update)
   const createOverlay = (): WindowFixture => window
   const parent = createOverlay as () => BrowserWindow
-  ui = new DesktopMandatoryUpdateWindow({ overlays: { create: parent }, preload: 'owned', locale: resolveDesktopLocale('zh'),
+  ui = new DesktopMandatoryUpdateWindow({ overlays: { create: parent }, preload: 'owned', locale: resolveDesktopLocale('id'),
     allowedPageOrigins: ['https://downloads.example.com'], parent,
     policy: () => policy, update: () => update, refresh: async () => {}, download: async () => update, install })
   ui.sync()
@@ -142,9 +142,9 @@ it('rejects same-URL child frames and removes quit from renderer privileges', ()
 
 it('exits the application when the mandatory window is closed without clearing the policy', () => {
   const f = setup()
-  const event = { preventDefault: vi.fn() }
+  const event = { preventBawaan: vi.fn() }
   window.emit('close', event)
-  expect(event.preventDefault).toHaveBeenCalledOnce()
+  expect(event.preventBawaan).toHaveBeenCalledOnce()
   expect(native.quit).toHaveBeenCalledOnce()
   expect(f.view().policy.blocking).toBe(true)
 })
@@ -209,6 +209,6 @@ it('rebinds policy updates and reloads to a replacement Windows main window', ()
 it.each(['darwin', 'win32'] as const)('includes the installation wait notice only on Windows: %s', (platform) => {
   const f = setup(platform)
   expect(f.view().locale.messages.mandatoryReadyDetail).toBe(platform === 'win32'
-    ? '更新期间应用将暂时关闭，完成后会自动打开。\n\n更新可能需要一些时间，请耐心等待，期间请勿重复启动应用。'
-    : '更新期间应用将暂时关闭，完成后会自动打开。')
+    ? 'Aplikasi akan ditutup sementara selama pembaruan dan terbuka kembali secara otomatis setelah selesai.\n\nPembaruan mungkin memakan waktu. Mohon tunggu dan jangan menjalankan aplikasi lagi selama pemasangan.'
+    : 'Aplikasi akan ditutup selama pembaruan dan terbuka kembali secara otomatis setelah selesai.')
 })

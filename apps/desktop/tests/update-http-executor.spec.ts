@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ClientRequest } from 'electron'
+import type { KlienRequest } from 'electron'
 import { DesktopUpdateHttpExecutor } from '../src/update-http-executor.ts'
 
 beforeEach(() => { vi.useFakeTimers() })
@@ -9,7 +9,7 @@ afterEach(() => { vi.useRealTimers() })
 function fixture() {
   const request = Object.assign(new EventEmitter(), { abort: vi.fn(() => { request.emit('abort') }) })
   const reject = vi.fn()
-  new DesktopUpdateHttpExecutor(1000).addErrorAndTimeoutHandlers(request as unknown as ClientRequest, reject)
+  new DesktopUpdateHttpExecutor(1000).addErrorAndTimeoutHandlers(request as unknown as KlienRequest, reject)
   return { request, reject }
 }
 

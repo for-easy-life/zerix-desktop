@@ -143,7 +143,7 @@ describe('web e2e: assistant IconActions wait for the turn to end', () => {
 
   it.skipIf(MODE === 'record')('withholds the footer while the turn runs and grants it at turn/end', async () => {
     expect(fixtureUserPrompts(await readFile(FIXTURE, 'utf8'))).toEqual([PROMPT])
-    let marker = ''
+    let marker = ' '
     // Patch the SECOND call: the first one delivers the narration and the tool
     // call as recorded, so the park happens with a durable mid-turn message.
     await launch((sidecarHome) => {

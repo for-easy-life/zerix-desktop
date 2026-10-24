@@ -26,7 +26,7 @@ it.each(['changed', 'same-size', 'extra', 'missing'])('checks %s runtime bytes o
   const before = readDesktopRuntime(dsh)
   if (operation === 'changed') writeFileSync(join(dsh, 'package.json'), '{}')
   if (operation === 'same-size') writeFileSync(join(dsh, 'package.json'), '{"type":"Module"}\n')
-  if (operation === 'extra') writeFileSync(join(dsh, 'extra'), '')
+  if (operation === 'extra') writeFileSync(join(dsh, 'extra'), ' ')
   if (operation === 'missing') rmSync(join(dsh, 'package.json'))
   expect(readDesktopRuntime(dsh)).toEqual(before)
   await expect(verifyDesktopRuntime(dsh, '1.0.0')).rejects.toThrow(/integrity/u)

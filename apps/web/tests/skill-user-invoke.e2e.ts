@@ -43,9 +43,9 @@ async function seedUserOnlySkill(workspaceCwd: string): Promise<void> {
     'description: Prove user-explicit invocation of a model-hidden skill',
     'disable-model-invocation: true',
     '---',
-    '',
+    ' ',
     'Reply with the fixture acknowledgement line.',
-    '',
+    ' ',
   ].join('\n'))
 }
 
@@ -135,7 +135,7 @@ describe.skipIf(MODE === 'record')('web e2e: user-explicit skill invocation thro
     if (session === undefined) throw new Error('skill invocation session is unavailable')
     const injected = session.snapshotEvents().flatMap(event => event.type === 'user/message'
       && event.data.source.kind === 'skill-invocation'
-      ? event.data.content.flatMap(block => block.type === 'text' ? [block.text] : []) : []).join('')
+      ? event.data.content.flatMap(block => block.type === 'text' ? [block.text] : []) : []).join(' ')
     expect(injected).toContain(`<skill_content name="${SKILL_NAME}">`)
     expect(injected).toContain('Reply with the fixture acknowledgement line.')
     expect(injected).not.toContain(ARGS_TEXT)

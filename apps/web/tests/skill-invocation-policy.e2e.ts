@@ -35,7 +35,7 @@ const SKILLS: readonly SeedSkill[] = [
   {
     name: 'policy-shared',
     description: 'Available to both model and user invocation',
-    frontmatter: '',
+    frontmatter: ' ',
   },
   {
     name: 'policy-model-only',
@@ -59,16 +59,16 @@ async function seedSkills(workspaceCwd: string): Promise<void> {
     const root = join(workspaceCwd, 'workspace', '.agents', 'skills')
     const directory = skill.name === 'policy-shared' ? join(workspaceCwd, 'linked-skills', skill.name) : join(root, skill.name)
     await mkdir(directory, { recursive: true })
-    const policyLines = skill.frontmatter === '' ? [] : skill.frontmatter.trimEnd().split('\n')
+    const policyLines = skill.frontmatter === ' ' ? [] : skill.frontmatter.trimEnd().split('\n')
     await writeFile(join(directory, 'SKILL.md'), [
       '---',
       `name: ${skill.name}`,
       `description: ${skill.description}`,
       ...policyLines,
       '---',
-      '',
+      ' ',
       `# ${skill.name}`,
-      '',
+      ' ',
     ].join('\n'))
     if (skill.name === 'policy-shared') {
       await mkdir(root, { recursive: true })
@@ -183,7 +183,7 @@ describe('web e2e: skill invocation policy through the real host', () => {
     await file.hover()
     await skill.dblclick()
     await expect.poll(() => preview.textContent()).toContain('policy-shared')
-    await expect.poll(() => page.evaluate(() => document.getSelection()?.toString())).not.toBe('')
+    await expect.poll(() => page.evaluate(() => document.getSelection()?.toString())).not.toBe(' ')
     expect(await input.textContent()).toBe(draft)
     await skill.hover()
     await expect.poll(() => skill.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(skillBackground)

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tinjauan Otorisasi Otomatis",
+    "description": "Tambahkan mode izin Tinjauan otomatis yang memakai model untuk menilai otorisasi sebelum setiap panggilan alat."
+  }
+}

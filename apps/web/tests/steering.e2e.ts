@@ -57,8 +57,8 @@ function assistantText(events: SessionEvent[]): string {
     .flatMap(e => e.type === 'assistant/message' || e.type === 'assistant/attempt'
       ? expandAssistantStream(e.data.stream)
       : [])
-    .map(({ chunk }) => chunk.type === 'text-delta' ? chunk.text : '')
-    .join('')
+    .map(({ chunk }) => chunk.type === 'text-delta' ? chunk.text : ' ')
+    .join(' ')
 }
 
 /** Claimed user messages whose payload contains the exact scenario text. */
@@ -265,7 +265,7 @@ describe.each(['reconnect', 'delayed-inbox'] as const)('web e2e: composer shortc
     await page.locator('[data-composer-input][contenteditable="true"]').first().waitFor({ timeout: 10_000 })
     await input.fill(STEER)
     await input.press('Meta+Enter')
-    await expect.poll(() => input.textContent(), { timeout: 5_000 }).toBe('')
+    await expect.poll(() => input.textContent(), { timeout: 5_000 }).toBe(' ')
     expect(await page.locator('[data-queue-dock]').count()).toBe(0)
 
     const composer = page.locator('[data-question-key]')

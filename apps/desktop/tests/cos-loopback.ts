@@ -36,7 +36,7 @@ export interface CosLoopback {
  * @param body Complete response body.
  * @param headers Additional response headers.
  */
-export function answer(socket: ServerResponse, status = 200, body: string | Buffer = '',
+export function answer(socket: ServerResponse, status = 200, body: string | Buffer = ' ',
   headers: Record<string, string> = {}): void {
   socket.writeHead(status, { connection: 'close', ...headers })
   socket.end(body)
@@ -68,8 +68,8 @@ export async function startCosLoopback(
     incoming.on('data', (chunk: Buffer) => chunks.push(chunk))
     incoming.on('end', () => {
       const request: CosLoopbackRequest = {
-        method: incoming.method ?? '',
-        path: incoming.url ?? '',
+        method: incoming.method ?? ' ',
+        path: incoming.url ?? ' ',
         headers: incoming.headers,
         body: Buffer.concat(chunks),
         signedUrl: signedUrls[requests.length],

@@ -44,7 +44,7 @@ console.log(JSON.stringify({ paths: app.paths, home: process.env.DSH_HOME, journ
           windowsHide: true, env: { SystemRoot: process.env.SystemRoot, PATH: process.env.PATH,
             DSH_HOME: 'must-not-be-used', DSH_DESKTOP_UPDATE_JOURNAL_DIR: 'must-not-be-used' },
         })
-        expect(stderr).toBe('')
+        expect(stderr).toBe(' ')
         results.push(JSON.parse(stdout))
       }
       const root = join(directory, 'application-data/dsh-update-qualification', run.id)

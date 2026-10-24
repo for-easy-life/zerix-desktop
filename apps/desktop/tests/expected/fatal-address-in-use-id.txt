@@ -1,0 +1,5 @@
+Zerix Desktop tidak tersedia
+Aplikasi tidak dapat dimulai atau berhenti tak terduga.
+Instance DSH lain (seperti dsh web atau aplikasi desktop) sedang berjalan. Keduanya tidak dapat dimulai pada saat yang sama. Keluar dari instance DSH lain yang berjalan, lalu mulai ulang.
+Keluar
+Mulai ulang

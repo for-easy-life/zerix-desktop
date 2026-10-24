@@ -48,9 +48,8 @@ declare module '@foreasylife/zerix-llm' {
  * the flavor table is checked against too, so any of the three left out is a
  * typecheck failure. What no check reaches is the prose that names the values
  * instead of deriving them: the seam's `dsh-ptc-runtime` README pair, its
- * `PtcRuntime.language` JSDoc, and `docs/subsystems/ptc-runtime.md`
- * with its zh pair, plus this package's own README pair and the
- * {@link Config.mode} JSDoc.
+ * `PtcRuntime.language` JSDoc, and `docs/subsystems/ptc-runtime.md`,
+ * plus this package's own README and the {@link Config.mode} JSDoc.
  */
 /**
  * The model-facing statement of the `ptc` collapse. Names the consequence

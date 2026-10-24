@@ -106,7 +106,7 @@ async function exerciseComposer(page: Page): Promise<string[]> {
   await page.keyboard.insertText('BETA')
   await expect.poll(() => input.textContent()).toBe('alpha BETA gamma')
   await page.keyboard.press('ArrowLeft')
-  const caret = { focused: true, draft: 'alpha BETA gamma', text: '', anchor: 9, focus: 9 }
+  const caret = { focused: true, draft: 'alpha BETA gamma', text: ' ', anchor: 9, focus: 9 }
   await expect.poll(() => selectionState(page)).toEqual(caret)
   await page.mouse.click(top.x, top.y)
   await expect.poll(() => selectionState(page)).toEqual(caret)
@@ -142,8 +142,8 @@ it('restores the previous caret or selection in fresh and existing sessions', as
   const docked = await exerciseComposer(page)
 
   await compareOrRefreshGolden(EXPECTED, [
-    '# Composer whitespace focus', '', '## Fresh session', '', ...hero,
-    '', '## Existing session', '', ...docked,
+    '# Composer whitespace focus', ' ', '## Fresh session', ' ', ...hero,
+    ' ', '## Existing session', ' ', ...docked,
   ].join('\n'), webSnapshotMode())
   await assertFixtureInventory(SNAPSHOT_DIR, ['focus.expected.md'])
   if (webSnapshotMode() !== 'record') expect(tripwire.warnings).toEqual([])

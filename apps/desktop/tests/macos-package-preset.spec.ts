@@ -91,7 +91,7 @@ it('records debugging artifact paths only for an explicit CI selection without n
     expect(invalidSelection.status).toBe(1)
     expect(invalidSelection.stderr).toContain('Invalid skip notarization selection')
     const debugging = run('true')
-    expect(debugging.stderr).toBe('')
+    expect(debugging.stderr).toBe(' ')
     expect(debugging.status).toBe(0)
     expect(await readFile(output, 'utf8')).toContain('artifacts=unnotarized-artifacts\nmode=unnotarized-debug\n')
     expect(await readFile(summary, 'utf8')).toContain('Internal debugging only')

@@ -43,7 +43,7 @@ export function runtimeFixture(root: string, version = '1.0.0', nodeVersion = '2
   for (const file of DESKTOP_HOST_RUNTIME_FILES) {
     const path = join(root, 'node_modules', '@deepseek-ai/dsh-desktop-host', file)
     mkdirSync(join(path, '..'), { recursive: true })
-    writeFileSync(path, '')
+    writeFileSync(path, ' ')
   }
   writeFileSync(join(root, 'package.json'), '{"type":"module"}\n')
   return writeDesktopRuntime(root, { schemaVersion: 1, version, nodeVersion, pnpmVersion: '11.7.0', hostProtocolVersion: DESKTOP_HOST_PROTOCOL_VERSION }, names)

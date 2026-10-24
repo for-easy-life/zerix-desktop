@@ -403,7 +403,7 @@ describe('web e2e: resident question composer round trip', () => {
       expect(wrapped.height).toBeGreaterThan(oneLineHeight * 1.5)
       expect(wrapped.scrolls).toBe(false)
 
-      await custom.fill('')
+      await custom.fill(' ')
       await custom.press('Shift+Enter')
       await custom.press('Shift+Enter')
       expect(await custom.inputValue()).toBe('\n\n')
@@ -412,7 +412,7 @@ describe('web e2e: resident question composer round trip', () => {
         .toBeGreaterThan(oneLineHeight * 2.5)
 
       expect(await capMetrics(custom)).toEqual({ textLines: CAP_LINES, scrolls: true })
-      await custom.fill('')
+      await custom.fill(' ')
     }
 
     const blue = composer.getByRole('checkbox', { name: 'Blue' })
@@ -466,7 +466,7 @@ describe('web e2e: resident question composer round trip', () => {
       .filter(item => item.type === 'text')
       .map(item => item.text),
     ).at(-1)
-    expect(JSON.parse(answerText ?? '')).toEqual({
+    expect(JSON.parse(answerText ?? ' ')).toEqual({
       answers: [{ id: 'color', selected: ['Blue'], custom: 'Include accessibility notes' }],
     })
     await expect.poll(() => page.getByText('DONE', { exact: true }).count(), { timeout: 15_000 }).toBeGreaterThanOrEqual(1)

@@ -27,7 +27,7 @@ function createWindow() {
     webContents: {
       mainFrame: {},
       setWindowOpenHandler: vi.fn<(handler: () => { action: string }) => void>(),
-      on: vi.fn<(name: string, handler: (event: { preventDefault(): void }) => void) => void>(),
+      on: vi.fn<(name: string, handler: (event: { preventBawaan(): void }) => void) => void>(),
     },
     loadFile: vi.fn<(path: string) => Promise<undefined>>().mockResolvedValue(undefined),
     isDestroyed: vi.fn().mockReturnValue(false),
@@ -51,13 +51,13 @@ const operations = {
 
 describe('desktop welcome window', () => {
   it.each(['darwin', 'win32', 'linux'] as const)('keeps the %s preview fixed-size and sandboxed', (platform) => {
-    const options = welcomeWindowOptions(platform, resolveDesktopLocale('zh-CN'))
+    const options = welcomeWindowOptions(platform, resolveDesktopLocale('id'))
     expect(options).toMatchObject({
       width: 600, height: 700, useContentSize: true, center: true, show: false,
       resizable: false, maximizable: false, fullscreenable: false,
       webPreferences: {
         nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true,
-        additionalArguments: ['--dsh-welcome-locale=zh-CN'],
+        additionalArguments: ['--dsh-welcome-locale=id'],
       },
     })
     expect(options.webPreferences?.preload).toMatch(/preload-welcome\.cjs$/u)
@@ -84,9 +84,9 @@ describe('desktop welcome window', () => {
     expect(window.show).not.toHaveBeenCalled()
     expect(window.loadFile).toHaveBeenCalledWith(join(electron.root, 'renderer', 'welcome.html'))
     expect(window.webContents.setWindowOpenHandler.mock.calls[0]![0]()).toEqual({ action: 'deny' })
-    const event = { preventDefault: vi.fn() }
+    const event = { preventBawaan: vi.fn() }
     window.webContents.on.mock.calls[0]![1](event)
-    expect(event.preventDefault).toHaveBeenCalledOnce()
+    expect(event.preventBawaan).toHaveBeenCalledOnce()
     loaded.resolve(undefined)
     expect(await opening).toBe(window)
     expect(window.show).toHaveBeenCalledOnce()

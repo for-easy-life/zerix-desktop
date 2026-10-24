@@ -1,54 +1,6 @@
 /** Shell chrome and General-nav dictionaries; feature rows own their copy. */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'trigger': '设置',
-  'shortcut.open': '打开设置',
-  'desktop.update.available': '新版本',
-  'desktop.update.checking': '正在检查更新…',
-  'desktop.update.progress': '{percent}%',
-  'desktop.update.verifying': '正在校验更新文件…',
-  'desktop.update.installing': '正在准备重启…',
-  'desktop.update.ready': '安装并重启',
-  'desktop.update.retry': '重试更新',
-  'desktop.update.versionDetail': '{label}：{version}',
-  'desktop.update.downloadDetail': '正在下载更新：{percent}%\n目标版本：{version}',
-  'desktop.update.checkFailed': '检查更新失败，请稍后重试。',
-  'desktop.update.downloadFailed': '下载更新失败，请重试。',
-  'desktop.update.installFailed': '安装更新失败，请稍后重试。',
-  'desktop.update.checkNetworkFailed': '检查更新失败，请检查网络连接后重试。',
-  'desktop.update.downloadNetworkFailed': '下载更新失败，请检查网络连接后重试。',
-  'desktop.update.installNetworkFailed': '安装更新失败，请检查网络连接后重试。',
-  'desktop.update.stopFailed': '未能安全停止任务，更新尚未安装，请稍后重试。',
-  'desktop.update.tasksChanged': '有新任务开始运行，请重新确认是否停止任务并更新。',
-  'desktop.update.tasksUnavailable': '无法确认任务状态，请在工作区就绪后重试更新。',
-  'title': '设置',
-  'close': '关闭',
-  'openDocument': '打开配置文件',
-  'openDocument.error': '无法打开配置文件',
-  'general.nav': '通用设置',
-  'general.currentVersion': '当前版本：{version}',
-  'developerTools.title': '显示代码工作视图',
-  'developerTools.error': '保存失败，请重试',
-  'developerTools.description': '开启后，显示轨迹、本轮代码差异，可选择完整的 Agent 预设切换',
-  'connection.error': '连接异常，刷新重试',
-  'connection.connecting': '重新连接中',
-  'connection.connected': '连接成功',
-  'connection.reconnect': '连接异常，点击立即重连',
-  'connection.restart': '连接中断，正在重试，点击立即重连',
-  'hostRelease.title': '服务版本变化',
-  'hostRelease.description': '服务版本已变化，本页面已暂停热更新，刷新后加载新版本。',
-  'hostRelease.service': '服务',
-  'hostRelease.page': '页面',
-  'hostRelease.unknown': '未解析',
-  'hostRelease.reload': '刷新以加载新版本',
-  'hostRelease.later': '暂不刷新',
-} satisfies Record<string, string>
-
-/** The settings namespace key union. */
-export type SettingsKey = keyof typeof zh
-
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'trigger': 'Settings',
   'shortcut.open': 'Open settings',
@@ -91,4 +43,52 @@ export const en = {
   'hostRelease.unknown': 'Unknown',
   'hostRelease.reload': 'Reload to load the new version',
   'hostRelease.later': 'Not now',
+} satisfies Record<string, string>
+
+/** The settings namespace key union (derived from en). */
+export type SettingsKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  trigger: 'Pengaturan',
+  'shortcut.open': 'Buka pengaturan',
+  'desktop.update.available': 'Pembaruan',
+  'desktop.update.checking': 'Memeriksa pembaruan…',
+  'desktop.update.progress': '{percent}%',
+  'desktop.update.verifying': 'Memverifikasi berkas pembaruan…',
+  'desktop.update.installing': 'Bersiap untuk memulai ulang…',
+  'desktop.update.ready': 'Pasang dan mulai ulang',
+  'desktop.update.retry': 'Coba lagi pembaruan',
+  'desktop.update.versionDetail': '{label}: {version}',
+  'desktop.update.downloadDetail': 'Mengunduh pembaruan: {percent}%\nVersi target: {version}',
+  'desktop.update.checkFailed': 'Tidak dapat memeriksa pembaruan. Silakan coba lagi nanti.',
+  'desktop.update.downloadFailed': 'Tidak dapat mengunduh pembaruan. Silakan coba lagi.',
+  'desktop.update.installFailed': 'Tidak dapat memasang pembaruan. Silakan coba lagi nanti.',
+  'desktop.update.checkNetworkFailed': 'Tidak dapat memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  'desktop.update.downloadNetworkFailed': 'Tidak dapat mengunduh pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  'desktop.update.installNetworkFailed': 'Tidak dapat memasang pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  'desktop.update.stopFailed': 'Tidak dapat menghentikan tugas dengan aman. Pembaruan belum dipasang. Silakan coba lagi nanti.',
+  'desktop.update.tasksChanged': 'Tugas baru telah dimulai. Konfirmasi lagi untuk menghentikan tugas dan memperbarui.',
+  'desktop.update.tasksUnavailable': 'Status tugas tidak tersedia. Coba perbarui lagi saat ruang kerja siap.',
+  title: 'Pengaturan',
+  close: 'Tutup',
+  openDocument: 'Buka berkas konfigurasi',
+  'openDocument.error': 'Tidak dapat membuka berkas konfigurasi',
+  'general.nav': 'Umum',
+  'general.currentVersion': 'Versi saat ini: {version}',
+  'developerTools.title': 'Tampilkan tampilan koding',
+  'developerTools.error': 'Tidak dapat menyimpan. Silakan coba lagi.',
+  'developerTools.description': 'Menampilkan trajektori, diff kode, dan semua preset Agen',
+  'connection.error': 'Terputus',
+  'connection.connecting': 'Menyambungkan kembali',
+  'connection.connected': 'Terhubung',
+  'connection.reconnect': 'Terputus, sambungkan kembali sekarang',
+  'connection.restart': 'Menyambungkan kembali, sambungkan sekarang',
+  'hostRelease.title': 'Versi layanan berubah',
+  'hostRelease.description': 'Versi layanan berubah. Halaman ini menjeda pembaruan langsung; muat ulang untuk memuat versi baru.',
+  'hostRelease.service': 'Layanan',
+  'hostRelease.page': 'Halaman',
+  'hostRelease.unknown': 'Tidak diketahui',
+  'hostRelease.reload': 'Muat ulang untuk memuat versi baru',
+  'hostRelease.later': 'Nanti saja',
 } satisfies Record<SettingsKey, string>

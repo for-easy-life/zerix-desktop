@@ -1,7 +1,5 @@
 # Zerix Desktop
 
-English | [中文](README.zh.md)
-
 Zerix Desktop is built on DeepSeek Harness.
 
 DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com). For Easy Life republishes it under the [MIT License](LICENSE) as Zerix Desktop and distributes Zerix Desktop as a binary.

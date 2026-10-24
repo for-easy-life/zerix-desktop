@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
-import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
+import { connectFreshWorkspaceId, ID_BROWSER_LOCALE } from './support.ts'
 
 const NAME = 'DeepSeek-V4.1-Flash'
 const FIXTURE = fileURLToPath(new URL('./fixtures/deepseek-model-label-1017/session.v4.jsonl', import.meta.url))
@@ -32,10 +32,10 @@ describe.skipIf(MODE === 'record')('web e2e: temporary DeepSeek release badge', 
       ],
     })
     browser = await chromium.launch()
-    page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: ZH_BROWSER_LOCALE })
+    page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: ID_BROWSER_LOCALE })
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+    await connectFreshWorkspaceId(page, scaffold.workspaceCwd)
   })
 
   afterAll(async () => {
@@ -53,11 +53,11 @@ describe.skipIf(MODE === 'record')('web e2e: temporary DeepSeek release badge', 
       const current = page.getByRole('menuitem', { name: /^模型/ })
       expect(await current.getByText('1017', { exact: true }).count()).toBe(1)
       await current.click()
-      const menu = page.getByRole('menu', { name: '模型', exact: true })
+      const menu = page.getByRole('menu', { name: 'Model', exact: true })
       await compareOrRefreshGolden(EXPECTED, await captureStableAria(page, '[role="menu"][aria-label="模型"]', scaffold.workspaceCwd), MODE)
       expect(await menu.getByText('1017', { exact: true }).count()).toBe(2)
       expect(await menu.getByRole('group', { name: 'External', exact: true }).getByText('1017', { exact: true }).count()).toBe(0)
-      const account = menu.getByRole('group', { name: 'DeepSeek 账号', exact: true })
+      const account = menu.getByRole('group', { name: 'Akun DeepSeek', exact: true })
       await account.getByRole('menuitemradio', { name: `${NAME} 1017`, exact: true }).click()
       await expect.poll(() => scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'zerix-account', model: 'deepseek-flash' })
       await expect.poll(() => trigger.textContent()).toContain(`${NAME} 1017`)
@@ -75,8 +75,8 @@ describe.skipIf(MODE === 'record')('web e2e: temporary DeepSeek release badge', 
       const trigger = page.getByRole('button', { name: /^选择模型/ })
       await trigger.click()
       await page.getByRole('menuitem', { name: /^模型/ }).click()
-      const menu = page.getByRole('menu', { name: '模型', exact: true })
-      const badge = menu.getByRole('group', { name: 'DeepSeek 账号', exact: true }).getByText('1017', { exact: true })
+      const menu = page.getByRole('menu', { name: 'Model', exact: true })
+      const badge = menu.getByRole('group', { name: 'Akun DeepSeek', exact: true }).getByText('1017', { exact: true })
       const box = await badge.boundingBox()
       expect(box).not.toBeNull()
       expect(box!.x).toBeGreaterThanOrEqual(12)

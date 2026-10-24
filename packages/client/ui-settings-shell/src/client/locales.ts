@@ -27,22 +27,22 @@ export const en: Record<ShellSettingsLocaleKey, string> = {
   invalidNumber: 'Enter a number, or leave blank to use the default.',
 }
 
-/** Simplified Chinese copy. */
-export const zh: Record<ShellSettingsLocaleKey, string> = {
-  title: '终端',
-  description: '限制每条命令最多能跑多久、最多输出多少内容。',
-  timeoutMs: '命令超时（毫秒）',
-  timeoutMsHint: '单条命令允许运行多久，超时即终止。',
-  maxOutputBytes: '单流输出上限（字节）',
-  maxOutputBytesHint: '超出部分会转存到临时文件，而不是被丢弃。',
-  overridden: '已覆盖',
-  reset: '恢复默认',
-  readOnly: '本部署的设置为只读。',
-  unavailable: '该插件当前未加载，暂时无法配置。',
-  save: '保存',
-  saving: '保存中…',
-  saveFailed: '本部署没有接受这些值，已保留供你修改。',
-  invalidNumber: '请填数字；留空表示使用默认值。',
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id: Record<ShellSettingsLocaleKey, string> = {
+  title: 'Shell',
+  description: 'Batasi berapa lama setiap perintah boleh berjalan dan berapa banyak keluarannya.',
+  timeoutMs: 'Batas waktu perintah (ms)',
+  timeoutMsHint: 'Berapa lama satu perintah boleh berjalan sebelum dihentikan.',
+  maxOutputBytes: 'Batas keluaran per aliran (byte)',
+  maxOutputBytesHint: 'Keluaran melebihi batas akan ditampung ke file sementara, bukan hilang.',
+  overridden: 'Ditimpa',
+  reset: 'Kembalikan ke bawaan',
+  readOnly: 'Penerapan ini menyimpan pengaturan secara baca-saja.',
+  unavailable: 'Plugin ini tidak dimuat, jadi tidak dapat dikonfigurasi saat ini.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  saveFailed: 'Penerapan tidak menerima nilai-nilai ini; nilainya dipertahankan agar Anda dapat memperbaikinya.',
+  invalidNumber: 'Masukkan angka, atau kosongkan untuk memakai nilai bawaan.',
 }
 
 /**

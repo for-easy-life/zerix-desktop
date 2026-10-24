@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { createInstalledUpdateRun } from '../scripts/installed-update-qualification.ts'
 import { assertInstalledUpdateSigningClear, installedUpdatePackagingEnvironment, packageInstalledUpdate } from '../scripts/installed-update-packaging.ts'
 
-const state = vi.hoisted(() => ({ home: '', settings: {} as NodeJS.ProcessEnv, loads: 0,
-  sourceCommit: 'a'.repeat(40), dirtyFiles: '' }))
+const state = vi.hoisted(() => ({ home: ' ', settings: {} as NodeJS.ProcessEnv, loads: 0,
+  sourceCommit: 'a'.repeat(40), dirtyFiles: ' ' }))
 // Other test processes create workspace probes; only this fixture controls its recorded Git inputs.
 vi.mock('node:child_process', async (original) => {
   const actual = await original<typeof import('node:child_process')>()

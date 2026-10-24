@@ -56,7 +56,7 @@ function childFixture(source: string, fixtureId: string, withContinuation: boole
   childHeaderValue.id = fixtureId
   childHeaderValue.createdAt = 1784998084442
   const childHeader = JSON.stringify(childHeaderValue)
-  if (!withContinuation) return [childHeader, ...eventLines, ''].join('\n')
+  if (!withContinuation) return [childHeader, ...eventLines, ' '].join('\n')
   const seqOffset = eventLines.length
   const continued = eventLines.map((line) => {
     const event = JSON.parse(line) as {
@@ -74,7 +74,7 @@ function childFixture(source: string, fixtureId: string, withContinuation: boole
     }
     return JSON.stringify({ ...event, seq: event.seq + seqOffset, data })
   })
-  return [childHeader, ...eventLines, ...continued, ''].join('\n')
+  return [childHeader, ...eventLines, ...continued, ' '].join('\n')
 }
 
 async function waitForAgentToSettle(scaffold: WebScaffold, id: SessionId): Promise<void> {
@@ -162,7 +162,7 @@ describe('web e2e: persisted subagent conversation and human continuation', () =
     await liveMenu.getByText('Subagents', { exact: true }).waitFor({ timeout: 15_000 })
     liveReferenceOptions = await liveMenu.getByRole('option').allTextContents()
     await page.keyboard.press('Escape')
-    await writeComposerDraft(page, liveInput, '')
+    await writeComposerDraft(page, liveInput, ' ')
     oneShotId = sessionId('recorded-one-shot')
     const oneShotDurationMs = 192 * 24 * 60 * 60 * 1_000
     const oneShotAt = Date.now() - oneShotDurationMs
@@ -372,7 +372,7 @@ describe('web e2e: persisted subagent conversation and human continuation', () =
     await menu.getByRole('option', { name: new RegExp(LABEL) }).waitFor({ timeout: 15_000 })
     expect(await menu.getByRole('option', { name: new RegExp(CHILD_TITLE) }).count()).toBe(0)
     await page.keyboard.press('Escape')
-    await writeComposerDraft(page, input, '')
+    await writeComposerDraft(page, input, ' ')
   })
 
   it('recovers a current-format cold child catalog cache miss without activating either level', async () => {

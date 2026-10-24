@@ -12,7 +12,7 @@ import type { WelcomeSaveResult, WelcomeNotice } from '../src/welcome-api.ts'
 const html = readFileSync(join(import.meta.dirname, '../renderer/welcome.html'), 'utf8')
 afterEach(cleanup)
 
-function mount(language = 'zh-CN', takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined)) {
+function mount(language = 'id', takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined)) {
   cleanup()
   const stopAccount = vi.fn()
   const api = {
@@ -41,15 +41,15 @@ function mount(language = 'zh-CN', takeNotice = vi.fn<() => Promise<WelcomeNotic
       ...heading === 'welcome-heading' ? [document.querySelector('#welcome-description')!.textContent] : [],
       ...heading === 'key-title' ? [document.querySelector('#key-description')!.textContent, `${input.placeholder} [password]`] : [],
       ...[...document.querySelectorAll('button')].filter(item => item.closest('[hidden]') === null)
-        .map(item => `${item.textContent || item.getAttribute('aria-label')}${item.disabled ? ' [disabled]' : ''}`),
-      '',
+        .map(item => `${item.textContent || item.getAttribute('aria-label')}${item.disabled ? ' [disabled]' : ' '}`),
+      ' ',
     ].join('\n')
   }
   return { document, api, input, button, enterKey, submit, copy, unmount: mounted.unmount, stopAccount }
 }
 
 describe('desktop welcome presentation', () => {
-  it.each(['zh-CN', 'en'])('renders the %s entry and API-key step', async (language) => {
+  it.each(['id', 'en'])('renders the %s entry and API-key step', async (language) => {
     const view = mount(language)
     expect(view.document.documentElement.lang).toBe(language)
     expect(view.document.querySelector('img')!.getAttribute('src')).toBe('assets/welcome-brand.svg')
@@ -78,11 +78,11 @@ describe('desktop welcome presentation', () => {
     expect(view.button('#back-to-login').disabled).toBe(true)
     expect(view.document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(false)
     saved.resolve({ ok: true })
-    await vi.waitFor(() => { expect(view.input.value).toBe('') })
+    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
     expect(view.document.body.textContent).not.toContain('sk-desktop-example')
   })
 
-  it.each(['', 'bad key', '密钥', 'DEEPSEEK_API_KEY=sk-example', '"sk-example"', '`sk-example`'])(
+  it.each([' ', 'bad key', '密钥', 'DEEPSEEK_API_KEY=sk-example', '"sk-example"', '`sk-example`'])(
     'rejects invalid input before sending it: %s', (value) => {
       const view = mount()
       fireEvent.click(view.button('#api-key'))
@@ -105,7 +105,7 @@ describe('desktop welcome presentation', () => {
     expect(view.document.querySelector('#key-error')!.textContent).toBe(view.api.messages.welcomeKeyFailed)
     view.api.saveApiKey.mockResolvedValue({ ok: true })
     view.submit()
-    await vi.waitFor(() => { expect(view.input.value).toBe('') })
+    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
   })
 
   it('skips without saving and starts a fresh renderer at the entry again', async () => {
@@ -128,7 +128,7 @@ describe('desktop welcome presentation', () => {
     } finally {
       skipped.resolve(undefined)
     }
-    await vi.waitFor(() => { expect(view.input.value).toBe('') })
+    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
     expect(view.api.skip).toHaveBeenCalledOnce()
     expect(view.api.saveApiKey).not.toHaveBeenCalled()
     expect(mount().document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(true)
@@ -142,11 +142,11 @@ describe('desktop welcome presentation', () => {
     fireEvent.click(view.button('#back-to-login'))
     expect(view.document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(true)
     expect(view.document.activeElement).toBe(view.button('#api-key'))
-    expect(view.input.value).toBe('')
+    expect(view.input.value).toBe(' ')
     expect(view.api.saveApiKey).not.toHaveBeenCalled()
     expect(view.api.skip).not.toHaveBeenCalled()
     fireEvent.click(view.button('#api-key'))
-    expect(view.input.value).toBe('')
+    expect(view.input.value).toBe(' ')
     expect(view.document.querySelector<HTMLElement>('#key-error')!.hidden).toBe(true)
     expect(view.button('#save-key').disabled).toBe(true)
   })
@@ -158,10 +158,10 @@ describe('desktop welcome presentation', () => {
   })
 })
 
-it.each(['zh-CN', 'en'])('renders %s timeout with manual retry and API-key alternative', async (language) => {
+it.each(['id', 'en'])('renders %s timeout with manual retry and API-key alternative', async (language) => {
   const view = mount(language)
   const receive = (state: AccountView) => { act(() => { view.api.onAccountState.mock.calls[0]![0](state) }) }
-  receive({ status: 'signed-out', links: { usageUrl: '', topUpUrl: '' }, attempt: { id: 'expired' as NonNullable<AccountView['attempt']>['id'], phase: 'expired' } })
+  receive({ status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' }, attempt: { id: 'expired' as NonNullable<AccountView['attempt']>['id'], phase: 'expired' } })
   expect(view.button('#auth-retry').hidden).toBe(false)
   expect(view.button('#auth-api-key').hidden).toBe(false)
   expect(view.api.startSignIn).not.toHaveBeenCalled()
@@ -171,10 +171,10 @@ it.each(['zh-CN', 'en'])('renders %s timeout with manual retry and API-key alter
   expect(view.document.querySelector('#key-form')!.hasAttribute('hidden')).toBe(false)
 })
 
-it.each(['zh-CN', 'en'])('renders %s browser fallback and copies only the active login link', async (language) => {
+it.each(['id', 'en'])('renders %s browser fallback and copies only the active login link', async (language) => {
   const view = mount(language)
   const receive = (state: AccountView) => { act(() => { view.api.onAccountState.mock.calls[0]![0](state) }) }
-  const waiting: AccountView = { status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
+  const waiting: AccountView = { status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' },
     attempt: { id: 'waiting' as NonNullable<AccountView['attempt']>['id'], phase: 'waiting-browser', authorizeUrl: 'https://example.test/login' } }
   receive(waiting)
   await expect(view.copy() + view.document.querySelector('#auth-description')!.textContent + '\n')
@@ -200,7 +200,7 @@ it('keeps a newer account notification when the start response arrives late', as
   view.api.startSignIn.mockReturnValueOnce(started.promise)
   fireEvent.click(view.button('#sign-in'))
   expect(view.button('#auth-cancel').disabled).toBe(true)
-  const state: AccountView = { status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
+  const state: AccountView = { status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' },
     attempt: { id: 'attempt' as NonNullable<AccountView['attempt']>['id'], phase: 'expired' } }
   act(() => { view.api.onAccountState.mock.calls[0]![0](state) })
   await act(async () => { started.resolve({ ...state, attempt: { ...state.attempt!, phase: 'waiting-browser' } }); await started.promise })
@@ -212,7 +212,7 @@ it('does not restore a copied-link status after leaving the waiting phase', asyn
   const view = mount()
   const copied = Promise.withResolvers<undefined>()
   view.api.copySignInLink.mockReturnValueOnce(copied.promise)
-  const waiting: AccountView = { status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
+  const waiting: AccountView = { status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' },
     attempt: { id: 'attempt' as NonNullable<AccountView['attempt']>['id'], phase: 'waiting-browser' } }
   act(() => { view.api.onAccountState.mock.calls[0]![0](waiting) })
   fireEvent.click(view.button('#auth-copy'))
@@ -227,7 +227,7 @@ it('keeps the key draft while account notifications arrive and releases the subs
   const view = mount()
   fireEvent.click(view.button('#api-key'))
   view.enterKey('sk-draft')
-  act(() => { view.api.onAccountState.mock.calls[0]![0]({ status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
+  act(() => { view.api.onAccountState.mock.calls[0]![0]({ status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' },
     attempt: { id: 'expired' as NonNullable<AccountView['attempt']>['id'], phase: 'expired' } }) })
   expect(view.document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(false)
   expect(view.input.value).toBe('sk-draft')
@@ -240,7 +240,7 @@ it.each(['copied', 'failed'] as const)('restores the copy action after %s feedba
   try {
     const view = mount('en')
     if (result === 'failed') view.api.copySignInLink.mockRejectedValue(new Error('clipboard unavailable'))
-    const waiting: AccountView = { status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
+    const waiting: AccountView = { status: 'signed-out', links: { usageUrl: ' ', topUpUrl: ' ' },
       attempt: { id: 'waiting' as NonNullable<AccountView['attempt']>['id'], phase: 'waiting-browser' } }
     act(() => { view.api.onAccountState.mock.calls[0]![0](waiting) })
     const feedback = result === 'copied' ? view.api.messages.welcomeAuthCopied : view.api.messages.welcomeAuthCopyFailed
@@ -266,7 +266,7 @@ it.each(['copied', 'failed'] as const)('restores the copy action after %s feedba
   }
 })
 
-it.each(['zh-CN', 'en'])('keeps the expiry notice visible after returning to Welcome: %s', async (language) => {
+it.each(['id', 'en'])('keeps the expiry notice visible after returning to Welcome: %s', async (language) => {
   vi.useFakeTimers()
   try {
     const takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined).mockResolvedValueOnce('session-expired')
@@ -318,7 +318,7 @@ it('ignores a notification received after its renderer unmounts', async () => {
 })
 
 
-it.each(['zh-CN', 'en'])('returns from completed sign-in to the initial page after sign-out: %s', async (language) => {
+it.each(['id', 'en'])('returns from completed sign-in to the initial page after sign-out: %s', async (language) => {
   const view = mount(language)
   const publish = view.api.onAccountState.mock.calls[0]![0]
   const links = { usageUrl: 'https://example.test/usage', topUpUrl: 'https://example.test/top_up' }

@@ -12,7 +12,8 @@ import type {} from '@foreasylife/zerix-api-job-controller/client'
 import type {} from '@foreasylife/zerix-client-locale/client'
 import type {} from '@foreasylife/zerix-client-ui-renderer/client'
 import type {} from '@foreasylife/zerix-client-ui-session/client'
-import { en, NS, zh, type JobKey } from './locales.ts'
+import { en, NS, id, type JobKey } from './locales.ts'
+
 
 declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -31,7 +32,7 @@ export const inject = ['jobs', 'slots', 'locale']
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-jobs: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { id, en }), 'ui-jobs: dictionaries')
   ctx.slots.inject(
     'conversation.session.header.actions',
     () => ctx.slots.register({

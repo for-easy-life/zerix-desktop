@@ -93,7 +93,7 @@ it.each(['interlock', 'fatal', 'compiler', 'certificate', 'signTool', 'pin', 'au
   else if (failure === 'compiler') await rm(options.compiler)
   else if (failure === 'certificate') await rm(options.environment.DSH_DESKTOP_WINDOWS_CER_FILE)
   else if (failure === 'signTool') await rm(options.environment.DSH_DESKTOP_WINDOWS_SIGNTOOL)
-  else if (failure === 'pin') options.environment.DSH_DESKTOP_WINDOWS_TOKEN_PIN = ''
+  else if (failure === 'pin') options.environment.DSH_DESKTOP_WINDOWS_TOKEN_PIN = ' '
   else {
     await rm(join(options.runDirectory, 'events.jsonl'))
     await mkdir(join(options.runDirectory, 'events.jsonl'))

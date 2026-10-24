@@ -41,7 +41,7 @@ it('persists the Git Worktrees switch and removes its capability while retaining
   const git = (...args: string[]) => exec('git', ['-c', 'core.hooksPath=/dev/null', ...args], {
     cwd: repository,
     env: {
-      ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '', GIT_CONFIG_PARAMETERS: '', GIT_CONFIG_COUNT: '0',
+      ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: ' ', GIT_CONFIG_PARAMETERS: ' ', GIT_CONFIG_COUNT: '0',
       GIT_DIR: undefined, GIT_WORK_TREE: undefined, GIT_INDEX_FILE: undefined,
     },
   })

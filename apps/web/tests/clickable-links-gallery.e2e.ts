@@ -269,28 +269,28 @@ function galleryFixture(imageUrl: string): string {
     message: createAssistantMessage({
       content: text([
         '## Link gallery',
-        '',
+        ' ',
         `Docs: [style guide](${GUIDE_URL}) and \`${API_URL}\`; see [the release notes][rel], `
         + `contact [the maintainer](${MAILTO_URL}), and check the fine print[^1].`,
-        '',
+        ' ',
         `Preview: [plain HTTP](${HTTP_URL}).`,
-        '',
+        ' ',
         `Upstream: [the repository](${REPO_URL}).`,
-        '',
+        ' ',
         `Inert contrasts: \`curl ${API_URL}\`, \`javascript:alert(1)\`, and \`pnpm run build\`.`,
-        '',
+        ' ',
         'Wrote `report.html` plus two `style.css` copies; `notes.md` untouched.',
-        '',
+        ' ',
         `![Token preview](${imageUrl})`,
-        '',
+        ' ',
         '```css',
         '--inline-code: #F5F5F5;',
         '```',
-        '',
+        ' ',
         DONE,
-        '',
+        ' ',
         `[rel]: ${RELEASES_URL}`,
-        '',
+        ' ',
         '[^1]: Footnote references stay inert superscripts.',
       ].join('\n')),
       source: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
@@ -313,7 +313,7 @@ function galleryFixture(imageUrl: string): string {
       ...event,
       time: GALLERY_TIME + event.seq * 1_000,
     })),
-    '',
+    ' ',
   ].join('\n')
 }
 
@@ -436,7 +436,7 @@ describe('web e2e: clickable links gallery', () => {
         }
       }
     } finally {
-      for (const { row } of failedCommands) await row.evaluate((element) => { element.style.width = '' })
+      for (const { row } of failedCommands) await row.evaluate((element) => { element.style.width = ' ' })
       await page.emulateMedia({ colorScheme: null })
     }
     // Clicking the collapsed summary link opens the page without expanding the row.

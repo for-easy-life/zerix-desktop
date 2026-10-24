@@ -5,14 +5,14 @@ import type {} from '@foreasylife/zerix-client-ui-slots'
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'secretMask'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'secret.reveal': '显示密钥',
-  'secret.hide': '隐藏密钥',
+/** English dictionary (the key-set source of truth). */
+export const en = {
+  'secret.reveal': 'Show secret',
+  'secret.hide': 'Hide secret',
 } satisfies Record<string, string>
 
 /** The secretMask namespace key union. */
-export type SecretMaskKey = keyof typeof zh
+export type SecretMaskKey = keyof typeof en
 
 declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -21,8 +21,8 @@ declare module '@foreasylife/zerix-client-ui-slots' {
   }
 }
 
-/** English dictionary, checked complete against the zh key set. */
-export const en = {
-  'secret.reveal': 'Show secret',
-  'secret.hide': 'Hide secret',
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'secret.reveal': 'Tampilkan rahasia',
+  'secret.hide': 'Sembunyikan rahasia',
 } satisfies Record<SecretMaskKey, string>

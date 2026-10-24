@@ -120,7 +120,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     await openTerminal(page)
     const terminal = page.locator('[data-sidebar-terminal]')
     const screen = page.locator('.xterm-rows:visible')
-    await command(page, "PS1=''; printf '\\033c\\033[97mBRIGHT_WHITE\\033[0m\\n'")
+    await command(page, "PS1=' '; printf '\\033c\\033[97mBRIGHT_WHITE\\033[0m\\n'")
     const colorOf = async (text: string) => {
       const cell = screen.getByText(text, { exact: true })
       await cell.waitFor()
@@ -206,7 +206,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     const process = processIdentity(0)
     const terminal = page.locator('[data-sidebar-terminal]')
     const screen = page.locator('.xterm-rows:visible')
-    await command(page, "DSH_THEME_PROBE=retained; PS1=''; printf '\\033cTHEME_CONTENT_RETAINED\\n'")
+    await command(page, "DSH_THEME_PROBE=retained; PS1=' '; printf '\\033cTHEME_CONTENT_RETAINED\\n'")
     await expect.poll(() => screen.innerText()).toContain('THEME_CONTENT_RETAINED')
     const readColors = () => terminal.evaluate((root) => {
       const xterm = root.querySelector('.xterm')!
@@ -267,7 +267,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     const firstProcess = processIdentity(0)
     const screen = page.locator('.xterm-rows:visible')
     const checkDirectory = async (marker: string, directory: string): Promise<void> => {
-      const literal = `'${directory.replaceAll("'", "'\\''")}'`
+      const literal = `'${directory.replaceAll("'", "'\\' '")}'`
       await command(page, `[ "$PWD" = ${literal} ]; printf '${marker}:%s\\n' "$?"`)
       await expect.poll(async () => await screen.innerText()).toContain(`${marker}:0`)
     }
@@ -294,7 +294,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     })
     await openTerminal(page)
     const terminal = page.locator('[data-sidebar-terminal]')
-    await command(page, "PS1=''; printf '\\033cTERMINAL_READY\\n'")
+    await command(page, "PS1=' '; printf '\\033cTERMINAL_READY\\n'")
     const screen = page.locator('.xterm-rows:visible')
     await expect.poll(async () => await screen.innerText()).toContain('TERMINAL_READY')
     const aria = await terminal.ariaSnapshot()
@@ -540,7 +540,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
       environmentReady.resolve(undefined)
       await page.unrouteAll({ behavior: 'wait' })
     }
-    let unavailableSnapshot = ''
+    let unavailableSnapshot = ' '
     // Mounting can refresh a failed recovered view; readiness and comparison use the same DOM sample.
     await expect.poll(async () => {
       unavailableSnapshot = await terminal.ariaSnapshot()
@@ -610,7 +610,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
         send({ type: 'item', streamId: 'first', value: { type: 'write', sequence: 1, data: 'IGNORED' } })
         await wait(() => frames.some(frame => frame.streamId === 'first' && frame.value?.type === 'ack'))
         send({ type: 'item', streamId: 'second', value: { type: 'write', sequence: 1, data: "printf 'DUPLEX_%s\\n' PROOF\r" } })
-        await wait(() => frames.filter(frame => frame.streamId === 'first').map(frame => frame.value?.data ?? '').join('').includes('DUPLEX_PROOF'))
+        await wait(() => frames.filter(frame => frame.streamId === 'first').map(frame => frame.value?.data ?? ' ').join(' ').includes('DUPLEX_PROOF'))
         send({ type: 'item', streamId: 'second', value: { type: 'write', sequence: 2, data: 42 } })
         await wait(() => frames.some(frame => frame.streamId === 'second' && frame.type === 'error'))
         return frames
@@ -640,7 +640,7 @@ describe.skipIf(process.platform === 'win32')('Web sidebar terminal', () => {
     const entered = Promise.withResolvers<undefined>()
     const release = Promise.withResolvers<undefined>()
     const burst = `printf 'BUFFER_%s\\n' OK # ${'a'.repeat(3000)}`
-    let delivered = ''
+    let delivered = ' '
     const paused = vi.spyOn(handle, 'write').mockImplementation(async (data) => {
       entered.resolve(undefined)
       await release.promise

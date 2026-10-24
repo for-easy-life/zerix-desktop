@@ -80,7 +80,7 @@ async function mockPlatform() {
   let failSummary = false
   /** Reply held back while the test controls when a read can answer. */
   let heldReply: (() => void) | undefined
-  const grant = (orderId: string, amount: string, extraCopy = ''): void => {
+  const grant = (orderId: string, amount: string, extraCopy = ' '): void => {
     unnotified.unshift({
       orderId, amount,
       zh_CN: `已赠送您 ${amount} 元 DSH 体验赠金。${extraCopy}`,
@@ -105,7 +105,7 @@ async function mockPlatform() {
     if (url.pathname === '/auth-api/v0/users/current') {
       // `email` is required by the provider's profile schema even when the account has none.
       reply({ code: 0, data: { biz_code: 0, biz_data: {
-        id: ACCOUNT_ID, email: '', id_profile: { name: 'Bonus User', picture: null },
+        id: ACCOUNT_ID, email: ' ', id_profile: { name: 'Bonus User', picture: null },
       } } })
       return
     }
@@ -128,14 +128,14 @@ async function mockPlatform() {
       return
     }
     if (url.pathname === '/api/v0/users/ack_bonus_notified' && req.method === 'POST') {
-      let body = ''
+      let body = ' '
       req.setEncoding('utf8')
       req.on('data', (chunk: string) => { body += chunk })
       req.on('end', () => {
         const payload: unknown = JSON.parse(body)
         const orderId = typeof payload === 'object' && payload !== null && 'order_id' in payload
           && typeof payload.order_id === 'string' ? payload.order_id : null
-        acks.push({ method: req.method ?? '', path: url.pathname, locale, orderId, body,
+        acks.push({ method: req.method ?? ' ', path: url.pathname, locale, orderId, body,
           query: url.search, contentType: req.headers['content-type'], at: performance.now() })
         if (ackFailure !== undefined && ackFailure.orderId === orderId && ackFailure.remaining > 0) {
           ackFailure.remaining--
@@ -144,11 +144,11 @@ async function mockPlatform() {
           return
         }
         if (orderId === null) {
-          reply({ code: 0, msg: '', data: { biz_code: 1, biz_msg: 'BONUS_ORDER_NOT_FOUND', biz_data: null } }); return
+          reply({ code: 0, msg: ' ', data: { biz_code: 1, biz_msg: 'BONUS_ORDER_NOT_FOUND', biz_data: null } }); return
         }
         const index = unnotified.findIndex(value => value.orderId === orderId)
         if (index >= 0 && !keepUnnotified) unnotified.splice(index, 1)
-        reply({ code: 0, msg: '', data: { biz_code: 0, biz_msg: '', biz_data: null } })
+        reply({ code: 0, msg: ' ', data: { biz_code: 0, biz_msg: ' ', biz_data: null } })
       })
       return
     }
@@ -187,7 +187,7 @@ function noticeCards(page: Page): Locator {
 
 /** @param card - a rendered notice card. @returns its non-empty visible lines joined for the golden. */
 async function cardText(card: Locator): Promise<string> {
-  return (await card.innerText()).split('\n').map(line => line.trim()).filter(line => line !== '').join(' / ')
+  return (await card.innerText()).split('\n').map(line => line.trim()).filter(line => line !== ' ').join(' / ')
 }
 
 /** Wait for the card carrying this copy, then return the text the user could read from it. */
@@ -200,7 +200,7 @@ async function shownNotice(page: Page, copy: string): Promise<string> {
 /** Wait for the double to answer this many acknowledgements, then return the order ids in arrival order. */
 async function acked(platform: { acks: AckRecord[] }, count: number): Promise<string> {
   await expect.poll(() => platform.acks.length, { timeout: 30_000 }).toBe(count)
-  return platform.acks.map(item => String(item.orderId)).join(',')
+  return platform.acks.map(item => String(item.orderId)).join('.')
 }
 
 /**
@@ -301,14 +301,14 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     observations.push(`startup.get locale=${String(get.locale)} query=${get.query}`)
     observations.push(`startup.ack method=${ack.method} path=${ack.path} locale=${String(ack.locale)} order_id=${String(ack.orderId)} body=${JSON.stringify(ack.body)}`)
     expect(get.locale).toBe('zh_CN')
-    expect(get.query).toBe('')
+    expect(get.query).toBe(' ')
     expect(ack).toMatchObject({
       method: 'POST', path: '/api/v0/users/ack_bonus_notified', locale: 'zh_CN', orderId: ORDER_FIRST,
-      body: JSON.stringify({ order_id: ORDER_FIRST }), query: '', contentType: 'application/json',
+      body: JSON.stringify({ order_id: ORDER_FIRST }), query: ' ', contentType: 'application/json',
     })
 
     // Closing the card only hides it; the acknowledgement already sent is not repeated.
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
     expect(await noticeCards(page).count()).toBe(0)
     expect(platform.acks).toHaveLength(1)
 
@@ -320,8 +320,8 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     // Hold the panel's notice read so the test observes its in-flight state instead of
     // racing a fast local response.
     platform.holdNextGet()
-    await openSettings(page, 'zh')
-    const settings = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const settings = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await settings.waitFor()
     await expect.poll(() => platform.gets.length, { timeout: 30_000 }).toBe(getsBefore + 1)
     // One open, one read: no control in the panel drives a second one.
@@ -343,19 +343,19 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     })
     observations.push(`open.shown painted-under-settings=${String(paintedUnderOverlay)} cards=${String(await noticeCards(page).count())} acks=${String(platform.acks.length)}`)
     expect(paintedUnderOverlay).toBe(true)
-    await expect.poll(async () => (await settings.textContent()) ?? '', { timeout: 30_000 }).toContain('¥13.00')
+    await expect.poll(async () => (await settings.textContent()) ?? ' ', { timeout: 30_000 }).toContain('¥13.00')
     // Still one read after the refresh settled.
     expect(platform.gets.length).toBe(getsBefore + 1)
 
     const openGet = platform.served.at(-1)!
-    const panel = (await settings.textContent()) ?? ''
+    const panel = (await settings.textContent()) ?? ' '
     const usage = await settings.getByRole('link', { name: '查询用量', exact: true }).getAttribute('href')
     observations.push(`open.get locale=${String(openGet.locale)} query=${openGet.query} served=true gets=${String(platform.gets.length - getsBefore)}`)
     observations.push(`open.balance bonus-row=${String(panel.includes('赠金余额'))} amount=${String(panel.includes('¥13.00'))} dated=${String(/\d{4}-\d{2}-\d{2}/.test(panel))}`)
     observations.push(`open.cards-while-open=${String(await noticeCards(page).count())} acks=${String(platform.acks.length)}`)
     observations.push(`open.usage-link=${String(usage).replace(platform.origin, '{{origin}}')}`)
     expect(openGet.locale).toBe('zh_CN')
-    expect(openGet.query).toBe('')
+    expect(openGet.query).toBe(' ')
     expect(panel).toContain('赠金余额')
     expect(panel).toContain('¥13.00')
     expect(panel).not.toMatch(/\d{4}-\d{2}-\d{2}/)
@@ -373,7 +373,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     expect(await noticeCards(page).count()).toBe(1)
     expect(platform.acks).toHaveLength(2)
     // Closing the card hides it; the double already stopped serving this acknowledged order.
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
     expect(await noticeCards(page).count()).toBe(0)
     expect(platform.acks).toHaveLength(2)
     observations.push(`open.dismissed cards=0 acks=${String(platform.acks.length)}`)
@@ -381,8 +381,8 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     // The next entry refreshes once more; switching sections inside one open is not an entry.
     const reopenGetsBefore = platform.gets.length
     const reopenSummariesBefore = platform.summaries.length
-    await openSettings(page, 'zh')
-    const reopened = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const reopened = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await reopened.waitFor()
     await expect.poll(() => platform.gets.length, { timeout: 30_000 }).toBe(reopenGetsBefore + 1)
     await expect.poll(() => platform.summaries.length, { timeout: 30_000 }).toBe(reopenSummariesBefore + 1)
@@ -395,12 +395,12 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const sectionSummariesBefore = platform.summaries.length
     platform.holdNextGet()
     const nav = reopened.locator('nav')
-    await nav.getByRole('button', { name: '模型', exact: true }).click()
-    await expect.poll(async () => nav.getByRole('button', { name: '模型', exact: true }).getAttribute('aria-current'), { timeout: 30_000 }).toBe('true')
+    await nav.getByRole('button', { name: 'Model', exact: true }).click()
+    await expect.poll(async () => nav.getByRole('button', { name: 'Model', exact: true }).getAttribute('aria-current'), { timeout: 30_000 }).toBe('true')
     await nav.getByRole('button', { name: '账号与余额', exact: true }).click()
     await expect.poll(async () => nav.getByRole('button', { name: '账号与余额', exact: true }).getAttribute('aria-current'), { timeout: 30_000 }).toBe('true')
     platform.releaseGet()
-    const sectionPanel = (await reopened.textContent()) ?? ''
+    const sectionPanel = (await reopened.textContent()) ?? ' '
     observations.push(`reopen.section-switch gets=${String(platform.gets.length - sectionGetsBefore)} summaries=${String(platform.summaries.length - sectionSummariesBefore)} amount=${String(sectionPanel.includes('¥13.00'))} cards=${String(await noticeCards(page).count())} acks=${String(platform.acks.length)}`)
     expect(platform.gets.length).toBe(sectionGetsBefore)
     expect(platform.summaries.length).toBe(sectionSummariesBefore)
@@ -417,8 +417,8 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const zhTopUp = '已赠送您 11.00 元 DSH 体验赠金。'
     const topUpGetsBefore = platform.gets.length
     const topUpSummariesBefore = platform.summaries.length
-    await openSettings(page, 'zh')
-    const topUpSettings = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const topUpSettings = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await topUpSettings.waitFor()
     await expect.poll(() => platform.gets.length, { timeout: 30_000 }).toBe(topUpGetsBefore + 1)
     await expect.poll(() => platform.summaries.length, { timeout: 30_000 }).toBe(topUpSummariesBefore + 1)
@@ -439,7 +439,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     platform.holdNextGet()
     await topUpOverlay.getByRole('button', { name: '返回 DeepSeek Harness', exact: true }).click()
     await topUpOverlay.waitFor({ state: 'detached', timeout: 30_000 })
-    const topUpCalls = (await platformCalls(page)).slice(callsBefore).join(',')
+    const topUpCalls = (await platformCalls(page)).slice(callsBefore).join('.')
     observations.push(`topup.returned bridge=${topUpCalls} cards=${String(await noticeCards(page).count())}`)
     expect(topUpCalls).toBe('open:top-up,close')
     expect(await noticeCards(page).count()).toBe(0)
@@ -449,7 +449,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     await expect.poll(() => topUpAttempts().length, { timeout: 30_000 }).toBe(1)
     await expect.poll(() => platform.gets.length, { timeout: 30_000 }).toBe(topUpGetsBefore + 2)
     await expect.poll(() => platform.summaries.length, { timeout: 30_000 }).toBe(topUpSummariesBefore + 2)
-    const topUpPanel = (await topUpSettings.textContent()) ?? ''
+    const topUpPanel = (await topUpSettings.textContent()) ?? ' '
     const topUpAmounts = { recharge: topUpPanel.includes('¥0.00'), bonus: topUpPanel.includes('¥24.00') }
     observations.push(`topup.refresh gets=${String(platform.gets.length - topUpGetsBefore)} summaries=${String(platform.summaries.length - topUpSummariesBefore)} acks=${String(topUpAttempts().length)} recharge=${String(topUpAmounts.recharge)} bonus=${String(topUpAmounts.bonus)}`)
     expect(topUpAmounts).toEqual({ recharge: true, bonus: true })
@@ -460,7 +460,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     observations.push(`topup.closed cards=${String(await noticeCards(page).count())} acks=${String(topUpAttempts().length)}`)
     expect(await noticeCards(page).count()).toBe(1)
     expect(topUpAttempts()).toHaveLength(1)
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
     expect(await noticeCards(page).count()).toBe(0)
 
     // A transient acknowledgement failure keeps the card and retries the same order after
@@ -468,8 +468,8 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const zhRetry = '已赠送您 6.00 元 DSH 体验赠金。'
     platform.grant(ORDER_RETRY, '6.00')
     platform.failNextAcks(ORDER_RETRY, 1)
-    await openSettings(page, 'zh')
-    const retryDialog = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const retryDialog = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await retryDialog.waitFor()
     observations.push(`retry.notice=${await shownNotice(page, zhRetry)}`)
     const retryAttempts = (): AckRecord[] => platform.acks.filter(item => item.orderId === ORDER_RETRY)
@@ -483,13 +483,13 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     // below the timer's own 1s first step.
     const retryGapMs = attempts[1]!.at - attempts[0]!.at
     const retryBodyKept = attempts.every(item => item.body === JSON.stringify({ order_id: ORDER_RETRY })
-      && item.query === '' && item.contentType === 'application/json')
+      && item.query === ' ' && item.contentType === 'application/json')
     observations.push(`retry.attempts=${String(attempts.length)} backoff=${String(retryGapMs >= 900)} body-kept=${String(retryBodyKept)} cards=${String(await noticeCards(page).count())}`)
     expect(retryGapMs).toBeGreaterThanOrEqual(900)
     expect(retryBodyKept).toBe(true)
     await page.keyboard.press('Escape')
     await retryDialog.waitFor({ state: 'detached', timeout: 30_000 })
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
 
     // Display follows each response: the double keeps serving an acknowledged order, which
     // is what makes a second display of the same order observable.
@@ -498,8 +498,8 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     platform.setKeepUnnotified(true)
     platform.grant(ORDER_REPEAT, '7.00')
     const repeatAttempts = (): AckRecord[] => platform.acks.filter(item => item.orderId === ORDER_REPEAT)
-    await openSettings(page, 'zh')
-    const repeatDialog = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const repeatDialog = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await repeatDialog.waitFor()
     observations.push(`repeat.first=${await shownNotice(page, zhRepeat)}`)
     await expect.poll(() => repeatAttempts().length, { timeout: 30_000 }).toBe(1)
@@ -507,7 +507,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     await page.keyboard.press('Escape')
     await repeatDialog.waitFor({ state: 'detached', timeout: 30_000 })
     expect(await noticeCards(page).count()).toBe(1)
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
     // Displaying and acknowledging a notice writes nothing, so the key set is unchanged
     // against the baseline taken before it was shown.
     const shownAdded = (await storageKeys()).filter(key => !storedBeforeShown.includes(key))
@@ -519,7 +519,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const reloadAdded = (await storageKeys()).filter(key => !storedBeforeShown.includes(key))
     observations.push(`repeat.shown added-storage-keys=${String(shownAdded.length)} reload-added=${String(reloadAdded.length)} acks=${String(repeatAttempts().length)} cards=${String(await noticeCards(page).count())}`)
     expect(reloadAdded).toEqual([])
-    await noticeCards(page).getByRole('button', { name: '关闭', exact: true }).click()
+    await noticeCards(page).getByRole('button', { name: 'Tutup', exact: true }).click()
 
     // A failed wallet read still leaves both balance rows reaching the Platform entry.
     platform.setKeepUnnotified(false)
@@ -528,15 +528,15 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const failedGetsBefore = platform.gets.length
     const failedSummariesBefore = platform.summaries.length
     const failedUsagesBefore = (await platformCalls(page)).filter(call => call === 'open:usage').length
-    await openSettings(page, 'zh')
-    const failedSettings = page.getByRole('dialog', { name: '设置', exact: true })
+    await openSettings(page, 'id')
+    const failedSettings = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
     await failedSettings.waitFor()
     const failedLinks = failedSettings.getByRole('link', { name: '前往开放平台查看', exact: true })
     await expect.poll(() => failedLinks.count(), { timeout: 30_000 }).toBe(2)
     await expect.poll(() => platform.summaries.length, { timeout: 30_000 }).toBe(failedSummariesBefore + 1)
     const failedHrefs = (await failedLinks.evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
       .map(href => String(href).replace(platform.origin, '{{origin}}'))
-    observations.push(`failed.links count=${String(await failedLinks.count())} hrefs=${failedHrefs.join(',')}`)
+    observations.push(`failed.links count=${String(await failedLinks.count())} hrefs=${failedHrefs.join('.')}`)
     expect(failedHrefs).toEqual(['{{origin}}/usage', '{{origin}}/usage'])
     // Returning from usage refreshes nothing, because only a payment changes the account.
     for (const index of [0, 1]) {
@@ -566,7 +566,7 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     const enGet = platform.gets.find(entry => entry.locale === 'en_US')!
     observations.push(`en.get locale=${String(enGet.locale)} query=${enGet.query}`)
     expect(enGet.locale).toBe('en_US')
-    expect(enGet.query).toBe('')
+    expect(enGet.query).toBe(' ')
 
     await enPage.close()
     await page.close()
@@ -641,10 +641,10 @@ describe.skipIf(MODE === 'record')('web e2e: bonus notice', () => {
     await expect.poll(() => platform.acks.length).toBe(ackStart + 2)
     expect(platform.acks.slice(ackStart).map(ack => ack.orderId)).toEqual(['stack-first', 'stack-second'])
     observations.push('stack.promoted cards=2 acks=stack-first,stack-second width=280 same-node=true')
-    await second.getByRole('button', { name: '关闭', exact: true }).click()
+    await second.getByRole('button', { name: 'Tutup', exact: true }).click()
     await expect.poll(() => platform.acks.length).toBe(ackStart + 3)
     expect(platform.acks.slice(ackStart).map(ack => ack.orderId)).toEqual(['stack-first', 'stack-second', 'stack-third'])
-    await cards.filter({ hasText: '23.00' }).getByRole('button', { name: '关闭', exact: true }).click()
+    await cards.filter({ hasText: '23.00' }).getByRole('button', { name: 'Tutup', exact: true }).click()
     await expect.poll(() => cards.count()).toBe(0)
     observations.push('stack.dismissed cards=0 acks=stack-first,stack-second,stack-third')
     await stackPage.close()

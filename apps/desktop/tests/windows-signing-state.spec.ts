@@ -16,7 +16,7 @@ describe('persistent Windows signing interlock', () => {
       const child = spawn(process.execPath, [resolve(import.meta.dirname, 'fixtures/signing-interlock.mjs'), run.directory, stateDirectory], {
         env, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'],
       })
-      let output = ''
+      let output = ' '
       let error: Error | undefined
       child.stdout.on('data', (data: Buffer) => { output += data.toString() })
       child.once('error', (value) => { error = value })

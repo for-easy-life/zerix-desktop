@@ -4,20 +4,20 @@ import type {} from '@foreasylife/zerix-client-ui-slots'
 declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Code document implementation name and copy controls. */
-    sidebarCodePreview: keyof typeof zh
+    sidebarCodePreview: keyof typeof en
   }
 }
 
-/** Simplified Chinese dictionary and key source. */
-export const zh = {
-  title: '代码',
-  copy: '复制',
-  copied: '已复制',
-}
-
-/** English dictionary with the same keys. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   title: 'Code',
   copy: 'Copy',
   copied: 'Copied',
-} satisfies Record<keyof typeof zh, string>
+} satisfies Record<string, string>
+
+/** Indonesian dictionary with the same keys. */
+export const id = {
+  title: 'Kode',
+  copy: 'Salin',
+  copied: 'Tersalin',
+} satisfies Record<keyof typeof en, string>

@@ -4,7 +4,7 @@ import type { Browser, Locator, Page } from 'playwright'
 import { chromium, webkit } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE, connectFreshWorkspaceZh, saveFailureShot } from './support.ts'
+import { ID_BROWSER_LOCALE, connectFreshWorkspaceId, saveFailureShot } from './support.ts'
 
 declare global {
   interface Window {
@@ -114,7 +114,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
       }])),
     })
     browser = await engine.launch()
-    page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
     await page.addInitScript(() => {
       window.__modelMenuRectReads = 0
       // oxlint-disable-next-line typescript/unbound-method -- The wrapper supplies the original Element receiver below.
@@ -130,7 +130,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
     tripwire = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })
-    await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+    await connectFreshWorkspaceId(page, scaffold.workspaceCwd)
   })
 
   afterAll(async () => {
@@ -148,20 +148,20 @@ describe.skipIf(webSnapshotMode() === 'record').each([
     for (const entry of ['button', 'command'] as const) {
       const composer = page.locator('[data-composer-input]').first()
       const surface = entry === 'button'
-        ? page.getByRole('group', { name: '模型与推理等级', exact: true })
+        ? page.getByRole('group', { name: 'Model dan tingkat penalaran', exact: true })
         : page.locator('[aria-label="/model 选项"]')
       const viewport = entry === 'button'
-        ? surface.getByRole('menu', { name: '模型', exact: true })
+        ? surface.getByRole('menu', { name: 'Model', exact: true })
         : surface.getByRole('listbox')
       const search = entry === 'button'
-        ? page.getByRole('searchbox', { name: '搜索模型…', exact: true })
-        : page.getByRole('textbox', { name: '筛选选项', exact: true })
+        ? page.getByRole('searchbox', { name: 'Cari model…', exact: true })
+        : page.getByRole('textbox', { name: 'Filter opsi', exact: true })
       const open = async (): Promise<void> => {
         if (entry === 'button') {
           await page.getByRole('button', { name: /^选择模型/ }).click()
           await page.getByRole('menuitem', { name: /^模型/ }).click()
         } else {
-          await page.getByRole('button', { name: '添加文件或调用指令', exact: true }).click()
+          await page.getByRole('button', { name: 'Tambahkan file atau jalankan perintah', exact: true }).click()
           await page.getByRole('option', { name: /^模型/ }).click()
         }
         await expect.poll(() => readGroups(viewport)).toEqual(EXPECTED_GROUPS)
@@ -176,7 +176,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
         await search.press('Escape')
         if (entry === 'button') await page.keyboard.press('Escape')
         await surface.waitFor({ state: 'detached' })
-        await composer.fill('')
+        await composer.fill(' ')
       }
 
       await open()
@@ -262,12 +262,12 @@ describe.skipIf(webSnapshotMode() === 'record').each([
         await expect.poll(() => readGroups(viewport)).toEqual([{ label: 'Quartz Gateway', rows: ['Quartz Model 1'] }])
         await assertPinned(page, viewport, -1, 1)
         expect(await viewport.evaluate(node => node.scrollTop)).toBe(0)
-        await search.fill('')
+        await search.fill(' ')
         await expect.poll(() => readGroups(viewport)).toEqual(EXPECTED_GROUPS)
         await assertPinned(page, viewport, -1)
         await close()
         await open()
-        expect(await search.inputValue()).toBe('')
+        expect(await search.inputValue()).toBe(' ')
 
         await scrollToGroup(viewport, 3, 90)
         await assertPinned(page, viewport, 3)

@@ -1,50 +1,6 @@
 /** Copy dictionaries for the plugin inventory Settings section. */
 
-/** Simplified Chinese dictionary and key source of truth. */
-export const zh = {
-  tab: '插件列表',
-  loading: '正在读取插件…',
-  clientSyncing: '正在同步本页面的插件…',
-  clientSyncFailed: '本页面的插件未能完成同步；服务端的启用状态保持不变。',
-  clientSyncRetry: '重试本页面同步',
-  error: '暂时无法读取插件。',
-  metadataError: '包元信息错误：{error}',
-  retry: '重试',
-  search: '搜索插件',
-  empty: '暂无插件。',
-  emptySearch: '没有匹配的插件。',
-  presetTitle: '会话插件',
-  presetSubtitle: '由 Agent 预设按会话组成',
-  switcherLabel: '选择要查看的 Agent 预设',
-  presetOptionDefault: '{name}（默认）',
-  presetOptionBroken: '{name}（加载失败）',
-  globalTitle: '全局插件',
-  globalSubtitle: '系统与所有会话共用',
-  presetProvidedDetail: '全局已停用，由 Agent 预设按会话提供',
-  enabledIn: '启用于',
-  matchesInOtherPresets: '其他预设中还有 {count} 个匹配：',
-  enabledTag: '已启用',
-  disabledTag: '已停用',
-  conditionalTag: '条件启用',
-  presetEnabledTag: '预设中启用',
-  failedTag: '启动失败',
-  moduleLabel: '完整名称',
-  fromPreset: '来自',
-  condition: '禁用条件',
-  configuration: '配置状态',
-  runtime: '运行状态',
-  unobserved: '未运行',
-  pending: '等待依赖',
-  loadingPhase: '加载中',
-  active: '运行中',
-  failed: '启动失败',
-  unloading: '卸载中',
-} satisfies Record<string, string>
-
-/** Plugin inventory locale key union. */
-export type PluginInventoryLocaleKey = keyof typeof zh
-
-/** English dictionary checked against the Chinese key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   tab: 'Plugin list',
   loading: 'Reading plugins…',
@@ -83,4 +39,48 @@ export const en = {
   active: 'Running',
   failed: 'Failed to start',
   unloading: 'Unloading',
+} satisfies Record<string, string>
+
+/** Plugin inventory locale key union (derived from en). */
+export type PluginInventoryLocaleKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  tab: 'Daftar plugin',
+  loading: 'Membaca plugin…',
+  clientSyncing: 'Menyinkronkan plugin di halaman ini…',
+  clientSyncFailed: 'Beberapa plugin tidak dapat disinkronkan di halaman ini. Status aktif di host tidak berubah.',
+  clientSyncRetry: 'Coba lagi halaman ini',
+  error: 'Plugin tidak tersedia untuk sementara.',
+  metadataError: 'Kesalahan metadata paket: {error}',
+  retry: 'Coba lagi',
+  search: 'Cari plugin',
+  empty: 'Tidak ada plugin yang tersedia.',
+  emptySearch: 'Tidak ada plugin yang cocok.',
+  presetTitle: 'Plugin sesi',
+  presetSubtitle: 'Disusun per sesi oleh preset agen',
+  switcherLabel: 'Pilih preset agen yang akan diperiksa',
+  presetOptionDefault: '{name} (bawaan)',
+  presetOptionBroken: '{name} (gagal dimuat)',
+  globalTitle: 'Plugin global',
+  globalSubtitle: 'Dipakai bersama oleh sistem dan semua sesi',
+  presetProvidedDetail: 'Nonaktif secara global; preset agen menyediakannya per sesi',
+  enabledIn: 'Aktif di',
+  matchesInOtherPresets: '{count} kecocokan lagi di preset lain: ',
+  enabledTag: 'Aktif',
+  disabledTag: 'Nonaktif',
+  conditionalTag: 'Bersyarat',
+  presetEnabledTag: 'Melalui preset',
+  failedTag: 'Gagal',
+  moduleLabel: 'Modul',
+  fromPreset: 'Dari',
+  condition: 'Nonaktif jika',
+  configuration: 'Konfigurasi',
+  runtime: 'Status',
+  unobserved: 'Tidak berjalan',
+  pending: 'Menunggu dependensi',
+  loadingPhase: 'Memuat',
+  active: 'Berjalan',
+  failed: 'Gagal dimulai',
+  unloading: 'Membongkar',
 } satisfies Record<PluginInventoryLocaleKey, string>

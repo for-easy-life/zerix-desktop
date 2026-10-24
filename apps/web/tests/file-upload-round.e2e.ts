@@ -55,7 +55,7 @@ interface DraftRailGeometry {
 function renderDraftRailGeometry(geometry: DraftRailGeometry): string {
   return [
     '# Mixed composer attachment rail',
-    '',
+    ' ',
     `- selection order: ${geometry.order.join(' > ')}`,
     `- one attachment group: ${String(geometry.oneGroup)}`,
     `- file icon dimensions: ${geometry.fileIconBox}`,
@@ -88,7 +88,7 @@ interface HistoryAttachmentGeometry {
 function renderHistoryAttachmentGeometry(geometry: HistoryAttachmentGeometry): string {
   return [
     '# Mixed history attachment flow',
-    '',
+    ' ',
     `- source order: ${geometry.order.join(' > ')}`,
     `- one attachment group: ${String(geometry.oneGroup)}`,
     `- file icon dimensions: ${geometry.fileIconBox}`,
@@ -258,7 +258,7 @@ describe('web e2e: generic file upload through the real assembly', () => {
         fileIconColor: getComputedStyle(fileIcon).color,
         fileIconUsesSolidFill: fileIcon.querySelector('path')?.getAttribute('fill') === 'currentColor',
         order: cards.map(card => card.querySelector('img')?.getAttribute('alt')
-          ?? card.querySelector<HTMLElement>('[title]')?.title ?? ''),
+          ?? card.querySelector<HTMLElement>('[title]')?.title ?? ' '),
         oneGroup: document.querySelectorAll('[role="group"][aria-label="Pending attachments"]').length === 1,
         oneRow: boxes.every(box => Math.abs(box.top - (boxes[0]?.top ?? box.top)) < 0.5),
         equalHeight: boxes.every(box => Math.abs(box.height - 64) < 0.5),
@@ -289,7 +289,7 @@ describe('web e2e: generic file upload through the real assembly', () => {
     }
     if (retainedCards !== 0) {
       const feedback = await page.locator('[role="alert"], [role="status"]').allTextContents()
-      throw new Error(`submission retained ${String(retainedCards)} draft cards; feedback=${JSON.stringify(feedback)}; events=${sessionEvents.map(event => event.type).join(',')}`)
+      throw new Error(`submission retained ${String(retainedCards)} draft cards; feedback=${JSON.stringify(feedback)}; events=${sessionEvents.map(event => event.type).join('.')}`)
     }
     const sessionId = await settled
     if (MODE === 'record') await recordFixture(scaffold, sessionId, FIXTURE)
@@ -320,7 +320,7 @@ describe('web e2e: generic file upload through the real assembly', () => {
     if (readResult === undefined) throw new Error('the read call produced no durable result')
     const message = readResult.data.message
     expect(message.isError).toBe(false)
-    expect(message.content.filter(block => block.type === 'text').map(block => block.text).join(''))
+    expect(message.content.filter(block => block.type === 'text').map(block => block.text).join(' '))
       .toContain('UPLOAD_ROUND_OK')
 
     const turnEnds = sessionEvents.filter(event => event.type === 'turn/end')
@@ -358,7 +358,7 @@ describe('web e2e: generic file upload through the real assembly', () => {
         fileIconBox: `${fileIcon.getBoundingClientRect().width} × ${fileIcon.getBoundingClientRect().height}`,
         fileIconColor: getComputedStyle(fileIcon).color,
         fileIconUsesSolidFill: fileIcon.querySelector('path')?.getAttribute('fill') === 'currentColor',
-        order: cards.map(card => card.getAttribute('title') ?? card.querySelector('img')?.getAttribute('alt') ?? ''),
+        order: cards.map(card => card.getAttribute('title') ?? card.querySelector('img')?.getAttribute('alt') ?? ' '),
         oneGroup: document.querySelectorAll('[data-message-attachments]').length === 1,
         oneRow: boxes.every(box => Math.abs(box.top - (boxes[0]?.top ?? box.top)) < 0.5),
         equalHeight: boxes.every(box => Math.abs(box.height - 64) < 0.5),

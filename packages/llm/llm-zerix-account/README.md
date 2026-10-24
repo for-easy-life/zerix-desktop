@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @deepseek-ai/dsh-llm-zerix-account
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Register authentication, the account model listing, and model gating for `zerix-account`. This plugin shares the [Messages transport](../llm-zerix/README.md) and owns credential resolution, the account catalog, and model admission.

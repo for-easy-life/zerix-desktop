@@ -124,7 +124,7 @@ function textStream(first: string, done: string, deltaCount: number): StreamChun
     if (index === deltaCount - 1) return `${done}.`
     return `stream-chunk-${String(index).padStart(3, '0')} ${'incremental response '.repeat(3)}`
   })
-  const response = deltas.join('')
+  const response = deltas.join(' ')
   return [
     { type: 'block-start', index: 0, blockType: 'text' },
     ...deltas.map(text => ({ type: 'text-delta' as const, index: 0, text })),
@@ -588,7 +588,7 @@ describe('web e2e: long Chat scroll contract', () => {
       drafts.push({ type: 'step/end', data: { turn: 8, step: 7 } },
         { type: 'turn/end', data: { turn: 8, reason: { kind: 'completed' } } })
       const fixture: ChatScrollFixture = { ...base, log: [parsed.headerLine,
-        ...drafts.map((event, seq) => JSON.stringify({ ...event, seq, time: seq + 1 })), ''].join('\n') }
+        ...drafts.map((event, seq) => JSON.stringify({ ...event, seq, time: seq + 1 })), ' '].join('\n') }
       const input = Array.from({ length: scenario.inputLines }, (_, index) => `VISIBLE_FOLD_NEXT_${index}`).join('\n')
       const artifactRoot = fileURLToPath(new URL('../../../.artifacts/screenshots/visible-fold/', import.meta.url))
       await mkdir(artifactRoot, { recursive: true })
@@ -707,7 +707,7 @@ describe('web e2e: long Chat scroll contract', () => {
             if (rect.height === 0 || rect.width === 0) return null
             const walker = document.createTreeWalker(visibleStep, NodeFilter.SHOW_TEXT)
             let textNode = walker.nextNode()
-            while (textNode !== null && !(textNode.textContent ?? '').trim()) textNode = walker.nextNode()
+            while (textNode !== null && !(textNode.textContent ?? ' ').trim()) textNode = walker.nextNode()
             if (textNode === null) return null
             const range = document.createRange()
             range.selectNodeContents(textNode)
@@ -732,7 +732,7 @@ describe('web e2e: long Chat scroll contract', () => {
                 raceApplied = true
                 column.style.paddingBottom = '320px'
               }
-              if (raceApplied) host.setAttribute('data-fold-race-applied', '')
+              if (raceApplied) host.setAttribute('data-fold-race-applied', ' ')
             }
             const message = [...column.querySelectorAll<HTMLElement>('[data-submission-echo], [data-chat-flow-kind="user"]')]
               .find(element => element.textContent?.includes(marker))
@@ -752,7 +752,7 @@ describe('web e2e: long Chat scroll contract', () => {
             host.removeAttribute('data-fold-race-applied')
             host.removeAttribute('data-fold-probe-ready'); resolveTrace(samples)
           }, { once: true })
-          sample(); host.setAttribute('data-fold-probe-ready', ''); frame = requestAnimationFrame(tick)
+          sample(); host.setAttribute('data-fold-probe-ready', ' '); frame = requestAnimationFrame(tick)
         }), { marker: 'VISIBLE_FOLD_NEXT_0', race: scenario.name })
         await page.locator('[data-fold-probe-ready]').waitFor()
         let settled: ReturnType<WebScaffold['whenTurnSettled']> | undefined
@@ -1003,7 +1003,7 @@ describe('web e2e: long Chat scroll contract', () => {
     const chunks: StreamChunk[] = [
       { type: 'block-start', index: 0, blockType: 'text' },
       ...parts.map((text): StreamChunk => ({ type: 'text-delta', index: 0, text })),
-      { type: 'block-end', index: 0, block: { type: 'text', text: parts.join('') } },
+      { type: 'block-end', index: 0, block: { type: 'text', text: parts.join(' ') } },
       { type: 'usage', usage: { inputTokens: 512, outputTokens: 2_500 } },
       { type: 'finish', reason: { kind: 'stop' } },
     ]
@@ -1092,7 +1092,7 @@ describe('web e2e: long Chat scroll contract', () => {
                 spacer: host.querySelector('[data-chat-turn-spacer]')?.getBoundingClientRect().height ?? 0,
                 motionEnabled: column.hasAttribute('data-chat-motion'),
                 motion: [...column.querySelectorAll<HTMLElement>('[data-chat-motion]')]
-                  .map(element => element.dataset.chatMotion ?? ''),
+                  .map(element => element.dataset.chatMotion ?? ' '),
                 following: host.querySelector('[data-chat-following-tail]') !== null,
                 running: host.querySelector('[data-chat-running]') !== null,
                 responseLength: node?.closest('[data-chat-flow-key]')?.textContent?.length ?? null,
@@ -1253,7 +1253,7 @@ describe('web e2e: long Chat scroll contract', () => {
       await expect.poll(() => seat.evaluate(element => element.getBoundingClientRect().height))
         .toBeGreaterThan(initialHeight + 40)
       await expectControls()
-      await composer.fill('')
+      await composer.fill(' ')
       await expectControls()
 
       const rail = world.page.getByRole('navigation', { name: 'Turn navigation', includeHidden: true })
@@ -1370,13 +1370,13 @@ describe('web e2e: long Chat scroll contract', () => {
     const parts = [
       'GROUP_SCROLL_START\n\n',
       ...Array.from({ length: 4 }, (_, batch) => Array.from({ length: 20 }, (_, row) =>
-        `Group batch ${batch} paragraph ${row}: inspect the next recorded operation.\n\n`).join('')),
+        `Group batch ${batch} paragraph ${row}: inspect the next recorded operation.\n\n`).join(' ')),
       'GROUP_SCROLL_END\n\n',
     ]
     const chunks: StreamChunk[] = [
       { type: 'block-start', index: 0, blockType: 'reasoning' },
       ...parts.map((text): StreamChunk => ({ type: 'reasoning-delta', index: 0, text })),
-      { type: 'block-end', index: 0, block: { type: 'reasoning', text: parts.join('') } },
+      { type: 'block-end', index: 0, block: { type: 'reasoning', text: parts.join(' ') } },
       { type: 'block-start', index: 1, blockType: 'text' },
       { type: 'text-delta', index: 1, text: 'GROUP_SCROLL_DONE' },
       { type: 'block-end', index: 1, block: { type: 'text', text: 'GROUP_SCROLL_DONE' } },

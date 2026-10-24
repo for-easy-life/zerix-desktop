@@ -33,9 +33,9 @@ describe('web e2e: the slash menu follows plugin switches', () => {
       `name: ${GLOBAL_SKILL}`,
       'description: Listed whichever plugins are switched on',
       '---',
-      '',
+      ' ',
       `# ${GLOBAL_SKILL}`,
-      '',
+      ' ',
     ].join('\n'))
     browser = await chromium.launch()
     page = await newEnglishPage(browser)

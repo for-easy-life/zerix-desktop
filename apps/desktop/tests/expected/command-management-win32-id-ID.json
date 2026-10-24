@@ -1,0 +1,67 @@
+{
+  "dialogs": [
+    {
+      "type": "info",
+      "title": "Kelola Perintah dsh",
+      "message": "Tambahkan perintah Desktop ke terminal Anda.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "buttons": [
+        "Pasang",
+        "Batal"
+      ],
+      "defaultId": 0,
+      "cancelId": 1
+    },
+    {
+      "type": "info",
+      "title": "Kelola Perintah dsh",
+      "message": "Perintah Desktop terpasang.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah dsh saat ini: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "buttons": [
+        "Tutup",
+        "Perbaiki",
+        "Hapus"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "info",
+      "title": "Kelola Perintah dsh",
+      "message": "Perintah Desktop perlu diperbaiki.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "buttons": [
+        "Tutup",
+        "Perbaiki",
+        "Hapus"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "warning",
+      "title": "Kelola Perintah dsh",
+      "message": "Perintah Desktop terpasang.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah dsh saat ini: C:\\Program Files\\nodejs\\dsh.cmd\n\ndsh lain yang diprioritaskan. Hapus atau ubah urutan instalasi tersebut untuk memakai perintah Desktop secara bawaan. Anda juga dapat menjalankan perintah Desktop lewat path lengkapnya.",
+      "buttons": [
+        "Tutup",
+        "Perbaiki",
+        "Hapus"
+      ],
+      "defaultId": 0,
+      "cancelId": 0
+    },
+    {
+      "type": "info",
+      "title": "Kelola Perintah dsh",
+      "message": "Tambahkan perintah Desktop ke terminal Anda.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah shell Anda tidak dapat diverifikasi. Alias atau instalasi dsh lain mungkin diprioritaskan.",
+      "buttons": [
+        "Pasang",
+        "Batal"
+      ],
+      "defaultId": 0,
+      "cancelId": 1
+    }
+  ]
+}

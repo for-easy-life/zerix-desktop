@@ -163,9 +163,9 @@ describe('web e2e: plan chip click area at the narrow viewport', () => {
 
     const layoutGolden = [
       '# Composer control layout',
-      '',
+      ' ',
       '## Click areas at the 800×720 viewport',
-      '',
+      ' ',
       '- Plan chip fully in viewport: ' + (chipInViewport ? 'true' : 'false'),
       '- Model trigger fully in viewport: ' + (triggerInViewport ? 'true' : 'false'),
       '- Click areas disjoint: ' + (overlapArea === 0 ? 'true' : 'false'),
@@ -242,9 +242,9 @@ describe('web e2e: plan chip click area at the narrow viewport', () => {
     await selectModel(page, SHORT_MODEL)
     const golden = [
       ...layoutGolden,
-      '',
+      ' ',
       '## Content-driven model collapse',
-      '',
+      ' ',
       `- Model icon replaces text above a 360px row: ${String(collapsed.width > 360 && collapsed.icon && !collapsed.text)}`,
       `- Compact controls share a line and stay within the row: ${String(collapsed.singleLine && collapsed.contained)}`,
       `- Shorter model restores text at the same width: ${String(shorter.width === collapsed.width && shorter.text && !shorter.icon)}`,

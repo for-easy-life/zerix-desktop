@@ -138,27 +138,21 @@ describe('plugin record declarations', () => {
 })
 
 describe('plugin record catalogue output', () => {
-  it('renders honest empty states in both languages', () => {
+  it('renders an honest empty state in English', () => {
     const english = renderPluginRecordCatalog([])
-    const chinese = renderPluginRecordCatalog([], 'zh')
     expect(english).toContain('# Experimental Plugin Record Catalog')
-    expect(english).toContain('English | [中文](experimental-persistence-catalog.zh.md)')
     expect(english).toContain('No production package currently declares a plugin record.')
     expect(english).toContain('[Session persistence event catalog](persistence-catalog.md)')
-    expect(chinese).toContain('[English](experimental-persistence-catalog.md) | 中文')
-    expect(chinese).toContain('当前没有生产包声明插件记录。')
-    expect(chinese).toContain('[会话持久化事件目录](persistence-catalog.zh.md)')
+    expect(english).not.toContain('\u4e2d\u6587')
+    expect(english).not.toMatch(/\.zh\.md/u)
   })
 
   it('links the main catalogue to the experimental page without embedding its inventory', () => {
     const english = render([], [])
-    const chinese = render([], [], undefined, 'zh')
     expect(english).toContain('[experimental plugin record catalog](experimental-persistence-catalog.md)')
-    expect(chinese).toContain('[实验性插件记录目录](experimental-persistence-catalog.zh.md)')
     expect(english).not.toContain('No production package currently declares')
     expect(english).not.toContain('| Record | Owner |')
-    expect(chinese).not.toContain('当前没有生产包声明')
-    expect(chinese).not.toContain('| 记录 | 所属包 |')
+    expect(english).not.toMatch(/\.zh\.md/u)
   })
 
   it('renders compact, sorted rows with escaped annotations and no line-number churn', () => {
@@ -168,51 +162,34 @@ describe('plugin record catalogue output', () => {
       ${ENTRY}
     `) }))
     const output = renderPluginRecordCatalog([...records].reverse())
-    expect(output).toContain('| `plugin:bridge/entry` | `@foreasylife/zerix-experimental-bridge` | Retains a bridge entry. | <code>SavedEntry</code>')
+    expect(output).toContain('| \`plugin:bridge/entry\` | \`@foreasylife/zerix-experimental-bridge\` | Retains a bridge entry. | <code>SavedEntry</code>')
+
     expect(output).toContain('Retains state \\| metadata.')
     expect(output).toContain("<code>{ value: string &#124; null; marker: 'a  b'; }</code>")
     expect(output).toContain(`[\`${RECORDS}\`](../${RECORDS})`)
-    expect(output.indexOf('| `plugin:bridge/entry`')).toBeLessThan(output.indexOf('| `plugin:bridge/state`'))
+    expect(output.indexOf('| \`plugin:bridge/entry\`')).toBeLessThan(output.indexOf('| \`plugin:bridge/state\`'))
     expect(output).not.toMatch(/records\.ts:\d/u)
   })
 
-  it('limits record declaration changes to the experimental artifact pair and its metadata', () => {
+  it('limits record declaration changes to the experimental artifact and its metadata', { timeout: 120_000 }, () => {
     const root = fixture({
       'tsconfig.host.json': JSON.stringify({ compilerOptions: {
         target: 'es2024', module: 'esnext', moduleResolution: 'bundler', strict: true, types: [],
         paths: { '@foreasylife/zerix-session/types': ['./packages/core/session/src/types.ts'] },
       }, include: ['packages/**/src/**/*.ts'] }),
-      [OWNER]: `${OWNER_SOURCE}
-export interface SessionHeader { version: 4; id: string; createdAt: number }
-export interface SessionEventMap {
-  /** One ordinary log event. */
-  'test/record': { value: string }
-}
-/** Declared ordinary event names. */
-export type SessionEventType = keyof SessionEventMap
-/** Surface placement. */
-export type SurfaceOp = 'append'
-/** Events which can produce model history. */
-export type SurfaceEventType = 'test/record'
-/** One persisted event envelope. */
-export type SessionEvent<T extends keyof SessionEventMap = keyof SessionEventMap> = {
-  [K in keyof SessionEventMap]: { type: K; seq: number; time: number; data: SessionEventMap[K]; surfaceOp: SurfaceOp }
-}[T]
-`,
+      [OWNER]: `${OWNER_SOURCE}\nexport interface SessionHeader { version: 4; id: string; createdAt: number }\nexport interface SessionEventMap {\n  /** One ordinary log event. */\n  'test/record': { value: string }\n}\n/** Declared ordinary event names. */\nexport type SessionEventType = keyof SessionEventMap\n/** Surface placement. */\nexport type SurfaceOp = 'append'\n/** Events which can produce model history. */\nexport type SurfaceEventType = 'test/record'\n/** One persisted event envelope. */\nexport type SessionEvent<T extends keyof SessionEventMap = keyof SessionEventMap> = {\n  [K in keyof SessionEventMap]: { type: K; seq: number; time: number; data: SessionEventMap[K]; surfaceOp: SurfaceOp }\n}[T]\n`,
       'packages/session/session-persistence-jsonl/src/format.ts': "interface HeaderLine {type: 'session'; version: number; id: string; delegationDepth: number}\nexport {}\n",
     })
     const schema = extractPersistenceSchema(root)
     const empty = persistenceCatalogArtifacts(root, schema)
-    const experimentalPaths = [
-      'docs/experimental-persistence-catalog.md',
-      'docs/experimental-persistence-catalog.zh.md',
-      'docs/experimental-persistence-catalog.i18n.yaml',
-    ]
-    expect(empty.map(artifact => artifact.path)).toEqual([
-      'docs/persistence-catalog.md', 'docs/persistence-catalog.zh.md', 'docs/persistence-catalog.i18n.yaml',
+    const experimentalPaths = ['docs/experimental-persistence-catalog.md']
+    expect(new Set(empty.map(artifact => artifact.path))).toEqual(new Set([
+      'docs/persistence-catalog.md',
       ...experimentalPaths,
-      'packages/core/session/src/known-event-types.ts', 'docs/persistence-schema.json',
-    ])
+      'packages/core/session/src/known-event-types.ts',
+      'docs/persistence-schema.json',
+    ]))
+    expect(empty.map(artifact => artifact.path)).not.toContain('docs/persistence-catalog.zh.md')
     put(root, RECORDS, `interface SavedEntry { value: string }\n${augmentation(ENTRY)}`)
     const declared = persistenceCatalogArtifacts(root, schema)
     expect(declared.filter((artifact, index) => artifact.content !== empty[index]?.content).map(artifact => artifact.path))

@@ -14,9 +14,9 @@ function recorder(responses: Record<string, string | Error>): {
     calls,
     run: (command, args) => {
       calls.push([command, ...args])
-      const response = responses[args[0] ?? '']
+      const response = responses[args[0] ?? ' ']
       if (response instanceof Error) throw response
-      return response ?? ''
+      return response ?? ' '
     },
   }
 }
@@ -27,7 +27,7 @@ describe('desktop release tag', () => {
   })
 
   it('creates and pushes a tag for the packaged commit', () => {
-    const { run, calls } = recorder({ tag: '' })
+    const { run, calls } = recorder({ tag: ' ' })
     expect(tagDesktopRelease({ version: VERSION, commit: COMMIT, repositoryRoot: '.', run }))
       .toEqual({ tag: `desktop-v${VERSION}`, status: 'created' })
     expect(calls).toEqual([
@@ -60,7 +60,7 @@ describe('desktop release tag', () => {
 
   it('recovers a failed push without repeating the tag that already exists', () => {
     // `git tag` would fail with "already exists" and short-circuit a combined command, leaving the push undone.
-    const { run } = recorder({ tag: '', push: new Error('remote rejected') })
+    const { run } = recorder({ tag: ' ', push: new Error('remote rejected') })
     expect(tagDesktopRelease({ version: VERSION, commit: COMMIT, repositoryRoot: '.', run }))
       .toMatchObject({ status: 'failed', recovery: [`git push origin desktop-v${VERSION}`] })
   })
@@ -72,7 +72,7 @@ describe('desktop release tag', () => {
   })
 
   it('pushes to a named remote', () => {
-    const { run, calls } = recorder({ tag: '' })
+    const { run, calls } = recorder({ tag: ' ' })
     tagDesktopRelease({ version: VERSION, commit: COMMIT, repositoryRoot: '.', remote: 'upstream', run })
     expect(calls.at(-1)).toEqual(['git', 'push', 'upstream', `desktop-v${VERSION}`])
   })

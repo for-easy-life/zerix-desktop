@@ -11,7 +11,7 @@ import type { SurfaceSnapshot } from '@foreasylife/zerix-experimental-claude-cod
 import type { SessionId } from '@foreasylife/zerix-session/types'
 import type { TypertRemoteContribution } from '@foreasylife/zerix-typert-protocol'
 import { Band, type BandInjected } from './Band.tsx'
-import { en, NS, zh, type ModsBandKey } from './locales.ts'
+import { en, NS, id, type ModsBandKey } from './locales.ts'
 
 declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -75,7 +75,7 @@ function watchSession(ctx: Context, sessionId: SessionId, onEnd: () => void): { 
 }
 
 function registerUi(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'client-ui-claude-code-mods: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { id, en }), 'client-ui-claude-code-mods: dictionaries')
   const watches = new Map<SessionId, ReturnType<typeof watchSession>>()
   ctx.effect(() => () => {
     for (const watch of watches.values()) watch.dispose()

@@ -120,7 +120,7 @@ describe.skipIf(MODE === 'record')('web e2e: durable workflow run in Chat', () =
     expect(await phaseDisclosure.getAttribute('aria-expanded')).toBe('true')
     const lightColor = await member.locator('[data-member-label]').evaluate(element => getComputedStyle(element).color)
     await page.setViewportSize({ width: 560, height: 800 })
-    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', '') })
+    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', ' ') })
     // Exercise keyboard focus after the responsive layout has changed.
     await phaseDisclosure.focus()
     await phaseDisclosure.press('Tab')
@@ -136,7 +136,7 @@ describe.skipIf(MODE === 'record')('web e2e: durable workflow run in Chat', () =
       const phaseHeader = disclosures[1]
       const phaseTitle = phaseHeader?.querySelector('[class*="phaseTitle"]') as HTMLElement | null
       const phaseStatus = element.querySelector('[data-phase-status-text]')
-      const originalPhaseTitle = phaseTitle?.textContent ?? ''
+      const originalPhaseTitle = phaseTitle?.textContent ?? ' '
       if (phaseTitle !== null) phaseTitle.textContent = 'A phase name long enough to require ellipsis in the narrow layout'
       const phaseTitleRight = phaseTitle?.getBoundingClientRect().right ?? 0
       const phaseStatusLeft = phaseStatus?.getBoundingClientRect().left ?? 0
@@ -144,11 +144,11 @@ describe.skipIf(MODE === 'record')('web e2e: durable workflow run in Chat', () =
       return {
         clientWidth: element.clientWidth,
         scrollWidth: element.scrollWidth,
-        color: label === null ? '' : getComputedStyle(label).color,
-        decoration: label === null ? '' : getComputedStyle(label).textDecorationLine,
-        focusWidth: labelWrap === null ? '' : getComputedStyle(labelWrap).outlineWidth,
+        color: label === null ? ' ' : getComputedStyle(label).color,
+        decoration: label === null ? ' ' : getComputedStyle(label).textDecorationLine,
+        focusWidth: labelWrap === null ? ' ' : getComputedStyle(labelWrap).outlineWidth,
         statusWidth: status?.getBoundingClientRect().width ?? 0,
-        statusFontSize: status === null ? '' : getComputedStyle(status).fontSize,
+        statusFontSize: status === null ? ' ' : getComputedStyle(status).fontSize,
         runHeight: runHeader?.getBoundingClientRect().height ?? 0,
         phaseHeight: phaseHeader?.getBoundingClientRect().height ?? 0,
         phaseTitleRight,

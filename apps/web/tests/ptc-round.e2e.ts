@@ -172,7 +172,7 @@ describe('web e2e: PTC mode round renders nested sub-calls', () => {
     const bash = dispatches.find(dispatch => (dispatch.data as { name: string }).name === 'bash')
     expect(bash).toBeDefined()
     const bashContent = (bash!.data as { content: { type: string; text?: string }[] }).content
-    expect(bashContent.filter(block => block.type === 'text').map(block => block.text).join('')).toContain('CODE_ROUND_OK')
+    expect(bashContent.filter(block => block.type === 'text').map(block => block.text).join(' ')).toContain('CODE_ROUND_OK')
   })
 
   it.skipIf(MODE === 'record')('renders the code parent row with always-visible nested sub-rows', async () => {

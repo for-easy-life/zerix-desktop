@@ -3,74 +3,9 @@
 /** Namespace owned by the Session Inspector plugin. */
 export const NS = 'session-inspector'
 
-/** Simplified Chinese labels and dictionary keys. */
-export const zh = {
-  'tab.title': '会话数据诊断',
-  'tab.description': '在侧边栏分析当前会话原始日志和聊天分组数据',
-  'view.presentation': '展示形式',
-  'view.sessionLog': '原始数据',
-  'view.chatNode': '对话分组',
-  'picker.pick': '在对话面板中选取元素',
-  'picker.cancel': '取消选取 (Esc)',
-  'picker.instructions': '在左侧 Chat 中悬停预览，点击选取；Esc 取消。',
-  'picker.noMatch': '当前表格没有匹配记录，请选择其他元素或按 Esc 取消。',
-  'picker.noChat': '请先在主区域打开当前 Session 的 Chat。',
-  'table.id': '序号',
-  'table.type': '类型',
-  'filter.title': '筛选类型',
-  'filter.input': '类型关键词',
-  'filter.placeholder': '输入类型片段，如 delta',
-  'filter.help': '默认包含匹配（*关键词*）；Enter 确认，Esc 取消。',
-  'filter.candidates': '类型候选',
-  'filter.loading': '正在查找候选…',
-  'filter.failed': '无法获取类型候选。',
-  'filter.noCandidates': '没有匹配候选，仍可确认当前关键词。',
-  'filter.clear': '清空',
-  'filter.cancel': '取消',
-  'filter.apply': '确认筛选',
-  'filter.context': '匹配记录的父级上下文',
-  'table.location': 'T/S',
-  'table.time': '时间 (UTC)',
-  'table.data': '数据',
-  'table.older': '加载更早',
-  'table.loading': '加载中…',
-  'table.latest': '跟踪最新',
-  'table.empty': '暂无记录',
-  'table.raw': '原始数据',
-  'table.rawError': '无法序列化这条记录，可以选择其他记录继续查看。',
-  'table.resizeDetails': '调整原始数据面板高度',
-  'table.close': '关闭',
-  'table.expand': '展开子行',
-  'table.collapse': '收起子行',
-  'table.removed': '该记录已移除或结算，请选择当前记录。',
-  'object.node': 'Node',
-  'object.nodeData': 'Node Data',
-  'object.group': 'Group',
-  'object.groupData': 'Group Data',
-  'object.turn': 'Turn',
-  'object.turnData': 'Turn Data',
-  'object.step': 'Step',
-  'object.stepData': 'Step Data',
-  'object.accessor': '[Getter / Setter，未执行]',
-  'object.empty': '空',
-  'object.absent': '[空槽]',
-  'object.properties': '其他属性',
-  'object.more': '显示更多',
-  'object.navigation': '原始数据导航',
-} as const
+/** English dictionary (the key-set source of truth). */
+export const en = {
 
-/** Dictionary keys accepted by this plugin's translator. */
-export type SessionInspectorKey = keyof typeof zh
-
-declare module '@foreasylife/zerix-client-ui-slots' {
-  interface LocaleNamespaceMap {
-    /** Session Inspector tab and table labels. */
-    'session-inspector': SessionInspectorKey
-  }
-}
-
-/** English labels, checked against the Chinese key set. */
-export const en: Record<SessionInspectorKey, string> = {
   'tab.title': 'Session Log',
   'tab.description': 'Analyze raw logs and grouped chat messages for the current session in the sidebar.',
   'view.presentation': 'Presentation',
@@ -123,4 +58,70 @@ export const en: Record<SessionInspectorKey, string> = {
   'object.properties': 'Other properties',
   'object.more': 'Show more',
   'object.navigation': 'Raw data navigation',
+} satisfies Record<string, string>
+
+/** Dictionary keys accepted by this plugin's translator, sourced from the English key set. */
+export type SessionInspectorKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'tab.title': 'Log Sesi',
+  'tab.description': 'Analisis log mentah dan pesan obrolan yang dikelompokkan untuk sesi saat ini di sidebar.',
+  'view.presentation': 'Presentasi',
+  'view.sessionLog': 'Log Mentah',
+  'view.chatNode': 'Grup Obrolan',
+  'picker.pick': 'Pilih elemen di tampilan obrolan',
+  'picker.cancel': 'Batalkan pemilihan (Esc)',
+  'picker.instructions': 'Arahkan kursor di obrolan utama untuk melihat pratinjau, lalu klik untuk memilih. Esc membatalkan.',
+  'picker.noMatch': 'Tidak ada record yang cocok di tabel ini. Pilih elemen lain atau tekan Esc untuk membatalkan.',
+  'picker.noChat': 'Buka sesi ini di obrolan utama sebelum memilih.',
+  'table.id': 'Indeks',
+  'table.type': 'Jenis',
+  'filter.title': 'Filter jenis',
+  'filter.input': 'Kata kunci jenis',
+  'filter.placeholder': 'Ketik sebagian jenis, misalnya delta',
+  'filter.help': 'Pencocokan sebagian (*kata kunci*). Enter mengonfirmasi; Esc membatalkan.',
+  'filter.candidates': 'Saran jenis',
+  'filter.loading': 'Mencari saran…',
+  'filter.failed': 'Saran jenis tidak dapat dimuat.',
+  'filter.noCandidates': 'Tidak ada saran. Anda tetap dapat menerapkan kata kunci ini.',
+  'filter.clear': 'Bersihkan',
+  'filter.cancel': 'Batal',
+  'filter.apply': 'Terapkan filter',
+  'filter.context': 'Konteks induk dari record yang cocok',
+  'table.location': 'T/S',
+  'table.time': 'Waktu (UTC)',
+  'table.data': 'Data',
+  'table.older': 'Muat lebih awal',
+  'table.loading': 'Memuat…',
+  'table.latest': 'Ikuti yang terbaru',
+  'table.empty': 'Tidak ada record',
+  'table.raw': 'Data mentah',
+  'table.rawError': 'Record ini tidak dapat diserialisasi. Pilih record lain untuk melanjutkan.',
+  'table.resizeDetails': 'Ubah ukuran panel data mentah',
+  'table.close': 'Tutup',
+  'table.expand': 'Perluas baris anak',
+  'table.collapse': 'Ciutkan baris anak',
+  'table.removed': 'Record ini telah dihapus atau diselesaikan. Pilih record terkini.',
+  'object.node': 'Node',
+  'object.nodeData': 'Node Data',
+  'object.group': 'Group',
+  'object.groupData': 'Group Data',
+  'object.turn': 'Turn',
+  'object.turnData': 'Turn Data',
+  'object.step': 'Step',
+  'object.stepData': 'Step Data',
+  'object.accessor': '[Getter / Setter, belum dievaluasi]',
+  'object.empty': 'Kosong',
+  'object.absent': '[Slot kosong]',
+  'object.properties': 'Properti lain',
+  'object.more': 'Tampilkan lebih banyak',
+  'object.navigation': 'Navigasi data mentah',
+} satisfies Record<SessionInspectorKey, string>
+
+declare module '@deepseek-ai/dsh-client-ui-slots' {
+  interface LocaleNamespaceMap {
+    /** Session Inspector tab and table labels. */
+    'session-inspector': SessionInspectorKey
+  }
 }

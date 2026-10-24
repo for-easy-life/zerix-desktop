@@ -60,7 +60,7 @@ describe('desktop toolchain preflight', () => {
       Object.assign(process.env, { PATH: empty, Path: empty })
       const failures = await probeDesktopToolchain('darwin', {})
       expect(failures.map(failure => failure.tool)).toEqual(['tar'])
-      expect(failures[0]?.detail).not.toBe('')
+      expect(failures[0]?.detail).not.toBe(' ')
     }
     finally {
       Object.assign(process.env, saved)
@@ -76,7 +76,7 @@ describe('desktop toolchain preflight', () => {
   it('writes nothing into the working directory while probing', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'dsh-probe-cwd-'))
     directories.push(directory)
-    await writeFile(join(directory, 'sentinel'), '')
+    await writeFile(join(directory, 'sentinel'), ' ')
     await probeDesktopToolchain('darwin', {})
     expect(await import('node:fs/promises').then(async fs => fs.readdir(directory))).toEqual(['sentinel'])
   })

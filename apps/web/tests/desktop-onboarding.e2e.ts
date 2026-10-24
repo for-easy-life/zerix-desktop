@@ -13,7 +13,7 @@ import {
   acknowledgeReloadConnectionLoss, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
-import { REPO_ROOT, saveFailureShot, ZH_BROWSER_LOCALE } from './support.ts'
+import { REPO_ROOT, saveFailureShot, ID_BROWSER_LOCALE } from './support.ts'
 
 const MODE = webSnapshotMode()
 const EXPECTED = fileURLToPath(new URL('./expected/desktop-onboarding', import.meta.url))
@@ -104,7 +104,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     }
   })
 
-  async function desktopPage(locale = ZH_BROWSER_LOCALE): Promise<Page> {
+  async function desktopPage(locale = ID_BROWSER_LOCALE): Promise<Page> {
     const opened = await browser.newPage({ viewport: { width: 1280, height: 840 }, locale, reducedMotion: 'reduce' })
     const welcome = await connectDesktopWelcome(scaffold.authenticatedUrl, (input, init) => scaffold.hostFetch(input, init))
     await opened.exposeFunction('__onboardingHasApiKey', async () => (await welcome.read()).hasApiKey)
@@ -227,10 +227,10 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
   }
 
   it('keeps Web unchanged, resumes App progress, and returns to credit even when balance refresh fails', async () => {
-    const web = await browser.newPage({ viewport: { width: 1280, height: 840 }, locale: ZH_BROWSER_LOCALE })
+    const web = await browser.newPage({ viewport: { width: 1280, height: 840 }, locale: ID_BROWSER_LOCALE })
     try {
       await web.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-      await web.getByText('选择一个工作区开始', { exact: true }).waitFor()
+      await web.getByText('Pilih ruang kerja untuk memulai', { exact: true }).waitFor()
       expect(await web.locator('[data-desktop-onboarding]').count()).toBe(0)
       expect((scaffold.ctx.settings.describe().find(row => row.ns === NS)?.value as { step: string }).step).toBe('welcome')
     } finally { await web.close() }
@@ -240,7 +240,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     onTestFailed(() => saveFailureShot(page, 'desktop-onboarding'))
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.getByRole('button', { name: '开始设置', exact: true }).waitFor()
-    expect(await page.getByRole('button', { name: '跳过', exact: true }).count()).toBe(0)
+    expect(await page.getByRole('button', { name: 'Lewati', exact: true }).count()).toBe(0)
     expect(await page.locator('[data-desktop-onboarding]').count()).toBe(1)
     await snapshot('welcome')
     for (const platform of ['darwin', 'win32']) {
@@ -345,14 +345,14 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     expect(hoverBack.text).not.toBe(restingBackColor)
     expect(hoverBack.arrow).toBe(hoverBack.text)
     if (screenshots !== undefined) await page.screenshot({ path: join(screenshots, 'purpose-selected-back-hover.png') })
-    await page.getByRole('button', { name: '继续', exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjutkan', exact: true }).click()
     await page.getByRole('radiogroup').waitFor()
     await page.getByRole('button', { name: '上一步', exact: true }).click()
     await office.waitFor()
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     expect(await icons.evaluateAll(elements => elements.map(e => getComputedStyle(e).animationName))).toEqual(Array(5).fill('none'))
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.getByRole('button', { name: '继续', exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjutkan', exact: true }).click()
     await page.getByRole('radiogroup').waitFor()
     await page.getByRole('radio', { name: /聚焦结果/ }).focus()
     for (const [name, process] of [['关键细节', 'standard'], ['完整过程', 'detailed']] as const) {
@@ -391,7 +391,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     const warningsAfter = tripwire.warnings.length
     await page.reload({ waitUntil: 'load' })
     acknowledgeReloadConnectionLoss(tripwire, warningsAfter)
-    await page.getByText('选择一个工作区开始', { exact: true }).waitFor()
+    await page.getByText('Pilih ruang kerja untuk memulai', { exact: true }).waitFor()
     expect(await page.locator('[data-desktop-onboarding]').count()).toBe(0)
     expect(tripwire.pageErrors).toEqual([])
     await page.close()
@@ -456,7 +456,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
       }
     }
     await page.getByRole('button', { name: '下一步', exact: true }).click()
-    await page.getByRole('button', { name: '跳过', exact: true }).click()
+    await page.getByRole('button', { name: 'Lewati', exact: true }).click()
     await page.getByRole('dialog').getByRole('button', { name: '进入应用', exact: true }).click()
     await page.locator('[data-desktop-onboarding]').waitFor({ state: 'detached' })
     const notice = page.getByText('已赠送您 5.00 元 DSH 体验赠金。', { exact: true })
@@ -490,7 +490,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
       kind: 'grant', payload: { version: 1, issuer: origin, token: 'onboarding-fixture-token' },
     }))
     await page.reload({ waitUntil: 'load' })
-    await page.getByText('选择一个工作区开始', { exact: true }).waitFor()
+    await page.getByText('Pilih ruang kerja untuk memulai', { exact: true }).waitFor()
     expect(await page.locator('[data-desktop-onboarding]').count()).toBe(0)
     await page.close()
   })

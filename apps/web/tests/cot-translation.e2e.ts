@@ -13,7 +13,7 @@ import {
   launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import {
-  connectFreshWorkspaceZh, expandOwningTurnProcess, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot, ZH_BROWSER_LOCALE,
+  connectFreshWorkspaceId, expandOwningTurnProcess, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot, ID_BROWSER_LOCALE,
 } from './support.ts'
 
 const BUNDLE_NAME = '@foreasylife/zerix-experimental-cot-translation-bundle'
@@ -158,7 +158,7 @@ it.skipIf(MODE === 'record')('persists Bing reasoning translation across reopen 
   resources.scaffold = scaffold
   const browser = await chromium.launch()
   resources.browser = browser
-  const context = await browser.newContext({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE, timezoneId: 'Asia/Shanghai' })
+  const context = await browser.newContext({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE, timezoneId: 'Asia/Shanghai' })
   const page = await context.newPage()
   const settings = await context.newPage()
   const consoles = [watchConsole(page), watchConsole(settings)]
@@ -167,7 +167,7 @@ it.skipIf(MODE === 'record')('persists Bing reasoning translation across reopen 
     await saveFailureShot(settings, 'web-e2e-cot-translation-settings')
   })
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-  await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+  await connectFreshWorkspaceId(page, scaffold.workspaceCwd)
   const prompts = fixtureUserPrompts(await readFile(FIXTURE, 'utf8'))
   expect(prompts).toHaveLength(1)
   const prompt = prompts[0]

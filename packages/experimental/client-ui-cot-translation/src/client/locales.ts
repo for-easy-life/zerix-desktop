@@ -25,22 +25,40 @@ export const en = {
 /** Locale dictionary key union. */
 export type CotTranslationKey = keyof typeof en
 
-/** Chinese copy. */
-export const zh: Record<CotTranslationKey, string> = {
-  provider: '翻译服务', google: 'Google', bing: 'Bing',
-  deepseekAccount: 'DeepSeek Flash · 账号（付费）', deepseekOfficial: 'DeepSeek Flash · 官方 API（付费）',
-  providerUnavailableOption: '{provider} — 不可用',
-  providerUnavailable: '此服务暂不可用，请配置 DeepSeek 账号或官方 API 服务，或选择可用的翻译服务',
-  paidNotice: '每个未缓存片段都会通过所选账号或官方 API 凭据单独发送一次付费的 DeepSeek Flash 请求；重新展开会复用已保存的译文，更改服务、语言、原文或请求设置可能发送新的付费请求',
-  anonymousNotice: 'Bing 和 Google 翻译无需额外登录或 API key，但匿名接口可能拒绝或限制请求', targetLanguage: '目标语言',
-  targetLanguageHint: 'auto 使用界面语言；也可填写语言代码，例如 zh、en、ja',
-  privacy: '展开的思考内容会发送给所选翻译服务，可能包含私有代码或对话细节。',
-  translation: '查看译文', original: '查看原文', retry: '重试', failed: '翻译暂不可用，已显示原文',
-  translating: '正在翻译思考内容', invalidProvider: '请选择翻译服务', invalidLanguage: '请填写 auto 或语言代码，例如 zh、en、ja',
-  overridden: '已覆盖', reset: '恢复默认',
-  unavailable: '翻译设置暂不可用', readOnly: '本部署的设置为只读',
-  saveFailed: '本部署没有接受这些值，已保留供你修改', save: '保存', saving: '保存中…',
-  copy: '复制', copied: '已复制', codeTitle: '代码块', wrap: '自动换行', unwrap: '不换行', footnotes: '脚注',
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id: Record<CotTranslationKey, string> = {
+  provider: 'Layanan terjemahan',
+  google: 'Google',
+  bing: 'Bing',
+  deepseekAccount: 'DeepSeek Flash — Akun (berbayar)',
+  deepseekOfficial: 'DeepSeek Flash — API Resmi (berbayar)',
+  providerUnavailableOption: '{provider} — tidak tersedia',
+  providerUnavailable: 'Penyedia ini tidak tersedia. Konfigurasi akun DeepSeek atau penyedia API Resmi Anda, atau pilih layanan yang tersedia.',
+  paidNotice: 'Setiap fragmen tanpa cache mengirim permintaan DeepSeek Flash berbayar terpisah melalui kredensial akun atau API Resmi yang dipilih. Membuka kembali penalaran memakai hasil tersimpan; mengubah penyedia, bahasa, teks sumber, atau pengaturan permintaan dapat mengirim permintaan berbayar baru.',
+  anonymousNotice: 'Bing dan Google tidak memerlukan login terjemahan atau kunci API. Endpoint anonimnya dapat menolak atau membatasi permintaan.',
+  targetLanguage: 'Bahasa target',
+  targetLanguageHint: 'auto mengikuti bahasa UI; kode bahasa seperti zh, en, dan ja juga dapat dipakai.',
+  privacy: 'Penalaran yang diperluas dikirim ke layanan terpilih. Isinya dapat memuat kode atau detail percakapan pribadi.',
+  translation: 'Lihat terjemahan',
+  original: 'Lihat asli',
+  retry: 'Coba lagi',
+  failed: 'Terjemahan gagal. Menampilkan aslinya.',
+  translating: 'Menerjemahkan penalaran',
+  invalidProvider: 'Pilih layanan terjemahan.',
+  invalidLanguage: 'Masukkan auto atau kode bahasa, seperti zh, en, atau ja.',
+  overridden: 'Ditimpa',
+  reset: 'Kembalikan ke bawaan',
+  unavailable: 'Preferensi terjemahan tidak tersedia.',
+  readOnly: 'Penerapan ini menyimpan pengaturan secara baca-saja.',
+  saveFailed: 'Penerapan tidak menerima nilai-nilai ini; nilainya dipertahankan agar Anda dapat memperbaikinya.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  copy: 'Salin',
+  copied: 'Disalin',
+  codeTitle: 'Blok kode',
+  wrap: 'Bungkus baris',
+  unwrap: 'Lepas bungkusan baris',
+  footnotes: 'Catatan kaki',
 }
 
 /**

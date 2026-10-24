@@ -35,20 +35,20 @@ export function apply(ctx: ClientContext): void {
     // a failed activation must not squat the namespace's other locale.
     const disposers: (() => void)[] = []
     const dictionaries: [locale: string, dict: Record<string, string>][] = [
-      ['zh', {
-        'browser.title': '选择工作区目录',
-        'browser.home': '主目录',
-        'browser.newFolder': '新建文件夹',
-        'browser.folderName': '文件夹名称',
-        'browser.createIn': '在"{name}"中新建文件夹',
-        'browser.untitledFolder': '未命名文件夹',
-        'browser.create': '创建',
-        'browser.cancel': '取消',
-        'browser.open': '打开',
-        'browser.editPath': '编辑路径',
-        'browser.loading': '加载中…',
-        'browser.truncated': '文件夹过多，仅显示开头部分。',
-        'browser.showHidden': '显示隐藏文件',
+      ['id', {
+        'browser.title': 'Pilih Direktori Ruang Kerja',
+        'browser.home': 'Beranda',
+        'browser.newFolder': 'Folder baru',
+        'browser.folderName': 'Nama folder',
+        'browser.createIn': 'Folder baru di "{name}"',
+        'browser.untitledFolder': 'Folder tanpa judul',
+        'browser.create': 'Buat',
+        'browser.cancel': 'Batal',
+        'browser.open': 'Buka',
+        'browser.editPath': 'Edit path',
+        'browser.loading': 'Memuat…',
+        'browser.truncated': 'Terlalu banyak folder untuk didaftarkan; hanya bagian awal yang ditampilkan.',
+        'browser.showHidden': 'Tampilkan file tersembunyi',
       }],
       ['en', {
         'browser.title': 'Select Workspace Directory',

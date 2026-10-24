@@ -23,8 +23,8 @@ import {
   launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import {
-  connectFreshWorkspace, connectFreshWorkspaceZh, expandOwningTurnProcess, newEnglishPage, saveFailureShot,
-  writeComposerDraft, ZH_BROWSER_LOCALE,
+  connectFreshWorkspace, connectFreshWorkspaceId, expandOwningTurnProcess, newEnglishPage, saveFailureShot,
+  writeComposerDraft, ID_BROWSER_LOCALE,
 } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/lifecycle-chrome', import.meta.url))
@@ -77,7 +77,7 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
     const input = page.locator('[data-composer-input]').first()
     onTestFinished(async () => {
       await input.press('Escape')
-      await writeComposerDraft(page, input, '')
+      await writeComposerDraft(page, input, ' ')
       await page.getByRole('listbox', { name: 'Trigger suggestions' }).waitFor({ state: 'hidden' })
     })
     const launcher = page.getByRole('button', { name: 'Add files or run commands' })
@@ -110,20 +110,20 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
     ])
     const fuzzySnapshot = await captureStableAria(page, '[role="listbox"]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(FUZZY_COMMAND_MENU_EXPECTED, fuzzySnapshot, MODE)
-    await writeComposerDraft(page, input, '')
+    await writeComposerDraft(page, input, ' ')
     await expect.poll(() => menu.count()).toBe(0)
   })
 
   it.skipIf(MODE === 'record')('localizes slash-command descriptions from the browser language', async () => {
-    const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
     const zhTripwire = watchConsole(zhPage)
     onTestFailed(() => saveFailureShot(zhPage, 'web-e2e-command-menu-zh'))
     try {
       await zhPage.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
       await zhPage.waitForSelector('[class*="frame"]', { timeout: 30_000 })
-      const launcher = zhPage.getByRole('button', { name: '添加文件或调用指令' })
+      const launcher = zhPage.getByRole('button', { name: 'Tambahkan file atau jalankan perintah' })
       await launcher.click()
-      const menu = zhPage.getByRole('listbox', { name: '触发候选建议' })
+      const menu = zhPage.getByRole('listbox', { name: 'Saran trigger' })
       await menu.getByRole('option').first().waitFor({ timeout: 10_000 })
       await menu.getByRole('status').waitFor({ state: 'hidden', timeout: 10_000 })
       const snapshot = await captureStableAria(zhPage, '[role="listbox"]', scaffold.workspaceCwd)
@@ -138,8 +138,8 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
   it.skipIf(MODE === 'record').each([
     { locale: 'en-US', token: '/goal', row: 'Goal Set or view the goal for a long-running task', hint: 'describe the objective for a long-running task' },
     { locale: 'en-US', token: '/plan', row: 'Plan Enter or leave plan mode', hint: 'describe your task to generate plan' },
-    { locale: ZH_BROWSER_LOCALE, token: '/目标', row: '目标 goal 设置或查看长期任务目标', hint: '输入目标，智能体将持续执行' },
-    { locale: ZH_BROWSER_LOCALE, token: '/计划', row: '计划 plan 进入或退出计划模式', hint: '描述你的任务以生成计划' },
+    { locale: ID_BROWSER_LOCALE, token: '/目标', row: '目标 goal 设置或查看长期任务目标', hint: 'jelaskan tujuan untuk tugas yang berjalan lama' },
+    { locale: ID_BROWSER_LOCALE, token: '/计划', row: '计划 plan 进入或退出计划模式', hint: '描述你的任务以生成计划' },
   ])('keeps $token claimed across separator edits and hides hints during IME composition', async ({ locale, token, row, hint }) => {
     const inputPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale })
     const inputTripwire = watchConsole(inputPage)
@@ -181,7 +181,7 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
       await expect.poll(shownHint).toBe(JSON.stringify(hint))
       await cdp.send('Input.imeSetComposition', { text: 'z', selectionStart: 1, selectionEnd: 1 })
       await expect.poll(shownHint).toBe('none')
-      await cdp.send('Input.imeSetComposition', { text: '', selectionStart: 0, selectionEnd: 0 })
+      await cdp.send('Input.imeSetComposition', { text: ' ', selectionStart: 0, selectionEnd: 0 })
       await expect.poll(shownHint).toBe(JSON.stringify(hint))
       // Backspace removes the separator, then selects the whole chip, then deletes it.
       await input.press('Backspace')
@@ -190,13 +190,13 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
       await expect.poll(() => input.getAttribute('data-phase')).toBe('claimed')
       await input.press('Backspace')
       await expect.poll(() => input.getAttribute('data-phase')).toBe('plain')
-      await expect.poll(() => input.textContent()).toBe('')
-      await writeComposerDraft(inputPage, input, '')
+      await expect.poll(() => input.textContent()).toBe(' ')
+      await writeComposerDraft(inputPage, input, ' ')
       const placeholder = inputPage.locator('[data-composer-placeholder]').first()
       await expect.poll(() => placeholder.isVisible()).toBe(true)
       await cdp.send('Input.imeSetComposition', { text: 'z', selectionStart: 1, selectionEnd: 1 })
       await expect.poll(() => placeholder.isVisible()).toBe(false)
-      await cdp.send('Input.imeSetComposition', { text: '', selectionStart: 0, selectionEnd: 0 })
+      await cdp.send('Input.imeSetComposition', { text: ' ', selectionStart: 0, selectionEnd: 0 })
       await expect.poll(() => placeholder.isVisible()).toBe(true)
       await cdp.detach()
       expect(inputTripwire.pageErrors).toEqual([])
@@ -226,7 +226,7 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
       // The golden encodes an empty composer, and the button arriving does not
       // mean the submitted text is gone yet: under load the capture can catch
       // a textbox still holding `/plan`.
-      await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe('')
+      await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe(' ')
       const planSnapshot = await captureStableAria(activePage, '[class*="frame"]', activeScaffold.workspaceCwd)
       await compareOrRefreshGolden(PLAN_ACTIVE_EXPECTED, planSnapshot, MODE)
       const planStyle = await planButton.evaluate((element) => {
@@ -277,22 +277,22 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
 
   it.skipIf(MODE === 'record')('shows the active Plan chip with the Chinese copy', async () => {
     const zhScaffold = await launchWebScaffold()
-    const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+    const zhPage = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE })
     const zhTripwire = watchConsole(zhPage)
     try {
       await zhPage.goto(zhScaffold.authenticatedUrl, { waitUntil: 'load' })
       await zhPage.waitForSelector('[class*="frame"]', { timeout: 30_000 })
-      await connectFreshWorkspaceZh(zhPage, zhScaffold.workspaceCwd)
+      await connectFreshWorkspaceId(zhPage, zhScaffold.workspaceCwd)
       const input = zhPage.locator('[data-composer-input]').first()
-      await zhPage.getByRole('button', { name: '添加文件或调用指令' }).click()
-      const menu = zhPage.getByRole('listbox', { name: '触发候选建议' })
+      await zhPage.getByRole('button', { name: 'Tambahkan file atau jalankan perintah' }).click()
+      const menu = zhPage.getByRole('listbox', { name: 'Saran trigger' })
       await menu.waitFor({ timeout: 10_000 })
       await menu.getByRole('option', { name: '计划 plan 进入或退出计划模式', exact: true }).click()
       await expect.poll(() => input.textContent()).toBe('/计划 ')
       await input.press('Enter')
-      const planButton = zhPage.getByRole('button', { name: '计划模式已开启，按下关闭' })
+      const planButton = zhPage.getByRole('button', { name: 'Mode rencana aktif, tekan untuk mematikan' })
       await planButton.waitFor({ timeout: 10_000 })
-      await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe('')
+      await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe(' ')
       const planSnapshot = await captureStableAria(zhPage, '[class*="frame"]', zhScaffold.workspaceCwd)
       await compareOrRefreshGolden(PLAN_ACTIVE_ZH_EXPECTED, planSnapshot, MODE)
       await planButton.click()
@@ -474,7 +474,7 @@ describe('web e2e: lifecycle & chrome (workspace flow / reload / dark mode)', ()
         }
       })
     const light = await sample()
-    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', '') })
+    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', ' ') })
     const dark = await sample()
     // The alias token itself must flip — the cascade's root fact.
     expect(dark.token).not.toBe(light.token)

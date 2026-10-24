@@ -3,7 +3,8 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@foreasylife/zerix-client-locale/client'
 import type {} from '@foreasylife/zerix-client-ui-sidebar-right/client'
-import { en, NS, zh } from './locales.ts'
+import { en, id, NS } from './locales.ts'
+
 import { registerInspectorTab } from './views/index.ts'
 
 /** Services required to register the localized Session-bound sidebar tab. */
@@ -14,6 +15,6 @@ export const inject = ['slots', 'locale', 'sessions', 'uiSession', 'uiConversati
  * @param ctx - Client plugin context owning the dictionaries and registrations.
  */
 export function apply(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'session-inspector: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, id }), 'session-inspector: dictionaries')
   registerInspectorTab(ctx)
 }
