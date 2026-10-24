@@ -37,7 +37,7 @@ kind: "package-reference"
 
 ```yaml
 - id: session-log-download
-  name: '@deepseek-ai/dsh-session-log-export'
+  name: '@foreasylife/zerix-session-log-export'
 ```
 
 Web bundle 将本包与 Connection、`dsh-commands`、`dsh-client-ui-commands` 和 `dsh-client-ui-conversation` 一起挂载。

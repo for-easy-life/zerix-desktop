@@ -30,7 +30,7 @@ kind: "package-library"
 在所属包中声明品牌化类型，并在该包准入字符串的位置应用品牌：
 
 ```ts
-import { brandString, type Branded } from '@deepseek-ai/dsh-brand'
+import { brandString, type Branded } from '@foreasylife/zerix-brand'
 
 export type SessionId = Branded<'SessionId'>
 
@@ -44,7 +44,7 @@ const sessionId = brandString<SessionId>('session-1')
 在所属包中声明数字品牌，并且仅在该包准入数字之后应用品牌：
 
 ```ts
-import { brandNumber, type BrandedNumber } from '@deepseek-ai/dsh-brand'
+import { brandNumber, type BrandedNumber } from '@foreasylife/zerix-brand'
 
 export type SessionSeq = BrandedNumber<'SessionSeq'>
 

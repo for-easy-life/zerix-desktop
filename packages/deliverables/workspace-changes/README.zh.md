@@ -28,7 +28,7 @@ kind: "package-reference"
 正式提供的 Web bundle 挂载本插件。任何具备 `subprocess` 能力且 Host 上有 git 可执行文件的组合都可以挂载它：
 
 ```yaml
-- name: '@deepseek-ai/dsh-workspace-changes'
+- name: '@foreasylife/zerix-workspace-changes'
   config:
     maxFiles: 500
 ```

@@ -32,7 +32,7 @@ kind: "package-reference"
 加载注册表插件；Client face 由 Client 运行时自身的元数据以同样方式安装，两个 face 运行同一实现：
 
 ```yaml
-- name: '@deepseek-ai/dsh-typert-registry'
+- name: '@foreasylife/zerix-typert-registry'
 ```
 
 ### 查询 schema 与反射

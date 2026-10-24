@@ -40,9 +40,9 @@ kind: "package-reference"
 先加载 subagent 服务与本后端，再配置一个委派工具。此组合暴露由 fork 支撑的 `subagent` 工具：
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-fork-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@foreasylife/zerix-subagent'
+- name: '@foreasylife/zerix-subagent-fork-in-process'
+- name: '@foreasylife/zerix-tool-subagent'
   config:
     provider: fork
 ```

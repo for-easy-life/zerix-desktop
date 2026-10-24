@@ -1,5 +1,5 @@
-import { SessionFormatEventCollector } from '@deepseek-ai/dsh-session-format'
-import type { SessionFormatArtifact } from '@deepseek-ai/dsh-session-format'
+import { SessionFormatEventCollector } from '@foreasylife/zerix-session-format'
+import type { SessionFormatArtifact } from '@foreasylife/zerix-session-format'
 import { releasedV4SessionFormatCodec } from '../codec.ts'
 
 /**

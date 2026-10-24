@@ -29,7 +29,7 @@ kind: "package-reference"
 在技能注册表和 `dsh-tool-skill` 旁挂载技能提供者。提供者负责技能说明；操作技能在加载时附加解释器和 CLI 的绝对路径。
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill-office'
+- name: '@foreasylife/zerix-skill-office'
 
 ```
 

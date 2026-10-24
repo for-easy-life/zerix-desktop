@@ -32,7 +32,7 @@ kind: "package-library"
 业务包用 `@Remote`（当接收者来自作用域 Context 时用 `@RemoteScope(key)`）标记一个公开实例方法，所属服务要么继承 `TypertRemoteService`，要么通过 `bindTypertRemote()` 声明 `typertRemote` 绑定：
 
 ```text
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Remote, TypertRemoteService } from '@foreasylife/zerix-typert-protocol'
 
 export class GoalService extends TypertRemoteService {
   @Remote
@@ -73,7 +73,7 @@ Client Context 解析保持同步。`typertOwnedValue(value, release)` 把不抛
 所有 Remote 失败都由一个类承载：`RemoteError`，携带稳定的 `<domain>/<reason>` 码，以及按该码定型的 details。本包声明通用载体码（`gateway/bad-request`、`gateway/cancelled`、`gateway/internal`），并拥有 `RemoteErrorDetailsMap`——可合并扩展的码表，其他每个包都在自己的抛出点旁扩展它：
 
 ```text
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@foreasylife/zerix-typert-protocol' {
   interface RemoteErrorDetailsMap {
     'goal/not-found': { readonly goalId: string }
   }

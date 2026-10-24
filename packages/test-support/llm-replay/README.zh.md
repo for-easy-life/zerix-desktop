@@ -35,7 +35,7 @@ kind: "package-reference"
 
 ```yaml
 - id: llm-replay
-  name: '@deepseek-ai/dsh-llm-replay'
+  name: '@foreasylife/zerix-llm-replay'
   config:
     providers:
       - id: deepseek-official

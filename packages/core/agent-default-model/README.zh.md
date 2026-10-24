@@ -32,7 +32,7 @@ kind: "package-reference"
 组合要求提供 provider 和模型。即使没有挂载配置编辑器，消费者也可读取即时引用。
 
 ```yaml
-- name: '@deepseek-ai/dsh-agent-default-model'
+- name: '@foreasylife/zerix-agent-default-model'
   config:
     provider: deepseek
     model: deepseek-chat

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { SessionLogOffset } from '@foreasylife/zerix-session'
+import type { SessionEvent } from '@foreasylife/zerix-session'
 import {
   ScheduleId,
   ScheduleInputError,

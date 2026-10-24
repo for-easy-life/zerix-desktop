@@ -16,12 +16,12 @@ import SessionStore, {
   SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+} from '@foreasylife/zerix-session'
+import type { SessionEvent, SessionHeader } from '@foreasylife/zerix-session'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import type { ProjectionDefinition } from '@foreasylife/zerix-session-projection'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@foreasylife/zerix-session-projection/types' {
   interface SessionProjectionStateMap {
     'test/marks': MarksState
     'test/count': number
@@ -35,7 +35,7 @@ declare module '@deepseek-ai/dsh-session-projection/types' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@foreasylife/zerix-session/types' {
   interface SessionEventMap {
     'test/mark': { marks: string[] }
   }

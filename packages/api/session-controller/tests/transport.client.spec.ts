@@ -3,12 +3,12 @@ import {
   RemoteStream,
   RemoteStreamCarrierError,
   type RemoteStreamOptions,
-} from '@deepseek-ai/dsh-api-gateway/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { streamHandle } from '@deepseek-ai/dsh-remote-mock'
-import { LlmAttemptId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, RemoteStreamHandle } from '@deepseek-ai/dsh-typert-protocol'
+} from '@foreasylife/zerix-api-gateway/client'
+import { RemoteError } from '@foreasylife/zerix-typert-protocol'
+import { streamHandle } from '@foreasylife/zerix-remote-mock'
+import { LlmAttemptId } from '@foreasylife/zerix-llm'
+import { SESSION_FORMAT_VERSION } from '@foreasylife/zerix-session/types'
+import type { RemoteResult, RemoteStreamHandle } from '@foreasylife/zerix-typert-protocol'
 import {
   createSessionControlStream,
   SessionEventStream,

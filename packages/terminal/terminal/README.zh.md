@@ -36,9 +36,9 @@ kind: "package-reference"
 将会话服务与后端、工具包一起加载：
 
 ```yaml
-- name: '@deepseek-ai/dsh-terminal'
-- name: '@deepseek-ai/dsh-terminal-bash'
-- name: '@deepseek-ai/dsh-tool-terminal'
+- name: '@foreasylife/zerix-terminal'
+- name: '@foreasylife/zerix-terminal-bash'
+- name: '@foreasylife/zerix-tool-terminal'
 ```
 
 后端提供一个稳定类型——随附的 shell 后端提供 `shell`——工具按该类型打开会话。shell 后端还额外要求沙箱、沙箱策略与子进程提供方；完整组合见其 [README](../terminal-bash/README.zh.md)。

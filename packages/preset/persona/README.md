@@ -30,7 +30,7 @@ Mount this row inside a preset composition to give that preset's sessions their 
 ### Configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-persona'
+- name: '@foreasylife/zerix-persona'
   config:
     prefix: You are a terse systems engineer who answers in short commands.
 ```

@@ -7,26 +7,26 @@ import { setImmediate } from 'node:timers/promises'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import UserQuestions from '@deepseek-ai/dsh-user-questions'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { LlmAdapter, ToolCallId, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@foreasylife/zerix-app-boot'
+import ConfigEditor from '@foreasylife/zerix-config-editor'
+import Settings from '@foreasylife/zerix-settings'
+import Hmr from '@foreasylife/zerix-hmr'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@foreasylife/zerix-agent-loop-testkit'
+import ComputerUseRegistry from '@foreasylife/zerix-computer-use'
+import LocalAttachmentStore from '@foreasylife/zerix-attachment-local'
+import FileSystem from '@foreasylife/zerix-fs-local'
+import UserQuestions from '@foreasylife/zerix-user-questions'
+import NodeRuntime from '@foreasylife/zerix-ptc-runtime-node'
+import Sandbox from '@foreasylife/zerix-sandbox-local'
+import SandboxPolicy from '@foreasylife/zerix-sandbox-policy'
+import { LlmAdapter, ToolCallId, type LlmResolvedModelInfo, type StreamChunk } from '@foreasylife/zerix-llm'
+import { SessionId } from '@foreasylife/zerix-session'
+import Subprocess from '@foreasylife/zerix-subprocess'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import sharp from 'sharp'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@foreasylife/zerix-attachment'
 import * as NativeProvider from '../src/index.ts'
-import type { NativeClient } from '@deepseek-ai/dsh-cua/native-client'
+import type { NativeClient } from '@foreasylife/zerix-cua/native-client'
 import type { NativeBuildSpec } from '../src/native-build.ts'
 
 const native = vi.hoisted(() => ({
@@ -40,8 +40,8 @@ vi.mock('../src/native-build.ts', async importOriginal => ({
   nativeHostArchitecture: native.architecture,
   prepareNativeExecutable: native.prepare,
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@foreasylife/zerix-cua/native-client', async importOriginal => ({
+  ...await importOriginal<typeof import('@foreasylife/zerix-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     constructor(...args: ConstructorParameters<typeof NativeClient>) {

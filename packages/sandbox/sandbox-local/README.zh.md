@@ -37,7 +37,7 @@ kind: "package-reference"
 
 ```yaml
 - id: sandbox
-  name: '@deepseek-ai/dsh-sandbox-local'
+  name: '@foreasylife/zerix-sandbox-local'
 ```
 
 | 字段 | 默认值 | 含义 |

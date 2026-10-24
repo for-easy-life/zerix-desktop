@@ -8,9 +8,9 @@
  */
 
 import { useState } from 'react'
-import { IconClockOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+import { IconClockOutlineRegular } from '@foreasylife/zerix-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@foreasylife/zerix-client-ui-slots'
+import type {} from '@foreasylife/zerix-client-ui-workspace/client'
 import { formatScheduleFrequency, nextRunParts, orderScheduleRecords, taskName } from './schedule-format.ts'
 import {
   useSessionScheduleFacts, type SessionScheduleCatalogObservable,

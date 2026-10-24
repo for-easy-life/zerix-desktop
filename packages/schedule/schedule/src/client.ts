@@ -1,2 +1,2 @@
-/** Browser-safe Schedule vocabulary. @module @deepseek-ai/dsh-schedule/client */
+/** Browser-safe Schedule vocabulary. @module @foreasylife/zerix-schedule/client */
 export type * from './types.ts'

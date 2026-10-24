@@ -3,13 +3,13 @@
  * registry records, the pull sources it pumps, and the ring read a foreground
  * call renders when it stops waiting.
  *
- * @module @deepseek-ai/dsh-tool-bash/background
+ * @module @foreasylife/zerix-tool-bash/background
  */
 
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
-import type { ShellProcess, ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
-import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@deepseek-ai/dsh-jobs'
+import type { SandboxMode } from '@foreasylife/zerix-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@foreasylife/zerix-sandbox'
+import type { ShellProcess, ShellSandboxInfo } from '@foreasylife/zerix-shell'
+import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@foreasylife/zerix-jobs'
 
 /**
  * Sandbox facts worth the terminal detail: a runner that never ran the

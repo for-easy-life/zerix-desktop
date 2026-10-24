@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 配置
 
 ```yaml
-- name: '@deepseek-ai/dsh-persona'
+- name: '@foreasylife/zerix-persona'
   config:
     prefix: You are a terse systems engineer who answers in short commands.
 ```

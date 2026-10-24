@@ -30,7 +30,7 @@ Use this runner when a host-side integration must execute one native command and
 ### Running a command
 
 ```ts
-import { runNativeCommand } from '@deepseek-ai/dsh-native-command'
+import { runNativeCommand } from '@foreasylife/zerix-native-command'
 
 declare const script: string
 declare const signal: AbortSignal

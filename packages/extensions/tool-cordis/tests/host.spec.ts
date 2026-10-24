@@ -1,7 +1,7 @@
 import { Context } from '@deepseek-ai/cordis'
-import { CordisInspectRegistryService } from '@deepseek-ai/dsh-cordis-host-runner'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
+import { CordisInspectRegistryService } from '@foreasylife/zerix-cordis-host-runner'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRegistry from '@foreasylife/zerix-tools'
 import { describe, expect, it } from 'vitest'
 import * as CordisInspectProviders from '../src/host.ts'
 

@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-agent'
+import { setSandboxMode } from '@foreasylife/zerix-sandbox-policy'
+import type {} from '@foreasylife/zerix-agent'
 
 export const name = 'parent-sandbox-override'
 

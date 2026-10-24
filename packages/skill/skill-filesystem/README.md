@@ -60,8 +60,8 @@ The project root is the nearest ancestor containing `.git`; without one, the cur
 Load the plugin alongside the skill registry; it requires `ctx.skills`.
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
-- name: '@deepseek-ai/dsh-skill-filesystem'
+- name: '@foreasylife/zerix-skill'
+- name: '@foreasylife/zerix-skill-filesystem'
 ```
 
 | Field | Default | Meaning |

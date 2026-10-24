@@ -28,7 +28,7 @@ kind: "package-reference"
 与 `tools` 和 `workingDirectory` 一起挂载。调用 `working_directory({})` 读取目录，或调用 `working_directory({ cd: "src" })` 改变目录。此工具没有配置字段。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-working-directory'
+- name: '@foreasylife/zerix-tool-working-directory'
 ```
 
 -----

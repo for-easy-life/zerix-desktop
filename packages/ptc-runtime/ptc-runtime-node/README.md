@@ -32,7 +32,7 @@ Mount this provider in a composition that supplies `fs`, `subprocess`, `sandbox`
 Configure the provider row after its required services are available:
 
 ```yaml
-- name: '@deepseek-ai/dsh-ptc-runtime-node'
+- name: '@foreasylife/zerix-ptc-runtime-node'
   config:
     executionMode: per-call
     timeoutMs: 120000

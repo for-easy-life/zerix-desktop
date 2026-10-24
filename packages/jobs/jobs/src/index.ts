@@ -5,12 +5,12 @@
  * and that any number of observers read at absolute byte offsets — and the
  * event stream announcing every commit, while producers retain their
  * execution resources. The process-local registry lives in
- * `@deepseek-ai/dsh-jobs-local`.
- * @module @deepseek-ai/dsh-jobs
+ * `@foreasylife/zerix-jobs-local`.
+ * @module @foreasylife/zerix-jobs
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@foreasylife/zerix-session'
 import { installJobArchiveAdmission } from './archive-admission.ts'
 import type { JobEvents, JobId, JobOutputRead, JobRead, JobSpec, JobView } from './types.ts'
 
@@ -91,7 +91,7 @@ export abstract class JobRegistry extends Service {
     // would register a ctx.jobs with no method implementations and fail far
     // from the misconfiguration. Fail loud at load instead.
     if (new.target === JobRegistry) {
-      throw new Error('@deepseek-ai/dsh-jobs is the abstract job registry seam; load an implementation such as @deepseek-ai/dsh-jobs-local instead')
+      throw new Error('@foreasylife/zerix-jobs is the abstract job registry seam; load an implementation such as @foreasylife/zerix-jobs-local instead')
     }
     super(ctx, 'jobs')
     // Archive admission: the Workspace registry asks what still runs for a

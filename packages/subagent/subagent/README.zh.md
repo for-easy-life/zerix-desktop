@@ -34,9 +34,9 @@ kind: "package-reference"
 挂载服务、提供方与委派工具。提供方按配置名称注册，每个工具行选择一个提供方。最小配置如下：
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-spawn-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@foreasylife/zerix-subagent'
+- name: '@foreasylife/zerix-subagent-spawn-in-process'
+- name: '@foreasylife/zerix-tool-subagent'
   config:
     provider: spawn
     toolName: subagent

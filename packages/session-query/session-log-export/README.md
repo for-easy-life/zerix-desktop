@@ -37,7 +37,7 @@ Choose it for a Web deployment that needs user-facing session export with a visi
 
 ```yaml
 - id: session-log-download
-  name: '@deepseek-ai/dsh-session-log-export'
+  name: '@foreasylife/zerix-session-log-export'
 ```
 
 The Web bundle mounts the package with Connection, `dsh-commands`, `dsh-client-ui-commands`, and `dsh-client-ui-conversation`.

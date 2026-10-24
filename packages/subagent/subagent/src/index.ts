@@ -8,8 +8,8 @@
  * select one by name.
  *
  * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@deepseek-ai/dsh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@deepseek-ai/dsh-tool-subagent`) are separate packages.
+ * (`@foreasylife/zerix-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
+ * consumer (`@foreasylife/zerix-tool-subagent`) are separate packages.
  *
  * `startActivation` establishes every child under the activation manager, which
  * owns execution, result delivery, and resource release. Local providers seed
@@ -25,22 +25,22 @@
  * serialization and hostile-input validation belong at real process, worker,
  * persistence, and model boundaries.
  *
- * @module @deepseek-ai/dsh-subagent
+ * @module @foreasylife/zerix-subagent
  */
 import type { Volatile } from '@deepseek-ai/cordis'
 
 import { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import { assertObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { ContentBlock, MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@foreasylife/zerix-working-directory'
+import type {} from '@foreasylife/zerix-attachment'
+import { scopeTarget } from '@foreasylife/zerix-scope'
+import type { Scoped } from '@foreasylife/zerix-scope'
+import { assertObjectJsonSchema } from '@foreasylife/zerix-tools'
+import type { ContentBlock, MessageId, MessageSource } from '@foreasylife/zerix-llm'
+import type { Agent } from '@foreasylife/zerix-agent'
+import type { SessionId } from '@foreasylife/zerix-session'
+import { canonicalClientTimeZone } from '@foreasylife/zerix-util-time'
+import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@foreasylife/zerix-typert-protocol'
 import {
   rejectPrompt, validateControlRequest,
 } from './control.ts'

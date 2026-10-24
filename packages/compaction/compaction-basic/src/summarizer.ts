@@ -1,16 +1,16 @@
 /**
  * Default one-shot summarization and durable checkpoint framing.
  *
- * @module @deepseek-ai/dsh-compaction-basic/summarizer
+ * @module @foreasylife/zerix-compaction-basic/summarizer
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { contentHasImage, BlockAssembler, LlmError } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { contentHasImage, BlockAssembler, LlmError } from '@foreasylife/zerix-llm'
+import { deepFreeze } from '@foreasylife/zerix-util-values'
 import type {
   ContentBlock, FinishReason, GenerateOptions, Message, RequestMessage, TokenUsage, ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@foreasylife/zerix-llm'
+import type { Agent } from '@foreasylife/zerix-agent'
 
 interface SummaryConfig {
   readonly summarizationProvider: string

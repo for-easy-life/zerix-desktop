@@ -33,7 +33,7 @@ kind: "package-reference"
 配置拥有固定开场白、runtime 上下文、部署 persona 前缀与后缀与工具顺序；其余一切来自已注册的贡献。
 
 ```yaml
-- name: '@deepseek-ai/dsh-system-prompt'
+- name: '@foreasylife/zerix-system-prompt'
   config:
     includeHarnessIdentity: true
     includeRuntimeContext: true

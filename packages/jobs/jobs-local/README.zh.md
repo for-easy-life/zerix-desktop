@@ -36,7 +36,7 @@ kind: "package-reference"
 加载插件即注册 `ctx.jobs`；每个字段都是可选的。
 
 ```yaml
-- name: '@deepseek-ai/dsh-jobs-local'
+- name: '@foreasylife/zerix-jobs-local'
 ```
 
 | 字段 | 默认值 | 含义 |

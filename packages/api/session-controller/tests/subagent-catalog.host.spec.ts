@@ -1,10 +1,10 @@
 import { Context } from '@deepseek-ai/cordis'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import { provideWorkingDirectoryFixture } from '@foreasylife/zerix-agent-loop-testkit'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import type { Agent } from '@foreasylife/zerix-agent'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, SessionId } from '@foreasylife/zerix-session'
+import type { SessionEvent, SessionHeader } from '@foreasylife/zerix-session'
+import SubagentRuntime from '@foreasylife/zerix-subagent'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createSessionTestController,

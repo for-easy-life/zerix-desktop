@@ -49,7 +49,7 @@ DeepSeek Harness 子进程使用产品启动器和一个显式的绝对路径 `D
 
 ```yaml
 - id: subagent-acp
-  name: '@deepseek-ai/dsh-subagent-acp'
+  name: '@foreasylife/zerix-subagent-acp'
   config:
     providerName: acp
     command: dsh

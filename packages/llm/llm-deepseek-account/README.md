@@ -39,7 +39,7 @@ Offered models take the listing's name, `context_window`, input modalities, and 
 
 ```yaml
 - id: llm-deepseek-account
-  name: '@deepseek-ai/dsh-llm-deepseek-account'
+  name: '@foreasylife/zerix-llm-deepseek-account'
   config:
     reasoningEffort: high
     modelOverrides:

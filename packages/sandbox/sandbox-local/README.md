@@ -37,7 +37,7 @@ Load the sandbox service and mount the provider; the defaults below are the sele
 
 ```yaml
 - id: sandbox
-  name: '@deepseek-ai/dsh-sandbox-local'
+  name: '@foreasylife/zerix-sandbox-local'
 ```
 
 | Field | Default | Meaning |

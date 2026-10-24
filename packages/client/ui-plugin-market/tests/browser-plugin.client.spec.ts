@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
+import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
+import { SlotRegistry } from '@foreasylife/zerix-client-ui-renderer/client'
+import { resolveSlotLabel } from '@foreasylife/zerix-client-ui-slots'
+import { TestRemote } from '@foreasylife/zerix-client-test-runtime'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { apply, inject } from '../src/client/index.ts'
 import type { DiscoverFace } from '../src/client/market-store.ts'

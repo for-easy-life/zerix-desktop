@@ -38,9 +38,9 @@ agent 可以在会话期间发现并加载 skill。在首次请求前，如果�
 与 skill 注册表和至少一个提供方一起加载该插件。唯一配置项限制目录中渲染的规范化描述长度。
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
-- name: '@deepseek-ai/dsh-skill-filesystem'
-- name: '@deepseek-ai/dsh-tool-skill'
+- name: '@foreasylife/zerix-skill'
+- name: '@foreasylife/zerix-skill-filesystem'
+- name: '@foreasylife/zerix-tool-skill'
 ```
 
 | 字段 | 默认值 | 含义 |

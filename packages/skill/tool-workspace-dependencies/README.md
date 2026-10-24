@@ -30,7 +30,7 @@ Mount the plugin beside the tool registry with the payload directory. Configurat
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-workspace-dependencies'
+- name: '@foreasylife/zerix-tool-workspace-dependencies'
   config:
     source: /path/to/primary-runtime
 ```

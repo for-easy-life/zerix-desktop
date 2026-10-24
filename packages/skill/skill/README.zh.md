@@ -36,7 +36,7 @@ kind: "package-reference"
 像任何 Cordis 插件一样加载即可。唯一配置项限制内存中保留的已完成提供方目录数量；其余都是提供方行为。
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
+- name: '@foreasylife/zerix-skill'
 ```
 
 | 字段 | 默认值 | 含义 |

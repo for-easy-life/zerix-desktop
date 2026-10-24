@@ -36,8 +36,8 @@ Choose this backend when a deployment holds a Perplexity API key and wants a mod
 Load the web service and the provider; the API key falls back to `$PERPLEXITY_API_KEY` from the launch environment, and all other settings have safe defaults.
 
 ```yaml
-- name: '@deepseek-ai/dsh-web'
-- name: '@deepseek-ai/dsh-web-search-perplexity'
+- name: '@foreasylife/zerix-web'
+- name: '@foreasylife/zerix-web-search-perplexity'
   config:
     apiKey: !!js process.env.PERPLEXITY_API_KEY
 ```

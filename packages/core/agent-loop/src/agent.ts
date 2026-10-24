@@ -14,24 +14,24 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@foreasylife/zerix-agent'
+import { agentEvents, assembleContextFor } from '@foreasylife/zerix-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@foreasylife/zerix-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals, ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { joinContextSections, renderContextSections, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-session-projection'
+} from '@foreasylife/zerix-llm'
+import { assertNever, deepFreeze } from '@foreasylife/zerix-util-values'
+import type { Scope } from '@foreasylife/zerix-scope'
+import { createScope } from '@foreasylife/zerix-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@foreasylife/zerix-session'
+import { canonicalHeader, headerEquals, ToolCallRecovery } from '@foreasylife/zerix-session'
+import { joinContextSections, renderContextSections, renderPrompt } from '@foreasylife/zerix-system-prompt'
+import type { PromptAssembly } from '@foreasylife/zerix-system-prompt'
+import type {} from '@foreasylife/zerix-session-projection'
 import type { Context } from '@deepseek-ai/cordis'
 import { ReactLoopInbox } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'

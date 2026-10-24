@@ -61,11 +61,11 @@ kind: "package-reference"
 
 ```yaml
 - id: session
-  name: '@deepseek-ai/dsh-session'
+  name: '@foreasylife/zerix-session'
 - id: commands
-  name: '@deepseek-ai/dsh-commands'
+  name: '@foreasylife/zerix-commands'
 - id: command-feedback
-  name: '@deepseek-ai/dsh-command-feedback'
+  name: '@foreasylife/zerix-command-feedback'
 ```
 
 Web 客户端随附该命令。无头模式、ACP 自动化和 JSON-RPC 不提供斜杠命令，因此 `/feedback` 在那里不可用。

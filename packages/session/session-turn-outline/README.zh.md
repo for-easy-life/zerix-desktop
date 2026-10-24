@@ -30,9 +30,9 @@ kind: "package-reference"
 ### 组合
 
 ```yaml
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-session-projection'
-- name: '@deepseek-ai/dsh-session-turn-outline'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-projection'
+- name: '@foreasylife/zerix-session-turn-outline'
 ```
 
 ### 各字段含义
