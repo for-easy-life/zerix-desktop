@@ -334,13 +334,13 @@ export function formatScheduleNextRun(scheduledAt: string, locale: string, timeZ
 }
 
 /**
- * Languages whose absolute date reads the year. The design pins English and
- * Chinese (`en` states it, `zh` reads month and day only), and every other
- * language joins English: silently dropping the year would hide the year of a
- * target that can sit months or a year away.
+ * Languages whose absolute date reads the year. English and Indonesian both
+ * state it: a target can sit months or a year away, so a shipped language never
+ * silently drops the year. A language whose convention reads month and day
+ * only belongs in {@link NO_YEAR_LANGUAGES}.
  */
-const YEAR_LANGUAGES: readonly string[] = ['en']
-const NO_YEAR_LANGUAGES: readonly string[] = ['zh']
+const YEAR_LANGUAGES: readonly string[] = ['en', 'id']
+const NO_YEAR_LANGUAGES: readonly string[] = []
 
 /**
  * Whether one locale's absolute date states the year.
@@ -363,7 +363,7 @@ function statesYear(locale: string): boolean {
  * reader's zone: the instant is the same one, and the reader compares it with
  * their own clock. The locale owns the month name, the field order, and the
  * separators, so the stamp reads `Sep 19, 2026, 15:51` in English and
- * `9月19日 15:51` in Chinese.
+ * `19 Sep 2026, 15.51` in Indonesian.
  *
  * Whether a bare date reads the year is a per-language typographic choice, and
  * the languages the design pins are stated in {@link YEAR_LANGUAGES} and

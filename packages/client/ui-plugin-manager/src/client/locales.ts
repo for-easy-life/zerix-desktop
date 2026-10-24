@@ -233,7 +233,7 @@ export const id = {
 /** Plugin manager locale key union. */
 export type PluginManagerLocaleKey = keyof typeof en
 
-/** English dictionary checked against the Chinese key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   panel: 'Plugins',
   title: 'Plugins',

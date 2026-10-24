@@ -35,7 +35,7 @@ export const id = {
 /** Text-preview dictionary key union. */
 export type SidebarDocumentPreviewKey = keyof typeof en
 
-/** English dictionary, checked against the Chinese key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   loading: 'Rendering document...',
   loadMore: 'Load more',

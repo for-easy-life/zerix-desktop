@@ -22,7 +22,7 @@ export const id = {
 /** The settings.permission namespace key union. */
 export type PermissionSettingsKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'title': 'Permission',
   'description': 'Choose the default permission mode for new sessions',

@@ -28,7 +28,7 @@ export const id: Record<keyof typeof en, string> = {
   'hover.more': '{count} lainnya',
 } as const
 
-/** English dictionary, key-identical to the Chinese source of truth. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'trigger.label': 'Reminders',
   'list.loading': 'Loading reminders…',

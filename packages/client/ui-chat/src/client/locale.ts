@@ -201,7 +201,7 @@ export const id = {
 /** Chat dictionary key union. */
 export type ChatKey = keyof typeof en
 
-/** English dictionary, checked against the Chinese key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'message.stepProcess.thinking': 'Analyzing the request',
   'message.stepProcess.read': 'Reading files',

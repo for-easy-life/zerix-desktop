@@ -32,7 +32,7 @@ export const id = {
 /** The settings.theme namespace key union. */
 export type ThemeKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'appearance.title': 'Appearance',
   'appearance.light': 'Light',

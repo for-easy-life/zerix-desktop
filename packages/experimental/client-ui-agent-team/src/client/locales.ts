@@ -35,7 +35,7 @@ export const id = {
 /** Agent Teams locale key union. */
 export type TeamKey = keyof typeof en
 
-/** English dictionary checked against the Chinese key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   trigger: 'Agent Team',
   loading: 'Loading Team…',
