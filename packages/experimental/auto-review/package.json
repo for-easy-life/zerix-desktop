@@ -53,8 +53,8 @@
     "@foreasylife/zerix-fs-observation-policy": "workspace:*",
     "@foreasylife/zerix-fs-sandbox": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-permission-presets": "workspace:*",
     "@foreasylife/zerix-ptc-runtime-node": "workspace:*",
     "@foreasylife/zerix-sandbox": "workspace:*",
@@ -71,6 +71,7 @@
     "@foreasylife/zerix-tool-subagent": "workspace:*",
     "@foreasylife/zerix-tools": "workspace:*",
     "@foreasylife/zerix-user-approval": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-working-directory": "workspace:*"
   },

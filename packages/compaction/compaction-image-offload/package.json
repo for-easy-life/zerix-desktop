@@ -48,10 +48,11 @@
     "@foreasylife/zerix-compaction": "workspace:*",
     "@foreasylife/zerix-compaction-basic": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
     "@foreasylife/zerix-session-projection": "workspace:*",
     "@foreasylife/zerix-token-meter": "workspace:*"
+
   },
   "dependencies": {
     "@foreasylife/zerix-util-values": "workspace:*"

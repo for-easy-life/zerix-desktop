@@ -6,7 +6,8 @@ import { Context } from '@deepseek-ai/cordis'
 import { SESSION_FORMAT_VERSION, SessionSeq } from '@foreasylife/zerix-session'
 import type { SessionEvent } from '@foreasylife/zerix-session'
 import { CompactionId } from '@foreasylife/zerix-compaction'
-import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-zerix-llm-api-extensions'
+
 import LlmRuntime, {
   AssistantStreamAccumulator,
   BlockAssembler,
@@ -36,7 +37,8 @@ import {
   resolveScriptedEntry,
 } from '../src/index.ts'
 
-declare module '@foreasylife/zerix-deepseek-llm-api-extensions/types' {
+declare module '@foreasylife/zerix-zerix-llm-api-extensions/types' {
+
   interface DeepSeekLlmApiExtensionMap {
     test_replay: { readonly version: 1 }
   }

@@ -29,21 +29,23 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-compaction": "workspace:*",
-    "@foreasylife/zerix-deepseek-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@foreasylife/zerix-deepseek-llm-api-extensions": {
+    "@foreasylife/zerix-zerix-llm-api-extensions": {
+
       "optional": true
     }
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-compaction": "workspace:*",
-    "@foreasylife/zerix-deepseek-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*"
+
   },
   "dependencies": {
     "@foreasylife/zerix-session-format-catalog": "workspace:*",

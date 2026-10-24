@@ -1,6 +1,7 @@
 {
   "name": "@foreasylife/zerix-sdk-minimal",
-  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one DeepSeek adapter, persistent shell, and JSONL sessions",
+  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one Zerix adapter, persistent shell, and JSONL sessions",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -40,19 +41,19 @@
     "@foreasylife/zerix-attachment-local": "workspace:*",
     "@foreasylife/zerix-compaction-basic": "workspace:*",
     "@foreasylife/zerix-compaction-image-offload": "workspace:*",
-    "@foreasylife/zerix-deepseek-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
     "@foreasylife/zerix-jobs-local": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-llm-retry": "workspace:*",
     "@foreasylife/zerix-mcp-resources": "workspace:*",
-    "@foreasylife/zerix-plugin-package-inventory-deepseek": "workspace:*",
+    "@foreasylife/zerix-plugin-package-inventory-zerix": "workspace:*",
     "@foreasylife/zerix-sandbox-local": "workspace:*",
     "@foreasylife/zerix-sandbox-policy": "workspace:*",
     "@foreasylife/zerix-sdk-app": "workspace:*",
     "@foreasylife/zerix-sdk-jsonrpc-server": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
-    "@foreasylife/zerix-session-log-deepseek": "workspace:*",
+    "@foreasylife/zerix-session-log-zerix": "workspace:*",
     "@foreasylife/zerix-session-persistence-jsonl": "workspace:*",
     "@foreasylife/zerix-session-projection": "workspace:*",
     "@foreasylife/zerix-session-title": "workspace:*",
@@ -68,6 +69,7 @@
     "@foreasylife/zerix-working-directory": "workspace:*",
     "@foreasylife/zerix-tool-working-directory": "workspace:*",
     "@foreasylife/zerix-fs-local": "workspace:*"
+
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

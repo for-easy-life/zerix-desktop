@@ -11,7 +11,7 @@ import type { ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } f
 import FileSystem from '@foreasylife/zerix-fs-local'
 import { LlmAdapter, LlmRuntime, ToolCallId } from '@foreasylife/zerix-llm'
 import type { GenerateOptions, StreamChunk, ImageBlock, LlmImageRequestPricing, LlmResolvedModelInfo } from '@foreasylife/zerix-llm'
-import { deepSeekImageTokens } from '@foreasylife/zerix-llm-deepseek'
+import { deepSeekImageTokens } from '@foreasylife/zerix-llm-zerix'
 import { estimateContent } from '@foreasylife/zerix-token-meter/estimate'
 import { createMcpToolDefinition } from '@foreasylife/zerix-mcp-client'
 import { Session, SessionId } from '@foreasylife/zerix-session'
@@ -21,6 +21,7 @@ import LocalSpillStore from '@foreasylife/zerix-spill-local'
 import { PtcRuntime } from '@foreasylife/zerix-ptc-runtime'
 import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@foreasylife/zerix-ptc-runtime'
 import type { JsonValue } from '@foreasylife/zerix-util-values'
+
 import * as SpillPolicy from '../src/index.ts'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWNgZGIGAAAOAAeCcsnOAAAAAElFTkSuQmCC', 'base64')

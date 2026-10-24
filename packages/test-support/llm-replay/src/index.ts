@@ -11,9 +11,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { delimiter as pathDelimiter } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@foreasylife/zerix-compaction'
-import type {} from '@foreasylife/zerix-deepseek-llm-api-extensions'
+import type {} from '@foreasylife/zerix-zerix-llm-api-extensions'
 import { SESSION_FORMAT_VERSION, SessionLogOffset, type SessionEvent } from '@foreasylife/zerix-session'
 import type { SessionLogOffset as SessionLogOffsetType } from '@foreasylife/zerix-session'
+
 import {
   createSessionFormatCatalogWithChildren,
   SessionFormatUnsupportedMigrationError,

@@ -1,6 +1,7 @@
 {
   "name": "@foreasylife/zerix-llm-retry",
-  "description": "Provider-routed LLM request retry policy for the DeepSeek Harness",
+  "description": "Provider-routed LLM request retry policy for Zerix Desktop",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -53,8 +54,8 @@
     "@foreasylife/zerix-agent-loop": "workspace:*",
     "@foreasylife/zerix-agent-loop-testkit": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-llm-mock-server": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
     "@foreasylife/zerix-session-projection": "workspace:*",
@@ -62,6 +63,7 @@
     "@foreasylife/zerix-system-prompt": "workspace:*",
     "@foreasylife/zerix-timeout": "workspace:*",
     "@foreasylife/zerix-tools": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

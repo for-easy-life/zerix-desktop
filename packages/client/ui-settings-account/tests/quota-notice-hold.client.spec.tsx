@@ -11,8 +11,9 @@ import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
 import type { SessionLiveEventEntry, SessionReference } from '@foreasylife/zerix-api-session-controller/client'
 import type { SessionId, SessionSeq } from '@foreasylife/zerix-session/types'
 import type { WorkspaceId } from '@foreasylife/zerix-workspace/types'
-import type { AccountView } from '@foreasylife/zerix-deepseek-account/types'
+import type { AccountView } from '@foreasylife/zerix-zerix-account/types'
 import type { ThemeSnapshot } from '@foreasylife/zerix-client-ui-theme/client'
+
 import {
   apply as applyConversation, inject as injectConversation,
 } from '@foreasylife/zerix-client-ui-conversation/client'

@@ -6,8 +6,9 @@ import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@for
 import { runProfile } from '@deepseek-ai/dsh/profile-boot'
 import type {} from '@foreasylife/zerix-client-connection'
 import type {} from '@foreasylife/zerix-host-webserver'
-import type {} from '@foreasylife/zerix-deepseek-account'
+import type {} from '@foreasylife/zerix-zerix-account'
 import { resolveDshHome } from '@foreasylife/zerix-home-paths'
+
 import * as desktopOffice from './office.ts'
 
 import { installDesktopUpdateTaskControl } from './update-tasks.ts'

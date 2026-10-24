@@ -168,7 +168,7 @@ For a seeded Session, the last `session/end-seed` carrying `inherited: true` ide
 
 | Delivery record | Admission and preservation |
 |---|---|
-| Any interpreted `session-log-deepseek/delivery-accepted` | Generation must be a nonnegative safe integer; omission identifies V0. |
+| Any interpreted `session-log-zerix/delivery-accepted` | Generation must be a nonnegative safe integer; omission identifies V0. |
 | V3 source marker claiming generation 4 | Refuse: advancing the header must not activate a target-generation watermark. |
 | V3 source marker for generation 3 | Require a nonempty Session id and nonnegative safe-integer `throughSeq` before the marker; a foreign id is allowed only before the inherited cut with `parentSession`. |
 | Other source generations, including values above 4 | Retain their event type and payload coordinates unchanged; they remain inactive in V4. |

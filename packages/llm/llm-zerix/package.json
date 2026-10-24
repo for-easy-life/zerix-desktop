@@ -1,0 +1,87 @@
+{
+  "name": "@foreasylife/zerix-llm-zerix",
+  "description": "Zerix Messages adapter",
+
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/llm/llm-zerix"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@foreasylife/zerix-anonymous-user-id": "workspace:*",
+    "@foreasylife/zerix-atomic-write": "workspace:*",
+    "@foreasylife/zerix-attachment": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-timeout": "workspace:*",
+
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+  },
+  "dependencies": {
+    "@deepseek-ai/cosmokit": "workspace:~",
+    "@foreasylife/zerix-brand": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "eventsource-parser": "^3.1.0"
+  },
+  "devDependencies": {
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-account": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-anonymous-user-id": "workspace:*",
+    "@foreasylife/zerix-atomic-write": "workspace:*",
+    "@foreasylife/zerix-attachment": "workspace:*",
+    "@foreasylife/zerix-attachment-local": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-plugin-package-inventory-zerix": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-log-zerix": "workspace:*",
+    "@foreasylife/zerix-timeout": "workspace:*",
+    "@foreasylife/zerix-http-proxy": "workspace:*",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@foreasylife/zerix-agent-loop": "workspace:*",
+    "@foreasylife/zerix-session-projection": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*",
+    "@foreasylife/zerix-credentials-local": "workspace:*",
+    "@foreasylife/zerix-settings": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*"
+
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis-plugin-loader": {
+      "optional": true
+    }
+  }
+}

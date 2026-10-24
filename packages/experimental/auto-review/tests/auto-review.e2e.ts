@@ -14,7 +14,7 @@ import {
   createUserMessage, isAgentLoopRequest, ToolCallId,
   type StreamChunk,
 } from '@foreasylife/zerix-llm'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import PermissionPresetService, { AUTO_PRESET } from '@foreasylife/zerix-permission-presets'
 import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@foreasylife/zerix-sandbox'
 import SandboxPolicyService from '@foreasylife/zerix-sandbox-policy'
@@ -25,6 +25,7 @@ import * as ToolBash from '@foreasylife/zerix-tool-bash'
 import * as ToolFs from '@foreasylife/zerix-tool-fs'
 import { RUN_CODE_NAME } from '@foreasylife/zerix-tools'
 import ApprovalService, { setApprovalPolicy } from '@foreasylife/zerix-user-approval'
+
 import { expect, it, vi } from 'vitest'
 import * as AutoReview from '@foreasylife/zerix-experimental-auto-review'
 

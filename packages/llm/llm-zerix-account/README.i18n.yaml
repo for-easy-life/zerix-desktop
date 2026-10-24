@@ -1,0 +1,46 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/llm/llm-zerix-account/README.md
+/:
+  en: fc1ff226d5dca691
+  zh: 770a99ef368c4767
+/deepseek-ai-dsh-llm-zerix-account:
+  en: b461eb5aa2706c97
+  zh: 846980f0a8d2cae4
+/deepseek-ai-dsh-llm-zerix-account/summary:
+  en: 9b85c71b75e037f7
+  zh: cf8fbbd29958a2d2
+/deepseek-ai-dsh-llm-zerix-account/table-of-contents:
+  en: 23386452a66b2fbd
+  zh: 4cf93c4bf17b3da2
+/deepseek-ai-dsh-llm-zerix-account/use-this-package:
+  en: 6bc62cd651bf48ad
+  zh: d41e849bdc11483d
+/deepseek-ai-dsh-llm-zerix-account/understand-the-implementation:
+  en: 8e8d8e4f786e03c3
+  zh: 7b32d8cea29d2b1a
+/deepseek-ai-dsh-llm-zerix-account/further-exploration:
+  en: b4f84348809b4a5c
+  zh: d6655df998b53f86
+/deepseek-ai-dsh-llm-zerix-account/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-llm-zerix-account/model-experience/authenticated-model-requests:
+  en: 5cf024f0d3370159
+  zh: ed480db8f348a42f
+/deepseek-ai-dsh-llm-zerix-account/model-experience/authenticated-model-requests/what-the-model-sees:
+  en: a76483d292285ee1
+  zh: 9c2edc9905c27f31
+/deepseek-ai-dsh-llm-zerix-account/model-experience/authenticated-model-requests/token-effect:
+  en: b0f531baf29daf52
+  zh: c89837e35981c318
+/deepseek-ai-dsh-llm-zerix-account/model-experience/authenticated-model-requests/kv-cache-effect:
+  en: db6aea22ebba25e1
+  zh: caf4817596204df4
+/deepseek-ai-dsh-llm-zerix-account/known-limitations-and-deferred-work:
+  en: ee8b7ff23c806e18
+  zh: bd26832c8d455012
+/deepseek-ai-dsh-llm-zerix-account/known-limitations-and-deferred-work/dev-note:
+  en: 0525041e573e96b6
+  zh: b05ed8d852498e6b

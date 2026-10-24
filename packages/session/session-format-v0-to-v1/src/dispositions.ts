@@ -79,7 +79,7 @@ export const RELEASED_V0_EVENT_DISPOSITIONS: Readonly<Record<string, ReleasedV0P
   'request/header': disposition(['header', 'reason'], ['startsSeries']),
   'sandbox/mode': disposition(['mode'], ['source']),
   'schedule/change': disposition(['version', 'operation'], ['schedule', 'id', 'acceptedAt']),
-  'session-log-deepseek/delivery-accepted': disposition(
+  'session-log-zerix/delivery-accepted': disposition(
     ['sessionId', 'throughSeq'],
   ),
   'session/end-seed': disposition([]),

@@ -9,8 +9,9 @@ import { LocalBashExecutor } from '@foreasylife/zerix-bash-local'
 import * as BashEnvPlugin from '@foreasylife/zerix-shell-env'
 import LocalSubprocessRuntime from '@foreasylife/zerix-subprocess-local'
 import * as ToolBash from '@foreasylife/zerix-tool-bash'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import SubagentRuntime from '@foreasylife/zerix-subagent'
+
 import * as Spawn from '../src/index.ts'
 import * as ToolSubagent from '@foreasylife/zerix-tool-subagent'
 

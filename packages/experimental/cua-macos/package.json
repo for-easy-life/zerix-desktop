@@ -68,10 +68,11 @@
     "@foreasylife/zerix-subprocess": "workspace:*",
     "@foreasylife/zerix-subprocess-local": "workspace:*",
     "@foreasylife/zerix-fs-local": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
     "@foreasylife/zerix-ptc-runtime-node": "workspace:*",
     "@foreasylife/zerix-sandbox-local": "workspace:*",
     "@foreasylife/zerix-sandbox-policy": "workspace:*",
+
     "sharp": "^0.35.3",
     "@foreasylife/zerix-ptc-runtime": "workspace:*",
     "@foreasylife/zerix-user-questions": "workspace:*",

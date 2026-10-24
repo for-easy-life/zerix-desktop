@@ -82,7 +82,7 @@ const validPayloads: Readonly<Record<string, SessionFormatJsonValue>> = {
     version: 1, operation: 'create',
     schedule: { id: 'schedule-1', kind: 'after', prompt: 'remember', afterSeconds: 60, scheduledAt: '2026-08-31T00:00:00.000Z' },
   },
-  'session-log-deepseek/delivery-accepted': { sessionId: 'validation', throughSeq: 0, sessionFormatVersion: 1 },
+  'session-log-zerix/delivery-accepted': { sessionId: 'validation', throughSeq: 0, sessionFormatVersion: 1 },
   'session/end-seed': {},
   'session/title': { title: 'Title', messageSeqs: [0], source: { kind: 'fallback' } },
   'session/title-llm-request': {

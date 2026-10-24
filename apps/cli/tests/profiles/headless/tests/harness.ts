@@ -8,13 +8,14 @@ import * as BashEnvPlugin from '@foreasylife/zerix-shell-env'
 import LocalSubprocessRuntime from '@foreasylife/zerix-subprocess-local'
 import * as ToolBash from '@foreasylife/zerix-tool-bash'
 import * as ToolTodo from '@foreasylife/zerix-tool-todo'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import TokenMeter from '@foreasylife/zerix-token-meter'
 import ToolResultPruner from '@foreasylife/zerix-compaction-tool-result-pruner'
 import * as JsonlSessionPersistence from '@foreasylife/zerix-session-persistence-jsonl'
 import * as SessionCheckpointPolicy from '@foreasylife/zerix-session-checkpoint-policy'
 import { BasicCompactionEngine } from '@foreasylife/zerix-compaction-basic'
 import type { BasicCompactionConfig } from '@foreasylife/zerix-compaction-basic'
+
 
 /**
  * Shared harness for the headless-agent e2e suites: the full plugin stack

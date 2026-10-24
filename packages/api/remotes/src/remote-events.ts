@@ -8,12 +8,13 @@
 
 import type {} from '@foreasylife/zerix-api-session-controller/remote-events'
 import type { SessionId } from '@foreasylife/zerix-session/types'
-import type {} from '@foreasylife/zerix-deepseek-account/types'
+import type {} from '@foreasylife/zerix-zerix-account/types'
 import type {} from '@foreasylife/zerix-permission-presets/types'
 import type {} from '@foreasylife/zerix-plugin-manager/types'
 import type {} from '@foreasylife/zerix-plugin-market/types'
 import type {} from '@foreasylife/zerix-schedule/client'
 import type { TypertForwardableEventEntry } from '@foreasylife/zerix-typert-protocol'
+
 
 /**
  * Host events this application forwards without renaming. The explicit mode is
@@ -32,8 +33,8 @@ export const API_REMOTE_FORWARDED_EVENTS = [
   { event: 'api-session/removed', mode: 'emit', resources: { session: (sessionId): SessionId => sessionId } },
   { event: 'api-session/status', mode: 'emit', resources: { session: (sessionId): SessionId => sessionId } },
   { event: 'commands/change', mode: 'emit' },
-  { event: 'deepseek-account/session-expired', mode: 'emit' },
-  { event: 'deepseek-account/model-sign-in-required', mode: 'emit' },
+  { event: 'zerix-account/session-expired', mode: 'emit' },
+  { event: 'zerix-account/model-sign-in-required', mode: 'emit' },
   { event: 'credentials/record-updated', mode: 'emit' },
   { event: 'credentials/reference-updated', mode: 'emit' },
   { event: 'goal/activation-changed', mode: 'emit' },

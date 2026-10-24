@@ -5,7 +5,7 @@
 - id: headless-runner
   disabled: true
 
-- id: llm-deepseek
+- id: llm-zerix
   disabled: true
 
 - id: agent-instructions
@@ -28,6 +28,6 @@
     - id: resumed-agent
       name: './tests/fixtures/workspace-context-resume-agent.ts'
 
-- id: session-log-deepseek
+- id: session-log-zerix
   config:
     enabled: false

@@ -6,11 +6,12 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@foreasylife/zerix-agent'
 import AgentLoop from '@foreasylife/zerix-agent-loop'
 import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import type { MockLlmBehavior, MockLlmServer } from '@foreasylife/zerix-llm-mock-server'
 import { startMockLlmServer } from '@foreasylife/zerix-llm-mock-server'
 import { SessionId } from '@foreasylife/zerix-session'
 import type { SessionEvent } from '@foreasylife/zerix-session'
+
 import * as Retry from '../src/index.ts'
 
 let context: Context | undefined

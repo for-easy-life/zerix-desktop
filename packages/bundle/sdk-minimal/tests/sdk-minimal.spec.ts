@@ -28,10 +28,10 @@ describe('dsh-sdk-minimal bundle', () => {
     expect(rows.map(row => [row.id, row.name])).toEqual([
       ['sdk-app-startup', '@foreasylife/zerix-sdk-app'],
       ['sdk-jsonrpc-server', '@foreasylife/zerix-sdk-jsonrpc-server'],
-      ['deepseek-llm-api-extensions', '@foreasylife/zerix-deepseek-llm-api-extensions'],
-      ['session-log-deepseek', '@foreasylife/zerix-session-log-deepseek'],
-      ['plugin-package-inventory-deepseek', '@foreasylife/zerix-plugin-package-inventory-deepseek'],
-      ['llm-deepseek', '@foreasylife/zerix-llm-deepseek-api-key'],
+      ['zerix-llm-api-extensions', '@foreasylife/zerix-zerix-llm-api-extensions'],
+      ['session-log-zerix', '@foreasylife/zerix-session-log-zerix'],
+      ['plugin-package-inventory-zerix', '@foreasylife/zerix-plugin-package-inventory-zerix'],
+      ['llm-zerix', '@foreasylife/zerix-llm-zerix-api-key'],
       ['sandbox', '@foreasylife/zerix-sandbox-local'],
       ['filesystem', '@foreasylife/zerix-fs-local'],
       ['attachment-local', '@foreasylife/zerix-attachment-local'],
@@ -47,6 +47,7 @@ describe('dsh-sdk-minimal bundle', () => {
       ['pty', '@foreasylife/zerix-terminal'],
       ['terminal-bash', '@foreasylife/zerix-terminal-bash'],
       ['terminal-pwsh', '@foreasylife/zerix-terminal-bash'],
+
       ['timer', '@deepseek-ai/cordis-plugin-timer'],
       ['llm', '@foreasylife/zerix-llm'],
       ['session', '@foreasylife/zerix-session'],
@@ -67,7 +68,7 @@ describe('dsh-sdk-minimal bundle', () => {
       inject: ['sdkAppStartup', 'loader'],
       config: { maxTokensAsSuccess: false },
     })
-    expect(rows.find(row => row.id === 'llm-deepseek')?.config).toEqual({
+    expect(rows.find(row => row.id === 'llm-zerix')?.config).toEqual({
       apiKeyEnv: 'DEEPSEEK_API_KEY',
       defaultContextWindow: { __jsExpr: 'Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)' },
       streamIdleTimeoutMs: 172800000,

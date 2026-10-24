@@ -3,8 +3,9 @@ import { cleanup, fireEvent, render, screen, act, within } from '@testing-librar
 import { useMemo, useSyncExternalStore } from 'react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import type { GlobalStandardProps } from '@foreasylife/zerix-client-ui-slots'
-import type { AccountDetails, AccountView, SignInAttemptId } from '@foreasylife/zerix-deepseek-account/types'
+import type { AccountDetails, AccountView, SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
 import type { ThemeSnapshot } from '@foreasylife/zerix-client-ui-theme/client'
+
 import type { PlatformBridge } from '../src/client/PlatformOverlay.tsx'
 import { createPlatformPages, type PlatformPages } from '../src/client/platform-pages.ts'
 import { AccountPlatformHost } from '../src/client/AccountPlatformHost.tsx'

@@ -43,12 +43,13 @@
     "@foreasylife/zerix-bash-local": "workspace:*",
     "@foreasylife/zerix-subprocess-local": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
     "@foreasylife/zerix-subagent": "workspace:*",
     "@foreasylife/zerix-tool-bash": "workspace:*",
     "@foreasylife/zerix-tool-subagent": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
     "@foreasylife/zerix-session-projection": "workspace:*",
     "@foreasylife/zerix-session-persistence-jsonl": "workspace:*"

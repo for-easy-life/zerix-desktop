@@ -53,13 +53,14 @@
     "@foreasylife/zerix-fs-local": "workspace:*",
     "@foreasylife/zerix-home-paths": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
     "@foreasylife/zerix-session-projection": "workspace:*",
     "@foreasylife/zerix-system-prompt": "workspace:*",
     "@foreasylife/zerix-tool-fs": "workspace:*",
     "@foreasylife/zerix-tools": "workspace:*",
     "@foreasylife/zerix-working-directory": "workspace:*"
+
   }
 }

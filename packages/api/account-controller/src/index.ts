@@ -1,9 +1,10 @@
 /** Authenticated Remote operations for account UI consumers. */
 import { Context } from '@deepseek-ai/cordis'
 import { Remote, TypertRemoteService } from '@foreasylife/zerix-typert-protocol'
-import { isRunningAccountTask } from '@foreasylife/zerix-deepseek-account'
+import { isRunningAccountTask } from '@foreasylife/zerix-zerix-account'
 import type {} from '@foreasylife/zerix-agent'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountDetails, AccountUserId } from '@foreasylife/zerix-deepseek-account/types'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountDetails, AccountUserId } from '@foreasylife/zerix-zerix-account/types'
+
 import type { AccountView, SignInAttemptId } from './types.ts'
 
 /** Account commands and reconnect-safe state stream. */
@@ -97,7 +98,7 @@ export class AccountController extends TypertRemoteService {
   async *watchExpiry(signal: AbortSignal): AsyncIterable<'session-expired'> {
     let pending = 0
     let wake: (() => void) | undefined
-    const stop = this.ctx.on('deepseek-account/session-expired', () => { pending++; wake?.() })
+    const stop = this.ctx.on('zerix-account/session-expired', () => { pending++; wake?.() })
     const abort = (): void => { wake?.() }
     signal.addEventListener('abort', abort, { once: true })
     try {
