@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ui-secret-mask",
+    "description": "Menyembunyikan kunci, token, dan kata sandi yang dikenali dalam pesan terkirim."
+  }
+}

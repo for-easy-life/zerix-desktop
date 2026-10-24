@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "NodeJS Inspector",
+    "description": "Tekan Ctrl/Cmd+Shift+. untuk membuka Chrome DevTools di panel bawah untuk pengembangan dan debugging."
+  }
+}
