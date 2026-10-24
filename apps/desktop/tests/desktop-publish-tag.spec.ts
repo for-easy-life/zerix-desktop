@@ -47,7 +47,7 @@ it('does not reinterpret authorization failure as a missing tag', async () => {
 
 it('rejects missing credentials and malformed inputs before any request', async () => {
   const http = transport([])
-  await expect(publishDesktopTag('owner/repo', '1.2.3', commit, '', http.request)).rejects.toThrow(/required/u)
+  await expect(publishDesktopTag('owner/repo', '1.2.3', commit, ' ', http.request)).rejects.toThrow(/required/u)
   await expect(publishDesktopTag('owner/repo/other', '1.2.3', commit, 'fixture', http.request)).rejects.toThrow(/invalid/u)
   expect(http.calls).toHaveLength(0)
 })

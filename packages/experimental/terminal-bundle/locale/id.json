@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Terminal persisten",
+    "description": "Jaga proses shell tetap hidup di antara panggilan alat."
+  }
+}

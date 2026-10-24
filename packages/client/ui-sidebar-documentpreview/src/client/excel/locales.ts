@@ -1,19 +1,6 @@
 /** Locale-owned Excel preview controls and parser feedback. */
-export const zh = {
-  title: '表格', language: 'zh', loading: '文档渲染中...',
-  invalid: '无法打开此表格。请检查文件格式、内容或密码保护。',
-  tooLarge: '此表格超过预览大小限制。', timeout: '打开表格超时。请缩小文件后重试。',
-  encoding: '无法识别此文本文件的编码。请另存为 UTF-8 或带 BOM 的 UTF-16 后重试。',
-  formulaWarning: '此工作簿包含公式，显示结果可能缺失或不准确。',
-  unsupportedNotice: '当前预览不支持此工作簿中的{features}。请使用系统应用打开，以获得完整体验。',
-  charts: '图表', images: '图片', shapes: '形状', conditionalFormatting: '条件格式', featureSeparator: '、',
-  retry: '重试',
-} satisfies Record<string, string>
 
-/** Excel preview dictionary keys. */
-export type ExcelPreviewKey = keyof typeof zh
-
-/** English Excel preview copy. */
+/** English Excel preview copy (the key-set source of truth). */
 export const en = {
   title: 'Spreadsheet', language: 'en', loading: 'Rendering document...',
   invalid: 'This spreadsheet could not be opened. Check its format, contents, or password protection.',
@@ -23,6 +10,21 @@ export const en = {
   unsupportedNotice: 'This preview does not support {features} in this workbook. Open it in a system application for the full experience.',
   charts: 'charts', images: 'images', shapes: 'shapes', conditionalFormatting: 'conditional formatting', featureSeparator: ', ',
   retry: 'Retry',
+} satisfies Record<string, string>
+
+/** Excel preview dictionary keys. */
+export type ExcelPreviewKey = keyof typeof en
+
+/** Indonesian Excel preview copy. */
+export const id = {
+  title: 'Spreadsheet', language: 'id', loading: 'Merender dokumen...',
+  invalid: 'Spreadsheet ini tidak dapat dibuka. Periksa format, isinya, atau perlindungan kata sandinya.',
+  tooLarge: 'Workbook ini melebihi batas ukuran pratinjau.', timeout: 'Membuka workbook ini melewati batas waktu. Coba file yang lebih kecil.',
+  encoding: 'Encoding teks ini tidak dapat dibaca. Simpan file sebagai UTF-8 atau UTF-16 dengan BOM, lalu coba lagi.',
+  formulaWarning: 'Workbook ini berisi rumus. Hasil yang ditampilkan mungkin hilang atau tidak akurat.',
+  unsupportedNotice: 'Pratinjau ini tidak mendukung {features} dalam workbook ini. Buka dengan aplikasi sistem untuk pengalaman lengkap.',
+  charts: 'grafik', images: 'gambar', shapes: 'bentuk', conditionalFormatting: 'pemformatan bersyarat', featureSeparator: ', ',
+  retry: 'Coba lagi',
 } satisfies Record<ExcelPreviewKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {

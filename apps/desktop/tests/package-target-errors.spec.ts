@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, vi } from 'vitest'
 
-const state = vi.hoisted(() => ({ root: '', directory: '' }))
+const state = vi.hoisted(() => ({ root: ' ', directory: ' ' }))
 vi.mock('../scripts/desktop-package-environment.mjs', () => ({
   loadDesktopPackageEnvironment: () => ({ DSH_DESKTOP_WINDOWS_TOKEN_PIN: 'credential-sentinel' }),
   validateDesktopPackageEnvironment: () => {},
@@ -44,7 +44,7 @@ it.each(['win32', 'darwin'] as const)('records and prints redacted parent failur
     await import('../scripts/package-target.ts')
     expect(process.exitCode).toBe(1)
     const events = await readFile(join(state.directory, 'events.jsonl'), 'utf8')
-    const output = stderr.mock.calls.map(([text]) => String(text)).join('')
+    const output = stderr.mock.calls.map(([text]) => String(text)).join(' ')
     for (const diagnostic of [events, output]) {
       expect(diagnostic).toContain('restore:mac-proxy recovery required')
       expect(diagnostic).toContain('[REDACTED]')

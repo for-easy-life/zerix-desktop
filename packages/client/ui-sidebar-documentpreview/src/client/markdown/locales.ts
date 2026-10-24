@@ -1,20 +1,22 @@
 /** Markdown implementation labels and primitive chrome. */
-export const zh = {
-  'viewer.label': 'Markdown',
-  'code.copy': '复制',
-  'code.copied': '已复制',
-  'footnotes': '脚注',
-} satisfies Record<string, string>
 
-/** Markdown namespace keys. */
-export type MarkdownPreviewKey = keyof typeof zh
-
-/** English labels, paired with the Chinese key set. */
+/** English labels (the key-set source of truth). */
 export const en = {
   'viewer.label': 'Markdown',
   'code.copy': 'Copy',
   'code.copied': 'Copied',
   'footnotes': 'Footnotes',
+} satisfies Record<string, string>
+
+/** Markdown namespace keys. */
+export type MarkdownPreviewKey = keyof typeof en
+
+/** Indonesian labels, paired with the English key set. */
+export const id = {
+  'viewer.label': 'Markdown',
+  'code.copy': 'Salin',
+  'code.copied': 'Tersalin',
+  'footnotes': 'Catatan kaki',
 } satisfies Record<MarkdownPreviewKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {

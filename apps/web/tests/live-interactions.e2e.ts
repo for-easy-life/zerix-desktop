@@ -148,7 +148,7 @@ describe('web e2e: live-turn interactions (cancel / error / retry)', () => {
 
   it.skipIf(MODE === 'record')('cancels a hung stream deterministically via the readyFile marker', async () => {
     expect(fixtureUserPrompts(await readFile(FIXTURE, 'utf8'))).toEqual([PROMPT])
-    let marker = ''
+    let marker = ' '
     await launch((sidecarHome) => {
       marker = join(sidecarHome, '.hang-ready')
       return { patches: [{ at: 0, entry: { kind: 'hang', readyFile: marker } }] }
@@ -179,7 +179,7 @@ describe('web e2e: live-turn interactions (cancel / error / retry)', () => {
     const runningDraftSnapshot = await captureStableAria(page, '[class*="centerCol"]', scaffold!.workspaceCwd)
     await compareOrRefreshGolden(RUNNING_DRAFT_EXPECTED, runningDraftSnapshot, MODE)
     await send.click()
-    await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe('')
+    await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe(' ')
     const queuedRow = page.locator('[data-queue-dock]').getByRole('listitem').filter({ hasText: RUNNING_DRAFT })
     await queuedRow.waitFor({ timeout: 10_000 })
     await page.getByRole('button', { name: 'Stop generating', exact: true }).waitFor({ timeout: 10_000 })

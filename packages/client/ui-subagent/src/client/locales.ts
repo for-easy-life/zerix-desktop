@@ -3,53 +3,8 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'subagent'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'duration.seconds': '{seconds}秒',
-  'duration.minutes': '{minutes}分{seconds}秒',
-  'duration.hours': '{hours}小时{minutes}分{seconds}秒',
-  'duration.days': '{days}天',
-  'duration.daysHours': '{days}天{hours}小时',
-  'duration.months': '约{months}个月',
-  'duration.monthsDays': '约{months}个月{days}天',
-  'duration.years': '约{years}年',
-  'duration.yearsMonths': '约{years}年{months}个月',
-  'duration.exactDays': '{days}天{hours}小时{minutes}分{seconds}秒',
-  'duration.exactTitle': '总活跃耗时：{duration}',
-  'tokens.thousand': '{value}K',
-  'tokens.million': '{value}M',
-  'tokens.total': '{value} tok',
-  'loading.label': '正在加载子智能体…',
-  'load.error': '无法加载子智能体',
-  'catalog.migrationRequired': '需要迁移',
-  'retry': '重试',
-  'mode.external': '外部任务',
-  'mode.oneShot': '一次性',
-  'mode.continuable': '可继续',
-  'mode.unknown': '模式未知',
-  'readonly.unknown.body': '读取子会话后才能确定是否可继续。',
-  'activity.running': '正在运行',
-  'activity.completed': '已完成',
-  'activity.inactive': '当前未运行',
-  'branch.collapse': '收起 {label} 的下级子智能体',
-  'branch.expand': '展开 {label} 的下级子智能体',
-  'count.total.one': '{count} 个子智能体',
-  'count.total.other': '{count} 个子智能体',
-  'count.running.one': '{count} 个子智能体，正在运行',
-  'count.running.other': '{count} 个子智能体，正在运行',
-  'switcher.aria': '切换子智能体：{title}',
-  'tree.aria': '子智能体会话',
-  'open.sidebar': '在侧边栏打开',
-  'open.sidebar.aria': '在侧边栏打开 {label}',
-  'sidebar.chat': '聊天',
-  'readonly.oneShot.title': '一次性子智能体记录',
-  'readonly.title': '此子智能体暂时只读',
-  'readonly.oneShot.body': '一次性任务不支持后续消息，可在这里查看完整执行记录。',
-  'readonly.body': '父会话当前不在线，重新打开父会话后即可继续发送消息。',
-} as const
-
-/** English dictionary, key-identical to the Chinese source of truth. */
-export const en: Record<SubagentKey, string> = {
+/** English dictionary (the key-set source of truth). */
+export const en = {
   'duration.seconds': '{seconds}s',
   'duration.minutes': '{minutes}m {seconds}s',
   'duration.hours': '{hours}h {minutes}m {seconds}s',
@@ -91,7 +46,52 @@ export const en: Record<SubagentKey, string> = {
   'readonly.title': 'This subagent is read-only for now',
   'readonly.oneShot.body': 'One-shot tasks do not accept follow-ups; review the full execution record here.',
   'readonly.body': 'The parent session is offline; reopen it to continue sending messages.',
-}
+} satisfies Record<string, string>
 
-/** Key domain of the `subagent` namespace (zh is the source of truth). */
-export type SubagentKey = keyof typeof zh
+/** Key domain of the `subagent` namespace (en is the source of truth). */
+export type SubagentKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the en key set. */
+export const id = {
+  'duration.seconds': '{seconds} dtk',
+  'duration.minutes': '{minutes} mnt {seconds} dtk',
+  'duration.hours': '{hours} jam {minutes} mnt {seconds} dtk',
+  'duration.days': '{days} hari',
+  'duration.daysHours': '{days} hari {hours} jam',
+  'duration.months': '~{months} bln',
+  'duration.monthsDays': '~{months} bln {days} hari',
+  'duration.years': '~{years} thn',
+  'duration.yearsMonths': '~{years} thn {months} bln',
+  'duration.exactDays': '{days} hari {hours} jam {minutes} mnt {seconds} dtk',
+  'duration.exactTitle': 'Total durasi aktif: {duration}',
+  'tokens.thousand': '{value}rb',
+  'tokens.million': '{value}jt',
+  'tokens.total': '{value} token',
+  'loading.label': 'Memuat subagent…',
+  'load.error': 'Gagal memuat subagent',
+  'catalog.migrationRequired': 'Perlu migrasi',
+  'retry': 'Coba lagi',
+  'mode.external': 'Tugas eksternal',
+  'mode.oneShot': 'sekali jalan',
+  'mode.continuable': 'dapat dilanjutkan',
+  'mode.unknown': 'mode tidak diketahui',
+  'readonly.unknown.body': 'Baca sesi anak untuk menentukan apakah dapat dilanjutkan.',
+  'activity.running': 'berjalan',
+  'activity.completed': 'selesai',
+  'activity.inactive': 'tidak berjalan',
+  'branch.collapse': 'Ciutkan turunan {label}',
+  'branch.expand': 'Perluas turunan {label}',
+  'count.total.one': '{count} subagent',
+  'count.total.other': '{count} subagent',
+  'count.running.one': '{count} subagent berjalan',
+  'count.running.other': '{count} subagent berjalan',
+  'switcher.aria': 'Ganti subagent: {title}',
+  'tree.aria': 'Sesi subagent',
+  'open.sidebar': 'Buka di sidebar',
+  'open.sidebar.aria': 'Buka {label} di sidebar',
+  'sidebar.chat': 'Percakapan',
+  'readonly.oneShot.title': 'Catatan subagent sekali jalan',
+  'readonly.title': 'Subagent ini sementara hanya dapat dibaca',
+  'readonly.oneShot.body': 'Tugas sekali jalan tidak menerima pesan lanjutan; tinjau catatan eksekusi lengkap di sini.',
+  'readonly.body': 'Sesi induk sedang tidak aktif; buka kembali sesi induk untuk melanjutkan mengirim pesan.',
+} satisfies Record<SubagentKey, string>

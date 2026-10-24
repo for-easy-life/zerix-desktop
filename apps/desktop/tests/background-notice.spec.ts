@@ -20,19 +20,19 @@ function setup() {
   const show = vi.fn<(options: MessageBoxOptions) => Promise<MessageBoxReturnValue>>(() => response.promise)
   const focus = vi.fn()
   const hide = vi.fn()
-  const options = { markerPath, locale: () => resolveDesktopLocale('zh'), show, focus }
+  const options = { markerPath, locale: () => resolveDesktopLocale('id'), show, focus }
   return { root, markerPath, response, show, focus, hide, options, notice: new DesktopBackgroundNotice(options) }
 }
 
 it('keeps the window visible until confirmation and remembers acknowledgement across launches', async () => {
   const f = setup()
-  writeFileSync(join(f.root, 'background-notice-shown'), '')
+  writeFileSync(join(f.root, 'background-notice-shown'), ' ')
   f.notice.close(f.hide)
   f.notice.close(f.hide)
   expect(f.hide).not.toHaveBeenCalled()
   expect(existsSync(f.markerPath)).toBe(false)
   expect(f.show).toHaveBeenCalledExactlyOnceWith({ type: 'info', title: 'Zerix Desktop',
-    message: '正在运行的任务不会中断，可在系统托盘中重新打开窗口', buttons: ['确认'], defaultId: 0, cancelId: -1 })
+    message: 'Tugas yang berjalan akan dilanjutkan. Anda dapat membuka kembali jendela dari baki sistem.', buttons: ['Konfirmasi'], defaultId: 0, cancelId: -1 })
   expect(JSON.stringify(f.show.mock.calls)).not.toContain('Zerix Chat')
   expect(f.focus).toHaveBeenCalledOnce()
   f.response.resolve({ response: 0, checkboxChecked: false })
@@ -71,7 +71,7 @@ it('does not hide or record a late acknowledgement after disposal', async () => 
 it('keeps acknowledgement in memory when its marker cannot be written', async () => {
   const f = setup()
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  writeFileSync(join(f.root, 'blocker'), '')
+  writeFileSync(join(f.root, 'blocker'), ' ')
   const notice = new DesktopBackgroundNotice({ ...f.options, markerPath: join(f.root, 'blocker', 'confirmed') })
   notice.close(f.hide)
   f.response.resolve({ response: 0, checkboxChecked: false })

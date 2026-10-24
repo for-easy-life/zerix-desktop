@@ -53,7 +53,7 @@ type SessionListResponse = { result: RemoteResult<SessionListValue> }
 /** Rendered text of the system prompt surface node, or undefined when the surface carries none. */
 function systemPromptText(session: Session): string | undefined {
   const message = session.deriveMessages().find(candidate => candidate.role === 'system')
-  return message?.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')
+  return message?.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(' ')
 }
 
 describe('web e2e: fresh round trip through the real assembly', () => {
@@ -135,7 +135,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
           const echo = document.querySelector<HTMLElement>('[data-submission-echo]')
           return [
             `echo: ${echo?.textContent?.includes(prompt) === true ? prompt : '(missing)'}`,
-            `composer: ${JSON.stringify(element.textContent ?? '')}`,
+            `composer: ${JSON.stringify(element.textContent ?? ' ')}`,
             `contenteditable: ${element.getAttribute('contenteditable')}`,
           ].join('\n')
         }, PROMPT),
@@ -260,7 +260,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
           agent: handle.agent,
         })
         expect(result.isError).toBe(false)
-        expect(result.content.filter(block => block.type === 'text').map(block => block.text).join(''))
+        expect(result.content.filter(block => block.type === 'text').map(block => block.text).join(' '))
           .toBe(`${probe.baseUrl}\n`)
       } finally {
         await handle.dispose()
@@ -286,7 +286,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
       event.type === 'tool/result' && event.data.message.source.callId === bashCall.data.callId)
     if (bashResult?.type !== 'tool/result') throw new Error('the bash tool call produced no durable result')
     expect(bashResult.data.message.isError).toBe(false)
-    expect(bashResult.data.message.content.filter(block => block.type === 'text').map(block => block.text).join(''))
+    expect(bashResult.data.message.content.filter(block => block.type === 'text').map(block => block.text).join(' '))
       .toBe('WEB_E2E_OK\n')
     const turnEnds = sessionEvents.filter(e => e.type === 'turn/end')
     expect(turnEnds.length).toBe(1)

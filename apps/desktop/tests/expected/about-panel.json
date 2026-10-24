@@ -12,29 +12,29 @@
       "iconPath": "<app icon>"
     }
   },
-  "darwin:zh-CN": {
+  "darwin:id-ID": {
     "menu": [
-      { "label": "关于 Zerix Desktop", "role": "about" },
+      { "label": "Tentang Zerix Desktop", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
       "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix Desktop oleh Zerix. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.",
       "iconPath": "<app icon>"
     }
   },
-  "win32:zh-CN": {
+  "win32:id-ID": {
     "menu": [
-      { "label": "关于 Zerix Desktop" },
+      { "label": "Tentang Zerix Desktop" },
       { "type": "separator" }
     ],
     "options": {
       "applicationName": "Zerix Desktop",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop 由 Zerix 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix Desktop oleh Zerix. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.",
       "iconPath": "<app icon>"
     }
   },

@@ -109,7 +109,7 @@ describe.skipIf(MODE === 'record')('web e2e: Sidebar Browser', () => {
     expect(tripwire.warnings).toEqual([])
     await mkdir(SNAPSHOT_DIR, { recursive: true })
     await compareOrRefreshGolden(EXPECTED, [
-      '# Sidebar Browser', '',
+      '# Sidebar Browser', ' ',
       '- HTTPS sandbox: allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox',
       '- Permissions Policy: browser defaults',
       '- Sandbox toggle: per-tab and temporary',

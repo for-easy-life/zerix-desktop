@@ -85,13 +85,13 @@ function requestQuery(body: unknown): unknown {
 /** Start the deterministic DeepSeek Search double used by the real provider. */
 async function startSearchServer(captured: CapturedSearchRequest[]): Promise<{ server: Server; baseURL: string }> {
   const server = createServer((request, response) => {
-    let body = ''
+    let body = ' '
     request.setEncoding('utf8')
     request.on('data', (chunk: string) => { body += chunk })
     request.on('end', () => {
       const parsedBody: unknown = JSON.parse(body)
       captured.push({
-        path: request.url ?? '',
+        path: request.url ?? ' ',
         apiKey: typeof request.headers.authorization === 'string' ? request.headers.authorization : undefined,
         body: parsedBody,
       })
@@ -107,7 +107,7 @@ async function startSearchServer(captured: CapturedSearchRequest[]): Promise<{ s
           url: resultUrl(queryIndex, ordinal),
           title: resultTitle(queryIndex, ordinal),
           snippet: resultSnippet(queryIndex, ordinal),
-          content: '', site_name: null, site_icon: null,
+          content: ' ', site_name: null, site_icon: null,
           date: resultPageAge(ordinal),
         })),
       }))
@@ -192,7 +192,7 @@ describe('web e2e: opt-in Search API web search', () => {
       if (request === undefined) throw new Error(`missing provider request for query: ${query}`)
       expect(request).toMatchObject({ path: '/api/v1/tools/search', apiKey: `Bearer ${SEARCH_CREDENTIAL}` })
       expect(request.body).toEqual({
-        query, count: WEB_SEARCH_MAX_RESULTS, need_content: false, ori_question: Array.from(PROMPT).slice(0, 128).join(''),
+        query, count: WEB_SEARCH_MAX_RESULTS, need_content: false, ori_question: Array.from(PROMPT).slice(0, 128).join(' '),
       })
     }
     expect(sessionEvents.filter(event => event.type === 'web/deepseek-search-llm-request')).toEqual([])
@@ -209,7 +209,7 @@ describe('web e2e: opt-in Search API web search', () => {
     if (searchResult === undefined) throw new Error('web_search produced no durable result')
     const message = searchResult.data.message
     expect(message.isError).toBe(false)
-    const rendered = message.content.filter(block => block.type === 'text').map(block => block.text).join('')
+    const rendered = message.content.filter(block => block.type === 'text').map(block => block.text).join(' ')
     // The tool interleaves sources from both seam results before applying the
     // combined cap, so each query remains represented in model-visible output.
     for (const source of KEPT_SOURCES) {

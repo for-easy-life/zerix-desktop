@@ -69,9 +69,9 @@ async function seedWorkspaceSkill(workspaceCwd: string): Promise<void> {
     `name: ${SKILL_NAME}`,
     'description: Prove the slash catalog follows the session composition',
     '---',
-    '',
+    ' ',
     'Body.',
-    '',
+    ' ',
   ].join('\n'))
 }
 
@@ -94,7 +94,7 @@ function seedLog(): string {
     at(1, { type: 'step/start', data: { turn: 1, step: 1 } }),
     at(2, {
       type: 'system/message',
-      data: { turn: 1, step: 1, message: createSystemMessage('') },
+      data: { turn: 1, step: 1, message: createSystemMessage(' ') },
       surfaceOp: 'append',
     }),
     at(3, {
@@ -337,7 +337,7 @@ describe('web e2e: agent-preset selection', () => {
     // remains outside every preset.
     expect(onMinimal.some(option => option.startsWith('goal'))).toBe(false)
     expect(onMinimal.some(option => option.startsWith('model'))).toBe(true)
-    await writeComposerDraft(page, composer, '')
+    await writeComposerDraft(page, composer, ' ')
 
     // Switching back up reaches the host at all — the chip compares the pick
     // against its list row, so a row that never reprojected the first switch
@@ -354,7 +354,7 @@ describe('web e2e: agent-preset selection', () => {
     expect(onStandard.some(option => option.startsWith('compact'))).toBe(true)
     expect(onStandard.some(option => option.startsWith('goal'))).toBe(true)
     expect(onStandard.some(option => option.startsWith('plan'))).toBe(true)
-    await writeComposerDraft(page, composer, '')
+    await writeComposerDraft(page, composer, ' ')
   }, 90_000)
 
   it('preserves the current mode while New Session uses the reset Standard default', async () => {
@@ -478,7 +478,7 @@ it.each([false, true])('starts Creator from Plugins with Coding Tools=%s without
     expect(scaffold.ctx.agentPresets.defaultId).toBe('standard')
 
     // Close a fixture turn on the real Creator Session without requesting a model.
-    await writeComposerDraft(page, composer, '')
+    await writeComposerDraft(page, composer, ' ')
     creator.session.append('turn/start', { turn: 1 })
     creator.session.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'Creator fixture completed without a model call.' }], source: { kind: 'user' },

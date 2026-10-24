@@ -231,7 +231,7 @@ function assistantText(event: Extract<SessionEvent, { type: 'assistant/message' 
   return event.data.message.content
     .filter(block => block.type === 'text')
     .map(block => block.text)
-    .join('')
+    .join(' ')
 }
 
 /** Extract all model-visible text from one assembled request. */
@@ -579,7 +579,7 @@ describe.skipIf(MODE === 'record')('web e2e: conversational reminders', () => {
     expect(messages).toHaveLength(1)
     const texts = messages.map((event) => {
       if (event.type !== 'user/message') throw new Error('expected reminder message')
-      return event.data.content.filter(block => block.type === 'text').map(block => block.text).join('')
+      return event.data.content.filter(block => block.type === 'text').map(block => block.text).join(' ')
     })
     for (const record of everyRecords) {
       expect(texts.filter(text => text.includes(record.id))).toHaveLength(1)
@@ -1037,7 +1037,7 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
       fullPage: true,
     })
 
-    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', '') })
+    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', ' ') })
     const darkBackground = await catalog.evaluate(element => getComputedStyle(element).backgroundColor)
     expect(darkBackground).not.toBe('rgba(0, 0, 0, 0)')
     expect(darkBackground).not.toBe(lightLayout.background)
@@ -1053,7 +1053,7 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
     const nextRunLine = catalog.getByRole('listitem').filter({ hasText: 'Join release review' })
       .locator('[class*="nextRun"]')
     await expect.poll(() => nextRunLine.count(), { timeout: 15_000 }).toBeGreaterThan(0)
-    const metadataText = await nextRunLine.first().textContent() ?? ''
+    const metadataText = await nextRunLine.first().textContent() ?? ' '
     const nextRun = await nextRunLine.first().locator('time').getAttribute('dateTime')
     if (nextRun === null) throw new Error('the next-run line names no instant')
     const nextRunAbsolute = new Intl.DateTimeFormat('en', {
@@ -1210,7 +1210,7 @@ describe.skipIf(MODE === 'record')('web e2e: active Schedule catalog', () => {
         .formatToParts(new Date()).find(part => part.type === 'timeZoneName')?.value
       const zoneOffset = new Intl.DateTimeFormat('en', { timeZone, timeZoneName: 'longOffset' })
         .formatToParts(new Date()).find(part => part.type === 'timeZoneName')?.value?.replace(/^GMT/, 'UTC')
-      const frequency = `Daily at ${time.replace(/:00$/, '')} (${zoneOffset} · ${zoneName})`
+      const frequency = `Daily at ${time.replace(/:00$/, ' ')} (${zoneOffset} · ${zoneName})`
       expect(await row.textContent()).toContain(frequency)
       await row.click()
       const detail = manager.getByRole('complementary', { name: 'Task details' })

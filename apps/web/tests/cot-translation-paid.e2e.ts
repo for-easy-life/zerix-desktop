@@ -16,7 +16,7 @@ import {
   launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import {
-  connectFreshWorkspaceZh, expandOwningTurnProcess, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot, ZH_BROWSER_LOCALE,
+  connectFreshWorkspaceId, expandOwningTurnProcess, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot, ID_BROWSER_LOCALE,
 } from './support.ts'
 
 const BUNDLE_NAME = '@deepseek-ai/dsh-experimental-cot-translation-bundle'
@@ -150,12 +150,12 @@ it.skipIf(MODE === 'record')('reuses saved native Account Flash translations acr
   expect(owner?.options.name).toBe('@deepseek-ai/dsh-llm-deepseek-account')
   expect(await scaffold.ctx.llm.listModels('deepseek-account')).toContainEqual(expect.objectContaining({ id: 'deepseek-flash' }))
   const browser = await chromium.launch(); resources.browser = browser
-  const context = await browser.newContext({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE, timezoneId: 'Asia/Shanghai' })
+  const context = await browser.newContext({ viewport: { width: 1680, height: 1000 }, locale: ID_BROWSER_LOCALE, timezoneId: 'Asia/Shanghai' })
   const page = await context.newPage(), settings = await context.newPage()
   const consoles = [watchConsole(page), watchConsole(settings)]
   onTestFailed(async () => { await saveFailureShot(page, 'web-e2e-cot-paid'); await saveFailureShot(settings, 'web-e2e-cot-paid-settings') })
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-  await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+  await connectFreshWorkspaceId(page, scaffold.workspaceCwd)
   const prompts = fixtureUserPrompts(canonical), prompt = prompts[0]
   expect(prompts).toHaveLength(1)
   if (prompt === undefined) throw new Error('Borrowed recorded reasoning requires its canonical user prompt')

@@ -157,7 +157,7 @@ describe('installed-update qualification materials', () => {
         if (variant === 'raw-operation') Object.assign(row, { failedOperation: 'private-value' })
         if (variant === 'action-phase') Object.assign(row, { event: 'download-requested', phase: 'private-value' })
         const next = variant === 'invalid-json' ? 'private-value' : JSON.stringify(row)
-        await writeFile(journal.path, initial + next + (variant === 'partial' ? '' : '\n'))
+        await writeFile(journal.path, initial + next + (variant === 'partial' ? ' ' : '\n'))
         await expect(inspectInstalledUpdateJournals(directory, versions)).rejects.not.toThrow('private-value')
       })
     },

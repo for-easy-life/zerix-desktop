@@ -1,0 +1,49 @@
+[
+  {
+    "title": "Perbarui untuk melanjutkan",
+    "detail": "Versi ini tidak lagi didukung. Perbarui untuk melanjutkan. Tugas yang sedang berjalan akan terus berjalan hingga Anda mengonfirmasi pemasangan dan memulai ulang.",
+    "version": "Versi baru: 0.1.7-alpha.2",
+    "update": "Unduh pembaruan"
+  },
+  {
+    "title": "Pembaruan siap",
+    "detail": "Aplikasi akan ditutup selama pembaruan dan terbuka kembali secara otomatis setelah selesai.",
+    "version": "Versi baru: 0.1.7-alpha.2",
+    "update": "Pasang dan Mulai Ulang"
+  },
+  {
+    "title": "Tugas masih berjalan",
+    "detail": "Memperbarui akan menghentikan tugas yang berjalan dan memulai ulang aplikasi. Lanjutkan?",
+    "version": "Versi baru: 0.1.7-alpha.2",
+    "update": "Hentikan tugas dan perbarui",
+    "later": "Perbarui nanti"
+  },
+  {
+    "title": "Pembaruan siap",
+    "detail": "Tugas yang sedang berjalan akan terus berjalan. Selesaikan pembaruan sebelum menggunakan aplikasi lagi.",
+    "version": "Versi baru: 0.1.7-alpha.2",
+    "update": "Lanjutkan pembaruan"
+  },
+  {
+    "title": "Bersiap untuk memulai ulang…",
+    "detail": "Menghentikan tugas…",
+    "version": "Versi baru: 0.1.7-alpha.2"
+  },
+  {
+    "title": "Perbarui untuk melanjutkan",
+    "detail": "Versi ini tidak lagi didukung. Perbarui untuk melanjutkan. Tugas yang sedang berjalan akan terus berjalan hingga Anda mengonfirmasi pemasangan dan memulai ulang.",
+    "version": "Versi baru: 0.1.7-alpha.2",
+    "error": "Pembaruan belum dipasang. Periksa tugas lagi lalu coba lagi.",
+    "update": "Coba lagi pembaruan",
+    "page": "Unduh dari situs web resmi"
+  },
+  {
+    "title": "Perbarui untuk melanjutkan",
+    "detail": "Versi ini tidak lagi didukung. Perbarui untuk melanjutkan. Tugas yang sedang berjalan akan terus berjalan hingga Anda mengonfirmasi pemasangan dan memulai ulang.",
+    "version": "",
+    "error": "Tidak ditemukan pembaruan yang kompatibel. Periksa lagi atau hubungi dukungan.",
+    "page": "Buka kembali halaman unduhan resmi",
+    "browser-message": "Tidak dapat membuka halaman unduhan resmi. Salin tautan lalu buka di browser Anda.",
+    "copy-message": "Tidak dapat menyalin tautan. Pilih dan salin di bawah ini."
+  }
+]

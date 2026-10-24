@@ -7,7 +7,7 @@ import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import type { ExecFileOptions } from 'node:child_process'
 import type { MessageBoxOptions, MessageBoxReturnValue } from 'electron'
 import { DesktopCommandManager } from '../src/command-management.ts'
-import { en, zh, type DesktopMessages } from '../src/locale.ts'
+import { en, id, type DesktopMessages } from '../src/locale.ts'
 
 const external = vi.hoisted(() => ({ shell: null as string | null, cancelAuthorization: false, elevations: 0 }))
 
@@ -25,7 +25,7 @@ vi.mock('node:child_process', async (importOriginal) => {
     external.elevations++
     // Exercise AppleScript's real stdout/error transport without authorizing an OS mutation.
     return execute(file, external.cancelAuthorization ? ['-e', 'error number -128']
-      : ['-e', args[1]!.replace(' with administrator privileges', ''), ...args.slice(2)], options)
+      : ['-e', args[1]!.replace(' with administrator privileges', ' '), ...args.slice(2)], options)
   }
   return { ...actual, execFile: Object.assign(vi.fn(), { [promisify.custom]: invoke }) }
 })
@@ -78,7 +78,7 @@ async function fixture(options: {
     '} else {',
     '  process.stdout.write(JSON.stringify({ok:true,state}))',
     '}',
-    '',
+    ' ',
   ].join('\n'))
   const show = vi.fn<(options: MessageBoxOptions) => Promise<MessageBoxReturnValue>>()
   const manager = new DesktopCommandManager({
@@ -107,7 +107,7 @@ it('passes the displayed fingerprint and reports a stale worker refusal', async 
   expect(f.show.mock.lastCall![0].message).toBe(en.cliCommandChanged)
 })
 
-it.each([['en-US', en], ['zh-CN', zh]] as const)('repairs its own selected command without a switch confirmation in %s', async (locale, messages) => {
+it.each([['en-US', en], ['id-ID', id]] as const)('repairs its own selected command without a switch confirmation in %s', async (locale, messages) => {
   const f = await fixture({ managed: true, messages })
   f.show.mockResolvedValueOnce({ response: 1, checkboxChecked: false }).mockResolvedValue({ response: 0, checkboxChecked: false })
   await f.manager.show()

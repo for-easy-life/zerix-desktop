@@ -31,8 +31,8 @@ async function fixture(body: (file: string, root: string) => Promise<void>): Pro
 }
 
 function responses(): void {
-  calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: '' })
-    .mockResolvedValueOnce({ stdout: JSON.stringify(details), stderr: '' })
+  calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: ' ' })
+    .mockResolvedValueOnce({ stdout: JSON.stringify(details), stderr: ' ' })
 }
 
 describe('installed update read-only signature evidence', () => {
@@ -83,7 +83,7 @@ describe('installed update read-only signature evidence', () => {
     'stops on an %s updater result without reading the timestamp', async (failure) => {
       await fixture(async (file, root) => {
         if (failure === 'rejected') calls.execute.mockRejectedValueOnce(new Error('signature rejected'))
-        else calls.execute.mockResolvedValueOnce({ stdout: failure === 'malformed' ? 'not JSON' : '{}', stderr: '' })
+        else calls.execute.mockResolvedValueOnce({ stdout: failure === 'malformed' ? 'not JSON' : '{}', stderr: ' ' })
         await expect(verifyInstalledUpdateSignature(file, 'CN=Fixture', root)).rejects.toThrow()
         expect(calls.execute).toHaveBeenCalledTimes(1)
       })
@@ -94,8 +94,8 @@ describe('installed update read-only signature evidence', () => {
     { ...details, timestamp: null },
   ])('refuses invalid public signature attributes %j', async (invalid) => {
     await fixture(async (file, root) => {
-      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: '' })
-        .mockResolvedValueOnce({ stdout: JSON.stringify(invalid), stderr: '' })
+      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: ' ' })
+        .mockResolvedValueOnce({ stdout: JSON.stringify(invalid), stderr: ' ' })
       await expect(verifyInstalledUpdateSignature(file, 'CN=Fixture', root)).rejects.toThrow('valid timestamped signature')
       expect(calls.execute).toHaveBeenCalledTimes(2)
     })
@@ -103,7 +103,7 @@ describe('installed update read-only signature evidence', () => {
 
   it.runIf(process.platform === 'win32')('rejects PowerShell errors even when stdout describes valid attributes', async () => {
     await fixture(async (file, root) => {
-      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: '' })
+      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: ' ' })
         .mockResolvedValueOnce({ stdout: JSON.stringify(details), stderr: 'module load failed' })
       await expect(verifyInstalledUpdateSignature(file, 'CN=Fixture', root)).rejects.toThrow('valid timestamped signature')
     })
@@ -111,10 +111,10 @@ describe('installed update read-only signature evidence', () => {
 
   it.runIf(process.platform === 'win32')('rejects a file changed while verification was running', async () => {
     await fixture(async (file, root) => {
-      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: '' })
+      calls.execute.mockResolvedValueOnce({ stdout: '{"updaterVerificationInvoked":true}', stderr: ' ' })
         .mockImplementationOnce(async () => {
           await writeFile(file, 'changed bytes')
-          return { stdout: JSON.stringify(details), stderr: '' }
+          return { stdout: JSON.stringify(details), stderr: ' ' }
         })
       await expect(verifyInstalledUpdateSignature(file, 'CN=Fixture', root)).rejects.toThrow('file changed')
     })

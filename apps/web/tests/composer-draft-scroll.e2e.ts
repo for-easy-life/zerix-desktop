@@ -69,7 +69,7 @@ async function typeDraft(page: Page, rows: readonly string[]): Promise<void> {
   await page.keyboard.press('Delete')
   for (const [index, row] of rows.entries()) {
     if (index > 0) await page.keyboard.press('Shift+Enter')
-    if (row !== '') await page.keyboard.insertText(row)
+    if (row !== ' ') await page.keyboard.insertText(row)
   }
 }
 
@@ -156,31 +156,31 @@ function renderGeometry(
 ): string {
   return [
     '# Composer draft scrolling (14-line cap, one editable surface, one scrollport)',
-    '',
+    ' ',
     '## At the start of the draft',
-    '',
+    ' ',
     `- draft overflows the capped box: ${String(top.overflows)}`,
     `- visible lines: ${String(top.visibleLines)}`,
     `- the surface holds no scroll offset of its own: ${String(top.surfaceScrollable === 0)}`,
     `- scroll offset: ${String(top.scrollTop)}px`,
     `- first draft line is on screen: ${String(top.firstLineOffset >= 0 && top.firstLineOffset < top.clientHeight)}`,
     `- last draft line is on screen: ${String(top.lastLineOffset >= 0 && top.lastLineOffset < top.clientHeight)}`,
-    '',
+    ' ',
     '## Scrolled to the end of the draft',
-    '',
+    ' ',
     `- offset moved: ${String(bottom.scrollTop > 0)}`,
     `- the surface holds no scroll offset of its own: ${String(bottom.surfaceScrollable === 0)}`,
     `- first draft line has scrolled out above: ${String(bottom.firstLineOffset < 0)}`,
     `- last draft line is on screen: ${String(bottom.lastLineOffset >= 0 && bottom.lastLineOffset < bottom.clientHeight)}`,
-    '',
+    ' ',
     '## Draft ending in a newline, scrolled to the end',
-    '',
+    ' ',
     `- the draft's own last line is on screen: ${String(
       trailingNewline.lastLineOffset >= 0 && trailingNewline.lastLineOffset < trailingNewline.clientHeight,
     )}`,
-    '',
+    ' ',
     '## Right after pasting a long block at the end',
-    '',
+    ' ',
     `- the composer scrolled to the caret it left: ${String(pasted.scrollTop > 0)}`,
     `- the pasted block's last line is on screen: ${String(
       pasted.lastLineOffset >= 0 && pasted.lastLineOffset < pasted.clientHeight,
@@ -272,7 +272,7 @@ describe('web e2e: composer draft scrolling', () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-composer-draft-scroll-trailing-newline'))
     // A trailing soft break reserves a final empty line box; the end of the
     // draft is below the last glyph line, and scrolling to the end must show it.
-    await typeDraft(page, [...DRAFT_ROWS, ''])
+    await typeDraft(page, [...DRAFT_ROWS, ' '])
     await expect.poll(async () => (await measureComposer(page)).overflows, { timeout: 10_000 }).toBe(true)
     await surface(page).hover()
     await page.mouse.wheel(0, 4000)
@@ -302,7 +302,7 @@ describe('web e2e: composer draft scrolling', () => {
     await expect.poll(async () => (await measureComposer(page)).scrollTop, { timeout: 10_000 })
       .toBeGreaterThan(0)
     const bottom = await measureComposer(page)
-    await typeDraft(page, [...DRAFT_ROWS, ''])
+    await typeDraft(page, [...DRAFT_ROWS, ' '])
     await surface(page).hover()
     await page.mouse.wheel(0, 4000)
     await expect.poll(async () => {

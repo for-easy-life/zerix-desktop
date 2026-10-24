@@ -37,28 +37,8 @@ const PRODUCT_NAMES = {
   'app.konsole': 'Konsole',
 } as const
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'open.title': '用 {app} 打开',
-  'path.appDefault': '{app}（默认）',
-  'path.appsError': '无法获取应用列表',
-  'shortcut.busy': '正在打开工作区',
-  'shortcut.unavailable': '当前工作区或本地应用不可用',
-  'open.tooltip': '在本地打开',
-  'path.open': '打开',
-  'path.more': '更多打开方式',
-  'path.reveal': '显示文件位置',
-  'path.openError': '打开失败，请重试',
-  'path.revealError': '无法显示文件位置，请重试',
-  ...PRODUCT_NAMES,
-  'app.finder': '访达',
-  'app.explorer': '文件资源管理器',
-  'app.filemanager': '文件管理器',
-  'app.terminal': '终端',
-} as const
-
-/** English dictionary, key-identical to the Chinese source of truth. */
-export const en: Record<OpenInAppKey, string> = {
+/** English dictionary (the key-set source of truth). */
+export const en = {
   'open.title': 'Open in {app}',
   'path.appDefault': '{app} (default)',
   'path.appsError': 'Could not load applications',
@@ -75,7 +55,27 @@ export const en: Record<OpenInAppKey, string> = {
   'app.explorer': 'File Explorer',
   'app.filemanager': 'Files',
   'app.terminal': 'Terminal',
-}
+} satisfies Record<string, string>
 
-/** Key domain of the `open-in-app` namespace (zh is the source of truth). */
-export type OpenInAppKey = keyof typeof zh
+/** Key domain of the `open-in-app` namespace (en is the source of truth). */
+export type OpenInAppKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'open.title': 'Buka di {app}',
+  'path.appDefault': '{app} (bawaan)',
+  'path.appsError': 'Tidak dapat memuat aplikasi',
+  'shortcut.busy': 'Membuka ruang kerja',
+  'shortcut.unavailable': 'Ruang kerja saat ini atau aplikasi lokal tidak tersedia',
+  'open.tooltip': 'Buka secara lokal',
+  'path.open': 'Buka',
+  'path.more': 'Cara lain untuk membuka',
+  'path.reveal': 'Tampilkan lokasi berkas',
+  'path.openError': 'Tidak dapat membuka. Coba lagi.',
+  'path.revealError': 'Tidak dapat menampilkan lokasi berkas. Coba lagi.',
+  ...PRODUCT_NAMES,
+  'app.finder': 'Finder',
+  'app.explorer': 'File Explorer',
+  'app.filemanager': 'Files',
+  'app.terminal': 'Terminal',
+} satisfies Record<OpenInAppKey, string>

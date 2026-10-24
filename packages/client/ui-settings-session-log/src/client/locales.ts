@@ -6,10 +6,10 @@ export const en = {
   failed: 'Could not save preference',
 }
 
-/** Chinese preference copy. */
-export const zh: Record<keyof typeof en, string> = {
-  title: '在使用官方模型 API 时上传 Session Log',
-  description: '帮助改进 DeepSeek 模型与产品',
-  saved: '设置已保存',
-  failed: '无法保存设置',
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id: Record<keyof typeof en, string> = {
+  title: 'Unggah Session Log saat menggunakan API model resmi',
+  description: 'Bantu tingkatkan model dan produk DeepSeek.',
+  saved: 'Preferensi tersimpan',
+  failed: 'Tidak dapat menyimpan preferensi',
 }

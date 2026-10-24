@@ -1,37 +1,6 @@
 /** Locale-owned Browser tab copy. */
-export const zh = {
-  'type.label': '浏览器',
-  'guide.title': '浏览器',
-  'guide.description': '浏览网页',
-  'shortcut.noSession': '请先打开一个会话',
-  'address.placeholder': '输入 HTTP(S) 地址',
-  'address.changed': 'URL 已变化',
-  back: '后退',
-  forward: '前进',
-  reload: '刷新',
-  go: '前往',
-  external: '在系统浏览器中打开',
-  'sandbox.disable': '关闭沙箱限制',
-  'sandbox.enable': '恢复沙箱限制',
-  'sandbox.warning': '沙箱限制已关闭；页面可以导航顶层应用，并使用下载、模态对话框与输入锁定。',
-  start: '输入 HTTP(S) 地址开始浏览',
-  loading: '正在打开…',
-  'restore.previous': '上次打开',
-  'restore.action': '恢复页面',
-  'error.empty': '请输入地址。',
-  'error.invalid': '这个地址无效或过长。',
-  'error.protocol': '只支持 HTTP 和 HTTPS 地址；本地文件请使用文档预览。',
-  'error.credentials': '地址不能包含用户名或密码。',
-  'error.application-origin': '不能在嵌入浏览器中打开 DSH 应用自身。',
-  'load.failed': '页面加载失败；请刷新重试或在系统浏览器中打开。',
-  'load.failed.detail': '页面加载失败 ({code}): {description}',
-  'address.unknown': '页面已跳转；当前载体无法读取新的 URL。',
-} satisfies Record<string, string>
 
-/** Browser dictionary key union. */
-export type SidebarBrowserKey = keyof typeof zh
-
-/** English dictionary with the same keys. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'type.label': 'Browser',
   'guide.title': 'Browser',
@@ -59,6 +28,39 @@ export const en = {
   'load.failed': 'The page could not load; reload or open it in the system browser.',
   'load.failed.detail': 'Page load failed ({code}): {description}',
   'address.unknown': 'The page navigated; this carrier cannot read its new URL.',
+} satisfies Record<string, string>
+
+/** Browser dictionary key union (from the English key set). */
+export type SidebarBrowserKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'type.label': 'Browser',
+  'guide.title': 'Browser',
+  'guide.description': 'Jelajahi halaman web',
+  'shortcut.noSession': 'Buka sesi terlebih dahulu',
+  'address.placeholder': 'Masukkan alamat HTTP(S)',
+  'address.changed': 'URL berubah',
+  back: 'Kembali',
+  forward: 'Maju',
+  reload: 'Muat ulang',
+  go: 'Buka',
+  external: 'Buka di browser sistem',
+  'sandbox.disable': 'Nonaktifkan pembatasan sandbox',
+  'sandbox.enable': 'Pulihkan pembatasan sandbox',
+  'sandbox.warning': 'Pembatasan sandbox nonaktif; halaman dapat menavigasi aplikasi tingkat atas dan menggunakan unduhan, dialog modal, serta kunci input.',
+  start: 'Masukkan alamat HTTP(S) untuk mulai menjelajah',
+  loading: 'Membuka…',
+  'restore.previous': 'Dibuka sebelumnya',
+  'restore.action': 'Pulihkan halaman',
+  'error.empty': 'Masukkan alamat.',
+  'error.invalid': 'Alamat tersebut tidak valid atau terlalu panjang.',
+  'error.protocol': 'Hanya alamat HTTP dan HTTPS yang didukung; gunakan Pratinjau Dokumen untuk berkas lokal.',
+  'error.credentials': 'Alamat tidak boleh memuat nama pengguna atau kata sandi.',
+  'error.application-origin': 'Browser tertanam tidak dapat membuka aplikasi DSH itu sendiri.',
+  'load.failed': 'Halaman tidak dapat dimuat; muat ulang atau buka di browser sistem.',
+  'load.failed.detail': 'Pemuatan halaman gagal ({code}): {description}',
+  'address.unknown': 'Halaman sudah berpindah; wadah ini tidak dapat membaca URL barunya.',
 } satisfies Record<SidebarBrowserKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {

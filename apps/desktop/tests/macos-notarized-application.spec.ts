@@ -26,7 +26,7 @@ describe('notarized application qualification', () => {
     vi.mocked(spawnSync).mockImplementation(() => ({
       pid: 1,
       output: [],
-      stdout: '',
+      stdout: ' ',
       stderr: `Authority=Developer ID Application: ${expected.signingIdentity}\nTeamIdentifier=${expected.teamId}\n`,
       status: index++ === failedCommand ? 1 : 0,
       signal: null,

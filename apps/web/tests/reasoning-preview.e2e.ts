@@ -33,7 +33,7 @@ class PausedReasoningAdapter extends LlmAdapter {
       await stage.proceed.promise
       options.signal?.throwIfAborted()
     }
-    yield { type: 'block-end', index: 0, block: { type: 'reasoning', text: DELTAS.join('') } }
+    yield { type: 'block-end', index: 0, block: { type: 'reasoning', text: DELTAS.join(' ') } }
     yield { type: 'block-start', index: 1, blockType: 'text' }
     yield { type: 'text-delta', index: 1, text: 'Done' }
     yield { type: 'block-end', index: 1, block: { type: 'text', text: 'Done' } }

@@ -117,7 +117,7 @@ it.each([false, true])('pnpm applies runtime-only bytes and rejects an inapplica
   )))
   await run('tar', ['-czf', 'fixture.tgz', '-C', root, 'package'], { cwd: project, env, timeout: 15_000, windowsHide: true })
   writeFileSync(join(project, 'package.json'), JSON.stringify({ private: true, dependencies: { fixture: 'file:./fixture.tgz' } }))
-  writeFileSync(join(project, 'npmrc'), '')
+  writeFileSync(join(project, 'npmrc'), ' ')
   if (invalid) writeFileSync(join(source, 'private.patch'), patch.replace('-original', '-does-not-exist'))
   const plan = prepareRuntimePatches(project, source, {
     'fixture@1.0.0': { scope: 'runtime-only', path: 'private.patch', reason: 'Offline install fixture.' },

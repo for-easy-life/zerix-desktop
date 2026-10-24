@@ -7,38 +7,7 @@
  * `trigger.aria` would announce the degenerate "Select model, current Select
  * model".
  */
-
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'provider.account': 'DeepSeek 账号',
-  'command.label': '模型',
-  'command.description': '选择本会话使用的模型',
-  'option.loadError': '目录加载失败：{message}',
-  'trigger.fallback': '请选择模型',
-  'trigger.loading': '正在加载模型…',
-  'trigger.selectAria': '请选择模型',
-  'trigger.aria': '选择模型，当前 {model}',
-  'trigger.ariaEffort': '选择模型，当前 {model}，推理等级 {effort}',
-  'menu.aria': '模型与推理等级',
-  'menu.model': '模型',
-  'menu.effort': '推理等级',
-  'effort.providerDefault': 'Default',
-  'status.loading': '正在刷新模型列表…',
-  'error.action': '模型操作失败：{message}',
-  'error.sessionInUse': '当前会话已被占用，可能是其他正在运行的 DSH 导致的（如其他 dsh web、桌面端），请退出其他正在运行的 DSH 后重试。',
-  'action.reload': '重新加载',
-  'warning.groupLoad': '{name} 加载失败：{message}',
-  'search.placeholder': '搜索模型…',
-  'search.clear': '清除搜索',
-  'search.empty': '没有匹配的模型。',
-  'empty.models': '暂无可用模型',
-  'empty.efforts': '当前模型未提供推理等级。',
-} satisfies Record<string, string>
-
-/** The model namespace key union. */
-export type ModelKey = keyof typeof zh
-
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary (the key-set source of truth). */
 export const en = {
   'provider.account': 'DeepSeek Account',
   'command.label': 'Model',
@@ -63,4 +32,34 @@ export const en = {
   'search.empty': 'No matching models.',
   'empty.models': 'No models available.',
   'empty.efforts': 'This model provides no reasoning effort levels.',
+} satisfies Record<string, string>
+
+/** The model namespace key union. */
+export type ModelKey = keyof typeof en
+
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id = {
+  'provider.account': 'Akun DeepSeek',
+  'command.label': 'Model',
+  'command.description': 'Pilih model untuk percakapan ini',
+  'option.loadError': 'Katalog gagal dimuat: {message}',
+  'trigger.fallback': 'Pilih model',
+  'trigger.loading': 'Memuat model…',
+  'trigger.selectAria': 'Pilih model',
+  'trigger.aria': 'Pilih model, saat ini {model}',
+  'trigger.ariaEffort': 'Pilih model, saat ini {model}, tingkat penalaran {effort}',
+  'menu.aria': 'Model dan tingkat penalaran',
+  'menu.model': 'Model',
+  'menu.effort': 'Tingkat penalaran',
+  'effort.providerDefault': 'Bawaan',
+  'status.loading': 'Memuat ulang daftar model…',
+  'error.action': 'Operasi model gagal: {message}',
+  'error.sessionInUse': 'Sesi ini sedang digunakan, kemungkinan oleh instance DSH lain yang sedang berjalan (seperti dsh web atau aplikasi desktop). Keluar dari instance DSH lain yang sedang berjalan, lalu coba lagi.',
+  'action.reload': 'Muat ulang',
+  'warning.groupLoad': '{name} gagal dimuat: {message}',
+  'search.placeholder': 'Cari model…',
+  'search.clear': 'Bersihkan pencarian',
+  'search.empty': 'Tidak ada model yang cocok.',
+  'empty.models': 'Tidak ada model yang tersedia.',
+  'empty.efforts': 'Model ini tidak menyediakan tingkat penalaran.',
 } satisfies Record<ModelKey, string>

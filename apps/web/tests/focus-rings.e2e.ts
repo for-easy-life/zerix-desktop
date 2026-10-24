@@ -85,7 +85,7 @@ async function ringCutBy(target: Locator): Promise<string[]> {
         bottom: Math.max(0, ring.bottom - rect.bottom),
       }
       if (cut.left + cut.top + cut.right + cut.bottom > 0.5) {
-        cuts.push(`${node.tagName.toLowerCase()}${node.className === '' ? '' : `.${node.className}`} cuts ${JSON.stringify(cut)}`)
+        cuts.push(`${node.tagName.toLowerCase()}${node.className === ' ' ? ' ' : `.${node.className}`} cuts ${JSON.stringify(cut)}`)
       }
     }
     return cuts
@@ -102,7 +102,7 @@ it.each(['light', 'dark'] as const)('assembled app (%s): pointer keys stay silen
   await page.emulateMedia({ colorScheme: theme })
   await page.goto(scaffold.authenticatedUrl)
   await connectFreshWorkspace(page, scaffold.workspaceCwd)
-  await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(theme === 'dark' ? '' : null)
+  await expect.poll(() => page.locator('body').getAttribute('data-ds-dark-theme')).toBe(theme === 'dark' ? ' ' : null)
   const trigger = page.getByRole('button', { name: /^Access mode, current:/ })
   expect((await paint(trigger)).focusColor).toBe(theme === 'dark' ? 'rgb(122, 170, 255)' : 'rgb(65, 118, 230)')
 
@@ -509,7 +509,7 @@ describe('source-compiled supplementary focus paint', () => {
     expect(light.contrast).not.toBeNull()
     expect(light.contrast!).toBeGreaterThanOrEqual(3)
 
-    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', '') })
+    await page.evaluate(() => { document.body.setAttribute('data-ds-dark-theme', ' ') })
     await page.keyboard.press('Shift')
     await button.focus()
     const dark = await ringReport(button)

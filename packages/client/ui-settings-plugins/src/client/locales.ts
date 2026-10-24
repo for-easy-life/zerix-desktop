@@ -12,11 +12,11 @@ export const en: Record<PluginsSettingsLocaleKey, string> = {
   empty: 'This deployment exposes no plugin views.',
 }
 
-/** Simplified Chinese copy. */
-export const zh: Record<PluginsSettingsLocaleKey, string> = {
-  nav: '内置插件',
-  title: '内置插件',
-  intro: '查看内置部署的插件列表',
-  tabs: '插件视图',
-  empty: '本部署没有开放任何插件视图。',
+/** Indonesian dictionary, checked complete against the English key set. */
+export const id: Record<PluginsSettingsLocaleKey, string> = {
+  nav: 'Plugin bawaan',
+  title: 'Plugin bawaan',
+  intro: 'Periksa plugin yang disertakan dalam penerapan ini.',
+  tabs: 'Tampilan plugin',
+  empty: 'Penerapan ini tidak menampilkan tampilan plugin apa pun.',
 }

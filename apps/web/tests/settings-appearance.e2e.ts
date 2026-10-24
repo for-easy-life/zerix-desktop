@@ -8,7 +8,7 @@ import type {} from '@deepseek-ai/dsh-deepseek-account'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode,
 } from './scaffold.ts'
-import { openSettings, ZH_BROWSER_LOCALE } from './support.ts'
+import { openSettings, ID_BROWSER_LOCALE } from './support.ts'
 
 const EXPECTED = fileURLToPath(new URL('./expected/settings-appearance', import.meta.url))
 
@@ -54,17 +54,17 @@ it('shares settings card materials and control sizes in both palettes', async ()
   onTestFinished(() => { mocks.forEach((mock) => { mock.mockRestore() }) })
   const browser = await chromium.launch()
   onTestFinished(() => browser.close())
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ID_BROWSER_LOCALE })
   await page.addInitScript(() => { Object.defineProperty(globalThis, 'dshDesktop', { value: { protocolVersion: 1 } }) })
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-  await openSettings(page, 'zh')
-  const dialog = page.getByRole('dialog', { name: '设置', exact: true })
+  await openSettings(page, 'id')
+  const dialog = page.getByRole('dialog', { name: 'Pengaturan', exact: true })
 
-  for (const [palette, label] of [['light', '浅色'], ['dark', '深色']] as const) {
-    await dialog.getByRole('button', { name: '通用设置', exact: true }).click()
+  for (const [palette, label] of [['light', 'Terang'], ['dark', 'Gelap']] as const) {
+    await dialog.getByRole('button', { name: 'Umum', exact: true }).click()
     await dialog.getByRole('button', { name: label, exact: true }).click()
     await expect.poll(() => page.evaluate(() => document.body.hasAttribute('data-ds-dark-theme'))).toBe(palette === 'dark')
-    const selector = await appearance(dialog.getByRole('button', { name: '工作区内修改', exact: true }))
+    const selector = await appearance(dialog.getByRole('button', { name: 'Tulis di Ruang Kerja', exact: true }))
     expect(selector.radius).toBe('12px')
     expect((await appearance(dialog)).radius).toBe('28px')
 
@@ -86,26 +86,26 @@ it('shares settings card materials and control sizes in both palettes', async ()
     await compareOrRefreshGolden(join(EXPECTED, 'account.expected.md'),
       await captureStableAria(page, 'section[aria-label="账号与余额"]', scaffold.workspaceCwd), webSnapshotMode())
 
-    await dialog.getByRole('button', { name: '内置插件', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Plugin bawaan', exact: true }).click()
     await dialog.getByRole('button', { name: /^全局/ }).click()
     const plugin = dialog.locator('[data-plugin-scope="global"] [data-plugin-entry]').first()
     await plugin.waitFor()
     expect(await appearance(plugin)).toMatchObject(material)
 
-    await dialog.getByRole('button', { name: 'Agent 预设', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Prasetel agen', exact: true }).click()
     const preset = dialog.locator('li').first()
     await preset.waitFor()
     expect((await appearance(preset)).radius).toBe('20px')
 
-    await dialog.getByRole('button', { name: '模型', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Model', exact: true }).click()
     await dialog.getByRole('button', { name: '添加模型提供商', exact: true }).click()
     const field = dialog.getByLabel('提供商', { exact: true })
     await field.waitFor()
     expect(await appearance(field)).toMatchObject({ radius: '12px', height: 32 })
-    const save = await appearance(dialog.getByRole('button', { name: '保存', exact: true }))
+    const save = await appearance(dialog.getByRole('button', { name: 'Simpan', exact: true }))
     expect(save).toMatchObject({ radius: '12px', height: 36 })
     await compareOrRefreshGolden(join(EXPECTED, `${palette}.expected.md`),
       JSON.stringify({ card: material, selector, usage, topUp, save }, null, 2), webSnapshotMode())
-    await dialog.getByRole('button', { name: '取消', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Batal', exact: true }).click()
   }
 })

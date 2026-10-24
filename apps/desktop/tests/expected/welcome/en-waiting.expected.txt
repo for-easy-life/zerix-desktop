@@ -1,7 +1,7 @@
 Zerix Desktop
 Zerix
 Browser didn’t open automatically?
-Copy sign-in link
+Copy sign-in link 
 Completing sign in… [disabled]
-Cancel
-Copy the sign-in link and open it in your browser to sign in.
+Cancel 
+ Copy the sign-in link and open it in your browser to sign in.

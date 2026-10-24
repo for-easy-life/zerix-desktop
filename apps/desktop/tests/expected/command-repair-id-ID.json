@@ -1,0 +1,16 @@
+[
+  {
+    "message": "Perintah Desktop terpasang.",
+    "buttons": [
+      "Tutup",
+      "Perbaiki",
+      "Hapus"
+    ]
+  },
+  {
+    "message": "Perintah Desktop terpasang.",
+    "buttons": [
+      "Tutup"
+    ]
+  }
+]

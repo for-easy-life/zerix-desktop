@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { launchWebScaffold, captureStableAria, compareOrRefreshGolden, webSnapshotMode, watchConsole } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { ID_BROWSER_LOCALE } from './support.ts'
 
 it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, then another way on the mirror, and waits for replacement input', async (failure) => {
   const scratch = await mkdtemp(join(tmpdir(), 'dsh-install-github-'))
@@ -46,47 +46,47 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
   const manifestPath = join(profile, 'package.json')
   const manifestBefore = await readFile(manifestPath, 'utf8')
   await writeFile(join(profile, 'config'), 'console.log("https://registry.npmjs.org/")\n')
-  await writeFile(join(profile, '.attempts'), '')
+  await writeFile(join(profile, '.attempts'), ' ')
   await writeFile(join(profile, 'add'), `
     const fs = require('node:fs');
     fs.appendFileSync('.attempts', JSON.stringify(process.argv) + '\\n');
     console.error('pnpm must not start after the GitHub connection check fails');
     process.exitCode = 1;
   `)
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: ZH_BROWSER_LOCALE })
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: ID_BROWSER_LOCALE })
   const tripwire = watchConsole(page)
   await page.goto(scaffold.authenticatedUrl)
   await page.waitForSelector('[class*="frame"]')
-  if (await page.getByRole('dialog', { name: '设置' }).count() > 0) await page.keyboard.press('Escape')
-  await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
-  await page.getByRole('button', { name: '添加插件', exact: true }).click()
+  if (await page.getByRole('dialog', { name: 'Pengaturan' }).count() > 0) await page.keyboard.press('Escape')
+  await page.getByRole('navigation', { name: 'Panel global' }).getByRole('button', { name: 'Plugin', exact: true }).click()
+  await page.getByRole('button', { name: 'Tambahkan plugin', exact: true }).click()
   const spec = 'https://github.com/example/dsh-plugin.git'
-  const title = failure === 'timeout' ? '连接 GitHub 超时' : '无法访问 GitHub'
-  let dialog = page.getByRole('dialog', { name: '添加插件', exact: true })
+  const title = failure === 'timeout' ? 'Koneksi GitHub melebihi batas waktu' : 'Tidak dapat mengakses GitHub'
+  let dialog = page.getByRole('dialog', { name: 'Tambahkan plugin', exact: true })
   await dialog.getByRole('button', { name: '安装源 npm 官方源', exact: true }).waitFor()
-  await dialog.getByRole('textbox', { name: '包名或地址' }).fill(spec)
+  await dialog.getByRole('textbox', { name: 'Nama paket atau alamat' }).fill(spec)
   expect(await page.getByText(title, { exact: true }).count()).toBe(0)
-  await dialog.getByRole('button', { name: '安装', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
   dialog = page.getByRole('dialog', { name: title, exact: true })
   await dialog.waitFor()
   expect(await page.getByRole('dialog').count()).toBe(1)
-  expect(await dialog.getByText('请尝试其他安装来源。', { exact: true }).count()).toBe(1)
+  expect(await dialog.getByText('Coba sumber pemasangan lain.', { exact: true }).count()).toBe(1)
   await compareOrRefreshGolden(
     fileURLToPath(new URL(`./expected/plugin-install-github/${failure === 'timeout' ? 'timeout' : 'failed'}.expected.md`, import.meta.url)),
     await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
   )
   const attempts = await readFile(join(profile, '.attempts'), 'utf8')
-  expect(attempts).toBe('')
+  expect(attempts).toBe(' ')
   expect(connections).toBeGreaterThan(0)
   await expect.poll(() => sockets.size).toBe(0)
   const checked = connections
-  await dialog.getByRole('button', { name: '改用国内镜像', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: '添加插件', exact: true })
-  const input = dialog.getByRole('textbox', { name: '插件包名', exact: true })
+  await dialog.getByRole('button', { name: 'Gunakan mirror Tiongkok daratan', exact: true }).click()
+  dialog = page.getByRole('dialog', { name: 'Tambahkan plugin', exact: true })
+  const input = dialog.getByRole('textbox', { name: 'Nama paket plugin', exact: true })
   await input.waitFor()
-  expect(await input.inputValue()).toBe('')
+  expect(await input.inputValue()).toBe(' ')
   expect(await input.evaluate(element => element === document.activeElement)).toBe(true)
-  expect(await dialog.getByRole('button', { name: '安装', exact: true }).isDisabled()).toBe(true)
+  expect(await dialog.getByRole('button', { name: 'Pasang', exact: true }).isDisabled()).toBe(true)
   await dialog.getByRole('button', { name: '安装源 中国大陆镜像源', exact: true }).waitFor()
   await compareOrRefreshGolden(
     fileURLToPath(new URL('./expected/plugin-install-github/mirror.expected.md', import.meta.url)),
@@ -96,28 +96,28 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
   expect(connections).toBe(checked)
   expect(await readFile(manifestPath, 'utf8')).toBe(manifestBefore)
   await input.fill(spec)
-  await dialog.getByRole('button', { name: '安装', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
   dialog = page.getByRole('dialog', { name: title, exact: true })
   await dialog.waitFor()
   await compareOrRefreshGolden(
     fileURLToPath(new URL(`./expected/plugin-install-github/${failure === 'timeout' ? 'timeout' : 'failed'}-on-mirror.expected.md`, import.meta.url)),
     await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
   )
-  await dialog.getByRole('button', { name: '试试其他方式', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: '添加插件', exact: true })
-  await dialog.getByRole('button', { name: '收起引导', exact: true }).waitFor()
-  expect(await input.inputValue()).toBe('')
+  await dialog.getByRole('button', { name: 'Coba cara lain', exact: true }).click()
+  dialog = page.getByRole('dialog', { name: 'Tambahkan plugin', exact: true })
+  await dialog.getByRole('button', { name: 'Sembunyikan panduan', exact: true }).waitFor()
+  expect(await input.inputValue()).toBe(' ')
   expect(await input.evaluate(element => element === document.activeElement)).toBe(true)
   await compareOrRefreshGolden(
     fileURLToPath(new URL('./expected/plugin-install-github/another-way.expected.md', import.meta.url)),
     await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
   )
   await input.fill(spec)
-  await dialog.getByRole('button', { name: '安装', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
   dialog = page.getByRole('dialog', { name: title, exact: true })
-  await dialog.getByRole('button', { name: '取消', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Batal', exact: true }).click()
   await dialog.waitFor({ state: 'detached' })
-  expect(await readFile(join(profile, '.attempts'), 'utf8')).toBe('')
+  expect(await readFile(join(profile, '.attempts'), 'utf8')).toBe(' ')
   expect(connections).toBeGreaterThan(checked)
   expect(tripwire.pageErrors).toEqual([])
 })

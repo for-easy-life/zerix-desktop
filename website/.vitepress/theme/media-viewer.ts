@@ -7,10 +7,10 @@ const messages = {
     close: 'Close', helpLabel: 'Viewer help',
     help: 'Scroll or pinch to zoom · Drag or use arrow keys to pan · Esc to close',
   },
-  zh: {
-    zoomIn: '放大', zoomOut: '缩小', fit: '适应窗口', original: '原始尺寸（100%），当前{scale}',
-    close: '关闭', helpLabel: '查看器帮助',
-    help: '滚轮或双指缩放 · 拖动或方向键平移 · Esc 关闭',
+  id: {
+    zoomIn: 'Perbesar', zoomOut: 'Perkecil', fit: 'Sesuaikan tampilan', original: 'Ukuran asli (100%), saat ini {scale}',
+    close: 'Tutup', helpLabel: 'Bantuan penampil',
+    help: 'Gulir atau cubit untuk memperbesar · Seret atau gunakan tombol panah untuk menggeser · Esc untuk menutup',
   },
 } satisfies Record<string, Record<string, string>>
 
@@ -89,7 +89,7 @@ export class MediaViewer {
   open(content: MediaContent, trigger: HTMLElement, onClose: () => void): () => void {
     this.close()
     const doc = this.doc
-    const copy = this.language().startsWith('zh') ? messages.zh : messages.en
+    const copy = this.language().startsWith('id') ? messages.id : messages.en
     const dialog = doc.createElement('dialog')
     dialog.className = 'dsh-media-viewer'
     dialog.setAttribute('aria-labelledby', 'dsh-media-title')

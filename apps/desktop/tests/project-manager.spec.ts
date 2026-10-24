@@ -205,7 +205,7 @@ describe('desktop external plugin profile', () => {
     const { manager } = setup()
     if (operation === 'changed') writeFileSync(join(manager.runtime.dsh, 'package.json'), '{}')
     if (operation === 'same-size') writeFileSync(join(manager.runtime.dsh, 'package.json'), '{"type":"Module"}\n')
-    if (operation === 'extra') writeFileSync(join(manager.runtime.dsh, 'extra'), '')
+    if (operation === 'extra') writeFileSync(join(manager.runtime.dsh, 'extra'), ' ')
     if (operation === 'missing') unlinkSync(join(manager.runtime.dsh, 'package.json'))
     await expect(manager.applyRelease()).resolves.toBeUndefined()
     const relaunched = new DesktopProjectManager(manager.paths, manager.runtime)

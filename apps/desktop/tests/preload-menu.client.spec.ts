@@ -9,7 +9,7 @@ let menu: ReturnType<typeof installWindowsMenu> | undefined
 
 beforeEach(() => {
   const appSeat = document.createElement('div')
-  appSeat.dataset.shellOverlay = ''
+  appSeat.dataset.shellOverlay = ' '
   document.body.append(appSeat)
   document.documentElement.lang = 'en'
   invoke.mockResolvedValue(undefined)
@@ -19,12 +19,12 @@ it('keeps caption menus absent until the application frame replaces loading', as
   document.body.replaceChildren()
   menu = installWindowsMenu()
   const loading = document.createElement('div')
-  loading.dataset.dshBoot = ''
+  loading.dataset.dshBoot = ' '
   document.body.append(loading)
   await new Promise<void>((resolve) => { queueMicrotask(resolve) })
   expect(document.querySelector('[data-windows-menu]')).toBeNull()
   const appSeat = document.createElement('div')
-  appSeat.dataset.shellOverlay = ''
+  appSeat.dataset.shellOverlay = ' '
   loading.replaceWith(appSeat)
   await vi.waitFor(() => { expect(document.querySelector('[data-windows-menu]')).not.toBeNull() })
 })
@@ -34,7 +34,7 @@ it('does not mount menus after a loading document is disposed', async () => {
   menu = installWindowsMenu()
   menu.dispose()
   const appSeat = document.createElement('div')
-  appSeat.dataset.shellOverlay = ''
+  appSeat.dataset.shellOverlay = ' '
   document.body.append(appSeat)
   await new Promise<void>((resolve) => { queueMicrotask(resolve) })
   expect(document.querySelector('[data-windows-menu]')).toBeNull()
@@ -43,7 +43,7 @@ afterEach(() => {
   menu?.dispose()
   menu = undefined
   document.body.replaceChildren()
-  document.documentElement.lang = ''
+  document.documentElement.lang = ' '
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   vi.clearAllMocks()
@@ -54,9 +54,9 @@ it('localizes caption entries and removes the menu on disposal', () => {
   const host = document.querySelector('[data-windows-menu]')!
   const bar = host.shadowRoot!.querySelector('[role=menubar]')!
   expect(bar.outerHTML).toMatchSnapshot('english')
-  document.documentElement.lang = 'zh-CN'
+  document.documentElement.lang = 'id'
   menu.update()
-  expect(bar.outerHTML).toMatchSnapshot('chinese')
+  expect(bar.outerHTML).toMatchSnapshot('indonesian')
   menu.dispose()
   menu = undefined
   expect(document.querySelector('[data-windows-menu]')).toBeNull()
@@ -67,7 +67,7 @@ it('opens native menus without stealing pointer focus and resets popup state whe
   invoke.mockImplementation(() => new Promise<void>((resolve) => { close = resolve }))
   menu = installWindowsMenu()
   const button = document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelector('button')!
-  vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(48, 6, 90, 28))
+  vi.spyOn(button, 'getBoundingKlienRect').mockReturnValue(new DOMRect(48, 6, 90, 28))
   const pointer = new MouseEvent('pointerdown', { cancelable: true })
   button.dispatchEvent(pointer)
   expect(pointer.defaultPrevented).toBe(true)

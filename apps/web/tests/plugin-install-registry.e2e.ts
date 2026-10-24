@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { launchWebScaffold, captureStableAria, compareOrRefreshGolden, webSnapshotMode, watchConsole, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { ID_BROWSER_LOCALE } from './support.ts'
 import { expectSelectableTerminalCommand } from './terminal-command-browser.ts'
 
 const MIRROR = 'https://registry.npmmirror.com/'
@@ -17,7 +17,7 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
   const scratch = await mkdtemp(join(tmpdir(), 'dsh-install-registry-'))
   onTestFinished(() => rm(scratch, { recursive: true, force: true }))
   const requestLog = join(scratch, 'registry-pings.jsonl')
-  await writeFile(requestLog, '')
+  await writeFile(requestLog, ' ')
   const overlay = join(scratch, 'cordis.patch.yml')
   const fixture = new URL('./fixtures/registry-ping.mjs', import.meta.url).href
   await writeFile(overlay, `- id: plugin-manager\n  config: ${JSON.stringify({ pnpmCommand: process.execPath })}\n`
@@ -47,7 +47,7 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
       await writeFile(join(profile, 'add'), `
         import('node:fs').then(fs => {
         if (!fs.existsSync('.first-run')) {
-          fs.writeFileSync('.first-run', '');
+          fs.writeFileSync('.first-run', ' ');
           fs.writeFileSync('pnpm-lock.yaml', 'partial lockfile');
           console.error('ERR_PNPM_META_FETCH_FAIL  GET https://registry.npmmirror.com/mirrored-package: socket hang up');
           process.exitCode = 1;
@@ -60,14 +60,14 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
         console.log('Installed from ' + (process.argv.find(arg => arg.startsWith('--registry=')) ?? 'the registry pnpm names'));
         });
       `)
-      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ID_BROWSER_LOCALE })
       const tripwire = watchConsole(page)
       await page.goto(scaffold.authenticatedUrl)
       await page.waitForSelector('[class*="frame"]')
-      if (await page.getByRole('dialog', { name: '设置' }).count() > 0) await page.keyboard.press('Escape')
-      await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
+      if (await page.getByRole('dialog', { name: 'Pengaturan' }).count() > 0) await page.keyboard.press('Escape')
+      await page.getByRole('navigation', { name: 'Panel global' }).getByRole('button', { name: 'Plugin', exact: true }).click()
       const panel = page.locator('[data-plugin-panel]')
-      await panel.getByRole('button', { name: '添加插件', exact: true }).click()
+      await panel.getByRole('button', { name: 'Tambahkan plugin', exact: true }).click()
       const dialog = page.getByRole('dialog')
       // Folded, the registry control names pnpm's own registry; unfolded, its options float from it and offer the configured
       // mirror and a typed address.
@@ -75,7 +75,7 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
       await registryToggle.waitFor()
       expect(await page.getByRole('radio').count()).toBe(0)
       await registryToggle.click()
-      const options = page.getByRole('group', { name: '从哪个 npm 源下载插件', exact: true })
+      const options = page.getByRole('group', { name: 'Registri npm tempat plugin diunduh', exact: true })
       const mirror = options.getByRole('radio', { name: '中国大陆镜像源 registry.npmmirror.com', exact: true })
       await expect.poll(async () => (await readFile(requestLog, 'utf8')).trim().split('\n').filter(Boolean)).toHaveLength(2)
       const pingUrls = (await readFile(requestLog, 'utf8')).trim().split('\n').sort()
@@ -92,7 +92,7 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
       }
       expect(await options.getByRole('radio').count()).toBe(3)
       await dialog.getByRole('button', { name: '安装源 中国大陆镜像源', exact: true }).waitFor()
-      await dialog.getByRole('textbox', { name: '包名或地址' }).fill('mirrored-package')
+      await dialog.getByRole('textbox', { name: 'Nama paket atau alamat' }).fill('mirrored-package')
       const picker = (await captureStableAria(page, '[data-install-registry]', scaffold.workspaceCwd))
         .split(process.execPath).join('{{node}}')
         .split(scaffold.harnessHome).join('{{harnessHome}}')
@@ -102,10 +102,10 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
       await page.keyboard.press('Escape')
       await options.waitFor({ state: 'detached' })
       await dialog.getByRole('button', { name: '安装源 中国大陆镜像源', exact: true }).waitFor()
-      await dialog.getByRole('button', { name: '安装', exact: true }).click()
+      await dialog.getByRole('button', { name: 'Pasang', exact: true }).click()
       // The check asked the mirror first, which answered; the run that lost the mirror sent the install on to
       // the registry after it, which finished it. Each run shows behind the details with the registry it asked.
-      await dialog.getByRole('button', { name: '立即启用', exact: true }).waitFor({ timeout: 20_000 })
+      await dialog.getByRole('button', { name: 'Aktifkan sekarang', exact: true }).waitFor({ timeout: 20_000 })
       await dialog.getByText('版本 2.0.0', { exact: true }).waitFor()
       const lookups = (await readFile(join(profile, '.registry-lookups'), 'utf8')).trim().split('\n')
         .map(line => JSON.parse(line) as string[])
@@ -114,7 +114,7 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
       expect(lookups.map(call => call.filter(argument => argument.startsWith('--registry=')))).toEqual([
         ['--registry=' + MIRROR], ['--registry=' + MIRROR], [],
       ])
-      await dialog.getByRole('button', { name: '查看安装详情', exact: true }).click()
+      await dialog.getByRole('button', { name: 'Tampilkan detail pemasangan', exact: true }).click()
       await dialog.getByText('Installed from the registry pnpm names', { exact: true }).waitFor()
       await dialog.getByText('第 1 次 · 中国大陆镜像源', { exact: true }).waitFor()
       await dialog.getByText('第 2 次 · npm 官方源', { exact: true }).waitFor()
@@ -126,8 +126,8 @@ it.each(['https://registry.npmjs.org/', MIRROR])('selects the fastest responding
         .split(scaffold.harnessHome).join('{{harnessHome}}')
       await compareOrRefreshGolden(fileURLToPath(new URL('./expected/plugin-install-registry/installed.expected.md', import.meta.url)), installed, webSnapshotMode())
       // The dialog opened again starts from the registry picked for the last install.
-      await dialog.getByRole('button', { name: '立即启用', exact: true }).click()
-      await panel.getByRole('button', { name: '添加插件', exact: true }).click()
+      await dialog.getByRole('button', { name: 'Aktifkan sekarang', exact: true }).click()
+      await panel.getByRole('button', { name: 'Tambahkan plugin', exact: true }).click()
       await page.getByRole('dialog').getByRole('button', { name: '安装源 中国大陆镜像源', exact: true }).waitFor()
       expect(tripwire.pageErrors).toEqual([])
     } finally { await browser.close() }

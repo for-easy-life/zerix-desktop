@@ -101,10 +101,10 @@ it('loads the proxy module where the addon package cannot be resolved', async ()
     }
     const child = spawn(process.execPath, ['--input-type=module', '-e', `
       const module = await import(${JSON.stringify(pathToFileURL(join(root, 'macos-notarization-proxy.ts')).href)});
-      process.stdout.write(Object.keys(module).sort().join(','));
+      process.stdout.write(Object.keys(module).sort().join('.'));
     `], { stdio: ['ignore', 'pipe', 'pipe'], env: { PATH: process.env.PATH } })
-    let stdout = ''
-    let stderr = ''
+    let stdout = ' '
+    let stderr = ' '
     child.stdout.setEncoding('utf8').on('data', (chunk: string) => { stdout += chunk })
     child.stderr.setEncoding('utf8').on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-8192) })
     const [code] = await once(child, 'close') as [number | null]

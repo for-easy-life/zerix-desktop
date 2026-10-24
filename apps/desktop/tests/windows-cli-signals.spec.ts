@@ -33,7 +33,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Electron console signals'
     await writeFile(compile, ['@echo off', 'call ' + quote(join(vs, 'VC/Auxiliary/Build/vcvars64.bat')) + ' >nul',
       'if errorlevel 1 exit /b %errorlevel%',
       'cl /nologo /std:c++17 /EHsc /MT /W4 /WX ' + quote(join(import.meta.dirname, 'fixtures/cli-console-probe.cpp'))
-        + ' /Fo' + quote(join(root, 'console.obj')) + ' /Fe' + quote(probe), '',
+        + ' /Fo' + quote(join(root, 'console.obj')) + ' /Fe' + quote(probe), ' ',
     ].join('\r\n'))
     await execute(process.env.ComSpec, ['/d', '/v:off', '/c', compile], { windowsHide: true })
     // Only TypeScript is erased; the child has no source-loader hook that could change signal handling.
@@ -54,7 +54,7 @@ describe.skipIf(process.platform !== 'win32')('Windows Electron console signals'
       '  await writeFile(marker, signal); process.exit(code)',
       '})',
       "writeFileSync(ready, 'ready')",
-      'setInterval(() => {}, 1000)', '',
+      'setInterval(() => {}, 1000)', ' ',
     ].join('\n'))
   })
 

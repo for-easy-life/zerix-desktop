@@ -1,4 +1,6 @@
-/** Layout command labels. */
-export const zh = { toggle: '展开／收起左侧栏' }
+/** Indonesian labels for the same layout commands. */
+export const id = {
+  toggle: 'Alihkan bilah samping kiri',
+}
 /** English labels for the same layout commands. */
-export const en: Record<keyof typeof zh, string> = { toggle: 'Toggle left sidebar' }
+export const en = { toggle: 'Toggle left sidebar' }

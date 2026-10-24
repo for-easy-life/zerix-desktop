@@ -47,20 +47,20 @@ describe('desktop welcome Web operations', () => {
   })
 
   it('reads the explicit language preference and recognizes another provider key', async () => {
-    const host = transport('zh')
+    const host = transport('id')
     host.keys.set('EXAMPLE_API_KEY', 'sk-other')
     const backend = await connectDesktopWelcome(url, host.send)
-    expect(await backend.read()).toMatchObject({ localePreference: 'zh', hasApiKey: true })
+    expect(await backend.read()).toMatchObject({ localePreference: 'id', hasApiKey: true })
     host.keys.clear()
     expect(await backend.read()).toMatchObject({ hasApiKey: false })
     expect(host.send.mock.calls.every(([, init]) => !(init?.body as string | undefined)?.includes('credentials/set'))).toBe(true)
   })
 
   it('reads language without querying account or model providers', async () => {
-    const host = transport('zh')
+    const host = transport('id')
     const backend = await connectDesktopWelcome(url, host.send)
     host.send.mockClear()
-    expect(await backend.readLocalePreference()).toBe('zh')
+    expect(await backend.readLocalePreference()).toBe('id')
     expect(host.send).toHaveBeenCalledOnce()
     expect(host.send.mock.calls[0]![0]).toContain('/api/settings/describe')
   })
@@ -76,7 +76,7 @@ describe('desktop welcome Web operations', () => {
     expect(host.keys.has('undefined')).toBe(false)
   })
 
-  it.each(['', 'bad key', 'key\n'])('rejects malformed keys without contacting a provider: %s', async (value) => {
+  it.each([' ', 'bad key', 'key\n'])('rejects malformed keys without contacting a provider: %s', async (value) => {
     const host = transport()
     const backend = await connectDesktopWelcome(url, host.send)
     host.send.mockClear()

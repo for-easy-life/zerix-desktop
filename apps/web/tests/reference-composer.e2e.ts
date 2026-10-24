@@ -51,7 +51,7 @@ async function settledSourceOption(menu: Locator): Promise<Locator> {
 // Clear retained suggestions and insert one complete query so an intermediate
 // prefix cannot satisfy the caller's wait for a ready result row.
 async function replaceReferenceQuery(page: Page, input: Locator, text: string): Promise<void> {
-  await writeComposerDraft(page, input, '')
+  await writeComposerDraft(page, input, ' ')
   await page.getByRole('listbox', { name: 'Trigger suggestions' }).waitFor({ state: 'hidden' })
   await input.click()
   await page.keyboard.insertText(text)
@@ -84,7 +84,7 @@ function sourceSessionFixture(): string {
       delegationDepth: 0,
     }),
     ...session.snapshotEvents().map(event => JSON.stringify(event)),
-    '',
+    ' ',
   ].join('\n')
 }
 
@@ -133,7 +133,7 @@ function targetSessionFixture(): string {
       delegationDepth: 0,
     }),
     ...session.snapshotEvents().map(event => JSON.stringify(event)),
-    '',
+    ' ',
   ].join('\n')
 }
 

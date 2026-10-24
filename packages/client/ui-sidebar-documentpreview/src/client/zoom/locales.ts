@@ -1,14 +1,6 @@
 /** Shared zoom copy embedded into renderer-owned dictionaries. */
-export const zoomZh = {
-  zoomControls: '缩放控件',
-  zoomMenu: '选择缩放比例',
-  zoomOut: '缩小',
-  zoomIn: '放大',
-  zoomFitWidth: '适应宽度',
-  zoomValue: '{percent}%',
-} as const
 
-/** Shared English zoom copy. */
+/** Shared English zoom copy (the key-set source of truth). */
 export const zoomEn = {
   zoomControls: 'Zoom controls',
   zoomMenu: 'Choose zoom',
@@ -16,7 +8,17 @@ export const zoomEn = {
   zoomIn: 'Zoom in',
   zoomFitWidth: 'Fit width',
   zoomValue: '{percent}%',
-} satisfies Record<keyof typeof zoomZh, string>
+} as const
 
 /** Shared zoom dictionary keys. */
-export type ZoomLocaleKey = keyof typeof zoomZh
+export type ZoomLocaleKey = keyof typeof zoomEn
+
+/** Shared Indonesian zoom copy. */
+export const zoomId: Record<ZoomLocaleKey, string> = {
+  zoomControls: 'Kontrol zoom',
+  zoomMenu: 'Pilih zoom',
+  zoomOut: 'Perkecil',
+  zoomIn: 'Perbesar',
+  zoomFitWidth: 'Sesuaikan lebar',
+  zoomValue: '{percent}%',
+}

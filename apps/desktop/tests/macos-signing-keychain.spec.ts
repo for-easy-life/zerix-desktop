@@ -11,7 +11,7 @@ const runKeychainList = () => keychainListOutput
 describe('temporary macOS signing identity', () => {
   it('scopes signing to the imported identity and removes credentials before invoking the build', async () => {
     const run = vi.fn<(command: string, args: string[]) => string>(runKeychainList)
-    let keychain = ''
+    let keychain = ' '
     await withMacOSSigningKeychain(environment, async (env) => {
       keychain = env.CSC_KEYCHAIN!
       expect(existsSync(dirname(keychain))).toBe(true)

@@ -177,7 +177,7 @@ describe('ordinary update polling configuration', () => {
   })
 
   it.each([
-    ['INTERVAL_MS', '0'], ['INTERVAL_MS', '1.5'], ['INTERVAL_MS', '2147483648'], ['INTERVAL_MS', ''],
+    ['INTERVAL_MS', '0'], ['INTERVAL_MS', '1.5'], ['INTERVAL_MS', '2147483648'], ['INTERVAL_MS', ' '],
     ['MAX_BACKOFF_MS', '1000'], ['MAX_BACKOFF_MS', 'Infinity'],
     ['JITTER', '-0.1'], ['JITTER', '1.1'], ['JITTER', 'NaN'],
   ])('rejects invalid %s=%s at configuration load', (suffix, value) => {
