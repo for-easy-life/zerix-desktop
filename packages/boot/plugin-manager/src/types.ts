@@ -1,9 +1,9 @@
 /** Public plugin management records shared with clients. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { PluginLocalizedMeta } from '@deepseek-ai/dsh-package-manifest'
-import type { PluginInventoryEntry } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-export type { PluginEntryId } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-import type { PluginEntryId } from '@deepseek-ai/dsh-host-plugin-inventory/types'
+import type { Branded } from '@foreasylife/zerix-brand'
+import type { PluginLocalizedMeta } from '@foreasylife/zerix-package-manifest'
+import type { PluginInventoryEntry } from '@foreasylife/zerix-host-plugin-inventory/types'
+export type { PluginEntryId } from '@foreasylife/zerix-host-plugin-inventory/types'
+import type { PluginEntryId } from '@foreasylife/zerix-host-plugin-inventory/types'
 
 /** Reasons a profile control cannot modify its target. */
 export type ReadOnlyReason = 'management-required' | 'unaddressable'

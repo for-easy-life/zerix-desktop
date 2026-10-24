@@ -45,7 +45,7 @@ export function generateOfficialBundleCatalog(root: string, names: readonly stri
   checkInstallation('@deepseek-ai/dsh')
   return names.map((packageName) => {
     const entry = manifests.get(packageName)
-    if (entry === undefined || !entry.path.startsWith('packages/') || !packageName.startsWith('@deepseek-ai/dsh-') || entry.private || !entry.bundle) {
+    if (entry === undefined || !entry.path.startsWith('packages/') || !packageName.startsWith('@foreasylife/zerix-') || entry.private || !entry.bundle) {
       throw new Error(`${packageName}: Official catalog entries must be public DSH bundle packages`)
     }
     const parentURL = pathToFileURL(resolve(root, entry.path)).href

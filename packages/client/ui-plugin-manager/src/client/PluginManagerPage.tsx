@@ -10,7 +10,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import type { PluginInstallFailureKind, Registry } from '@deepseek-ai/dsh-api-remotes/client'
+import type { PluginInstallFailureKind, Registry } from '@foreasylife/zerix-api-remotes/client'
 import {
   Button, IconCheckCircleFillRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineMedium,
   IconChevronRightOutlineRegular, IconCloseOutlineMedium,
@@ -19,8 +19,8 @@ import {
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
   SegmentedTabs, StateDot, Switch, Tag, TerminalBlock, Toast, Tooltip, useAnchoredPosition, useDismissOnOutsidePointer,
   type IconProps, type StateDotState, type TerminalBlockLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots'
+} from '@foreasylife/zerix-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@foreasylife/zerix-client-ui-slots'
 import type { createNavigationStore } from './navigation-store.ts'
 import { rowConfigKey, type OfficialItem } from './config-ledger.ts'
 import { INSTALL_GIT_EXAMPLE, INSTALL_PATH_EXAMPLE, type PluginManagerLocaleKey } from './locales.ts'
@@ -97,33 +97,33 @@ const HIGHLIGHT_MS = 2_400
 
 /** Built-in profile bundles stay out of this page even when the profile declares them as dependencies. */
 const BUILTIN_PROFILE_BUNDLES = new Set([
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-sdk-app',
-  '@deepseek-ai/dsh-acp-app',
-  '@deepseek-ai/dsh-sdk-minimal',
+  '@foreasylife/zerix-base',
+  '@foreasylife/zerix-web-app',
+  '@foreasylife/zerix-headless',
+  '@foreasylife/zerix-sdk-app',
+  '@foreasylife/zerix-acp-app',
+  '@foreasylife/zerix-sdk-minimal',
 ])
 
 /** The optional bundles the main list always holds, in this order; new bundles join the main list. */
 const EXTENSION_BUNDLES = [
-  '@deepseek-ai/dsh-experimental-agent-team-profile',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
+  '@foreasylife/zerix-experimental-agent-team-profile',
+  '@foreasylife/zerix-experimental-voice-input-bundle',
+  '@foreasylife/zerix-experimental-auto-review',
+  '@foreasylife/zerix-experimental-inspector-profile',
 ]
 /** The optional bundles the main list holds back until the profile picks them; the More list shows them from the start. */
 const MORE_BUNDLES = [
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-subagent-codex',
-  '@deepseek-ai/dsh-subagent-claude-code',
+  '@foreasylife/zerix-experimental-tool-worktree',
+  '@foreasylife/zerix-experimental-cot-translation-bundle',
+  '@foreasylife/zerix-experimental-terminal-bundle',
+  '@foreasylife/zerix-experimental-session-search',
+  '@foreasylife/zerix-experimental-session-titles-bundle',
+  '@foreasylife/zerix-experimental-badge-skill-bundle',
+  '@foreasylife/zerix-experimental-ralph-bundle',
+  '@foreasylife/zerix-experimental-plugin-market-bundle',
+  '@foreasylife/zerix-subagent-codex',
+  '@foreasylife/zerix-subagent-claude-code',
 ]
 /**
  * Whether the main list shows an official optional bundle: the always-held ones, and any held-back one the profile enabled.
@@ -159,8 +159,9 @@ function orderOptionalBundles(packages: readonly PackageView[]): PackageView[] {
 
 /** Feature previews of official bundles, shown on their detail pages and selected by UI language. */
 const BUNDLE_PREVIEWS = new Map<string, Readonly<Record<'en' | 'zh', string>>>([
-  ['@deepseek-ai/dsh-experimental-badge-skill-bundle', { en: badgeSkillPreview, id: badgeSkillPreview }],
-  ['@deepseek-ai/dsh-experimental-voice-input-bundle', { en: voiceInputPreview, id: voiceInputPreview }],
+  ['@foreasylife/zerix-experimental-badge-skill-bundle', { en: badgeSkillPreview, id: badgeSkillPreview }],
+  ['@foreasylife/zerix-experimental-voice-input-bundle', { en: voiceInputPreview, id: voiceInputPreview }],
+
 ])
 
 /** How long a toast holds: long enough to read a failure that names what broke. */

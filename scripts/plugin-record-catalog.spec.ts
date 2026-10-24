@@ -29,8 +29,8 @@ function fixture(files: Record<string, string> = {}): string {
   const root = mkdtempSync(join(tmpdir(), 'dsh-plugin-record-catalog-'))
   roots.push(root)
   for (const [file, source] of Object.entries({
-    'packages/core/session/package.json': '{"name":"@deepseek-ai/dsh-session"}',
-    'packages/experimental/bridge/package.json': '{"name":"@deepseek-ai/dsh-experimental-bridge"}',
+    'packages/core/session/package.json': '{"name":"@foreasylife/zerix-session"}',
+    'packages/experimental/bridge/package.json': '{"name":"@foreasylife/zerix-experimental-bridge"}',
     [OWNER]: OWNER_SOURCE,
     ...files,
   })) put(root, file, source)
@@ -38,7 +38,7 @@ function fixture(files: Record<string, string> = {}): string {
 }
 
 function augmentation(members: string, heritage = ''): string {
-  return `export {}\ndeclare module '@deepseek-ai/dsh-session/types' {\n  interface PluginRecordMap ${heritage}{\n${members}\n  }\n}\n`
+  return `export {}\ndeclare module '@foreasylife/zerix-session/types' {\n  interface PluginRecordMap ${heritage}{\n${members}\n  }\n}\n`
 }
 
 const ENTRY = "    /** Retains a bridge entry. */\n    'plugin:bridge/entry': SavedEntry"
@@ -68,7 +68,7 @@ describe('plugin record declarations', () => {
     const root = fixture({ [RECORDS]: augmentation(ENTRY) })
     const records = collectPluginRecords(root)
     expect(records).toEqual([{
-      name: 'plugin:bridge/entry', owner: '@deepseek-ai/dsh-experimental-bridge', payload: 'SavedEntry',
+      name: 'plugin:bridge/entry', owner: '@foreasylife/zerix-experimental-bridge', payload: 'SavedEntry',
       doc: 'Retains a bridge entry.', source: RECORDS,
     }])
     put(root, RECORDS, `\n\n${augmentation(ENTRY)}`)
@@ -106,12 +106,12 @@ describe('plugin record declarations', () => {
       [OWNER_SOURCE.replace('{}', "{ 'plugin:session/entry': string }"), /must remain empty/],
       [OWNER_SOURCE.replace('Map {}', 'Map<T> {}'), /without extends or type parameters/],
     ] as const) expect(() => collectPluginRecords(fixture({ [OWNER]: source }))).toThrow(error)
-    expect(() => collectPluginRecords(fixture({ [RECORDS]: OWNER_SOURCE }))).toThrow('is outside @deepseek-ai/dsh-session')
+    expect(() => collectPluginRecords(fixture({ [RECORDS]: OWNER_SOURCE }))).toThrow('is outside @foreasylife/zerix-session')
   })
 
   it('finds and rejects record declarations outside experimental production source', () => {
     const root = fixture({
-      'packages/core/bridge/package.json': '{"name":"@deepseek-ai/dsh-experimental-bridge"}',
+      'packages/core/bridge/package.json': '{"name":"@foreasylife/zerix-experimental-bridge"}',
       'packages/core/bridge/src/records.ts': augmentation(ENTRY),
     })
     expect(() => collectPluginRecords(root)).toThrow('must belong to a package declared experimental')
@@ -120,7 +120,7 @@ describe('plugin record declarations', () => {
   it('requires the types module augmentation and verifiable package ownership', () => {
     expect(() => collectPluginRecords(fixture({
       [RECORDS]: augmentation(ENTRY).replace("dsh-session/types'", "dsh-session'"),
-    }))).toThrow("must augment declare module '@deepseek-ai/dsh-session/types'")
+    }))).toThrow("must augment declare module '@foreasylife/zerix-session/types'")
     for (const manifest of ['{}', 'broken json', '{"name":"@external/bridge"}']) {
       expect(() => collectPluginRecords(fixture({
         [RECORDS]: augmentation(ENTRY), 'packages/experimental/bridge/package.json': manifest,
@@ -162,7 +162,8 @@ describe('plugin record catalogue output', () => {
       ${ENTRY}
     `) }))
     const output = renderPluginRecordCatalog([...records].reverse())
-    expect(output).toContain('| \`plugin:bridge/entry\` | \`@deepseek-ai/dsh-experimental-bridge\` | Retains a bridge entry. | <code>SavedEntry</code>')
+    expect(output).toContain('| \`plugin:bridge/entry\` | \`@foreasylife/zerix-experimental-bridge\` | Retains a bridge entry. | <code>SavedEntry</code>')
+
     expect(output).toContain('Retains state \\| metadata.')
     expect(output).toContain("<code>{ value: string &#124; null; marker: 'a  b'; }</code>")
     expect(output).toContain(`[\`${RECORDS}\`](../${RECORDS})`)
@@ -174,7 +175,7 @@ describe('plugin record catalogue output', () => {
     const root = fixture({
       'tsconfig.host.json': JSON.stringify({ compilerOptions: {
         target: 'es2024', module: 'esnext', moduleResolution: 'bundler', strict: true, types: [],
-        paths: { '@deepseek-ai/dsh-session/types': ['./packages/core/session/src/types.ts'] },
+        paths: { '@foreasylife/zerix-session/types': ['./packages/core/session/src/types.ts'] },
       }, include: ['packages/**/src/**/*.ts'] }),
       [OWNER]: `${OWNER_SOURCE}\nexport interface SessionHeader { version: 4; id: string; createdAt: number }\nexport interface SessionEventMap {\n  /** One ordinary log event. */\n  'test/record': { value: string }\n}\n/** Declared ordinary event names. */\nexport type SessionEventType = keyof SessionEventMap\n/** Surface placement. */\nexport type SurfaceOp = 'append'\n/** Events which can produce model history. */\nexport type SurfaceEventType = 'test/record'\n/** One persisted event envelope. */\nexport type SessionEvent<T extends keyof SessionEventMap = keyof SessionEventMap> = {\n  [K in keyof SessionEventMap]: { type: K; seq: number; time: number; data: SessionEventMap[K]; surfaceOp: SurfaceOp }\n}[T]\n`,
       'packages/session/session-persistence-jsonl/src/format.ts': "interface HeaderLine {type: 'session'; version: number; id: string; delegationDepth: number}\nexport {}\n",

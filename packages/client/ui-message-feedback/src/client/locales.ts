@@ -1,6 +1,7 @@
 /** `feedback` namespace dictionaries. */
 
 /** English dictionary (the key-set source of truth). */
+
 export const en = {
   'action.like': 'Good response',
   'action.likeActive': 'Remove rating',

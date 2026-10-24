@@ -19,7 +19,7 @@ export const id = {
   'footnotes': 'Catatan kaki',
 } satisfies Record<MarkdownPreviewKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Markdown document renderer and its code/footnote controls. */
     documentMarkdown: MarkdownPreviewKey

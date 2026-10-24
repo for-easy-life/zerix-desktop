@@ -30,9 +30,9 @@ Load this plugin alongside a `ctx.fs` backend and the `dsh-tool-fs` tools when a
 Load a backend, then this plugin, then the tools. The policy listener should be the first decider registered for the `fs/*`-intent slots.
 
 ```yaml
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-fs-observation-policy'
-- name: '@deepseek-ai/dsh-tool-fs'
+- name: '@foreasylife/zerix-fs-local'
+- name: '@foreasylife/zerix-fs-observation-policy'
+- name: '@foreasylife/zerix-tool-fs'
 ```
 
 ### What changes for the model

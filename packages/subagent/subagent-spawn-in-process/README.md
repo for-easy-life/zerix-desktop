@@ -34,9 +34,9 @@ Choose the spawn backend when the child needs no parent conversation and running
 Load the subagent service and this backend, then configure one delegation tool per target. This is the smallest composition that exposes a `subagent` tool backed by spawn:
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-spawn-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@foreasylife/zerix-subagent'
+- name: '@foreasylife/zerix-subagent-spawn-in-process'
+- name: '@foreasylife/zerix-tool-subagent'
   config:
     provider: spawn
 ```

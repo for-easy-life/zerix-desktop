@@ -132,9 +132,9 @@ interface ComposerChainProps {
 A business package may install one entry only while a Remote waterfall request is pending:
 
 ```tsx
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { ChainSelect, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ComposerChainProps } from '@foreasylife/zerix-client-ui-conversation/client'
+import type { ChainSelect, PropsRuntime } from '@foreasylife/zerix-client-ui-slots'
+import type { SessionId } from '@foreasylife/zerix-session/types'
 
 interface Request {
   readonly sessionId: SessionId

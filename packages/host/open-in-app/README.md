@@ -32,7 +32,7 @@ Choose it for a Web deployment whose users work beside a local editor, Git GUI, 
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-host-open-in-app'
+- name: '@foreasylife/zerix-host-open-in-app'
   config:
     probeTimeoutMs: 10000
     iconTimeoutMs: 10000

@@ -28,7 +28,7 @@ Add this row to an agent preset to fix how every agent joined to that preset see
 ### Add the row to a preset
 
 ```yaml
-- name: '@deepseek-ai/dsh-agent-tool-presentation'
+- name: '@foreasylife/zerix-agent-tool-presentation'
   config:
     mode: ptc
 ```

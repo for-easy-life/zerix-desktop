@@ -59,9 +59,9 @@ The bundle inserts `tool-subagent-codex` as a Host row, so `subagent_codex` is a
 ```yaml
 - insert:
     - id: subagent-codex
-      name: '@deepseek-ai/dsh-subagent-codex'
+      name: '@foreasylife/zerix-subagent-codex'
     - id: tool-subagent-codex
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@foreasylife/zerix-tool-subagent'
       config:
         provider: codex
         toolName: subagent_codex

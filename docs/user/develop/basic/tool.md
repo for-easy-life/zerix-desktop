@@ -8,7 +8,7 @@ Replace `scratch-plugin/src/my-plugin.ts` with:
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@foreasylife/zerix-tools'
 
 export const name = 'greet-tool'
 export const inject = ['tools']

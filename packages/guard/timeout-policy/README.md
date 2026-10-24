@@ -34,7 +34,7 @@ Choose it when the model calls tools that can take a long time, those tools hono
 Mount the plugin with no configuration:
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-call-timeout-policy'
+- name: '@foreasylife/zerix-tool-call-timeout-policy'
 ```
 
 The limit is set where the tool is configured. For example, `dsh-tool-web`'s `fetchTimeoutMs`/`searchTimeoutMs` settings (default 30,000 ms) put the limit on `web_fetch` and `web_search`. Tools without a limit — the shipped `bash`, `read`, `write`, and `edit` — are never cut off. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-tool-web) lists the tool settings that produce limits.

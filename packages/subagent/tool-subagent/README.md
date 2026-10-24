@@ -32,9 +32,9 @@ Mount one instance per delegation target, each with a distinct `toolName`. The t
 Load the subagent service, an in-process or remote backend, and this tool; then name the provider. This composition exposes a `subagent` tool that delegates to the `spawn` backend:
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-spawn-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@foreasylife/zerix-subagent'
+- name: '@foreasylife/zerix-subagent-spawn-in-process'
+- name: '@foreasylife/zerix-tool-subagent'
   config:
     provider: spawn
     toolName: subagent

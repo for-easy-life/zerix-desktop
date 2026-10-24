@@ -34,7 +34,7 @@ On each turn whose tmux state changed, the model receives one source-tagged cont
 The minimal mount needs no configuration. A positive `refreshIntervalMs` additionally suppresses injections that fall within that many milliseconds of the latest one; omission or `0` injects whenever the tmux state changed since the last injection.
 
 ```yaml
-- name: '@deepseek-ai/dsh-tmux-context'
+- name: '@foreasylife/zerix-tmux-context'
   config:
     refreshIntervalMs: 60000
 ```

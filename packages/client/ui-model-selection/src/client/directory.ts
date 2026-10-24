@@ -4,14 +4,14 @@
  * Session's durable selection projection, then submit through the same
  * selectModel call. A switch made in either entry updates this shared state.
  */
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { TrackProductEvent } from '@foreasylife/zerix-client-product-analytics/client'
 import type {
   ModelCatalogFailure, ModelProviderGroup, ModelSelection, ModelSelectionProjection,
-} from '@deepseek-ai/dsh-api-session-controller/types'
-import type { SessionId } from '@deepseek-ai/dsh-api-remotes/client'
-import type { RemoteResult, TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
-import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+} from '@foreasylife/zerix-api-session-controller/types'
+import type { SessionId } from '@foreasylife/zerix-api-remotes/client'
+import type { RemoteResult, TypertClientRemote } from '@foreasylife/zerix-typert-protocol'
+import type { ObservableSnapshot, SnapshotStore } from '@foreasylife/zerix-client-store'
+import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import type { ModelCatalogDirectory } from './catalog.ts'
 
 /** Directory snapshot both entries render from. */

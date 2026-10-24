@@ -28,7 +28,7 @@ Mount this plugin for the inspection registry or programmatic dynamic-package li
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-cordis-host-runner'
+- name: '@foreasylife/zerix-cordis-host-runner'
   config:
     vmTimeoutMs: 5000
 ```

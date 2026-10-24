@@ -5,6 +5,7 @@ export const NS = 'trajectory'
 
 /** English dictionary (the key-set source of truth). */
 export const en = {
+
   'view.trajectory': 'Trajectory',
   'toolbar.aria': 'Trajectory toolbar',
   'toolbar.duration': 'Duration',

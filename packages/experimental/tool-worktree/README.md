@@ -28,8 +28,8 @@ In the GUI, open **Plugins → Official → Git Worktrees** and turn on the swit
 For an explicit composition, mount this function plugin after the worktree runtime and tool registry.
 
 ```yaml
-- name: '@deepseek-ai/dsh-experimental-worktree'
-- name: '@deepseek-ai/dsh-experimental-tool-worktree'
+- name: '@foreasylife/zerix-experimental-worktree'
+- name: '@foreasylife/zerix-experimental-tool-worktree'
 ```
 
 Call `create_worktree({ name?: string, from?: string })`. Success returns the canonical checkout `path`, new `branch`, pinned `baseCommit`, and source `repositoryRoot`, and changes the calling Session's current working directory. To leave, call `working_directory({ cd: path })`; the checkout and branch remain. The [generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-experimental-tool-worktree) owns the exact schema and model-facing description.

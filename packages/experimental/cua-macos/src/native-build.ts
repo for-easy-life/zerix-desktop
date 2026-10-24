@@ -3,8 +3,8 @@ import { constants } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { access, mkdir, readFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
-import type { SubprocessOutcome, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { withFileLock, writeFileAtomic } from '@foreasylife/zerix-atomic-write'
+import type { SubprocessOutcome, SubprocessRuntime } from '@foreasylife/zerix-subprocess'
 
 /** Architecture names used by the platform-specific native payload. */
 export type NativeArchitecture = 'arm64' | 'x64'

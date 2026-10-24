@@ -11,8 +11,9 @@ import { en, id as idCopy } from './locales.ts'
  * @param limits - Resolved parser limits.
  */
 export function apply(ctx: Context, limits: Config['excel']): void {
-  const id = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/excel'
+  const id = '@foreasylife/zerix-client-ui-sidebar-documentpreview/excel'
   ctx.effect(() => ctx.locale.register('sidebarExcel', { id: idCopy, en }))
+
   const t = ctx.locale.bind('sidebarExcel')
   ctx.effect(() => ctx.documentPreviews.register({
     id, extensions: ['xlsx', 'xls', 'csv', 'tsv'], binaryExtensions: ['xlsx', 'xls'], priority: 'builtin',

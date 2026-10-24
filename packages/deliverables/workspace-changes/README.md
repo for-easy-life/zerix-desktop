@@ -26,7 +26,7 @@ This plugin summarizes which files each top-level turn changed, with per-file li
 The shipped Web bundle mounts this plugin. Mount it in any composition with the `subprocess` capability and a git executable on the Host:
 
 ```yaml
-- name: '@deepseek-ai/dsh-workspace-changes'
+- name: '@foreasylife/zerix-workspace-changes'
   config:
     maxFiles: 500
 ```

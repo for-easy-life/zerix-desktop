@@ -28,7 +28,7 @@ Mount this plugin in every composition that runs the agent loop with an image-ca
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-compaction-image-offload'
+- name: '@foreasylife/zerix-compaction-image-offload'
 ```
 
 ### What you can observe

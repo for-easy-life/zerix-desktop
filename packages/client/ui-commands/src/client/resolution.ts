@@ -1,15 +1,16 @@
 /** Command identity and localized input spelling over the effective Host catalog. */
-import type { CommandDescriptor } from '@deepseek-ai/dsh-commands/types'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
+import type { CommandDescriptor } from '@foreasylife/zerix-commands/types'
+import type { TranslateNS } from '@foreasylife/zerix-client-locale/client'
 import { en, id } from './locales.ts'
 
+
 const BUILTINS = {
-  goal: '@deepseek-ai/dsh-command-goal',
-  plan: '@deepseek-ai/dsh-plan-mode',
-  feedback: '@deepseek-ai/dsh-command-feedback',
-  compact: '@deepseek-ai/dsh-command-compact',
-  permission: '@deepseek-ai/dsh-permission-presets',
-  export: '@deepseek-ai/dsh-session-log-export',
+  goal: '@foreasylife/zerix-command-goal',
+  plan: '@foreasylife/zerix-plan-mode',
+  feedback: '@foreasylife/zerix-command-feedback',
+  compact: '@foreasylife/zerix-command-compact',
+  permission: '@foreasylife/zerix-permission-presets',
+  export: '@foreasylife/zerix-session-log-export',
 } as const
 
 /** Names whose first-party definitions have localized client presentation. */

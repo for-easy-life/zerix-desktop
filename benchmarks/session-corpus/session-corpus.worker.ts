@@ -5,26 +5,26 @@ import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import SessionController from '@deepseek-ai/dsh-api-session-controller'
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { Session, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import type { CheckpointRecord } from '@deepseek-ai/dsh-session-projection-cache'
-import SqliteSessionQueryEngine from '@deepseek-ai/dsh-session-query-sqlite'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@foreasylife/zerix-agent-preset-registry'
+import RemoteAccessService from '@foreasylife/zerix-api-remote-access'
+import SessionController from '@foreasylife/zerix-api-session-controller'
+import { currentSessionMessageProjections } from '@foreasylife/zerix-session-format-catalog/message-projections'
+import { Session, SessionLogOffset } from '@foreasylife/zerix-session'
+import type { SessionId } from '@foreasylife/zerix-session'
+import * as JsonlSessionPersistence from '@foreasylife/zerix-session-persistence-jsonl'
+import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@foreasylife/zerix-session-projection-cache'
+import type { CheckpointRecord } from '@foreasylife/zerix-session-projection-cache'
+import SqliteSessionQueryEngine from '@foreasylife/zerix-session-query-sqlite'
+import * as SessionStatsPlugin from '@foreasylife/zerix-session-stats'
+import SessionTitleService from '@foreasylife/zerix-session-title'
+import * as SessionTurnOutlinePlugin from '@foreasylife/zerix-session-turn-outline'
+import Storage from '@foreasylife/zerix-storage'
+import * as StorageDomain from '@foreasylife/zerix-storage-domain'
+import type { KvTable } from '@foreasylife/zerix-storage-domain'
+import * as StorageJson from '@foreasylife/zerix-storage-json'
+import TokenMeter from '@foreasylife/zerix-token-meter'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { ANCHOR_COUNT } from './corpus-shape.ts'
@@ -359,10 +359,10 @@ async function measureFork(root: string, ranks: readonly number[]): Promise<Fork
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-session-persistence-jsonl',
-  '@deepseek-ai/dsh-session-query-sqlite',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@foreasylife/zerix-api-session-controller',
+  '@foreasylife/zerix-session-persistence-jsonl',
+  '@foreasylife/zerix-session-query-sqlite',
+  '@foreasylife/zerix-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: session-corpus.worker.js <root> <anchors anchors...|seed name count|list count|search|fork ranks...>'

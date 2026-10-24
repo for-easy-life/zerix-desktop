@@ -34,7 +34,7 @@ Use `dsh-skill` when agents should load skills from more than one source through
 Load the plugin like any Cordis plugin. The only configuration limits how many completed provider catalogs are kept in memory; everything else is provider behavior.
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill'
+- name: '@foreasylife/zerix-skill'
 ```
 
 | Field | Default | Meaning |

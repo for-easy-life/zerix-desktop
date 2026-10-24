@@ -35,7 +35,7 @@ The smallest addition to an existing composition is the two-package fragment fro
 
 ```yaml
 - id: tool-agent-team
-  name: '@deepseek-ai/dsh-experimental-tool-agent-team'
+  name: '@foreasylife/zerix-experimental-tool-agent-team'
   config:
     freshProvider: spawn
     forkProvider: fork

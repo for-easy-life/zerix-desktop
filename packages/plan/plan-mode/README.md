@@ -34,7 +34,7 @@ Choose plan mode when the agent should explore and design before executing and y
 The only required configuration is the guidance text the agent follows while planning; anything else you add fails at load.
 
 ```yaml
-- name: '@deepseek-ai/dsh-plan-mode'
+- name: '@foreasylife/zerix-plan-mode'
   config:
     section: |
       You are in plan mode. Explore and design before presenting the complete

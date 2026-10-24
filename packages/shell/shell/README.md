@@ -55,7 +55,7 @@ The seam is not an executor: mount exactly one provider per composition, and the
 
 ```yaml
 - id: bash
-  name: '@deepseek-ai/dsh-bash-local'
+  name: '@foreasylife/zerix-bash-local'
   config:
     cwd: /path/to/workspace
 ```

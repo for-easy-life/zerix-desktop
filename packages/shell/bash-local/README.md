@@ -31,7 +31,7 @@ Load the executor with the budgets you want; every field has a default, so the s
 
 ```yaml
 - id: bash
-  name: '@deepseek-ai/dsh-bash-local'
+  name: '@foreasylife/zerix-bash-local'
   config:
     cwd: /path/to/workspace
     timeoutMs: 120000

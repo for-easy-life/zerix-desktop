@@ -32,7 +32,7 @@ Use `Deque<T>` when entries can accumulate across asynchronous work and the cons
 Import the deque, append entries at the tail, and check `size` before removing an entry whose type may include `undefined`:
 
 ```ts
-import { Deque } from '@deepseek-ai/dsh-deque'
+import { Deque } from '@foreasylife/zerix-deque'
 
 const frames = new Deque<string>()
 frames.pushBack('first')

@@ -115,5 +115,5 @@ export const id: Record<AgentPresetSettingsKey, string> = {
 // The resolution itself is the shared fold in `dsh-agent-preset-registry/display`,
 // re-exported here so every surface in this plugin reads one path; the
 // Settings plugin list inlines the same fold over this plugin's dictionaries.
-export { isBuiltInPreset, presetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
-export type { PresetDisplaySource, PresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
+export { isBuiltInPreset, presetDisplayText } from '@foreasylife/zerix-agent-preset-registry/display'
+export type { PresetDisplaySource, PresetDisplayText } from '@foreasylife/zerix-agent-preset-registry/display'

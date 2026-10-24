@@ -61,9 +61,9 @@ The bundle inserts `tool-subagent-claude-code` as a Host row, so `subagent_claud
 ```yaml
 - insert:
     - id: subagent-claude-code
-      name: '@deepseek-ai/dsh-subagent-claude-code'
+      name: '@foreasylife/zerix-subagent-claude-code'
     - id: tool-subagent-claude-code
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@foreasylife/zerix-tool-subagent'
       config:
         provider: claude-code
         toolName: subagent_claude_code

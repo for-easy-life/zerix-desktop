@@ -5,6 +5,7 @@ export const NS = 'session-inspector'
 
 /** English dictionary (the key-set source of truth). */
 export const en = {
+
   'tab.title': 'Session Log',
   'tab.description': 'Analyze raw logs and grouped chat messages for the current session in the sidebar.',
   'view.presentation': 'Presentation',

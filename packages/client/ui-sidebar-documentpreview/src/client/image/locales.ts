@@ -25,7 +25,7 @@ export const id = {
   unsupported: 'Pratinjau gambar memerlukan isi file yang lengkap.',
 } satisfies Record<ImagePreviewKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Image preview selection, accessible name, and status text. */
     sidebarImage: ImagePreviewKey

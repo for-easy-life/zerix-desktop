@@ -31,7 +31,7 @@ Add one entry per server; nothing else is required. After the harness starts, th
 
 ```yaml
 - id: mcp-github
-  name: '@deepseek-ai/dsh-mcp-client'
+  name: '@foreasylife/zerix-mcp-client'
   config:
     serverName: github
     transport: stdio
@@ -41,7 +41,7 @@ Add one entry per server; nothing else is required. After the harness starts, th
       GITHUB_TOKEN: !!js process.env.GITHUB_TOKEN
 
 - id: mcp-web
-  name: '@deepseek-ai/dsh-mcp-client'
+  name: '@foreasylife/zerix-mcp-client'
   config:
     serverName: web
     transport: streamable-http

@@ -30,10 +30,10 @@ Mount this provider when a deployment has local language servers — for example
 The `servers` record maps each stable provider id to one server command. The provider resolves every executable at load after credential scrubbing, so a bad entry prevents every provider from registering; processes launch lazily on the first matching query.
 
 ```yaml
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-subprocess-local'
-- name: '@deepseek-ai/dsh-lsp'
-- name: '@deepseek-ai/dsh-lsp-stdio'
+- name: '@foreasylife/zerix-fs-local'
+- name: '@foreasylife/zerix-subprocess-local'
+- name: '@foreasylife/zerix-lsp'
+- name: '@foreasylife/zerix-lsp-stdio'
   config:
     servers:
       typescript:
@@ -41,7 +41,7 @@ The `servers` record maps each stable provider id to one server command. The pro
         args: ['--stdio']
         extensionToLanguage:
           '.ts': typescript
-- name: '@deepseek-ai/dsh-tool-lsp'
+- name: '@foreasylife/zerix-tool-lsp'
 ```
 
 | Field | Default | Meaning |

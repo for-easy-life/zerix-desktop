@@ -1,12 +1,12 @@
 import { Context } from '@deepseek-ai/cordis'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import WorkingDirectory from '@foreasylife/zerix-working-directory'
+import type { Agent } from '@foreasylife/zerix-agent'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
+import LocalFileSystem from '@foreasylife/zerix-fs-local'
+import * as FsPolicy from '@foreasylife/zerix-fs-observation-policy'
+import * as ToolFs from '@foreasylife/zerix-tool-fs'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session

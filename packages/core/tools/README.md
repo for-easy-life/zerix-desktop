@@ -36,7 +36,7 @@ Canonical values belong to execution; the Session records rendered content and o
 ```ts
 import { readFile } from 'node:fs/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@foreasylife/zerix-tools'
 
 declare const ctx: Context
 
@@ -66,7 +66,7 @@ The unified schema DSL supports `string`, `number`, `integer`, `boolean`, `null`
 The `mode` config decides what the model sees: `native` (every visible schema) or `ptc` (only `run_code` plus a generated SDK). The runtime supplies evaluation syntax, output syntax and state-retention guidance through `executionInstructions`; this package owns tool-call rules, SDK declarations and image-result attachment.
 
 ```yaml
-- name: '@deepseek-ai/dsh-tools'
+- name: '@foreasylife/zerix-tools'
   config:
     mode: native
 ```

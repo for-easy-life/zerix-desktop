@@ -34,8 +34,8 @@ Choose this backend when a deployment holds an Exa API key and wants Exa's keywo
 Load the web service and the provider; the API key falls back to `$EXA_API_KEY` from the launch environment, and all other settings have safe defaults.
 
 ```yaml
-- name: '@deepseek-ai/dsh-web'
-- name: '@deepseek-ai/dsh-web-search-exa'
+- name: '@foreasylife/zerix-web'
+- name: '@foreasylife/zerix-web-search-exa'
   config:
     apiKey: !!js process.env.EXA_API_KEY
 ```

@@ -3,6 +3,7 @@
 export const NS = 'cordis'
 
 /** English dictionary (the key-set source of truth). */
+
 export const en = {
   'row.defineTitle': 'Register Cordis Plugin',
   'a11y.preparing': 'Preparing a Cordis tool call',

@@ -32,8 +32,8 @@ Choose it when you want full-text recall over prior sessions with ranking and pa
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-session'
-- name: '@deepseek-ai/dsh-session-query-sqlite'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-query-sqlite'
   config:
     path: /absolute/path/to/session-search.db
 ```

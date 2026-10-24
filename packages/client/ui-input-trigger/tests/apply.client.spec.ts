@@ -6,12 +6,12 @@
  */
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createScope, scopeOf } from '@deepseek-ai/dsh-api-session-controller/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { apply, inject, InputTriggerService } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import type { MenuViewInjected } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
+import { createScope, scopeOf } from '@foreasylife/zerix-api-session-controller/client'
+import { SlotRegistry } from '@foreasylife/zerix-client-ui-renderer/client'
+import type { SessionId } from '@foreasylife/zerix-session/types'
+import { apply, inject, InputTriggerService } from '@foreasylife/zerix-client-ui-input-trigger/client'
+import type { MenuViewInjected } from '@foreasylife/zerix-client-ui-input-trigger/client'
 
 const sid = (k: string): SessionId => k as SessionId
 

@@ -54,7 +54,7 @@ Request `agentOptions` override `provider`, `model`, and `maxTokens` independent
 
 ```yaml
 - id: subagent-dsh-sdk
-  name: '@deepseek-ai/dsh-subagent-dsh-sdk'
+  name: '@foreasylife/zerix-subagent-dsh-sdk'
   config:
     providerName: dsh-sdk
     profile: sdk
@@ -64,7 +64,7 @@ Request `agentOptions` override `provider`, `model`, and `maxTokens` independent
     env:
       DEEPSEEK_API_KEY: !!js process.env.DEEPSEEK_API_KEY
 - id: tool-subagent
-  name: '@deepseek-ai/dsh-tool-subagent'
+  name: '@foreasylife/zerix-tool-subagent'
   config: { provider: dsh-sdk, toolName: subagent, maxDepth: 'provider-managed' }
 ```
 

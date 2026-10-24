@@ -1,9 +1,10 @@
 /** Browser plugin contributing the Session Inspector Log sidebar tab. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
+import type {} from '@foreasylife/zerix-client-locale/client'
+import type {} from '@foreasylife/zerix-client-ui-sidebar-right/client'
 import { en, id, NS } from './locales.ts'
+
 import { registerInspectorTab } from './views/index.ts'
 
 /** Services required to register the localized Session-bound sidebar tab. */

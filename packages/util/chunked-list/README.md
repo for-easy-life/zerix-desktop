@@ -26,7 +26,7 @@ kind: "package-library"
 Use this list when an append-only collection needs immutable versions and JSON-compatible storage. An empty list is `undefined`; appending returns a new head without modifying existing nodes. The list shares stored values by reference, so callers must treat them as immutable.
 
 ```ts
-import { appendChunkedList, iterateChunkedList } from '@deepseek-ai/dsh-chunked-list'
+import { appendChunkedList, iterateChunkedList } from '@foreasylife/zerix-chunked-list'
 
 const first = appendChunkedList(undefined, 'first')
 const second = appendChunkedList(first, 'second')

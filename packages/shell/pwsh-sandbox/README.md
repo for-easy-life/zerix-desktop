@@ -43,14 +43,14 @@ On Windows, mount the ACL restricted-token provider; on Linux and macOS, mount t
 
 ```yaml
 - id: sandbox
-  name: '@deepseek-ai/dsh-sandbox-windows-acl'
+  name: '@foreasylife/zerix-sandbox-windows-acl'
 - id: sandbox-policy
-  name: '@deepseek-ai/dsh-sandbox-policy'
+  name: '@foreasylife/zerix-sandbox-policy'
   config:
     mode: read-only
     workspaceRoot: !!js process.cwd() # fallback for calls without a session cwd
 - id: bash
-  name: '@deepseek-ai/dsh-pwsh-sandbox'
+  name: '@foreasylife/zerix-pwsh-sandbox'
 ```
 
 ### Denials and escalation

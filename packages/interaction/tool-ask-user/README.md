@@ -29,7 +29,7 @@ Shipped presets use blocking mode. To enable timed mode, set `mode: timed` on th
 
 ```yaml
 - id: tool-ask-user
-  name: '@deepseek-ai/dsh-tool-ask-user'
+  name: '@foreasylife/zerix-tool-ask-user'
   config:
     mode: timed
     timeout: 120

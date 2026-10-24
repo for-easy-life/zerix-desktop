@@ -26,7 +26,7 @@ A deployment can enable one browser-use provider at a time. Loading another prov
 Mount the service once beside the chosen provider in a Cordis composition:
 
 ```yaml
-- name: '@deepseek-ai/dsh-browser-use'
+- name: '@foreasylife/zerix-browser-use'
 ```
 
 The service has no configuration. Provider plugins inject `browserUse` and call `ctx.browserUse.register(BrowserUseProviderName(name))`; the brand is exported from `@deepseek-ai/dsh-browser-use/brand`. The returned effect disposer releases that registration.

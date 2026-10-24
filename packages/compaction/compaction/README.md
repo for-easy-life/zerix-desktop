@@ -38,8 +38,8 @@ When condensation runs, the selected older span of the conversation is replaced 
 Mount the shipped backend to register the condensation service, and add `dsh-command-compact` for the on-demand command:
 
 ```yaml
-- name: '@deepseek-ai/dsh-compaction-basic'
-- name: '@deepseek-ai/dsh-command-compact'
+- name: '@foreasylife/zerix-compaction-basic'
+- name: '@foreasylife/zerix-command-compact'
 ```
 
 With these two rows the feature is on: the conversation condenses automatically as it grows, and `/compact` condenses immediately on request and reports how many history items were replaced. If no backend is mounted, nothing condenses and `/compact` fails; the full dependency chain for the shipped backend is in its own README.

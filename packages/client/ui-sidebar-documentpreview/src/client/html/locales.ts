@@ -19,7 +19,7 @@ export const id = {
   failed: 'Dokumen HTML ini tidak dapat dipratinjau.',
 } satisfies Record<HtmlPreviewKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** HTML preview selection and status text. */
     documentHtml: HtmlPreviewKey

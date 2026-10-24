@@ -9,13 +9,13 @@ import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import LocalCredentials from '@deepseek-ai/dsh-credentials-local'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
-import * as FrontendStatic from '@deepseek-ai/dsh-host-frontend-static'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
+import * as Connection from '@foreasylife/zerix-client-connection'
+import LocalCredentials from '@foreasylife/zerix-credentials-local'
+import WebServer from '@foreasylife/zerix-host-webserver'
+import * as FrontendStatic from '@foreasylife/zerix-host-frontend-static'
+import TypertRegistry from '@foreasylife/zerix-typert-registry'
+import TypertGateway from '@foreasylife/zerix-api-gateway'
+import RemoteAccess from '@foreasylife/zerix-api-remote-access'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import WebSocket from 'ws'
 import { z } from 'zod'
@@ -209,13 +209,13 @@ async function boot(): Promise<Host> {
   await writeFile(distIndex, '<head></head><body>operator fixture</body>')
   const configPath = join(root, 'cordis.yml')
   const rows = [
-    { name: '@deepseek-ai/dsh-credentials-local', config: { path: join(root, '.credentials.yaml'), watch: false } },
-    { name: '@deepseek-ai/dsh-host-webserver', config: { host: '127.0.0.1', port: 0 } },
-    { name: '@deepseek-ai/dsh-client-connection' },
-    { name: '@deepseek-ai/dsh-host-frontend-static', config: { distIndex } },
-    { name: '@deepseek-ai/dsh-typert-registry' },
-    { name: '@deepseek-ai/dsh-api-remote-access' },
-    { name: '@deepseek-ai/dsh-api-gateway' },
+    { name: '@foreasylife/zerix-credentials-local', config: { path: join(root, '.credentials.yaml'), watch: false } },
+    { name: '@foreasylife/zerix-host-webserver', config: { host: '127.0.0.1', port: 0 } },
+    { name: '@foreasylife/zerix-client-connection' },
+    { name: '@foreasylife/zerix-host-frontend-static', config: { distIndex } },
+    { name: '@foreasylife/zerix-typert-registry' },
+    { name: '@foreasylife/zerix-api-remote-access' },
+    { name: '@foreasylife/zerix-api-gateway' },
     { name: '@fixture/operator-connect' },
   ]
   await writeFile(configPath, rows.map(row => `- ${JSON.stringify({ ...row, name: `cordis:${row.name}` })}`).join('\n') + '\n')
@@ -225,13 +225,13 @@ async function boot(): Promise<Host> {
     await ctx.plugin(Loader)
     Object.assign(ctx.loader.builtins, {
       include: Include,
-      '@deepseek-ai/dsh-credentials-local': LocalCredentials,
-      '@deepseek-ai/dsh-host-webserver': WebServer,
-      '@deepseek-ai/dsh-client-connection': Connection,
-      '@deepseek-ai/dsh-host-frontend-static': FrontendStatic,
-      '@deepseek-ai/dsh-typert-registry': TypertRegistry,
-      '@deepseek-ai/dsh-api-remote-access': RemoteAccess,
-      '@deepseek-ai/dsh-api-gateway': TypertGateway,
+      '@foreasylife/zerix-credentials-local': LocalCredentials,
+      '@foreasylife/zerix-host-webserver': WebServer,
+      '@foreasylife/zerix-client-connection': Connection,
+      '@foreasylife/zerix-host-frontend-static': FrontendStatic,
+      '@foreasylife/zerix-typert-registry': TypertRegistry,
+      '@foreasylife/zerix-api-remote-access': RemoteAccess,
+      '@foreasylife/zerix-api-gateway': TypertGateway,
       '@fixture/operator-connect': OperatorConnectFixture,
     })
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })

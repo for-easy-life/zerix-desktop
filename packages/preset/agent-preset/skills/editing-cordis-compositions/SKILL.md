@@ -34,7 +34,7 @@ Write a bundle directory in the workspace with exactly two files, then install i
 ```yaml
 - insert:
     - id: preset-review
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@foreasylife/zerix-agent-preset'
       config:
         id: review
         name: Review
@@ -42,11 +42,11 @@ Write a bundle directory in the workspace with exactly two files, then install i
         order: 10
         plugins:
           - id: persona
-            name: '@deepseek-ai/dsh-persona'
+            name: '@foreasylife/zerix-persona'
             config:
               prefix: You review software changes.
           - id: tool-bash
-            name: '@deepseek-ai/dsh-tool-bash'
+            name: '@foreasylife/zerix-tool-bash'
 ```
 
 Install with `plugin_manager`, `action: install_bundle`, `target` set to the absolute bundle directory. It runs package installation and bundle selection itself; do not reproduce those steps with shell commands.
@@ -57,7 +57,7 @@ Override the declaration by its Loader row id instead of inserting. The override
 
 ```yaml
 - id: preset-standard
-  name: '@deepseek-ai/dsh-agent-preset'
+  name: '@foreasylife/zerix-agent-preset'
   config:
     id: standard
     order: 1

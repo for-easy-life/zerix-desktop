@@ -63,7 +63,7 @@ export const id = {
   'address.unknown': 'Halaman sudah berpindah; wadah ini tidak dapat membaca URL barunya.',
 } satisfies Record<SidebarBrowserKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Sidebar Browser labels, navigation controls, and failures. */
     sidebarBrowser: SidebarBrowserKey

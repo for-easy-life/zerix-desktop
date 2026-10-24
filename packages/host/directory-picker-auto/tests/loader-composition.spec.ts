@@ -17,13 +17,13 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import HttpServer from '@deepseek-ai/dsh-host-webserver'
-import type { DirectoryPicker } from '@deepseek-ai/dsh-host-directory-picker'
-import BrowseDirectoryPicker from '@deepseek-ai/dsh-host-directory-picker-browse'
-import NativeDirectoryPicker from '@deepseek-ai/dsh-host-directory-picker-native'
+import HttpServer from '@foreasylife/zerix-host-webserver'
+import type { DirectoryPicker } from '@foreasylife/zerix-host-directory-picker'
+import BrowseDirectoryPicker from '@foreasylife/zerix-host-directory-picker-browse'
+import NativeDirectoryPicker from '@foreasylife/zerix-host-directory-picker-native'
 import {
   createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
-} from '@deepseek-ai/dsh-launch-environment'
+} from '@foreasylife/zerix-launch-environment'
 import { probeNonLoopbackIpv4 } from '../../../../scripts/test-non-loopback-address.ts'
 import * as DirectoryPickerAuto from '../src/index.ts'
 
@@ -50,11 +50,11 @@ vi.mock('node:fs/promises', async (importOriginal) => {
   }
 })
 
-const AUTO = '@deepseek-ai/dsh-host-directory-picker-auto'
-const NATIVE = '@deepseek-ai/dsh-host-directory-picker-native'
-const BROWSE = '@deepseek-ai/dsh-host-directory-picker-browse'
-const NATIVE_SURFACE = '@deepseek-ai/dsh-client-ui-directory-picker-native'
-const BROWSE_SURFACE = '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+const AUTO = '@foreasylife/zerix-host-directory-picker-auto'
+const NATIVE = '@foreasylife/zerix-host-directory-picker-native'
+const BROWSE = '@foreasylife/zerix-host-directory-picker-browse'
+const NATIVE_SURFACE = '@foreasylife/zerix-client-ui-directory-picker-native'
+const BROWSE_SURFACE = '@foreasylife/zerix-client-ui-directory-picker-browse'
 
 /**
  * This machine's first non-internal IPv4 address that really accepts a listen.
@@ -112,7 +112,7 @@ async function loadComposition(
   root = await mkdtemp(join(tmpdir(), 'dsh-directory-picker-auto-'))
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-host-webserver'",
+    "- name: '@foreasylife/zerix-host-webserver'",
     '  config:',
     `    host: '${bindHost}'`,
     '    port: 0',
@@ -127,7 +127,7 @@ async function loadComposition(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-host-webserver', HttpServer],
+    ['@foreasylife/zerix-host-webserver', HttpServer],
     [AUTO, DirectoryPickerAuto],
     [NATIVE, NativeDirectoryPicker],
     [BROWSE, BrowseDirectoryPicker],

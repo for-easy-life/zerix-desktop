@@ -49,7 +49,7 @@ The [base](../../bundle/base/README.md) and standalone [sdk-minimal](../../bundl
 
 ```yaml
 - id: mcp-resources
-  name: '@deepseek-ai/dsh-mcp-resources'
+  name: '@foreasylife/zerix-mcp-resources'
 ```
 
 The first provider in a scope registers its shared tools; removing the last removes those local registrations, while inherited providers and tools remain visible. The resource service owns the shared tool effects independently of the first provider's plugin, so unloading that provider cannot remove tools needed by another server. Provider selection and the server-name prompt use the same scoped registry. Each call resolves its server before dispatch.

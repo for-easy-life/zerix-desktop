@@ -32,13 +32,13 @@ Load this plugin in any composition where the agent should run bash commands: it
 The common path is an executor provider, the environment registry, and this tool; add the job runtime when the agent may run commands in the background.
 
 ```yaml
-- name: '@deepseek-ai/dsh-bash-local'
-- name: '@deepseek-ai/dsh-shell-env'
-- name: '@deepseek-ai/dsh-tool-bash'
+- name: '@foreasylife/zerix-bash-local'
+- name: '@foreasylife/zerix-shell-env'
+- name: '@foreasylife/zerix-tool-bash'
 
 # Optional: background jobs
-- name: '@deepseek-ai/dsh-jobs-local'
-- name: '@deepseek-ai/dsh-tool-jobs'
+- name: '@foreasylife/zerix-jobs-local'
+- name: '@foreasylife/zerix-tool-jobs'
 ```
 
 The config fields govern the background surface.

@@ -34,8 +34,8 @@ Choose spill storage when a deployment needs to keep full text retrievable after
 Mount a backend and the policy together; with `maxInlineTokens` set, an oversized text/image tool result becomes a preview plus a locator automatically.
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@foreasylife/zerix-spill-local'
+- name: '@foreasylife/zerix-spill-policy'
   config:
     maxInlineTokens: 12500
 ```

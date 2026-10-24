@@ -38,7 +38,7 @@ Install `@deepseek-ai/dsh-skill-badge` into the profile and insert its plugin ro
 ```yaml
 - insert:
     - id: skill-badge
-      name: '@deepseek-ai/dsh-skill-badge'
+      name: '@foreasylife/zerix-skill-badge'
 ```
 
 After enabling, `dsh-badge` appears in the available skills of the session catalog. The skill covers remote Markdown badges (Shields.io-based) and a packaged PNG badge asset for targets that cannot fetch remote images reliably.

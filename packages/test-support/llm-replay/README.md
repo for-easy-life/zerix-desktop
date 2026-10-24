@@ -33,7 +33,7 @@ With `providers` configured, the plugin registers a replay-only adapter whose ca
 
 ```yaml
 - id: llm-replay
-  name: '@deepseek-ai/dsh-llm-replay'
+  name: '@foreasylife/zerix-llm-replay'
   config:
     providers:
       - id: deepseek-official

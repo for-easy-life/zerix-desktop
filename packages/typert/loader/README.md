@@ -30,8 +30,8 @@ Mount this plugin in a Host Loader composition that loads packages publishing ge
 Load the registry and the loader; the loader defaults to discovering every Loader entry:
 
 ```yaml
-- name: '@deepseek-ai/dsh-typert-registry'
-- name: '@deepseek-ai/dsh-typert-loader'
+- name: '@foreasylife/zerix-typert-registry'
+- name: '@foreasylife/zerix-typert-loader'
 ```
 
 | Field | Default | Meaning |

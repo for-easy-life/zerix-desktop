@@ -5,7 +5,7 @@ import type { OfficialBundleCatalogEntry } from './official-bundles.ts'
 /** Official on-demand entries, independent of installed packages and registry availability. */
 export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] = [
   {
-    packageName: '@deepseek-ai/dsh-subagent-claude-code',
+    packageName: '@foreasylife/zerix-subagent-claude-code',
     meta: {
       title: { 'en': 'Claude Code subagent', 'id': 'Subagen Claude Code' },
       description: { 'en': 'Delegate one task to Claude Code using its native authentication and settings.', 'id': 'Delegasikan satu tugas ke Claude Code memakai autentikasi dan pengaturan aslinya.' },
@@ -13,7 +13,7 @@ export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-subagent-codex',
+    packageName: '@foreasylife/zerix-subagent-codex',
     meta: {
       title: { 'en': 'Codex subagent', 'id': 'Subagen Codex' },
       description: { 'en': 'Delegate one task to Codex using its native authentication and settings.', 'id': 'Delegasikan satu tugas ke Codex memakai autentikasi dan pengaturan aslinya.' },

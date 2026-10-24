@@ -28,7 +28,7 @@ Use `writeFileAtomic` when a file-backed store must replace complete text or bin
 ### Writing a file atomically
 
 ```ts
-import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { writeFileAtomic } from '@foreasylife/zerix-atomic-write'
 
 declare const text: string
 await writeFileAtomic('/home/u/.dsh/cordis.patch.yml', text, { mode: 0o600 })
@@ -41,7 +41,7 @@ Parent directories are created as needed, and readers observe either the old or 
 For a read-render-commit cycle that a bare atomic commit cannot make safe on its own, hold the writer lock around the operation:
 
 ```text
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { withFileLock, writeFileAtomic } from '@foreasylife/zerix-atomic-write'
 
 declare const render: (previous: string) => string
 declare const readCurrent: () => Promise<string>

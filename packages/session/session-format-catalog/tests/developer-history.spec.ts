@@ -1,14 +1,14 @@
 /** Initial and incremental tool definitions survive current-format restoration and forks. */
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { createDeveloperMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolAdditionBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
-import { createSessionFormatCatalog } from '@deepseek-ai/dsh-session-format'
-import { restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { createDeveloperMessage } from '@foreasylife/zerix-llm'
+import type { ToolAdditionBlock, ToolSchema } from '@foreasylife/zerix-llm'
+import { Session, SessionId, SessionLogOffset } from '@foreasylife/zerix-session'
+import type { SessionEvent, SessionHeader } from '@foreasylife/zerix-session'
+import { buildForkSeed } from '@foreasylife/zerix-session/fork'
+import { createSessionFormatCatalog } from '@foreasylife/zerix-session-format'
+import { restoreReleasedV4Artifact } from '@foreasylife/zerix-session-format-v3-to-v4'
 import { sessionFormatCatalogOptions } from '../src/generated.ts'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
+import type { SessionFormatEvent } from '@foreasylife/zerix-session-format'
 import { sessionFormatCatalog } from '../src/index.ts'
 
 function restore(session: Session): Session {

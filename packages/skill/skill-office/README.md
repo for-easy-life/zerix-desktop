@@ -27,7 +27,7 @@ The catalog lists the Office router and six authoring or operation skills. Full 
 Mount the skill provider beside the skill registry and `dsh-tool-skill`. The provider supplies skill instructions; operation skills append absolute interpreter and CLI paths when loaded.
 
 ```yaml
-- name: '@deepseek-ai/dsh-skill-office'
+- name: '@foreasylife/zerix-skill-office'
 
 ```
 

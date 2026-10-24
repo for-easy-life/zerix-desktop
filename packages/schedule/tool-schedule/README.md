@@ -39,7 +39,7 @@ Choose it for any preset whose agents need to schedule future work in their own 
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-schedule'
+- name: '@foreasylife/zerix-tool-schedule'
 ```
 
 The package declares no `Config` fields. It injects `ctx.tools` and registers the four tools once the scope resolves the Host `ctx.schedule` service, so a composition that keeps that service off mounts no reminder tool. Each call acts on the Session of the Agent that dispatched it.

@@ -1,5 +1,5 @@
 /** Locale-owned copy for experimental voice input. */
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@foreasylife/zerix-client-ui-slots'
 /** Dictionary namespace for every voice control. */
 export const NS = 'voice-input'
 
@@ -208,7 +208,7 @@ export const id = {
   tooLarge: 'Rekaman melebihi batas layanan. Coba rekaman yang lebih pendek.',
 } satisfies Record<VoiceKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Experimental microphone and transcription controls. */
     'voice-input': VoiceKey

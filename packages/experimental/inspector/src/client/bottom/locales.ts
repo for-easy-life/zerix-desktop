@@ -18,7 +18,7 @@ export const id: Record<keyof typeof en, string> = {
   frameTitle: 'NodeJS Inspector',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Shared Inspector frontend copy. */
     inspectorPanel: keyof typeof en
