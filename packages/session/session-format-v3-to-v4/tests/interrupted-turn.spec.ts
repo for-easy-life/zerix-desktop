@@ -78,7 +78,7 @@ describe('V3 interrupted-turn migration', () => {
       row('command/done', { commandId: 'cmd', kind: 'success', sourceEventSeq: 7 }),
       row('session/title', { title: 'title', source: { kind: 'generated' }, messageSeqs: [1, 4] }),
       row('session/title-llm-request', { messageSeqs: [1, 4], messages: [titleMessage] }),
-      row('session-log-deepseek/delivery-accepted', { sessionId: header.id, sessionFormatVersion: 3, throughSeq: 12 }),
+      row('session-log-zerix/delivery-accepted', { sessionId: header.id, sessionFormatVersion: 3, throughSeq: 12 }),
       { ...row('user/message', { ...user('capture'), source: { kind: 'plugin', plugin: 'session-reference', sessionId: 'other', seq: 4, sessionFormatVersion: 3 } }), surfaceOp: 'append' },
       { ...row('external/opaque', { seq: 4 }), ignorable: true, sourceEventSeqs: [4], surfaceOp: { opaque: 4 } },
       end(2),
@@ -114,7 +114,7 @@ describe('V3 interrupted-turn migration', () => {
   it('remaps the final inherited cut and validates delivery ownership in source coordinates', () => {
     const seeded = { ...header, isSeeded: true, parentSession: 'parent' }
     const marker = row('session/end-seed', { inherited: true })
-    const foreign = row('session-log-deepseek/delivery-accepted', { sessionId: 'parent', throughSeq: 4, sessionFormatVersion: 3 })
+    const foreign = row('session-log-zerix/delivery-accepted', { sessionId: 'parent', throughSeq: 4, sessionFormatVersion: 3 })
     const source = events([...prefix(), start(2), foreign, end(2), marker])
     expect(restore(source, seeded).inheritedEventCount).toBe(8)
     expect(restore(events([...prefix(), start(2), marker, foreign, marker]), seeded).inheritedEventCount).toBe(8)

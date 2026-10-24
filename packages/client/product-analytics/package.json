@@ -60,9 +60,10 @@
     "@foreasylife/zerix-llm": "workspace:*",
     "@foreasylife/zerix-session": "workspace:*",
     "@foreasylife/zerix-host-product-telemetry-otel": "workspace:*",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-host-webserver": "workspace:*",
     "@foreasylife/zerix-settings": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@foreasylife/zerix-otel": "workspace:*",
     "@foreasylife/zerix-app-boot": "workspace:*",

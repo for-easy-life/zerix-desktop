@@ -57,12 +57,13 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@foreasylife/zerix-credentials": "workspace:*",
     "@foreasylife/zerix-launch-environment": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-account": "workspace:*",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
-    "@foreasylife/zerix-deepseek-llm-api-extensions": "workspace:*",
-    "@foreasylife/zerix-session-log-deepseek": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-zerix-llm-api-extensions": "workspace:*",
+    "@foreasylife/zerix-session-log-zerix": "workspace:*",
     "@foreasylife/zerix-session-query-sqlite": "workspace:*"
+
   }
 }

@@ -1,6 +1,7 @@
 {
   "name": "@foreasylife/zerix-client-ui-settings-account",
-  "description": "Manage DeepSeek login and open Platform billing pages",
+  "description": "Manage Zerix login and open Platform billing pages",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -60,8 +61,9 @@
     "@foreasylife/zerix-client-ui-settings": "workspace:*",
     "@foreasylife/zerix-client-ui-slots": "workspace:*",
     "@foreasylife/zerix-client-ui-theme": "workspace:*",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-settings": "workspace:*",
+
     "@testing-library/react": "^16.3.3",
     "@types/big.js": "^6.2.2",
     "react": "^18.2.0",

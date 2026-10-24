@@ -14,17 +14,18 @@
       config:
         maxTokensAsSuccess: false
 
-    - id: deepseek-llm-api-extensions
-      name: '@foreasylife/zerix-deepseek-llm-api-extensions'
+    - id: zerix-llm-api-extensions
+      name: '@foreasylife/zerix-zerix-llm-api-extensions'
 
-    - id: session-log-deepseek
-      name: '@foreasylife/zerix-session-log-deepseek'
+    - id: session-log-zerix
+      name: '@foreasylife/zerix-session-log-zerix'
 
-    - id: plugin-package-inventory-deepseek
-      name: '@foreasylife/zerix-plugin-package-inventory-deepseek'
+    - id: plugin-package-inventory-zerix
+      name: '@foreasylife/zerix-plugin-package-inventory-zerix'
 
-    - id: llm-deepseek
-      name: '@foreasylife/zerix-llm-deepseek-api-key'
+    - id: llm-zerix
+      name: '@foreasylife/zerix-llm-zerix-api-key'
+
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
         defaultContextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)

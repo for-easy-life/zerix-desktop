@@ -2,9 +2,10 @@
 import { Big } from 'big.js'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Button, IconRightUpOutlineRegular } from '@foreasylife/zerix-client-ui-primitives'
-import type { AccountDetails, AccountView, SignInAttemptId } from '@foreasylife/zerix-deepseek-account/types'
+import type { AccountDetails, AccountView, SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
 import type { PropsRuntime, PropsLocale, InjectFace, HostObservable } from '@foreasylife/zerix-client-ui-slots'
 import type { ThemeSnapshot } from '@foreasylife/zerix-client-ui-theme/client'
+
 import type { PlatformPage, PlatformPages } from './platform-pages.ts'
 import { formatBalance } from './formatBalance.ts'
 import { AccountAvatar } from './AccountAvatar.tsx'

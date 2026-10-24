@@ -46,8 +46,8 @@
     "@foreasylife/zerix-agent-instructions": "workspace:*",
     "@foreasylife/zerix-app-boot": "workspace:*",
     "@foreasylife/zerix-llm": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
     "@foreasylife/zerix-loader-smoke": "workspace:*",
     "@foreasylife/zerix-sdk-client": "workspace:*",
     "@foreasylife/zerix-sdk-protocol": "workspace:*",
@@ -60,5 +60,6 @@
     "@foreasylife/zerix-subprocess": "workspace:*",
     "@foreasylife/zerix-system-prompt": "workspace:*",
     "@foreasylife/zerix-tool-subagent": "workspace:*"
+
   }
 }

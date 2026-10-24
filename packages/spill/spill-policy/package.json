@@ -66,10 +66,11 @@
     "@foreasylife/zerix-token-meter": "workspace:*",
     "@foreasylife/zerix-mcp-client": "workspace:*",
     "@foreasylife/zerix-spill-local": "workspace:*",
-    "@foreasylife/zerix-llm-deepseek": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
     "@foreasylife/zerix-ptc-runtime": "workspace:*",
     "@foreasylife/zerix-attachment-local": "workspace:*",
     "@foreasylife/zerix-tool-fs": "workspace:*",
+
     "sharp": "0.35.5",
     "@foreasylife/zerix-agent-loop-testkit": "workspace:*"
   }

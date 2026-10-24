@@ -225,7 +225,7 @@ describe('Python SDK dsh profile keyless smoke', () => {
       await writeFile(editorPatch, yaml!)
     }
     if (offloadEnabled) await writeFile(editorPatch, [
-      '- id: llm-deepseek',
+      '- id: llm-zerix',
       '  config:',
       '    apiKeyEnv: DEEPSEEK_API_KEY',
       '    maxRequestFilesBytes: 1',

@@ -18,9 +18,10 @@ import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-a
 
 import SessionStore, { SessionId, type SessionEvent } from '@foreasylife/zerix-session'
 import * as JsonlSessionPersistence from '@foreasylife/zerix-session-persistence-jsonl'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import SubagentRuntime, { SubagentRunId, type SubagentStartRequest, type SubagentRun, type SubagentResult, type SubagentRunEndInfo } from '@foreasylife/zerix-subagent'
 import type { JsonRpcTransportPeer } from '@foreasylife/zerix-sdk-protocol'
+
 import { HarnessSdkJsonRpcServer } from '../src/index.ts'
 
 class FakeTransport implements JsonRpcTransportPeer {

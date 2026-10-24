@@ -1,0 +1,67 @@
+{
+  "name": "@foreasylife/zerix-client-ui-zerix-model-label-1017",
+  "description": "Temporary 1017 release badge for Zerix model labels",
+
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-zerix-model-label-1017"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "zerix": {
+    "client": {
+      "inject": [
+        "@foreasylife/zerix-client-ui-model-selection",
+        "@foreasylife/zerix-client-ui-renderer",
+        "@foreasylife/zerix-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@foreasylife/zerix-client-locale": "workspace:*",
+    "@foreasylife/zerix-client-ui-model-selection": "workspace:*",
+    "@foreasylife/zerix-client-ui-renderer": "workspace:*",
+    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
+    "@foreasylife/zerix-client-ui-slots": "workspace:*",
+    "@foreasylife/zerix-client-test-runtime": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

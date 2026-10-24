@@ -3,8 +3,9 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { chromium, type Locator } from 'playwright'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import type { AccountView } from '@foreasylife/zerix-deepseek-account/types'
-import type {} from '@foreasylife/zerix-deepseek-account'
+import type { AccountView } from '@foreasylife/zerix-zerix-account/types'
+import type {} from '@foreasylife/zerix-zerix-account'
+
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode,
 } from './scaffold.ts'

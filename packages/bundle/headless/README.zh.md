@@ -63,7 +63,7 @@ agent 会完成该任务，把提供方的每个非空推理（reasoning）增�
   disabled: false
 - id: authorization
   disabled: false
-- id: deepseek-account
+- id: zerix-account
   disabled: false
 ```
 

@@ -257,7 +257,7 @@ describe('first-party Session format catalog', () => {
     const restore = createSessionFormatCatalogWithChildren([]).createRestore(header, { recovery: 'strict', validation })
     restore.decodeRow({ type: 'feedback/record', seq: 0, time: 1, data: { text: 'unaccepted' } })
     expect(() => {
-      restore.decodeRow({ type: 'session-log-deepseek/delivery-accepted', seq: 1, time: 2,
+      restore.decodeRow({ type: 'session-log-zerix/delivery-accepted', seq: 1, time: 2,
         data: { sessionId: header.id, throughSeq: 0, sessionFormatVersion: 3 } })
       restore.finish()
     }).toThrow(/format v2 delivery marker claims target format v3/)

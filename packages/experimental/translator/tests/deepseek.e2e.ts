@@ -4,7 +4,8 @@ import { boot } from '@foreasylife/zerix-app-boot'
 import LlmRuntime from '@foreasylife/zerix-llm'
 import SessionStore, { SessionId } from '@foreasylife/zerix-session'
 import * as JsonlPersistence from '@foreasylife/zerix-session-persistence-jsonl'
-import * as Official from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as Official from '@foreasylife/zerix-llm-zerix-api-key'
+
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -24,13 +25,14 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
       { id: 'llm', name: '@foreasylife/zerix-llm' },
       { id: 'sessions', name: '@foreasylife/zerix-session' },
       { id: 'storage', name: '@foreasylife/zerix-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
-      { id: 'official-live-owner', name: '@foreasylife/zerix-llm-deepseek-api-key' },
+      { id: 'official-live-owner', name: '@foreasylife/zerix-llm-zerix-api-key' },
       { id: 'translator', name: '@foreasylife/zerix-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
     ]))
     const modules = new Map<string, unknown>([
       ['@foreasylife/zerix-llm', LlmRuntime], ['@foreasylife/zerix-session', SessionStore],
       ['@foreasylife/zerix-session-persistence-jsonl', JsonlPersistence],
-      ['@foreasylife/zerix-llm-deepseek-api-key', Official], ['@foreasylife/zerix-experimental-translator', Translator],
+      ['@foreasylife/zerix-llm-zerix-api-key', Official], ['@foreasylife/zerix-experimental-translator', Translator],
+
     ])
     const ctx = await boot('paid-translation-live', configPath, [], (host) => {
       const source: ModuleLoaderV2 = {

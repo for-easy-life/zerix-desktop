@@ -39,8 +39,9 @@ const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 const SUBJECT = '@foreasylife/zerix-timeout'
 const LANDLOCK = '@deepseek-ai/node-addon-system'
 const LANDLOCK_ENTRY = `${LANDLOCK}/landlock-run`
-const PLUGIN_INVENTORY = '@foreasylife/zerix-plugin-package-inventory-deepseek'
+const PLUGIN_INVENTORY = '@foreasylife/zerix-plugin-package-inventory-zerix'
 const WEB_SERVER = '@foreasylife/zerix-host-webserver'
+
 
 const workspaces = indexWorkspacePackages(repoRoot)
 
@@ -94,7 +95,7 @@ const subjectBuilt = [
   'vendor/include/lib/index.js',
   'vendor/loader/lib/index.js',
   'packages/host/webserver/lib/index.js',
-  'packages/llm/plugin-package-inventory-deepseek/lib/index.js',
+  'packages/llm/plugin-package-inventory-zerix/lib/index.js',
   'native/system/packages/entry/lib/index.js',
   'packages/preset/agent-preset-registry/lib/typert.host.js',
   'packages/preset/agent-preset-registry/lib/typert.remote-client.js',

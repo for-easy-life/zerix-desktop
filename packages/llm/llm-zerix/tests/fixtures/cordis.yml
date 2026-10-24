@@ -1,0 +1,26 @@
+- name: '@foreasylife/zerix-llm'
+- name: '@foreasylife/zerix-session'
+- name: '@foreasylife/zerix-session-projection'
+- name: '@foreasylife/zerix-system-prompt'
+- name: '@foreasylife/zerix-tools'
+- name: '@foreasylife/zerix-agent'
+- name: '@foreasylife/zerix-agent-loop'
+  config:
+    agents: []
+- name: '@foreasylife/zerix-credentials-local'
+  config:
+    path: {{credentials}}
+    watch: false
+- name: '@foreasylife/zerix-llm-zerix-api-key'
+
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: {{endpoint}}
+    thinking: enabled
+    reasoningEffort: high
+    maxTokens: 256000
+    streamIdleTimeoutMs: 300000
+- name: '@foreasylife/zerix-llm-zerix-account'
+
+  config:
+    baseURL: {{endpoint}}

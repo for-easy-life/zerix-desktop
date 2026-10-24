@@ -24,7 +24,7 @@ describe.skipIf(MODE === 'record')('web e2e: temporary DeepSeek release badge', 
       replayFixture: FIXTURE,
       replayProvidersOnly: true,
       replayProviders: [
-        { id: 'deepseek-account', name: 'DeepSeek Account', models: [{ id: 'deepseek-flash', name: NAME }] },
+        { id: 'zerix-account', name: 'DeepSeek Account', models: [{ id: 'deepseek-flash', name: NAME }] },
         { id: 'deepseek-official', name: 'DeepSeek', models: [
           { id: 'deepseek-flash', name: NAME }, { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro' },
         ] },
@@ -59,9 +59,9 @@ describe.skipIf(MODE === 'record')('web e2e: temporary DeepSeek release badge', 
       expect(await menu.getByRole('group', { name: 'External', exact: true }).getByText('1017', { exact: true }).count()).toBe(0)
       const account = menu.getByRole('group', { name: 'DeepSeek 账号', exact: true })
       await account.getByRole('menuitemradio', { name: `${NAME} 1017`, exact: true }).click()
-      await expect.poll(() => scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-account', model: 'deepseek-flash' })
+      await expect.poll(() => scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'zerix-account', model: 'deepseek-flash' })
       await expect.poll(() => trigger.textContent()).toContain(`${NAME} 1017`)
-      const catalog = await scaffold.ctx.llm.listModels('deepseek-account')
+      const catalog = await scaffold.ctx.llm.listModels('zerix-account')
       expect(catalog.map(model => ({ id: model.id, name: model.name }))).toEqual([{ id: 'deepseek-flash', name: NAME }])
     } finally {
       await page.keyboard.press('Escape')

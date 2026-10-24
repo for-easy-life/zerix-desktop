@@ -1,7 +1,8 @@
 # SDK-profile patch for the child runtime in the cwd-inheritance proof.
 
-- id: llm-deepseek
-  name: '@foreasylife/zerix-llm-deepseek-api-key'
+- id: llm-zerix
+  name: '@foreasylife/zerix-llm-zerix-api-key'
+
   disabled: true
 
 - id: system-prompt

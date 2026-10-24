@@ -4,7 +4,8 @@ import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime, { createToolResultMessage, createUserMessage } from '@foreasylife/zerix-llm'
 import type { Message } from '@foreasylife/zerix-llm'
 import * as LlmPiAi from '@foreasylife/zerix-llm-pi-ai'
-import * as DeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as DeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 import { assemble } from './assemble.ts'
 import { anthropicFrame, closeMockServers, mockServer } from './mock-server.ts'
 

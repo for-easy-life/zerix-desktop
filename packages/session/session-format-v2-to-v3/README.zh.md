@@ -112,7 +112,7 @@ const targetHeader = sessionFormatV2ToV3.migrateHeader(sourceHeader)
 <a id="delivery-guards"></a>
 ### 投递保护
 
-V2 `session-log-deepseek/delivery-accepted` 若携带 `data.sessionFormatVersion === 3`，就会被拒绝，而非提升为 V3 上传水位。其他代的标记保留其载荷，包括缺失代次和非目标的未来代次。V2 代标记必须具有有效且更早的 `throughSeq`；若它指向另一个会话，则仅允许出现在具有 `parentSession` 的会话的继承前缀中。本地的外部会话标记或没有父会话元数据的外部会话标记会被拒绝。标记的信封序号正常变化；其捕获的接收坐标不变。
+V2 `session-log-zerix/delivery-accepted` 若携带 `data.sessionFormatVersion === 3`，就会被拒绝，而非提升为 V3 上传水位。其他代的标记保留其载荷，包括缺失代次和非目标的未来代次。V2 代标记必须具有有效且更早的 `throughSeq`；若它指向另一个会话，则仅允许出现在具有 `parentSession` 的会话的继承前缀中。本地的外部会话标记或没有父会话元数据的外部会话标记会被拒绝。标记的信封序号正常变化；其捕获的接收坐标不变。
 
 <a id="source-audit"></a>
 ### 源审计与拒绝

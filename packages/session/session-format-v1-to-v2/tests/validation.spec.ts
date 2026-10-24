@@ -412,7 +412,7 @@ describe('released v2 seed and surface relationships', () => {
       event('turn/end', 0, { turn: 1, reason: { kind: 'completed' } }),
     ])) }).toThrow(/no matching open turn/)
     expect(() => { assertReleasedV2Artifact(artifact([
-      event('session-log-deepseek/delivery-accepted', 0, {
+      event('session-log-zerix/delivery-accepted', 0, {
         sessionId: 'other', throughSeq: 0, sessionFormatVersion: 2,
       }),
     ])) }).toThrow(/throughSeq/)

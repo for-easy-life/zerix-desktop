@@ -63,7 +63,7 @@ To restore stored authentication, add these rows to `$DSH_HOME/profiles/headless
   disabled: false
 - id: authorization
   disabled: false
-- id: deepseek-account
+- id: zerix-account
   disabled: false
 ```
 

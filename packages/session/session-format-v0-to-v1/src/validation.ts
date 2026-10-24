@@ -204,7 +204,7 @@ export function assertReleasedEventPayload(event: SessionFormatEvent, version: 0
     }
     return
   }
-  const versionOptional = version === 1 && event.type === 'session-log-deepseek/delivery-accepted'
+  const versionOptional = version === 1 && event.type === 'session-log-zerix/delivery-accepted'
     ? [...disposition.optional, 'sessionFormatVersion']
     : disposition.optional
   assertReleasedV0Keys(data, disposition.required, versionOptional, `${event.type} ${event.seq} data`)

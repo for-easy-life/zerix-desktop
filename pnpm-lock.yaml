@@ -525,10 +525,11 @@ importers:
       '@foreasylife/zerix-credentials-local':
         specifier: workspace:*
         version: link:../../packages/credentials/credentials-local
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../packages/llm/deepseek-llm-api-extensions
+        version: link:../../packages/llm/zerix-llm-api-extensions
       '@foreasylife/zerix-experimental-agent-team':
+
         specifier: workspace:*
         version: link:../../packages/experimental/agent-team
       '@foreasylife/zerix-experimental-ptc-runtime-python':
@@ -558,16 +559,17 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../packages/llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-account':
+        version: link:../../packages/llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-account':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek-account
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../packages/llm/llm-zerix-account
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek-api-key
+        version: link:../../packages/llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-mock-server':
+
         specifier: workspace:*
         version: link:../../packages/test-support/llm-mock-server
       '@foreasylife/zerix-llm-pi-ai':
@@ -579,10 +581,11 @@ importers:
       '@foreasylife/zerix-loader-smoke':
         specifier: workspace:*
         version: link:../../packages/test-support/loader-smoke
-      '@foreasylife/zerix-plugin-package-inventory-deepseek':
+      '@foreasylife/zerix-plugin-package-inventory-zerix':
         specifier: workspace:*
-        version: link:../../packages/llm/plugin-package-inventory-deepseek
+        version: link:../../packages/llm/plugin-package-inventory-zerix
       '@foreasylife/zerix-sandbox-local':
+
         specifier: workspace:*
         version: link:../../packages/sandbox/sandbox-local
       '@foreasylife/zerix-sandbox-policy':
@@ -597,10 +600,11 @@ importers:
       '@foreasylife/zerix-session-checkpoint-policy':
         specifier: workspace:*
         version: link:../../packages/session/session-checkpoint-policy
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../packages/session/session-log-deepseek
+        version: link:../../packages/session/session-log-zerix
       '@foreasylife/zerix-session-persistence-jsonl':
+
         specifier: workspace:*
         version: link:../../packages/session/session-persistence-jsonl
       '@foreasylife/zerix-session-query':
@@ -712,10 +716,11 @@ importers:
       '@foreasylife/zerix-client-ui-theme':
         specifier: workspace:*
         version: link:../../packages/client/ui-theme
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../packages/credentials/deepseek-account
+        version: link:../../packages/credentials/zerix-account
       '@foreasylife/zerix-home-paths':
+
         specifier: workspace:*
         version: link:../../packages/util/home-paths
       '@types/js-yaml':
@@ -790,10 +795,11 @@ importers:
       '@foreasylife/zerix-client-connection':
         specifier: workspace:*
         version: link:../../packages/client/connection
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../packages/credentials/deepseek-account
+        version: link:../../packages/credentials/zerix-account
       '@foreasylife/zerix-home-paths':
+
         specifier: workspace:*
         version: link:../../packages/util/home-paths
       '@foreasylife/zerix-host-webserver':
@@ -1225,10 +1231,11 @@ importers:
       '@foreasylife/zerix-agent':
         specifier: workspace:*
         version: link:../../core/agent
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-typert-protocol':
+
         specifier: workspace:*
         version: link:../../typert/protocol
 
@@ -1421,10 +1428,11 @@ importers:
       '@foreasylife/zerix-credentials':
         specifier: workspace:*
         version: link:../../credentials/credentials
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-file-reference':
+
         specifier: workspace:*
         version: link:../../context/file-reference
       '@foreasylife/zerix-goal':
@@ -2264,13 +2272,14 @@ importers:
       '@foreasylife/zerix-credentials-local':
         specifier: workspace:*
         version: link:../../credentials/credentials-local
-      '@foreasylife/zerix-deepseek-account-platform':
+      '@foreasylife/zerix-zerix-account-platform':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account-platform
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+        version: link:../../credentials/zerix-account-platform
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../llm/deepseek-llm-api-extensions
+        version: link:../../llm/zerix-llm-api-extensions
       '@foreasylife/zerix-fs-local':
+
         specifier: workspace:*
         version: link:../../fs/fs-local
       '@foreasylife/zerix-fs-observation-policy':
@@ -2294,13 +2303,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek-account':
+      '@foreasylife/zerix-llm-zerix-account':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-account
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix-account
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-pi-ai':
+
         specifier: workspace:*
         version: link:../../llm/llm-pi-ai
       '@foreasylife/zerix-llm-retry':
@@ -2321,10 +2331,11 @@ importers:
       '@foreasylife/zerix-plugin-manager':
         specifier: workspace:*
         version: link:../../boot/plugin-manager
-      '@foreasylife/zerix-plugin-package-inventory-deepseek':
+      '@foreasylife/zerix-plugin-package-inventory-zerix':
         specifier: workspace:*
-        version: link:../../llm/plugin-package-inventory-deepseek
+        version: link:../../llm/plugin-package-inventory-zerix
       '@foreasylife/zerix-ptc-runtime-node':
+
         specifier: workspace:*
         version: link:../../ptc-runtime/ptc-runtime-node
       '@foreasylife/zerix-pwsh-sandbox':
@@ -2345,10 +2356,11 @@ importers:
       '@foreasylife/zerix-session-checkpoint-policy':
         specifier: workspace:*
         version: link:../../session/session-checkpoint-policy
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../session/session-log-deepseek
+        version: link:../../session/session-log-zerix
       '@foreasylife/zerix-session-persistence-jsonl':
+
         specifier: workspace:*
         version: link:../../session/session-persistence-jsonl
       '@foreasylife/zerix-session-projection':
@@ -2477,16 +2489,17 @@ importers:
       '@foreasylife/zerix-web':
         specifier: workspace:*
         version: link:../../web/web
-      '@foreasylife/zerix-web-deepseek-api':
+      '@foreasylife/zerix-web-zerix-api':
         specifier: workspace:*
-        version: link:../../web/web-deepseek-api
+        version: link:../../web/web-zerix-api
       '@foreasylife/zerix-web-fetch-http':
         specifier: workspace:*
         version: link:../../web/web-fetch-http
-      '@foreasylife/zerix-web-search-deepseek':
+      '@foreasylife/zerix-web-search-zerix':
         specifier: workspace:*
-        version: link:../../web/web-search-deepseek
+        version: link:../../web/web-search-zerix
       '@foreasylife/zerix-workflow-ptc':
+
         specifier: workspace:*
         version: link:../../workflow/workflow-ptc
       '@foreasylife/zerix-working-directory':
@@ -2597,10 +2610,11 @@ importers:
       '@foreasylife/zerix-compaction-image-offload':
         specifier: workspace:*
         version: link:../../compaction/compaction-image-offload
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../llm/deepseek-llm-api-extensions
+        version: link:../../llm/zerix-llm-api-extensions
       '@foreasylife/zerix-fs-local':
+
         specifier: workspace:*
         version: link:../../fs/fs-local
       '@foreasylife/zerix-jobs-local':
@@ -2609,19 +2623,21 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek-api-key':
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-retry':
+
         specifier: workspace:*
         version: link:../../llm/llm-retry
       '@foreasylife/zerix-mcp-resources':
         specifier: workspace:*
         version: link:../../mcp/mcp-resources
-      '@foreasylife/zerix-plugin-package-inventory-deepseek':
+      '@foreasylife/zerix-plugin-package-inventory-zerix':
         specifier: workspace:*
-        version: link:../../llm/plugin-package-inventory-deepseek
+        version: link:../../llm/plugin-package-inventory-zerix
       '@foreasylife/zerix-sandbox-local':
+
         specifier: workspace:*
         version: link:../../sandbox/sandbox-local
       '@foreasylife/zerix-sandbox-policy':
@@ -2636,10 +2652,11 @@ importers:
       '@foreasylife/zerix-session':
         specifier: workspace:*
         version: link:../../core/session
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../session/session-log-deepseek
+        version: link:../../session/session-log-zerix
       '@foreasylife/zerix-session-persistence-jsonl':
+
         specifier: workspace:*
         version: link:../../session/session-persistence-jsonl
       '@foreasylife/zerix-session-projection':
@@ -2781,10 +2798,11 @@ importers:
       '@foreasylife/zerix-client-ui-cordis':
         specifier: workspace:*
         version: link:../../extensions/ui-cordis
-      '@foreasylife/zerix-client-ui-deepseek-model-label-1017':
+      '@foreasylife/zerix-client-ui-zerix-model-label-1017':
         specifier: workspace:*
-        version: link:../../client/ui-deepseek-model-label-1017
+        version: link:../../client/ui-zerix-model-label-1017
       '@foreasylife/zerix-client-ui-deliverables':
+
         specifier: workspace:*
         version: link:../../client/ui-deliverables
       '@foreasylife/zerix-client-ui-directory-picker-browse':
@@ -3312,10 +3330,11 @@ importers:
       '@foreasylife/zerix-compaction':
         specifier: workspace:*
         version: link:../../compaction/compaction
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-host-product-telemetry-otel':
+
         specifier: workspace:*
         version: link:../../host/product-telemetry-otel
       '@foreasylife/zerix-host-webserver':
@@ -3898,7 +3917,7 @@ importers:
         specifier: 4.4.3
         version: 4.4.3
 
-  packages/client/ui-deepseek-model-label-1017:
+  packages/client/ui-zerix-model-label-1017:
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -5125,10 +5144,11 @@ importers:
       '@foreasylife/zerix-client-ui-theme':
         specifier: workspace:*
         version: link:../ui-theme
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-host-webserver':
+
         specifier: workspace:*
         version: link:../../host/webserver
       '@foreasylife/zerix-settings':
@@ -6736,10 +6756,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
+        version: link:../../llm/llm-zerix
       '@foreasylife/zerix-session':
+
         specifier: workspace:*
         version: link:../../core/session
       '@foreasylife/zerix-session-projection':
@@ -6831,13 +6852,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-session':
+
         specifier: workspace:*
         version: link:../../core/session
       '@foreasylife/zerix-session-projection':
@@ -7180,10 +7202,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek-api-key':
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-pi-ai':
+
         specifier: workspace:*
         version: link:../../llm/llm-pi-ai
       '@foreasylife/zerix-scope':
@@ -7385,7 +7408,7 @@ importers:
         specifier: workspace:*
         version: link:../../util/launch-environment
 
-  packages/credentials/deepseek-account:
+  packages/credentials/zerix-account:
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -7403,7 +7426,7 @@ importers:
         specifier: workspace:*
         version: link:../../util/values
 
-  packages/credentials/deepseek-account-platform:
+  packages/credentials/zerix-account-platform:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -7421,10 +7444,11 @@ importers:
       '@foreasylife/zerix-credentials':
         specifier: workspace:*
         version: link:../credentials
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../deepseek-account
+        version: link:../zerix-account
       '@foreasylife/zerix-host-webserver':
+
         specifier: workspace:*
         version: link:../../host/webserver
 
@@ -7701,13 +7725,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-permission-presets':
+
         specifier: workspace:*
         version: link:../../interaction/permission-presets
       '@foreasylife/zerix-ptc-runtime-node':
@@ -8528,10 +8553,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
+        version: link:../../llm/llm-zerix
       '@foreasylife/zerix-ptc-runtime':
+
         specifier: workspace:*
         version: link:../../ptc-runtime/ptc-runtime
       '@foreasylife/zerix-ptc-runtime-node':
@@ -8631,10 +8657,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
+        version: link:../../llm/llm-zerix
       '@foreasylife/zerix-ptc-runtime':
+
         specifier: workspace:*
         version: link:../../ptc-runtime/ptc-runtime
       '@foreasylife/zerix-ptc-runtime-node':
@@ -9179,10 +9206,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
+        version: link:../../llm/llm-zerix
       '@foreasylife/zerix-scope':
+
         specifier: workspace:*
         version: link:../../core/scope
       '@foreasylife/zerix-session':
@@ -9466,34 +9494,36 @@ importers:
       '@foreasylife/zerix-credentials':
         specifier: workspace:*
         version: link:../../credentials/credentials
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+        version: link:../../credentials/zerix-account
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../llm/deepseek-llm-api-extensions
+        version: link:../../llm/zerix-llm-api-extensions
       '@foreasylife/zerix-launch-environment':
+
         specifier: workspace:*
         version: link:../../util/launch-environment
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-account':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-account':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-account
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix-account
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-session':
         specifier: workspace:*
         version: link:../../core/session
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../session/session-log-deepseek
+        version: link:../../session/session-log-zerix
       '@foreasylife/zerix-session-persistence':
+
         specifier: workspace:*
         version: link:../../session/session-persistence
       '@foreasylife/zerix-session-persistence-jsonl':
@@ -10122,13 +10152,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-ptc-runtime':
+
         specifier: workspace:*
         version: link:../../ptc-runtime/ptc-runtime
       '@foreasylife/zerix-sandbox':
@@ -10947,7 +10978,7 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
-  packages/llm/deepseek-llm-api-extensions:
+  packages/llm/zerix-llm-api-extensions:
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: workspace:~
@@ -10984,7 +11015,7 @@ importers:
         specifier: workspace:*
         version: link:../../attachment/attachment
 
-  packages/llm/llm-deepseek:
+  packages/llm/llm-zerix:
     dependencies:
       '@deepseek-ai/cosmokit':
         specifier: link:../../../vendor/cosmokit
@@ -11035,13 +11066,14 @@ importers:
       '@foreasylife/zerix-credentials-local':
         specifier: workspace:*
         version: link:../../credentials/credentials-local
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+        version: link:../../credentials/zerix-account
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../deepseek-llm-api-extensions
+        version: link:../zerix-llm-api-extensions
       '@foreasylife/zerix-fs':
+
         specifier: workspace:*
         version: link:../../fs/fs
       '@foreasylife/zerix-home-paths':
@@ -11056,22 +11088,23 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../llm
-      '@foreasylife/zerix-llm-deepseek-account':
+      '@foreasylife/zerix-llm-zerix-account':
         specifier: workspace:*
-        version: link:../llm-deepseek-account
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../llm-zerix-account
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../llm-deepseek-api-key
-      '@foreasylife/zerix-plugin-package-inventory-deepseek':
+        version: link:../llm-zerix-api-key
+      '@foreasylife/zerix-plugin-package-inventory-zerix':
         specifier: workspace:*
-        version: link:../plugin-package-inventory-deepseek
+        version: link:../plugin-package-inventory-zerix
       '@foreasylife/zerix-session':
         specifier: workspace:*
         version: link:../../core/session
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../session/session-log-deepseek
+        version: link:../../session/session-log-zerix
       '@foreasylife/zerix-session-projection':
+
         specifier: workspace:*
         version: link:../../session/session-projection
       '@foreasylife/zerix-settings':
@@ -11087,7 +11120,7 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
-  packages/llm/llm-deepseek-account:
+  packages/llm/llm-zerix-account:
     dependencies:
       '@deepseek-ai/cosmokit':
         specifier: link:../../../vendor/cosmokit
@@ -11108,29 +11141,31 @@ importers:
       '@deepseek-ai/cordis-plugin-loader':
         specifier: workspace:~
         version: link:../../../vendor/loader
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-launch-environment':
+
         specifier: workspace:*
         version: link:../../util/launch-environment
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../llm-deepseek-api-key
+        version: link:../llm-zerix-api-key
       '@foreasylife/zerix-timeout':
+
         specifier: workspace:*
         version: link:../../util/timeout
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
 
-  packages/llm/llm-deepseek-api-key:
+  packages/llm/llm-zerix-api-key:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -11151,9 +11186,10 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
+
         specifier: workspace:*
-        version: link:../llm-deepseek
+        version: link:../llm-zerix
 
   packages/llm/llm-pi-ai:
     dependencies:
@@ -11197,13 +11233,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../llm-deepseek-api-key
+        version: link:../llm-zerix-api-key
       '@foreasylife/zerix-settings':
+
         specifier: workspace:*
         version: link:../../settings/settings
       '@foreasylife/zerix-timeout':
@@ -11243,13 +11280,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../llm-deepseek-api-key
+        version: link:../llm-zerix-api-key
       '@foreasylife/zerix-llm-mock-server':
+
         specifier: workspace:*
         version: link:../../test-support/llm-mock-server
       '@foreasylife/zerix-session':
@@ -11271,7 +11309,7 @@ importers:
         specifier: workspace:*
         version: link:../../core/tools
 
-  packages/llm/plugin-package-inventory-deepseek:
+  packages/llm/plugin-package-inventory-zerix:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -11298,10 +11336,11 @@ importers:
       '@foreasylife/zerix-app-boot':
         specifier: workspace:*
         version: link:../../boot/app-boot
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../deepseek-llm-api-extensions
+        version: link:../zerix-llm-api-extensions
       '@foreasylife/zerix-scope':
+
         specifier: workspace:*
         version: link:../../core/scope
       '@foreasylife/zerix-session':
@@ -12050,10 +12089,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek-api-key':
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-scope':
+
         specifier: workspace:*
         version: link:../../core/scope
       '@foreasylife/zerix-sdk-protocol':
@@ -12354,7 +12394,7 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
-  packages/session/session-log-deepseek:
+  packages/session/session-log-zerix:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -12378,19 +12418,20 @@ importers:
       '@foreasylife/zerix-command-feedback':
         specifier: workspace:*
         version: link:../../feedback/command-feedback
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../llm/deepseek-llm-api-extensions
+        version: link:../../llm/zerix-llm-api-extensions
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-mock-server':
+
         specifier: workspace:*
         version: link:../../test-support/llm-mock-server
       '@foreasylife/zerix-message-feedback':
@@ -12668,13 +12709,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-pi-ai':
+
         specifier: workspace:*
         version: link:../../llm/llm-pi-ai
       '@foreasylife/zerix-session':
@@ -13484,10 +13526,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
+        version: link:../../llm/llm-zerix
       '@foreasylife/zerix-mcp-client':
+
         specifier: workspace:*
         version: link:../../mcp/mcp-client
       '@foreasylife/zerix-output-retention':
@@ -14148,13 +14191,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-loader-smoke':
+
         specifier: workspace:*
         version: link:../../test-support/loader-smoke
       '@foreasylife/zerix-sdk-client':
@@ -14255,13 +14299,14 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-session':
+
         specifier: workspace:*
         version: link:../../core/session
       '@foreasylife/zerix-session-persistence-jsonl':
@@ -14710,10 +14755,11 @@ importers:
       '@foreasylife/zerix-compaction':
         specifier: workspace:*
         version: link:../../compaction/compaction
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../llm/deepseek-llm-api-extensions
+        version: link:../../llm/zerix-llm-api-extensions
       '@foreasylife/zerix-llm':
+
         specifier: workspace:*
         version: link:../../llm/llm
       '@foreasylife/zerix-session':
@@ -15165,7 +15211,7 @@ importers:
         specifier: workspace:*
         version: link:../../llm/llm
 
-  packages/web/web-deepseek-api:
+  packages/web/web-zerix-api:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -15183,10 +15229,11 @@ importers:
       '@foreasylife/zerix-credentials-local':
         specifier: workspace:*
         version: link:../../credentials/credentials-local
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-http-proxy':
+
         specifier: workspace:*
         version: link:../../util/http-proxy
       '@foreasylife/zerix-launch-environment':
@@ -15224,7 +15271,7 @@ importers:
         specifier: workspace:*
         version: link:../web
 
-  packages/web/web-search-deepseek:
+  packages/web/web-search-zerix:
     dependencies:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
@@ -15242,10 +15289,11 @@ importers:
       '@foreasylife/zerix-credentials-local':
         specifier: workspace:*
         version: link:../../credentials/credentials-local
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../credentials/deepseek-account
+        version: link:../../credentials/zerix-account
       '@foreasylife/zerix-http-proxy':
+
         specifier: workspace:*
         version: link:../../util/http-proxy
       '@foreasylife/zerix-launch-environment':
@@ -15399,10 +15447,11 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@foreasylife/zerix-llm-deepseek-api-key':
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
+        version: link:../../llm/llm-zerix-api-key
       '@foreasylife/zerix-ptc-runtime':
+
         specifier: workspace:*
         version: link:../../ptc-runtime/ptc-runtime
       '@foreasylife/zerix-ptc-runtime-node':
@@ -15598,13 +15647,14 @@ importers:
       '@foreasylife/zerix-credentials':
         specifier: workspace:*
         version: link:../../packages/credentials/credentials
-      '@foreasylife/zerix-deepseek-account':
+      '@foreasylife/zerix-zerix-account':
         specifier: workspace:*
-        version: link:../../packages/credentials/deepseek-account
-      '@foreasylife/zerix-deepseek-llm-api-extensions':
+        version: link:../../packages/credentials/zerix-account
+      '@foreasylife/zerix-zerix-llm-api-extensions':
         specifier: workspace:*
-        version: link:../../packages/llm/deepseek-llm-api-extensions
+        version: link:../../packages/llm/zerix-llm-api-extensions
       '@foreasylife/zerix-file-reference':
+
         specifier: workspace:*
         version: link:../../packages/context/file-reference
       '@foreasylife/zerix-fs':
@@ -15649,16 +15699,17 @@ importers:
       '@foreasylife/zerix-llm':
         specifier: workspace:*
         version: link:../../packages/llm/llm
-      '@foreasylife/zerix-llm-deepseek':
+      '@foreasylife/zerix-llm-zerix':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek
-      '@foreasylife/zerix-llm-deepseek-account':
+        version: link:../../packages/llm/llm-zerix
+      '@foreasylife/zerix-llm-zerix-account':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek-account
-      '@foreasylife/zerix-llm-deepseek-api-key':
+        version: link:../../packages/llm/llm-zerix-account
+      '@foreasylife/zerix-llm-zerix-api-key':
         specifier: workspace:*
-        version: link:../../packages/llm/llm-deepseek-api-key
+        version: link:../../packages/llm/llm-zerix-api-key
       '@foreasylife/zerix-llm-pi-ai':
+
         specifier: workspace:*
         version: link:../../packages/llm/llm-pi-ai
       '@foreasylife/zerix-llm-retry':
@@ -15694,10 +15745,11 @@ importers:
       '@foreasylife/zerix-plugin-market':
         specifier: workspace:*
         version: link:../../packages/boot/plugin-market
-      '@foreasylife/zerix-plugin-package-inventory-deepseek':
+      '@foreasylife/zerix-plugin-package-inventory-zerix':
         specifier: workspace:*
-        version: link:../../packages/llm/plugin-package-inventory-deepseek
+        version: link:../../packages/llm/plugin-package-inventory-zerix
       '@foreasylife/zerix-ptc-runtime':
+
         specifier: workspace:*
         version: link:../../packages/ptc-runtime/ptc-runtime
       '@foreasylife/zerix-ptc-runtime-node':
@@ -15736,10 +15788,11 @@ importers:
       '@foreasylife/zerix-session-checkpoint-policy':
         specifier: workspace:*
         version: link:../../packages/session/session-checkpoint-policy
-      '@foreasylife/zerix-session-log-deepseek':
+      '@foreasylife/zerix-session-log-zerix':
         specifier: workspace:*
-        version: link:../../packages/session/session-log-deepseek
+        version: link:../../packages/session/session-log-zerix
       '@foreasylife/zerix-session-persistence':
+
         specifier: workspace:*
         version: link:../../packages/session/session-persistence
       '@foreasylife/zerix-session-persistence-jsonl':
@@ -15925,10 +15978,11 @@ importers:
       '@foreasylife/zerix-web-fetch-http':
         specifier: workspace:*
         version: link:../../packages/web/web-fetch-http
-      '@foreasylife/zerix-web-search-deepseek':
+      '@foreasylife/zerix-web-search-zerix':
         specifier: workspace:*
-        version: link:../../packages/web/web-search-deepseek
+        version: link:../../packages/web/web-search-zerix
       '@foreasylife/zerix-web-search-exa':
+
         specifier: workspace:*
         version: link:../../packages/web/web-search-exa
       '@foreasylife/zerix-web-search-perplexity':

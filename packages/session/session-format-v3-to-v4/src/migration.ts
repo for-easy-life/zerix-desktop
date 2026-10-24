@@ -80,7 +80,7 @@ class ReleasedV3ToV4Stage implements SessionFormatMigrationStage {
       this.catalogs.push(event.data)
     }
     const deliveryId = validateDeliveryAccepted(event, 3)
-    if (event.type === 'session-log-deepseek/delivery-accepted') {
+    if (event.type === 'session-log-zerix/delivery-accepted') {
       if ((event.data as SessionFormatJsonObject)['sessionFormatVersion'] === 4) {
         throw new SessionFormatUnsupportedMigrationError('format v3 delivery marker claims target format v4')
       }

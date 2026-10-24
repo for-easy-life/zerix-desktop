@@ -35,14 +35,16 @@
     - id: llm
       name: '@foreasylife/zerix-llm'
 
-    - id: deepseek-llm-api-extensions
-      name: '@foreasylife/zerix-deepseek-llm-api-extensions'
+    - id: zerix-llm-api-extensions
+      name: '@foreasylife/zerix-zerix-llm-api-extensions'
+
 
     - id: session
       name: '@foreasylife/zerix-session'
 
-    - id: session-log-deepseek
-      name: '@foreasylife/zerix-session-log-deepseek'
+    - id: session-log-zerix
+      name: '@foreasylife/zerix-session-log-zerix'
+
 
     - id: typert
       name: '@foreasylife/zerix-typert-registry'
@@ -83,8 +85,9 @@
     - id: agent
       name: '@foreasylife/zerix-agent'
 
-    - id: plugin-package-inventory-deepseek
-      name: '@foreasylife/zerix-plugin-package-inventory-deepseek'
+    - id: plugin-package-inventory-zerix
+      name: '@foreasylife/zerix-plugin-package-inventory-zerix'
+
 
     # The transport-independent default for Agents created by entry points.
     # Settings may supply a saved selection; consumers read it at creation time.
@@ -118,8 +121,9 @@
     - id: authorization
       name: '@foreasylife/zerix-authorization'
 
-    - id: deepseek-account
-      name: '@foreasylife/zerix-deepseek-account-platform'
+    - id: zerix-account
+      name: '@foreasylife/zerix-zerix-account-platform'
+
       config:
         desktopPlatform: !!js "ctx.get('profileContext')?.name === 'desktop' && ['darwin', 'win32'].includes(process.platform) ? process.platform : null"
 
@@ -471,13 +475,14 @@
         searchProvider: deepseek-official
         fetchProvider: http
 
-    - id: web-search-deepseek
-      name: '@foreasylife/zerix-web-search-deepseek'
+    - id: web-search-zerix
+      name: '@foreasylife/zerix-web-search-zerix'
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
 
-    - id: web-deepseek-api
-      name: '@foreasylife/zerix-web-deepseek-api'
+    - id: web-zerix-api
+      name: '@foreasylife/zerix-web-zerix-api'
+
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
 
@@ -520,11 +525,12 @@
       name: '@foreasylife/zerix-fs-sandbox'
 
     # The native DeepSeek adapter. No key or endpoint is inlined: both resolve per
-    # request from the `llm-deepseek:` settings section over this entry, with the
+    # request from the `llm-zerix:` settings section over this entry, with the
     # key coming from the credential store below. Thinking defaults are a deployment
     # choice.
-    - id: llm-deepseek
-      name: '@foreasylife/zerix-llm-deepseek-api-key'
+    - id: llm-zerix
+      name: '@foreasylife/zerix-llm-zerix-api-key'
 
-    - id: llm-deepseek-account
-      name: '@foreasylife/zerix-llm-deepseek-account'
+    - id: llm-zerix-account
+      name: '@foreasylife/zerix-llm-zerix-account'
+

@@ -61,7 +61,7 @@ class ReleasedV2ToV3Stage implements SessionFormatMigrationStage {
       this.sourceCut = event.seq
       this.targetCut = this.targetSeq
     }
-    if (event.type === 'session-log-deepseek/delivery-accepted') {
+    if (event.type === 'session-log-zerix/delivery-accepted') {
       if (data['sessionFormatVersion'] === 3) throw new SessionFormatError('format v2 delivery marker claims target format v3')
       if (data['sessionFormatVersion'] === 2 && data['sessionId'] !== this.input.sourceHeader.id) this.lastForeignDeliverySeq = event.seq
     }

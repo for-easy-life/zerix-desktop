@@ -17,7 +17,7 @@ import { LocalBashExecutor } from '@foreasylife/zerix-bash-local'
 import * as BashEnvPlugin from '@foreasylife/zerix-shell-env'
 import LocalSubprocessRuntime from '@foreasylife/zerix-subprocess-local'
 import * as ToolBash from '@foreasylife/zerix-tool-bash'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import NodeRuntime from '@foreasylife/zerix-ptc-runtime-node'
 import Sandbox from '@foreasylife/zerix-sandbox-local'
 import SandboxPolicy from '@foreasylife/zerix-sandbox-policy'
@@ -29,6 +29,7 @@ import * as ToolJobs from '@foreasylife/zerix-tool-jobs'
 import CordisHostRunner from '@foreasylife/zerix-cordis-host-runner'
 import * as ToolCordis from '@foreasylife/zerix-tool-cordis'
 import * as CordisInspectProviders from '@foreasylife/zerix-tool-cordis/host'
+
 
 /**
  * With-key PTC mode proof: a real model receives only `run_code`, composes two

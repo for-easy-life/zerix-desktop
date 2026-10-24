@@ -50,14 +50,15 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-typert-protocol": "workspace:*",
     "@foreasylife/zerix-agent": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@foreasylife/zerix-typert-protocol": "workspace:*",
     "@foreasylife/zerix-agent": "workspace:*"
+
   }
 }

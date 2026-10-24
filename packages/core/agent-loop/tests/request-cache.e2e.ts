@@ -9,7 +9,8 @@ import AgentRegistry, { type Agent } from '@foreasylife/zerix-agent'
 
 import AgentLoop from '@foreasylife/zerix-agent-loop'
 import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 
 /**
  * With-key proof that log-derived requests translate into real provider cache hits: a

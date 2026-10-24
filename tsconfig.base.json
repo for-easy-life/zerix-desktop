@@ -42,10 +42,10 @@
       "@foreasylife/zerix-api-gateway/stream-protocol": ["./packages/api/gateway/src/stream-protocol.ts"],
       "@foreasylife/zerix-api-account-controller": ["./packages/api/account-controller/src/index.ts"],
       "@foreasylife/zerix-api-account-controller/types": ["./packages/api/account-controller/src/types.ts"],
-      "@foreasylife/zerix-deepseek-account-platform": ["./packages/credentials/deepseek-account-platform/src/index.ts"],
-      "@foreasylife/zerix-deepseek-account-platform/types": ["./packages/credentials/deepseek-account-platform/src/types.ts"],
-      "@foreasylife/zerix-deepseek-account": ["./packages/credentials/deepseek-account/src/index.ts"],
-      "@foreasylife/zerix-deepseek-account/types": ["./packages/credentials/deepseek-account/src/types.ts"],
+      "@foreasylife/zerix-zerix-account-platform": ["./packages/credentials/zerix-account-platform/src/index.ts"],
+      "@foreasylife/zerix-zerix-account-platform/types": ["./packages/credentials/zerix-account-platform/src/types.ts"],
+      "@foreasylife/zerix-zerix-account": ["./packages/credentials/zerix-account/src/index.ts"],
+      "@foreasylife/zerix-zerix-account/types": ["./packages/credentials/zerix-account/src/types.ts"],
       "@foreasylife/zerix-experimental-speech-to-text": ["./packages/experimental/speech-to-text/src/index.ts"],
       "@foreasylife/zerix-experimental-translator": ["./packages/experimental/translator/src/index.ts"],
       "@foreasylife/zerix-experimental-translator/types": ["./packages/experimental/translator/src/types.ts"],
@@ -64,6 +64,7 @@
       "@foreasylife/zerix-experimental-client-ui-voice-input/client": ["./packages/experimental/client-ui-voice-input/src/client/index.ts"],
       "@foreasylife/zerix-experimental-client-ui-claude-code-mods": ["./packages/experimental/client-ui-claude-code-mods/src/index.ts"],
       "@foreasylife/zerix-experimental-client-ui-claude-code-mods/client": ["./packages/experimental/client-ui-claude-code-mods/src/client/index.ts"],
+
 
       "@foreasylife/zerix-experimental-claude-code-mods/types": ["./packages/experimental/claude-code-mods/src/types.ts"],
       // The example mods are source-only plugin entries; a source launch resolves the package subpath here.
@@ -176,7 +177,7 @@
       "@foreasylife/zerix-llm/types": ["./packages/llm/llm/src/types.ts"],
       "@foreasylife/zerix-llm/brand": ["./packages/llm/llm/src/brand.ts"],
       "@foreasylife/zerix-llm/assistant-stream": ["./packages/llm/llm/src/assistant-stream.ts"],
-      "@foreasylife/zerix-deepseek-llm-api-extensions/types": ["./packages/llm/deepseek-llm-api-extensions/src/types.ts"],
+      "@foreasylife/zerix-zerix-llm-api-extensions/types": ["./packages/llm/zerix-llm-api-extensions/src/types.ts"],
       "@foreasylife/zerix-llm-retry/types": ["./packages/llm/llm-retry/src/types.ts"],
       "@foreasylife/zerix-workflow/types": ["./packages/workflow/workflow/src/types.ts"],
       "@foreasylife/zerix-tool-workflow/types": ["./packages/workflow/tool-workflow/src/types.ts"],
@@ -206,6 +207,7 @@
       "@foreasylife/zerix-web-app/startup": ["./packages/bundle/web-app/src/startup.ts"],
       "@foreasylife/zerix-client-*/client": ["./packages/client/*/src/client"],
       // One wildcard maps every @foreasylife/zerix-<name> to its source. Package
+
       // dir names are unique across groups, so first-on-disk-wins resolution is
       // unambiguous; adding a package under an existing group needs no edit
       // here. The aggregates' project references (tsconfig.host.json /
@@ -291,7 +293,7 @@
       "@foreasylife/zerix-client-ui-reference": ["./packages/client/ui-reference/src"],
       "@foreasylife/zerix-client-ui-commands": ["./packages/client/ui-commands/src"],
       "@foreasylife/zerix-client-ui-model-selection": ["./packages/client/ui-model-selection/src"],
-      "@foreasylife/zerix-client-ui-deepseek-model-label-1017": ["./packages/client/ui-deepseek-model-label-1017/src"],
+      "@foreasylife/zerix-client-ui-zerix-model-label-1017": ["./packages/client/ui-zerix-model-label-1017/src"],
       "@foreasylife/zerix-client-ui-goal": ["./packages/client/ui-goal/src"],
       "@foreasylife/zerix-client-ui-message-feedback": ["./packages/client/ui-message-feedback/src"],
       "@foreasylife/zerix-client-ui-agent-preset": ["./packages/client/ui-agent-preset/src"],
@@ -331,6 +333,7 @@
       "@foreasylife/zerix-client-ui-directory-picker-native": ["./packages/client/ui-directory-picker-native/src"],
       "@foreasylife/zerix-client-ui-open-in-app": ["./packages/client/ui-open-in-app/src"],
       "@foreasylife/zerix-client-ui-secret-mask": ["./packages/client/ui-secret-mask/src"],
+
       // sdk/ folders are role-named without their npm-side sdk/jsonrpc prefixes,
       // so their names do not match their directories and the generated aliases
       // below cannot map them; these three stay hand-written.
@@ -398,7 +401,6 @@
       "@foreasylife/zerix-config-editor": ["./packages/boot/config-editor/src"],
       "@foreasylife/zerix-credentials": ["./packages/credentials/credentials/src"],
       "@foreasylife/zerix-credentials-local": ["./packages/credentials/credentials-local/src"],
-      "@foreasylife/zerix-deepseek-llm-api-extensions": ["./packages/llm/deepseek-llm-api-extensions/src"],
       "@foreasylife/zerix-deque": ["./packages/util/deque/src"],
       "@foreasylife/zerix-file-reference": ["./packages/context/file-reference/src"],
       "@foreasylife/zerix-file-reference-local": ["./packages/context/file-reference-local/src"],
@@ -421,13 +423,13 @@
       "@foreasylife/zerix-launch-environment": ["./packages/util/launch-environment/src"],
       "@foreasylife/zerix-lazy-require": ["./packages/util/lazy-require/src"],
       "@foreasylife/zerix-llm": ["./packages/llm/llm/src"],
-      "@foreasylife/zerix-llm-deepseek": ["./packages/llm/llm-deepseek/src"],
-      "@foreasylife/zerix-llm-deepseek-account": ["./packages/llm/llm-deepseek-account/src"],
-      "@foreasylife/zerix-llm-deepseek-api-key": ["./packages/llm/llm-deepseek-api-key/src"],
       "@foreasylife/zerix-llm-mock-server": ["./packages/test-support/llm-mock-server/src"],
       "@foreasylife/zerix-llm-pi-ai": ["./packages/llm/llm-pi-ai/src"],
       "@foreasylife/zerix-llm-replay": ["./packages/test-support/llm-replay/src"],
       "@foreasylife/zerix-llm-retry": ["./packages/llm/llm-retry/src"],
+      "@foreasylife/zerix-llm-zerix": ["./packages/llm/llm-zerix/src"],
+      "@foreasylife/zerix-llm-zerix-account": ["./packages/llm/llm-zerix-account/src"],
+      "@foreasylife/zerix-llm-zerix-api-key": ["./packages/llm/llm-zerix-api-key/src"],
       "@foreasylife/zerix-loader-smoke": ["./packages/test-support/loader-smoke/src"],
       "@foreasylife/zerix-lsp": ["./packages/lsp/lsp/src"],
       "@foreasylife/zerix-lsp-stdio": ["./packages/lsp/lsp-stdio/src"],
@@ -443,7 +445,7 @@
       "@foreasylife/zerix-plan-mode": ["./packages/plan/plan-mode/src"],
       "@foreasylife/zerix-plugin-market": ["./packages/boot/plugin-market/src"],
       "@foreasylife/zerix-plugin-market-index": ["./packages/util/plugin-market-index/src"],
-      "@foreasylife/zerix-plugin-package-inventory-deepseek": ["./packages/llm/plugin-package-inventory-deepseek/src"],
+      "@foreasylife/zerix-plugin-package-inventory-zerix": ["./packages/llm/plugin-package-inventory-zerix/src"],
       "@foreasylife/zerix-ptc-runtime": ["./packages/ptc-runtime/ptc-runtime/src"],
       "@foreasylife/zerix-ptc-runtime-node": ["./packages/ptc-runtime/ptc-runtime-node/src"],
       "@foreasylife/zerix-pwsh-sandbox": ["./packages/shell/pwsh-sandbox/src"],
@@ -466,8 +468,8 @@
       "@foreasylife/zerix-session-format-v1-to-v2": ["./packages/session/session-format-v1-to-v2/src"],
       "@foreasylife/zerix-session-format-v2-to-v3": ["./packages/session/session-format-v2-to-v3/src"],
       "@foreasylife/zerix-session-format-v3-to-v4": ["./packages/session/session-format-v3-to-v4/src"],
-      "@foreasylife/zerix-session-log-deepseek": ["./packages/session/session-log-deepseek/src"],
       "@foreasylife/zerix-session-log-export": ["./packages/session-query/session-log-export/src"],
+      "@foreasylife/zerix-session-log-zerix": ["./packages/session/session-log-zerix/src"],
       "@foreasylife/zerix-session-persistence": ["./packages/session/session-persistence/src"],
       "@foreasylife/zerix-session-persistence-jsonl": ["./packages/session/session-persistence-jsonl/src"],
       "@foreasylife/zerix-session-projection": ["./packages/session/session-projection/src"],
@@ -545,11 +547,11 @@
       "@foreasylife/zerix-user-questions": ["./packages/interaction/user-questions/src"],
       "@foreasylife/zerix-web": ["./packages/web/web/src"],
       "@foreasylife/zerix-web-app": ["./packages/bundle/web-app/src"],
-      "@foreasylife/zerix-web-deepseek-api": ["./packages/web/web-deepseek-api/src"],
       "@foreasylife/zerix-web-fetch-http": ["./packages/web/web-fetch-http/src"],
-      "@foreasylife/zerix-web-search-deepseek": ["./packages/web/web-search-deepseek/src"],
       "@foreasylife/zerix-web-search-exa": ["./packages/web/web-search-exa/src"],
       "@foreasylife/zerix-web-search-perplexity": ["./packages/web/web-search-perplexity/src"],
+      "@foreasylife/zerix-web-search-zerix": ["./packages/web/web-search-zerix/src"],
+      "@foreasylife/zerix-web-zerix-api": ["./packages/web/web-zerix-api/src"],
       "@foreasylife/zerix-webhook": ["./packages/experimental/webhook/src"],
       "@foreasylife/zerix-webhook-github": ["./packages/experimental/webhook-github/src"],
       "@foreasylife/zerix-win32-process": ["./packages/subprocess/win32-process/src"],
@@ -557,7 +559,9 @@
       "@foreasylife/zerix-workflow-ptc": ["./packages/workflow/workflow-ptc/src"],
       "@foreasylife/zerix-working-directory": ["./packages/session/working-directory/src"],
       "@foreasylife/zerix-workspace": ["./packages/workspace/workspace/src"],
-      "@foreasylife/zerix-workspace-changes": ["./packages/deliverables/workspace-changes/src"]
+      "@foreasylife/zerix-workspace-changes": ["./packages/deliverables/workspace-changes/src"],
+      "@foreasylife/zerix-zerix-llm-api-extensions": ["./packages/llm/zerix-llm-api-extensions/src"]
+
       // END generated package aliases
     }
   }

@@ -4,9 +4,10 @@ import { SessionId } from '@foreasylife/zerix-session'
 
 import AgentLoop from '@foreasylife/zerix-agent-loop'
 import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
-import * as LlmDeepSeek from '@foreasylife/zerix-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
 import SubagentRuntime from '@foreasylife/zerix-subagent'
 import * as Spawn from '@foreasylife/zerix-subagent-spawn-in-process'
+
 import PtcWorkflowEngine from '../src/index.ts'
 import { mountPtcRuntime } from './setup.ts'
 

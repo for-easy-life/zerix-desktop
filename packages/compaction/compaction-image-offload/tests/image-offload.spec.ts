@@ -10,13 +10,14 @@ import type { Agent } from '@foreasylife/zerix-agent'
 import BasicCompactionEngine from '@foreasylife/zerix-compaction-basic'
 import TokenMeter from '@foreasylife/zerix-token-meter'
 import { ImageVariantId } from '@foreasylife/zerix-attachment'
-import { resolveAdapterOptions } from '@foreasylife/zerix-llm-deepseek'
-import { inlineImages } from '@foreasylife/zerix-llm-deepseek/src/images.ts'
+import { resolveAdapterOptions } from '@foreasylife/zerix-llm-zerix'
+import { inlineImages } from '@foreasylife/zerix-llm-zerix/src/images.ts'
 import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
 import { createAssistantMessage, createToolResultMessage, createUserMessage, projectOffloadedImages, offloadedImageText, IMAGE_OFFLOAD_REQUIRED_CODE, LlmAdapter, LlmError, ToolCallId } from '@foreasylife/zerix-llm'
 import type { ContentBlock, GenerateOptions, StreamChunk } from '@foreasylife/zerix-llm'
 import { isReplacementSurfaceEvent, SessionId } from '@foreasylife/zerix-session'
 import type { Session } from '@foreasylife/zerix-session'
+
 import * as offload from '../src/index.ts'
 
 type ScriptEntry = StreamChunk[] | (() => never)

@@ -5,12 +5,13 @@ import LlmRuntime from '@foreasylife/zerix-llm'
 import SessionStore, { SESSION_FORMAT_VERSION, SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@foreasylife/zerix-session'
 import * as JsonlPersistence from '@foreasylife/zerix-session-persistence-jsonl'
 import SqliteSessionQuery from '@foreasylife/zerix-session-query-sqlite'
-import * as Official from '@foreasylife/zerix-llm-deepseek-api-key'
-import * as Account from '@foreasylife/zerix-llm-deepseek-account'
-import type { DeepSeekAccount } from '@foreasylife/zerix-deepseek-account'
-import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@foreasylife/zerix-session-log-deepseek'
+import * as Official from '@foreasylife/zerix-llm-zerix-api-key'
+import * as Account from '@foreasylife/zerix-llm-zerix-account'
+import type { DeepSeekAccount } from '@foreasylife/zerix-zerix-account'
+import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-zerix-llm-api-extensions'
+import * as SessionLogDeepSeek from '@foreasylife/zerix-session-log-zerix'
 import { createLaunchEnvironmentSnapshot } from '@foreasylife/zerix-launch-environment'
+
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
@@ -129,27 +130,30 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
     { id: 'llm', name: '@foreasylife/zerix-llm' },
     { id: 'session', name: '@foreasylife/zerix-session' },
     { id: 'storage', name: '@foreasylife/zerix-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
-    { id: 'official-custom-id', name: options.officialName ?? '@foreasylife/zerix-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
+    { id: 'official-custom-id', name: options.officialName ?? '@foreasylife/zerix-llm-zerix-api-key', disabled: !withNativeOwners, config: {
       baseURL, apiKeyEnv: 'PAID_TRANSLATION_FIXTURE_KEY', models: options.officialModels ?? [{ id: 'deepseek-flash', name: 'Flash version-independent name' }],
     } },
-    { id: 'account-custom-id', name: '@foreasylife/zerix-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
+    { id: 'account-custom-id', name: '@foreasylife/zerix-llm-zerix-account', disabled: !withNativeOwners, config: { baseURL } },
     { id: 'translator', name: '@foreasylife/zerix-experimental-translator', config: translator },
+
     ...options.withSessionQuery === true ? [
       { id: 'query', name: '@foreasylife/zerix-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
     ] : [],
     ...options.withSessionLog === true ? [
-      { id: 'deepseek-llm-api-extensions', name: '@foreasylife/zerix-deepseek-llm-api-extensions' },
-      { id: 'session-log-deepseek', name: '@foreasylife/zerix-session-log-deepseek' },
+      { id: 'zerix-llm-api-extensions', name: '@foreasylife/zerix-zerix-llm-api-extensions' },
+      { id: 'session-log-zerix', name: '@foreasylife/zerix-session-log-zerix' },
+
     ] : [],
   ]
   await writeFile(configPath, JSON.stringify(rows()))
   const modules = new Map<string, unknown>([
     ['@foreasylife/zerix-llm', LlmRuntime], ['@foreasylife/zerix-session', SessionStore],
     ['@foreasylife/zerix-session-persistence-jsonl', JsonlPersistence], ['@foreasylife/zerix-session-query-sqlite', SqliteSessionQuery],
-    [options.officialName ?? '@foreasylife/zerix-llm-deepseek-api-key', Official],
-    ['@foreasylife/zerix-llm-deepseek-account', Account], ['@foreasylife/zerix-experimental-translator', Translator],
-    ['@foreasylife/zerix-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
-    ['@foreasylife/zerix-session-log-deepseek', SessionLogDeepSeek],
+    [options.officialName ?? '@foreasylife/zerix-llm-zerix-api-key', Official],
+    ['@foreasylife/zerix-llm-zerix-account', Account], ['@foreasylife/zerix-experimental-translator', Translator],
+    ['@foreasylife/zerix-zerix-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
+    ['@foreasylife/zerix-session-log-zerix', SessionLogDeepSeek],
+
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {
@@ -186,7 +190,7 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
     await ctx.sessionPersistence.create(session.header)
     await ctx.sessions.flush(session)
   }
-  const translate = (provider: 'deepseek-account' | 'deepseek-official', text = 'Original paragraph', signal?: AbortSignal) =>
+  const translate = (provider: 'zerix-account' | 'deepseek-official', text = 'Original paragraph', signal?: AbortSignal) =>
     ctx.translator.translate(ctx.translator.resolve({ text, targetLanguage: 'zh', provider,
       ...session === undefined ? {} : { sessionId: session.id } }), signal)
   return { get ctx() { return ctx }, get session() { return session }, root, requests, errors, translate, readEvents,

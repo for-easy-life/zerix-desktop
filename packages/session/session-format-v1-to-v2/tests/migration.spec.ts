@@ -167,7 +167,7 @@ describe('sessionFormatV1ToV2', () => {
 
   it('checks own-generation delivery markers but accepts inherited markers', () => {
     const marker = (sessionId: string): SessionFormatEvent => event(
-      'session-log-deepseek/delivery-accepted',
+      'session-log-zerix/delivery-accepted',
       1,
       2,
       { sessionId, throughSeq: 0, sessionFormatVersion: 1 },

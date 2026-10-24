@@ -1,6 +1,7 @@
 {
   "name": "@foreasylife/zerix-client-ui-settings-session-log",
-  "description": "General settings control for Session-log upload with DeepSeek API requests",
+  "description": "General settings control for Session-log upload with Zerix API requests",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"

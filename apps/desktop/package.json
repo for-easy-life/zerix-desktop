@@ -71,7 +71,8 @@
     "pnpm": "11.28.5",
     "sharp": "0.35.5",
     "typescript": "^6.0.3",
-    "@foreasylife/zerix-deepseek-account": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+
     "@types/ws": "^8.18.1",
     "@foreasylife/zerix-client-ui-primitives": "workspace:*",
     "react": "^18.2.0",
