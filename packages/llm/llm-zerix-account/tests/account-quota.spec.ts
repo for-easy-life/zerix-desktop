@@ -1,8 +1,9 @@
 /** Account-route quota classification stays separate from API-key and third-party quota. */
 import { Context } from '@deepseek-ai/cordis'
-import { BlockAssembler, LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-zerix-account'
-import * as ApiKey from '@deepseek-ai/dsh-llm-zerix-api-key'
+import { BlockAssembler, LlmRuntime } from '@foreasylife/zerix-llm'
+import type { DeepSeekAccount } from '@foreasylife/zerix-zerix-account'
+import * as ApiKey from '@foreasylife/zerix-llm-zerix-api-key'
+
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
 

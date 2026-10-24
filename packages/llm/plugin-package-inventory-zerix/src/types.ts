@@ -12,7 +12,8 @@ export interface DeepSeekPluginPackageInventoryExtension {
   readonly packages: readonly DeepSeekPluginPackageIdentity[]
 }
 
-declare module '@deepseek-ai/dsh-zerix-llm-api-extensions/types' {
+declare module '@foreasylife/zerix-zerix-llm-api-extensions/types' {
+
   interface DeepSeekLlmApiExtensionMap {
     dsh_plugin_packages: DeepSeekPluginPackageInventoryExtension
   }

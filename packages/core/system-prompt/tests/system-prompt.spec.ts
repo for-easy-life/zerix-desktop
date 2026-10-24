@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import SystemPrompt, {
   AssembleContext, PromptAssembly, renderContextSections, renderContextSnapshot, renderPrompt,
-} from '@deepseek-ai/dsh-system-prompt'
-import type { PromptContextOrderName, PromptSectionOrderName } from '@deepseek-ai/dsh-system-prompt'
+} from '@foreasylife/zerix-system-prompt'
+import type { PromptContextOrderName, PromptSectionOrderName } from '@foreasylife/zerix-system-prompt'
 
 /**
  * Every assembly carries the plugin's own built-ins — `harness:identity`

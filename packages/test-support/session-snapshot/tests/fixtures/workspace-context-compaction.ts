@@ -1,8 +1,8 @@
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { CompactionId, compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@foreasylife/zerix-agent'
+import { CompactionId, compactCheckpointSource } from '@foreasylife/zerix-compaction'
+import { createUserMessage } from '@foreasylife/zerix-llm'
+import type {} from '@foreasylife/zerix-tools'
 
 export const name = 'workspace-context-compaction'
 

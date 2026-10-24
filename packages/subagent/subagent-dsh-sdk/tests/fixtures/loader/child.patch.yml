@@ -1,25 +1,26 @@
 # SDK-profile patch for the child runtime in the cwd-inheritance proof.
 
 - id: llm-zerix
-  name: '@deepseek-ai/dsh-llm-zerix-api-key'
+  name: '@foreasylife/zerix-llm-zerix-api-key'
+
   disabled: true
 
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@foreasylife/zerix-system-prompt'
   config:
     personaPrefix: 'Echo where you run.'
 
 - id: agent-instructions
-  name: '@deepseek-ai/dsh-agent-instructions'
+  name: '@foreasylife/zerix-agent-instructions'
   disabled: true
 
 - id: skill-filesystem
-  name: '@deepseek-ai/dsh-skill-filesystem'
+  name: '@foreasylife/zerix-skill-filesystem'
   config:
     includeDefaultRoots: false
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@foreasylife/zerix-session-persistence-jsonl'
   config:
     root: !!js dshHomePath('sessions')
     compression: none

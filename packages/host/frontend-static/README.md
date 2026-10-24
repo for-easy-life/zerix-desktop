@@ -30,7 +30,7 @@ Compose this plugin in a browser-facing host that serves the built Web shell: it
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-host-frontend-static'
+- name: '@foreasylife/zerix-host-frontend-static'
   config:
     distIndex: /absolute/path/to/dist/index.html
 ```

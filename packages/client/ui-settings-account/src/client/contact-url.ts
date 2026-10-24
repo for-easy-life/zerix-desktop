@@ -1,5 +1,6 @@
 /** Feishu questionnaire context: Harness build and reported environment. */
-import type { AccountUserId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountUserId } from '@foreasylife/zerix-zerix-account/types'
+
 import type { ContactConfig } from '../contact-config.ts'
 
 /**

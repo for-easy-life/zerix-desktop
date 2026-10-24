@@ -1,6 +1,6 @@
 /** DeepSeek Files API identifiers. @module dsh-llm-zerix/file-id */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@foreasylife/zerix-brand'
 
 /** Opaque identifier returned by the DeepSeek Files API. */
 export type DeepSeekFileId = Branded<'DeepSeekFileId'>

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-working-directory",
+  "name": "@foreasylife/zerix-working-directory",
   "description": "Session working directories with durable changes and model context",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -28,27 +28,27 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-projection": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
+    "@foreasylife/zerix-sandbox-policy": "workspace:*",
+    "@foreasylife/zerix-user-approval": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-tool-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-projection": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-agent-loop-testkit": "workspace:*",
+    "@foreasylife/zerix-fs-local": "workspace:*",
+    "@foreasylife/zerix-tool-working-directory": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",

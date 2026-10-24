@@ -16,12 +16,12 @@ import type { Volatile } from '@deepseek-ai/cordis'
 
 import type { CacheRetention, ChatTemplateKwargValue, ModelThinkingLevel, Provider, ThinkingBudgets, Transport } from '@earendil-works/pi-ai'
 import z from '@deepseek-ai/schemastery'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { resolveRetryPolicy, RetryPolicySchema } from '@deepseek-ai/dsh-llm'
-import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@deepseek-ai/dsh-llm'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import { credentialRef } from '@foreasylife/zerix-credentials'
+import type { CredentialRef } from '@foreasylife/zerix-credentials'
+import { MAX_TIMER_DELAY_MS } from '@foreasylife/zerix-timeout'
+import { resolveRetryPolicy, RetryPolicySchema } from '@foreasylife/zerix-llm'
+import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@foreasylife/zerix-llm'
+import { deepEqualJson } from '@foreasylife/zerix-util-values'
 import {
   CACHE_CONTROL_FORMATS,
   CHAT_TEMPLATE_VARS,

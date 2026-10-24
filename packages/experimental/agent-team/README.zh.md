@@ -39,9 +39,9 @@ kind: "package-reference"
 
 ```yaml
 # smallest team setup — durable storage plus both Team packages
-- name: '@deepseek-ai/dsh-session-persistence-jsonl'
-- name: '@deepseek-ai/dsh-experimental-agent-team'
-- name: '@deepseek-ai/dsh-experimental-tool-agent-team'
+- name: '@foreasylife/zerix-session-persistence-jsonl'
+- name: '@foreasylife/zerix-experimental-agent-team'
+- name: '@foreasylife/zerix-experimental-tool-agent-team'
 ```
 
 工具安装后，模型会按请求完成其余工作——例如先「创建一个名为 reviewer 的 teammate 检查 diff」，再「把变更摘要发给 reviewer」。所有限制都是可选的，并在启动时校验：

@@ -38,12 +38,12 @@ kind: "package-reference"
 挂载终端服务、子进程提供方、沙箱与策略服务、此后端以及一个工具包：
 
 ```yaml
-- name: '@deepseek-ai/dsh-terminal'
-- name: '@deepseek-ai/dsh-subprocess-local'
-- name: '@deepseek-ai/dsh-sandbox-local'
-- name: '@deepseek-ai/dsh-sandbox-policy'
-- name: '@deepseek-ai/dsh-terminal-bash'
-- name: '@deepseek-ai/dsh-tool-terminal'
+- name: '@foreasylife/zerix-terminal'
+- name: '@foreasylife/zerix-subprocess-local'
+- name: '@foreasylife/zerix-sandbox-local'
+- name: '@foreasylife/zerix-sandbox-policy'
+- name: '@foreasylife/zerix-terminal-bash'
+- name: '@foreasylife/zerix-tool-terminal'
 ```
 
 `danger-full-access` 直接启动 shell。受限模式要求同一执行世界中存在 `ctx.sandbox` 提供方：缺少时，spawn 会在 shell 启动前失败。限制准备过程接收打开操作的取消信号；即使提供方稍后返回，取消仍会阻止终端分配。

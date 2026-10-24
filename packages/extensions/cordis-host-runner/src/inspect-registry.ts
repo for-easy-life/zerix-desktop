@@ -2,11 +2,11 @@
 
 import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-gateway'
-import { snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
-import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
-import type { JsonSchemaNode } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@foreasylife/zerix-agent'
+import type {} from '@foreasylife/zerix-api-gateway'
+import { snapshotJsonValue, type JsonValue } from '@foreasylife/zerix-util-values'
+import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@foreasylife/zerix-tools'
+import type { JsonSchemaNode } from '@foreasylife/zerix-tools'
 import type {
   CordisInspectMethodManifest, CordisInspectPlatform, CordisInspectProviderManifest,
   CordisInspectProviderView, CordisInspectQueryRequest, CordisInspectQueryResolution,

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-agent-loop",
+  "name": "@foreasylife/zerix-agent-loop",
   "description": "The concrete agent loop plugin for the DeepSeek Harness",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -29,33 +29,34 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-scope": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-persistence": "workspace:*",
+    "@foreasylife/zerix-session-projection": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@foreasylife/zerix-brand": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-llm-zerix-api-key": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm-pi-ai": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@foreasylife/zerix-llm-pi-ai": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-scope": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-persistence": "workspace:*",
+    "@foreasylife/zerix-session-persistence-jsonl": "workspace:*",
+    "@foreasylife/zerix-session-projection": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*"
   }
 }

@@ -6,14 +6,15 @@
  * type-only.
  */
 
-import type {} from '@deepseek-ai/dsh-api-session-controller/remote-events'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-zerix-account/types'
-import type {} from '@deepseek-ai/dsh-permission-presets/types'
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-plugin-market/types'
-import type {} from '@deepseek-ai/dsh-schedule/client'
-import type { TypertForwardableEventEntry } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@foreasylife/zerix-api-session-controller/remote-events'
+import type { SessionId } from '@foreasylife/zerix-session/types'
+import type {} from '@foreasylife/zerix-zerix-account/types'
+import type {} from '@foreasylife/zerix-permission-presets/types'
+import type {} from '@foreasylife/zerix-plugin-manager/types'
+import type {} from '@foreasylife/zerix-plugin-market/types'
+import type {} from '@foreasylife/zerix-schedule/client'
+import type { TypertForwardableEventEntry } from '@foreasylife/zerix-typert-protocol'
+
 
 /**
  * Host events this application forwards without renaming. The explicit mode is

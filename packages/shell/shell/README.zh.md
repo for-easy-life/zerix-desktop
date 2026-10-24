@@ -57,7 +57,7 @@ seam 本身不是执行器：每个组合只挂载一个提供方，工具即可
 
 ```yaml
 - id: bash
-  name: '@deepseek-ai/dsh-bash-local'
+  name: '@foreasylife/zerix-bash-local'
   config:
     cwd: /path/to/workspace
 ```

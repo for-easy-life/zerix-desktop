@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-llm-pi-ai",
+  "name": "@foreasylife/zerix-llm-pi-ai",
   "description": "pi-ai-backed Zerix adapter for the Zerix Desktop LLM seam (design-verification twin of dsh-llm-zerix)",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -30,35 +31,36 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
+    "@foreasylife/zerix-attachment": "workspace:*",
+    "@foreasylife/zerix-authorization": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-timeout": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@foreasylife/zerix-brand": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@earendil-works/pi-ai": "^1.1.0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-zerix": "workspace:*",
-    "@deepseek-ai/dsh-llm-zerix-api-key": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
+    "@foreasylife/zerix-attachment": "workspace:*",
+    "@foreasylife/zerix-authorization": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-fs": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+    "@foreasylife/zerix-timeout": "workspace:*",
+    "@foreasylife/zerix-http-proxy": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*"
+    "@foreasylife/zerix-settings": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis-plugin-loader": {

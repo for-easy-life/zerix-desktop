@@ -1,20 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import GoalService, { GoalId } from '@deepseek-ai/dsh-goal'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { SubagentRuntime } from '@deepseek-ai/dsh-subagent'
+import type { Agent, PreStepDecision } from '@foreasylife/zerix-agent'
+import { agentEvents } from '@foreasylife/zerix-agent'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import { mountAgentLoopTestDependencies } from '@foreasylife/zerix-agent-loop-testkit'
+import GoalService, { GoalId } from '@foreasylife/zerix-goal'
+import type { GoalView } from '@foreasylife/zerix-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@foreasylife/zerix-llm'
+import type { GenerateOptions, StreamChunk } from '@foreasylife/zerix-llm'
+import type { ContextFormed } from '@foreasylife/zerix-llm'
+import { SessionId } from '@foreasylife/zerix-session'
+import type { UserMessage } from '@foreasylife/zerix-session'
+import type { SubagentRuntime } from '@foreasylife/zerix-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@foreasylife/zerix-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

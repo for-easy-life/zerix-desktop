@@ -4,18 +4,20 @@
  * authenticates with the account token when the account service allows the search endpoint;
  * every other search reuses `DEEPSEEK_API_KEY`. The provider does not reuse `DEEPSEEK_BASE_URL`;
  * auxiliary search has its own endpoint configuration.
- * @module @deepseek-ai/dsh-web-search-zerix
+ * @module @foreasylife/zerix-web-search-zerix
+
  */
 import type { Volatile } from '@deepseek-ai/cordis'
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-zerix-account'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-web'
+import type {} from '@foreasylife/zerix-agent'
+import { credentialRef } from '@foreasylife/zerix-credentials'
+import type {} from '@foreasylife/zerix-zerix-account'
+import { launchEnvironmentOf } from '@foreasylife/zerix-launch-environment'
+import type {} from '@foreasylife/zerix-session'
+import type {} from '@foreasylife/zerix-web'
+
 import {
   DeepSeekSearchProvider,
   DEEPSEEK_DEFAULT_API_VERSION,

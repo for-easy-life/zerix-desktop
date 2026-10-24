@@ -1,5 +1,5 @@
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import type { SessionEvent } from '@foreasylife/zerix-session/types'
+import { PartialArguments } from '@foreasylife/zerix-util-values'
 import { describe, expect, it } from 'vitest'
 import type { StartedToolCall, ToolCallBlock } from '../src/client/contract/snapshot.ts'
 import {

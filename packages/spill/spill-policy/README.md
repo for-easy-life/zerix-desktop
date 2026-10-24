@@ -32,8 +32,8 @@ Mount the policy alongside a spill backend. Text and images share the configured
 Load a spill backend and set `maxInlineTokens` in estimated tokens:
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@foreasylife/zerix-spill-local'
+- name: '@foreasylife/zerix-spill-policy'
   config:
     maxInlineTokens: 12500
 ```

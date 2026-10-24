@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-tool-web",
+  "name": "@foreasylife/zerix-tool-web",
   "description": "Model-facing web tools (web_search, web_fetch) over the Zerix Desktop web capability seam (ctx.web)",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -30,32 +31,32 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*"
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*",
+    "@foreasylife/zerix-web": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@joplin/turndown-plugin-gfm": "^1.0.67",
     "turndown": "^7.2.4"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-spill-local": "workspace:*",
-    "@deepseek-ai/dsh-spill-policy": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-call-timeout-policy": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-web-fetch-http": "workspace:*",
-    "@deepseek-ai/dsh-web-search-exa": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-spill-local": "workspace:*",
+    "@foreasylife/zerix-spill-policy": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tool-call-timeout-policy": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*",
+    "@foreasylife/zerix-web": "workspace:*",
+    "@foreasylife/zerix-web-fetch-http": "workspace:*",
+    "@foreasylife/zerix-web-search-exa": "workspace:*",
     "@types/turndown": "^5.0.6",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*"
+    "@foreasylife/zerix-scope": "workspace:*",
+    "@foreasylife/zerix-token-meter": "workspace:*"
   }
 }

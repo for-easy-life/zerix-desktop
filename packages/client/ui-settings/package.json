@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-settings",
+  "name": "@foreasylife/zerix-client-ui-settings",
   "description": "Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -29,7 +29,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes"
+        "@foreasylife/zerix-api-remotes"
       ],
       "platform": "web"
     }
@@ -44,13 +44,13 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@foreasylife/zerix-api-remotes": "workspace:*",
+    "@foreasylife/zerix-client-store": "workspace:*",
+    "@foreasylife/zerix-client-test-runtime": "workspace:*",
+    "@foreasylife/zerix-client-ui-slots": "workspace:*",
+    "@foreasylife/zerix-settings": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@foreasylife/zerix-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",

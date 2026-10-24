@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-remotes",
+  "name": "@foreasylife/zerix-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -33,7 +33,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway"
+        "@foreasylife/zerix-api-gateway"
       ],
       "platform": "web",
       "immediately": true
@@ -52,52 +52,53 @@
     "lib/types/**/*.d.ts"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@foreasylife/zerix-deque": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@foreasylife/zerix-scope": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-job-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-settings-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-goal": "workspace:*",
-    "@deepseek-ai/dsh-host-plugin-inventory": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-reference": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/dsh-user-questions": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-agent-preset-registry": "workspace:*",
+    "@foreasylife/zerix-api-gateway": "workspace:*",
+    "@foreasylife/zerix-api-job-controller": "workspace:*",
+    "@foreasylife/zerix-api-session-controller": "workspace:*",
+    "@foreasylife/zerix-api-settings-controller": "workspace:*",
+    "@foreasylife/zerix-api-workspace-controller": "workspace:*",
+    "@foreasylife/zerix-api-workspace-files": "workspace:*",
+    "@foreasylife/zerix-client-connection": "workspace:*",
+    "@foreasylife/zerix-client-file-upload": "workspace:*",
+    "@foreasylife/zerix-commands": "workspace:*",
+    "@foreasylife/zerix-cordis-host-runner": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-file-reference": "workspace:*",
+    "@foreasylife/zerix-goal": "workspace:*",
+    "@foreasylife/zerix-host-plugin-inventory": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-message-feedback": "workspace:*",
+    "@foreasylife/zerix-permission-presets": "workspace:*",
+    "@foreasylife/zerix-schedule": "workspace:*",
+    "@foreasylife/zerix-scope": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-session-reference": "workspace:*",
+    "@foreasylife/zerix-settings": "workspace:*",
+    "@foreasylife/zerix-subagent": "workspace:*",
+    "@foreasylife/zerix-typert-protocol": "workspace:*",
+    "@foreasylife/zerix-user-approval": "workspace:*",
+    "@foreasylife/zerix-user-questions": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "zod": "4.4.3",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-api-terminal-controller": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-office-to-pdf": "workspace:*",
-    "@deepseek-ai/dsh-api-account-controller": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-client-product-analytics": "workspace:*"
+    "@foreasylife/zerix-command-feedback": "workspace:*",
+    "@foreasylife/zerix-api-terminal-controller": "workspace:*",
+    "@foreasylife/zerix-plugin-manager": "workspace:*",
+    "@foreasylife/zerix-plugin-market": "workspace:*",
+    "@foreasylife/zerix-client-ui-plugin-manager": "workspace:*",
+    "@foreasylife/zerix-office-to-pdf": "workspace:*",
+    "@foreasylife/zerix-api-account-controller": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-client-product-analytics": "workspace:*"
+
   }
 }

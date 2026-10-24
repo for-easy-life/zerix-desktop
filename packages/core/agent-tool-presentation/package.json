@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-agent-tool-presentation",
+  "name": "@foreasylife/zerix-agent-tool-presentation",
   "description": "Agent-plane presentation selector: composes one agent's tools as PTC mode or native tool calls",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -32,16 +32,16 @@
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-ptc-runtime": "workspace:*",
+    "@foreasylife/zerix-scope": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-system-prompt": "workspace:*",
+    "@foreasylife/zerix-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

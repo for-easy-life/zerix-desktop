@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-session-titles-bundle",
+  "name": "@foreasylife/zerix-experimental-session-titles-bundle",
   "description": "Refresh session titles as new human prompts arrive.",
   "version": "0.2.1-rc.2",
   "icon": "./icon.svg",
@@ -38,7 +38,7 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-title-all-prompts-llm": "workspace:*"
+    "@foreasylife/zerix-session-title-all-prompts-llm": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

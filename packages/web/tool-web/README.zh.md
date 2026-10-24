@@ -36,9 +36,9 @@ kind: "package-reference"
 加载 web 服务、至少一个后端与本包；两个工具默认都会注册。
 
 ```yaml
-- name: '@deepseek-ai/dsh-web'
-- name: '@deepseek-ai/dsh-web-search-exa'
-- name: '@deepseek-ai/dsh-tool-web'
+- name: '@foreasylife/zerix-web'
+- name: '@foreasylife/zerix-web-search-exa'
+- name: '@foreasylife/zerix-tool-web'
 ```
 
 | 字段 | 默认值 | 含义 |

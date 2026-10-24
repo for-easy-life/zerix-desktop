@@ -36,11 +36,11 @@ Choose this service when a deployment wants model-visible code navigation backed
 The seam needs a provider and a consumer to do anything. A minimal composition mounts the service, a stdio provider, and the tool:
 
 ```yaml
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-subprocess-local'
-- name: '@deepseek-ai/dsh-lsp'
-- name: '@deepseek-ai/dsh-lsp-stdio'
-- name: '@deepseek-ai/dsh-tool-lsp'
+- name: '@foreasylife/zerix-fs-local'
+- name: '@foreasylife/zerix-subprocess-local'
+- name: '@foreasylife/zerix-lsp'
+- name: '@foreasylife/zerix-lsp-stdio'
+- name: '@foreasylife/zerix-tool-lsp'
 ```
 
 Server commands, extension mappings, and the filesystem/subprocess pairing are configured in the provider and tool packages; see [dsh-lsp-stdio](../lsp-stdio/README.md) and [dsh-tool-lsp](../tool-lsp/README.md).

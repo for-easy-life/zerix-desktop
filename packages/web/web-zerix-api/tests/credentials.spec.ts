@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import LocalCredentialProvider from '@deepseek-ai/dsh-credentials-local'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-zerix-api'
+import { credentialRef } from '@foreasylife/zerix-credentials'
+import LocalCredentialProvider from '@foreasylife/zerix-credentials-local'
+import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@foreasylife/zerix-launch-environment'
+import WebRuntime from '@foreasylife/zerix-web'
+import * as webApiPlugin from '@foreasylife/zerix-web-zerix-api'
+
 
 const BASE = 'https://api.deepseek.test/v1/tools'
 

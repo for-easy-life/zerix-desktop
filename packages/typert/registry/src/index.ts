@@ -1,7 +1,7 @@
 /** Host entry for the shared Typert runtime registry. */
 
 import type { z } from 'zod'
-import type { TypertDisposer } from '@deepseek-ai/dsh-typert-protocol'
+import type { TypertDisposer } from '@foreasylife/zerix-typert-protocol'
 import type {
   TypertContribution,
   TypertFace,
@@ -14,7 +14,7 @@ import type {
 export { default, TypertRegistry, typertEndpoint, typertKey, typertPackageKey } from './service.ts'
 export type * from './types.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@foreasylife/zerix-typert-protocol' {
   interface TypertRegistryContract {
     register(contribution: TypertContribution): TypertDisposer
     get(key: string): TypertSchemaRecord | undefined

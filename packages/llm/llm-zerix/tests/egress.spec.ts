@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { installProxyFromEnvironment } from '@deepseek-ai/dsh-http-proxy'
+import { installProxyFromEnvironment } from '@foreasylife/zerix-http-proxy'
 
 let seen: string[] = []
 let proxy: Server
@@ -36,9 +36,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-zerix-llm-api-extensions'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-zerix-api-key'
+import LlmRuntime from '@foreasylife/zerix-llm'
+import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-zerix-llm-api-extensions'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 
 let home: string
 beforeAll(() => {

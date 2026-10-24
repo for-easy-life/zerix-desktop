@@ -7,8 +7,8 @@
  * @module dsh-session/request-header
  */
 
-import { callConfigEquals } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
+import { callConfigEquals } from '@foreasylife/zerix-llm'
+import type { ToolSchema } from '@foreasylife/zerix-llm'
 import type { EpochHeader, SessionEvent } from './types.ts'
 
 /**

@@ -30,7 +30,7 @@ kind: "package-reference"
 ### 最小可用组合
 
 ```yaml
-- name: '@deepseek-ai/dsh-compaction-image-offload'
+- name: '@foreasylife/zerix-compaction-image-offload'
 ```
 
 ### 你可以观察到什么

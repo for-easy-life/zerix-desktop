@@ -1,4 +1,5 @@
-import * as Protocol from '@deepseek-ai/dsh-llm-zerix'
+import * as Protocol from '@foreasylife/zerix-llm-zerix'
+
 import { readFileSync } from 'node:fs'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -7,11 +8,11 @@ import { randomBytes } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, ReasoningEffortId, createMessage, createSystemMessage } from '@deepseek-ai/dsh-llm'
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
-import AttachmentStore, { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment'
-import LocalAttachments from '@deepseek-ai/dsh-attachment-local'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, ReasoningEffortId, createMessage, createSystemMessage } from '@foreasylife/zerix-llm'
+import type { Message, ToolSchema } from '@foreasylife/zerix-llm'
+import AttachmentStore, { AttachmentId, ImageVariantId } from '@foreasylife/zerix-attachment'
+import LocalAttachments from '@foreasylife/zerix-attachment-local'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -19,14 +20,15 @@ import type {
   RequestImageAttachment,
   SaveImageAttachment,
   StoredImageAttachment,
-} from '@deepseek-ai/dsh-attachment'
-import { LocalCredentialProvider } from '@deepseek-ai/dsh-credentials-local'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-zerix-llm-api-extensions'
-import * as PluginPackageInventoryDeepSeek from '@deepseek-ai/dsh-plugin-package-inventory-zerix'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-zerix'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-zerix-api-key'
-import type { Options as Config } from '@deepseek-ai/dsh-llm-zerix'
+} from '@foreasylife/zerix-attachment'
+import { LocalCredentialProvider } from '@foreasylife/zerix-credentials-local'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-zerix-llm-api-extensions'
+import * as PluginPackageInventoryDeepSeek from '@foreasylife/zerix-plugin-package-inventory-zerix'
+import * as SessionLogDeepSeek from '@foreasylife/zerix-session-log-zerix'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+import type { Options as Config } from '@foreasylife/zerix-llm-zerix'
+
 import type { WireRequest } from '../src/wire-types.ts'
 import { assemble, type AssembledResult } from './assemble.ts'
 

@@ -1,6 +1,7 @@
 /** Validated platform HTTP messages and restricted browser destinations. */
 import { z } from 'zod'
-import type { AccountBonusOrderId, SignInErrorCode } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountBonusOrderId, SignInErrorCode } from '@foreasylife/zerix-zerix-account/types'
+
 
 /** Protocol errors expose a stable code, never a response body or authorization URL. */
 export class PlatformAuthError extends Error {

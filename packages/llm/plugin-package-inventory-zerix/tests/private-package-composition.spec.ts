@@ -7,8 +7,9 @@ import { afterEach, expect, it } from 'vitest'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-zerix-llm-api-extensions'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import DeepSeekLlmApiExtensionRegistry from '@foreasylife/zerix-zerix-llm-api-extensions'
+
 import * as PluginInventory from '../src/index.ts'
 
 let root: string | undefined

@@ -32,7 +32,7 @@ kind: "package-reference"
 在所需服务可用后，配置提供方条目：
 
 ```yaml
-- name: '@deepseek-ai/dsh-ptc-runtime-node'
+- name: '@foreasylife/zerix-ptc-runtime-node'
   config:
     executionMode: per-call
     timeoutMs: 120000

@@ -6,7 +6,8 @@
  * signed-in lifecycle; nothing about a notice survives sign-out or unload.
  */
 import { afterEach, expect, it, vi } from 'vitest'
-import type { AccountBonusBatch, AccountBonusOrderId, AccountUserId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountBonusBatch, AccountBonusOrderId, AccountUserId } from '@foreasylife/zerix-zerix-account/types'
+
 import { createBonusNoticeController, type BonusNotice } from '../src/client/bonus-notices.ts'
 
 const TIMING = { ackRetryDelayMs: 1_000, ackRetryMaxDelayMs: 60_000 }

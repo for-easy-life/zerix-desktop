@@ -2,21 +2,21 @@
 
 /** Existing npm names retained by capabilities now housed under experimental/. */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/cua': '@deepseek-ai/dsh-cua',
-  'packages/experimental/tool-session-query': '@deepseek-ai/dsh-tool-session-query',
-  'packages/experimental/session-title-all-prompts-llm': '@deepseek-ai/dsh-session-title-all-prompts-llm',
-  'packages/experimental/tool-terminal': '@deepseek-ai/dsh-tool-terminal',
-  'packages/experimental/tool-ralph': '@deepseek-ai/dsh-tool-ralph',
-  'packages/experimental/skill-badge': '@deepseek-ai/dsh-skill-badge',
-  'packages/experimental/hook-protocol': '@deepseek-ai/dsh-hook-protocol',
-  'packages/experimental/hooks-claude-code': '@deepseek-ai/dsh-hooks-claude-code',
-  'packages/experimental/hooks-codex': '@deepseek-ai/dsh-hooks-codex',
-  'packages/experimental/webhook': '@deepseek-ai/dsh-webhook',
-  'packages/experimental/webhook-github': '@deepseek-ai/dsh-webhook-github',
-} satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
+  'packages/experimental/cua': '@foreasylife/zerix-cua',
+  'packages/experimental/tool-session-query': '@foreasylife/zerix-tool-session-query',
+  'packages/experimental/session-title-all-prompts-llm': '@foreasylife/zerix-session-title-all-prompts-llm',
+  'packages/experimental/tool-terminal': '@foreasylife/zerix-tool-terminal',
+  'packages/experimental/tool-ralph': '@foreasylife/zerix-tool-ralph',
+  'packages/experimental/skill-badge': '@foreasylife/zerix-skill-badge',
+  'packages/experimental/hook-protocol': '@foreasylife/zerix-hook-protocol',
+  'packages/experimental/hooks-claude-code': '@foreasylife/zerix-hooks-claude-code',
+  'packages/experimental/hooks-codex': '@foreasylife/zerix-hooks-codex',
+  'packages/experimental/webhook': '@foreasylife/zerix-webhook',
+  'packages/experimental/webhook-github': '@foreasylife/zerix-webhook-github',
+} satisfies Record<`packages/experimental/${string}`, `@foreasylife/zerix-${string}`>
 
 /** npm namespace for experimental packages without retained-name exceptions. */
-export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@deepseek-ai/dsh-experimental-'
+export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@foreasylife/zerix-experimental-'
 const retainedNames = new Set(Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS))
 
 /**
@@ -46,7 +46,7 @@ export function hasExperimentalPackageReference(reference: string): boolean {
  */
 export function experimentalPackageRecordNamespace(name: string): string | undefined {
   if (!isExperimentalPackageName(name)) return undefined
-  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@deepseek-ai/dsh-'.length)
+  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@foreasylife/zerix-'.length)
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */

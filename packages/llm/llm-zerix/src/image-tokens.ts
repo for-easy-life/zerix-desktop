@@ -11,8 +11,8 @@
  * @module dsh-llm-zerix/image-tokens
  */
 
-import { longEdgeDimensions } from '@deepseek-ai/dsh-attachment'
-import type { ProjectedDimensions } from '@deepseek-ai/dsh-attachment'
+import { longEdgeDimensions } from '@foreasylife/zerix-attachment'
+import type { ProjectedDimensions } from '@foreasylife/zerix-attachment'
 /** Vision patch edge in pixels. */
 const PATCH_SIZE = 14
 /** Per-axis patch-to-token downsampling ratio. */

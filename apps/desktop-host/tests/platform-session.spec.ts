@@ -1,5 +1,6 @@
 import { Context } from '@deepseek-ai/cordis'
-import { DeepSeekAccount, type AccountView, type PlatformSession } from '@deepseek-ai/dsh-zerix-account'
+import { DeepSeekAccount, type AccountView, type PlatformSession } from '@foreasylife/zerix-zerix-account'
+
 import { expect, it } from 'vitest'
 import { installPlatformSessionPublisher } from '../src/platform-session.ts'
 

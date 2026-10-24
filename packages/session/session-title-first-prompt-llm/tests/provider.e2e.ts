@@ -1,12 +1,13 @@
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createUserMessage } from '@foreasylife/zerix-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-zerix-api-key'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as FirstMessageTitleProvider from '@deepseek-ai/dsh-session-title-first-prompt-llm'
+import LlmRuntime from '@foreasylife/zerix-llm'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import SessionTitleService from '@foreasylife/zerix-session-title'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import * as FirstMessageTitleProvider from '@foreasylife/zerix-session-title-first-prompt-llm'
+
 
 const contexts: Context[] = []
 

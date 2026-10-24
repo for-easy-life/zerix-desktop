@@ -29,7 +29,8 @@ Authentication resolution returns the validated API key in `x-api-key` for both 
 
 ```yaml
 - id: llm-zerix
-  name: '@deepseek-ai/dsh-llm-zerix-api-key'
+  name: '@foreasylife/zerix-llm-zerix-api-key'
+
   config:
     reasoningEffort: high
     apiKeyEnv: DEEPSEEK_API_KEY

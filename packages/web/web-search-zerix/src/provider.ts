@@ -3,18 +3,19 @@
  * `web_search_20250305` server tool. Each search costs a model turn, but returns structured
  * result blocks; absence of those blocks is an error rather than a prose-scraping fallback.
  * The wire format and native `fetch` client are provider-private and do not use `ctx.llm`.
- * @module @deepseek-ai/dsh-web-search-zerix/provider
+ * @module @foreasylife/zerix-web-search-zerix/provider
+
  */
 
-import { WebError } from '@deepseek-ai/dsh-web'
+import { WebError } from '@foreasylife/zerix-web'
 import type {
   WebSearchProvider,
   WebSearchRequest,
   WebSearchResult,
   WebSearchSource,
-} from '@deepseek-ai/dsh-web'
-import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-session'
+} from '@foreasylife/zerix-web'
+import type { CredentialRef } from '@foreasylife/zerix-credentials'
+import type {} from '@foreasylife/zerix-session'
 import type {
   AnthropicError,
   AnthropicResponse,
@@ -83,7 +84,7 @@ export interface DeepSeekSearchLlmRequest {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@foreasylife/zerix-session/types' {
   interface SessionEventMap {
     /** Secret-free auxiliary DeepSeek search request recorded before dispatch. */
     'web/deepseek-search-llm-request': DeepSeekSearchLlmRequest

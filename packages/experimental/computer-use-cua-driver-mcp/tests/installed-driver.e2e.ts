@@ -1,10 +1,10 @@
 /** Explicit opt-in compatibility check against an installed Cua Driver executable. */
 import { isAbsolute } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import ComputerUse from '@deepseek-ai/dsh-computer-use'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import ComputerUse from '@foreasylife/zerix-computer-use'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime from '@foreasylife/zerix-tools'
 import { expect, it } from 'vitest'
 import * as Provider from '../src/index.ts'
 

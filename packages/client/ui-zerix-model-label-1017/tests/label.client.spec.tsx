@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { expect, it, onTestFinished } from 'vitest'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ModelLabelOwner } from '@deepseek-ai/dsh-client-ui-model-selection/client'
+import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
+import { SlotTestRuntime } from '@foreasylife/zerix-client-test-runtime'
+import { SessionId } from '@foreasylife/zerix-session/types'
+import type { ModelLabelOwner } from '@foreasylife/zerix-client-ui-model-selection/client'
 import * as HostPlugin from '../src/index.ts'
 import * as LabelPlugin from '../src/client/index.ts'
 

@@ -2,11 +2,11 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { ComputerUseProviderName } from '@deepseek-ai/dsh-computer-use/brand'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
+import ComputerUseRegistry from '@foreasylife/zerix-computer-use'
+import { ComputerUseProviderName } from '@foreasylife/zerix-computer-use/brand'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime from '@foreasylife/zerix-tools'
+import { ToolCallId } from '@foreasylife/zerix-llm'
 import * as NativeProvider from '../src/index.ts'
 import { catalog, fixture, resetFixture } from './fixtures/cua-driver.ts'
 

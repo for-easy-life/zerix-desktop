@@ -1,10 +1,11 @@
 /** Explicitly enabled billed Flash smoke through the actual native official provider. */
 import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as Official from '@deepseek-ai/dsh-llm-zerix-api-key'
+import { boot } from '@foreasylife/zerix-app-boot'
+import LlmRuntime from '@foreasylife/zerix-llm'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import * as JsonlPersistence from '@foreasylife/zerix-session-persistence-jsonl'
+import * as Official from '@foreasylife/zerix-llm-zerix-api-key'
+
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -21,16 +22,17 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
   try {
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, JSON.stringify([
-      { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-      { id: 'sessions', name: '@deepseek-ai/dsh-session' },
-      { id: 'storage', name: '@deepseek-ai/dsh-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
-      { id: 'official-live-owner', name: '@deepseek-ai/dsh-llm-zerix-api-key' },
-      { id: 'translator', name: '@deepseek-ai/dsh-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
+      { id: 'llm', name: '@foreasylife/zerix-llm' },
+      { id: 'sessions', name: '@foreasylife/zerix-session' },
+      { id: 'storage', name: '@foreasylife/zerix-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
+      { id: 'official-live-owner', name: '@foreasylife/zerix-llm-zerix-api-key' },
+      { id: 'translator', name: '@foreasylife/zerix-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
     ]))
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-      ['@deepseek-ai/dsh-llm-zerix-api-key', Official], ['@deepseek-ai/dsh-experimental-translator', Translator],
+      ['@foreasylife/zerix-llm', LlmRuntime], ['@foreasylife/zerix-session', SessionStore],
+      ['@foreasylife/zerix-session-persistence-jsonl', JsonlPersistence],
+      ['@foreasylife/zerix-llm-zerix-api-key', Official], ['@foreasylife/zerix-experimental-translator', Translator],
+
     ])
     const ctx = await boot('paid-translation-live', configPath, [], (host) => {
       const source: ModuleLoaderV2 = {

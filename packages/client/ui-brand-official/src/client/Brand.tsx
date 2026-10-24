@@ -1,5 +1,5 @@
-import type { HeroBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import type { HeroBrandMarkOwnerProps } from '@foreasylife/zerix-client-ui-conversation/client'
+import type { SidebarBrandMarkOwnerProps } from '@foreasylife/zerix-client-ui-sidebar/client'
 
 // The monogram is cut out of its tile so both follow the host's text color in every theme.
 const TILE = 'M10 0H30A10 10 0 0 1 40 10V30A10 10 0 0 1 30 40H10A10 10 0 0 1 0 30V10A10 10 0 0 1 10 0Z'

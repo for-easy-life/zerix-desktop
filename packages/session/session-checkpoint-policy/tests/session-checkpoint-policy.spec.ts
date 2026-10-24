@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import LlmRuntime, { ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionPersistence, { type SessionHandle, type SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
+import { agentEvents, type Agent } from '@foreasylife/zerix-agent'
+import LlmRuntime, { ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk } from '@foreasylife/zerix-llm'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import SessionPersistence, { type SessionHandle, type SessionPersistenceSnapshot } from '@foreasylife/zerix-session-persistence'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@foreasylife/zerix-tools'
 import * as checkpointPolicy from '../src/index.ts'
 
 const contexts: Context[] = []

@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-web-zerix-api",
+  "name": "@foreasylife/zerix-web-zerix-api",
   "description": "Zerix Search and Fetch API providers for the Zerix Desktop web capability seam (ctx.web)",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -29,30 +30,33 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-web": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-credentials": "workspace:*",
+    "@foreasylife/zerix-credentials-local": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-session": "workspace:*",
+    "@foreasylife/zerix-web": "workspace:*",
+
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*"
+    "@foreasylife/zerix-http-proxy": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-zerix-account": {
+    "@foreasylife/zerix-zerix-account": {
+
       "optional": true
     }
   }

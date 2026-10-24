@@ -4,17 +4,17 @@ import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AttachmentStore, { AttachmentError } from '@deepseek-ai/dsh-attachment'
-import type { MessageId } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import AttachmentStore, { AttachmentError } from '@foreasylife/zerix-attachment'
+import type { MessageId } from '@foreasylife/zerix-llm'
+import { SessionId } from '@foreasylife/zerix-session'
 import SubagentRuntime, {
   SubagentError,
   type SubagentPromptRequestId,
-} from '@deepseek-ai/dsh-subagent'
-import { deliverSubagentPrompt, type HostPromptDeliverer } from '@deepseek-ai/dsh-subagent/internal'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+} from '@foreasylife/zerix-subagent'
+import { deliverSubagentPrompt, type HostPromptDeliverer } from '@foreasylife/zerix-subagent/internal'
+import type { PeerId, Principal, RemoteInvocation } from '@foreasylife/zerix-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@foreasylife/zerix-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }

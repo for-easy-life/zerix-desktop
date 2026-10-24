@@ -36,11 +36,11 @@ kind: "package-reference"
 两个字段：数据库路径与 journal mode。`:memory:` 打开一个进程内数据库，其内容随进程消失。
 
 ```yaml
-- name: '@deepseek-ai/dsh-storage'
-- name: '@deepseek-ai/dsh-storage-sqlite'
+- name: '@foreasylife/zerix-storage'
+- name: '@foreasylife/zerix-storage-sqlite'
   config:
     path: /var/lib/dsh/data.db
-- name: '@deepseek-ai/dsh-storage-domain'
+- name: '@foreasylife/zerix-storage-domain'
   config:
     backend: sqlite
 ```

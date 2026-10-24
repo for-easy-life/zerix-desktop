@@ -15,21 +15,22 @@
     "@deepseek-ai/libreoffice-kit": "^0.1.5",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/dsh": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-jobs": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-workspace-dependencies": "workspace:*",
-    "@deepseek-ai/dsh-skill-office": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@foreasylife/zerix-agent": "workspace:*",
+    "@foreasylife/zerix-app-boot": "workspace:*",
+    "@foreasylife/zerix-client-connection": "workspace:*",
+    "@foreasylife/zerix-host-webserver": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-jobs": "workspace:*",
+    "@foreasylife/zerix-schedule": "workspace:*",
+    "@foreasylife/zerix-tool-workspace-dependencies": "workspace:*",
+    "@foreasylife/zerix-skill-office": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-workspace": "workspace:*"
+
   },
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@foreasylife/zerix-skill": "workspace:*"
   }
 }

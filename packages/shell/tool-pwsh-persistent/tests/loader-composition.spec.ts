@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture, unsupportedInbox } from '@foreasylife/zerix-agent-loop-testkit'
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { release, tmpdir, version } from 'node:os'
 import { join } from 'node:path'
@@ -8,22 +8,22 @@ import { afterEach, describe, expect, it, onTestFailed, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
-import type { TerminalWaitReason } from '@deepseek-ai/dsh-terminal'
-import * as TerminalBash from '@deepseek-ai/dsh-terminal-bash'
-import SandboxProvider from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocessService from '@deepseek-ai/dsh-subprocess-local'
-import { resolvePwshPath } from '@deepseek-ai/dsh-pwsh-local/src/resolve.ts'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
-import * as ToolPwshPersistent from '@deepseek-ai/dsh-tool-pwsh-persistent'
+import { ToolCallId } from '@foreasylife/zerix-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@foreasylife/zerix-session'
+import AgentRegistry from '@foreasylife/zerix-agent'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import type { Agent } from '@foreasylife/zerix-agent'
+import TerminalSessionService from '@foreasylife/zerix-terminal'
+import type { TerminalWaitReason } from '@foreasylife/zerix-terminal'
+import * as TerminalBash from '@foreasylife/zerix-terminal-bash'
+import SandboxProvider from '@foreasylife/zerix-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@foreasylife/zerix-sandbox'
+import SandboxPolicyService from '@foreasylife/zerix-sandbox-policy'
+import LocalSubprocessService from '@foreasylife/zerix-subprocess-local'
+import { resolvePwshPath } from '@foreasylife/zerix-pwsh-local/src/resolve.ts'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRegistry from '@foreasylife/zerix-tools'
+import * as ToolPwshPersistent from '@foreasylife/zerix-tool-pwsh-persistent'
 import { ReadinessTimeline, TIMELINE_HEADER } from './readiness-timeline.ts'
 
 const pwshPath = resolvePwshPath()
@@ -107,18 +107,18 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
     root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-persistent-pwsh-loader-')))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-system-prompt'",
-      "- name: '@deepseek-ai/dsh-tools'",
-      "- name: '@deepseek-ai/dsh-terminal'",
-      "- name: '@deepseek-ai/dsh-test-sandbox'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-sandbox-policy'",
+      "- name: '@foreasylife/zerix-agent'",
+      "- name: '@foreasylife/zerix-system-prompt'",
+      "- name: '@foreasylife/zerix-tools'",
+      "- name: '@foreasylife/zerix-terminal'",
+      "- name: '@foreasylife/zerix-test-sandbox'",
+      "- name: '@foreasylife/zerix-session-projection'",
+      "- name: '@foreasylife/zerix-sandbox-policy'",
       '  config:',
       '    mode: danger-full-access',
       `    workspaceRoot: ${JSON.stringify(root)}`,
-      "- name: '@deepseek-ai/dsh-subprocess-local'",
-      "- name: '@deepseek-ai/dsh-terminal-bash'",
+      "- name: '@foreasylife/zerix-subprocess-local'",
+      "- name: '@foreasylife/zerix-terminal-bash'",
       '  config:',
       '    shellDialect: pwsh',
       '    pollIntervalMs: 10',
@@ -141,7 +141,7 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
       // would not).
       '    timeoutMs: 300000',
       '    disposeGraceMs: 500',
-      "- name: '@deepseek-ai/dsh-tool-pwsh-persistent'",
+      "- name: '@foreasylife/zerix-tool-pwsh-persistent'",
       '  config:',
       '    timeoutMs: 300000',
       '',
@@ -154,16 +154,16 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-      ['@deepseek-ai/dsh-tools', ToolRegistry],
-      ['@deepseek-ai/dsh-terminal', TerminalSessionService],
-      ['@deepseek-ai/dsh-test-sandbox', PassthroughSandbox],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-      ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessService],
-      ['@deepseek-ai/dsh-terminal-bash', TerminalBash],
-      ['@deepseek-ai/dsh-tool-pwsh-persistent', ToolPwshPersistent],
+      ['@foreasylife/zerix-agent', AgentRegistry],
+      ['@foreasylife/zerix-system-prompt', SystemPrompt],
+      ['@foreasylife/zerix-tools', ToolRegistry],
+      ['@foreasylife/zerix-terminal', TerminalSessionService],
+      ['@foreasylife/zerix-test-sandbox', PassthroughSandbox],
+      ['@foreasylife/zerix-session-projection', SessionProjectionRegistry],
+      ['@foreasylife/zerix-sandbox-policy', SandboxPolicyService],
+      ['@foreasylife/zerix-subprocess-local', LocalSubprocessService],
+      ['@foreasylife/zerix-terminal-bash', TerminalBash],
+      ['@foreasylife/zerix-tool-pwsh-persistent', ToolPwshPersistent],
     ])
     context.loader.internal = {
       version: 'v2',

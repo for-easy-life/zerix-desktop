@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
 import DeepSeekLlmApiExtensionRegistry from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-zerix-llm-api-extensions/types' {
+declare module '@foreasylife/zerix-zerix-llm-api-extensions/types' {
+
   interface DeepSeekLlmApiExtensionMap {
     test_alpha: { readonly value: string }
     test_beta: readonly number[]

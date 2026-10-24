@@ -1,6 +1,6 @@
 # Pedoman Penggunaan Aset Merek DeepSeek Harness
 
-[English](BRAND_GUIDELINES.md) | [中文](BRAND_GUIDELINES.zh.md) | Bahasa Indonesia
+[English](BRAND_GUIDELINES.md) | Bahasa Indonesia
 
 Zerix Desktop dibangun di atas DeepSeek Harness. Zerix Desktop adalah distribusi DeepSeek Harness yang dipublikasikan ulang oleh For Easy Life di bawah Lisensi MIT, dan tidak menyiratkan dukungan, kerja sama, atau otorisasi dari DeepSeek. Aset merek DeepSeek Harness dan merek dagang "DeepSeek Harness" adalah milik DeepSeek, dan pedoman penggunaan merek upstream berikut ini berlaku untuk Zerix Desktop dan untuk setiap proyek dalam ekosistem:
 

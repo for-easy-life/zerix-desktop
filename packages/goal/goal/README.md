@@ -36,7 +36,7 @@ A goal suits one long-running completion objective that should continue across a
 Load the package with a composition entry; the only deployment choice is the default round cap applied to creates that do not name their own.
 
 ```yaml
-- name: '@deepseek-ai/dsh-goal'
+- name: '@foreasylife/zerix-goal'
   config:
     defaultMaxGoalRounds: 256
 ```

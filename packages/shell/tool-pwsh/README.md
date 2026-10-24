@@ -38,9 +38,9 @@ Choose the pwsh tool when commands must be written in PowerShell — native path
 The common path is a PowerShell executor provider, the environment registry, and this tool.
 
 ```yaml
-- name: '@deepseek-ai/dsh-pwsh-local'
-- name: '@deepseek-ai/dsh-shell-env'
-- name: '@deepseek-ai/dsh-tool-pwsh'
+- name: '@foreasylife/zerix-pwsh-local'
+- name: '@foreasylife/zerix-shell-env'
+- name: '@foreasylife/zerix-tool-pwsh'
 ```
 
 The config fields govern the background surface.

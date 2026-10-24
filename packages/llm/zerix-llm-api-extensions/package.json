@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-zerix-llm-api-extensions",
+  "name": "@foreasylife/zerix-zerix-llm-api-extensions",
   "description": "Additive request-field registry for the Zerix LLM API adapter",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"

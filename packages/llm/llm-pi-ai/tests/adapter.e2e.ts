@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import type { PiAiProviderProfile } from '@deepseek-ai/dsh-llm-pi-ai'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-zerix-api-key'
+import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, ReasoningEffortId } from '@foreasylife/zerix-llm'
+import type { Message, ToolSchema } from '@foreasylife/zerix-llm'
+import * as LlmPiAi from '@foreasylife/zerix-llm-pi-ai'
+import type { PiAiProviderProfile } from '@foreasylife/zerix-llm-pi-ai'
+import * as LlmDeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+
 import { assemble, type AssembledResult } from './assemble.ts'
 
 /**

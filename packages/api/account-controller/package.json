@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-account-controller",
+  "name": "@foreasylife/zerix-api-account-controller",
   "description": "Expose safe account operations over authenticated Remote",
   "version": "0.2.1-rc.2",
   "publishConfig": {
@@ -50,14 +50,15 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*"
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-typert-protocol": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*"
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+    "@foreasylife/zerix-typert-protocol": "workspace:*",
+    "@foreasylife/zerix-agent": "workspace:*"
+
   }
 }

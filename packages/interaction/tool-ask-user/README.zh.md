@@ -31,7 +31,7 @@ kind: "package-reference"
 
 ```yaml
 - id: tool-ask-user
-  name: '@deepseek-ai/dsh-tool-ask-user'
+  name: '@foreasylife/zerix-tool-ask-user'
   config:
     mode: timed
     timeout: 120

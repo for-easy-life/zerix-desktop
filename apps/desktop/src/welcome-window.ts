@@ -1,4 +1,5 @@
-import type { SignInAttemptId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
+
 /** Native welcome window and its presentation-only renderer. */
 
 import { join } from 'node:path'

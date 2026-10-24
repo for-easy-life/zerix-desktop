@@ -1,5 +1,5 @@
 /** Host registration for browser conversation preferences. */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@foreasylife/zerix-settings'
 
 import type { Volatile, Context } from '@deepseek-ai/cordis'
 import type { BusyEnterBehavior } from './submission-settings.ts'

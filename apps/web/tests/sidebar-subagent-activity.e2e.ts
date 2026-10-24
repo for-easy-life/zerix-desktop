@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { AgentHandle } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionId, type SessionId as SessionIdValue } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { AgentHandle } from '@foreasylife/zerix-agent'
+import { createUserMessage, LlmAdapter } from '@foreasylife/zerix-llm'
+import type { GenerateOptions, StreamChunk } from '@foreasylife/zerix-llm'
+import { SessionId, type SessionId as SessionIdValue } from '@foreasylife/zerix-session'
+import type {} from '@foreasylife/zerix-subagent'
+import type {} from '@foreasylife/zerix-workspace'
 import {
   assertFixtureInventory,
   captureStableAria,

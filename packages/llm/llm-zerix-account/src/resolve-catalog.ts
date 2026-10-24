@@ -1,8 +1,9 @@
 /** The account catalog: version gating, this build's model knowledge, and deployment overrides. */
 import semver from 'semver'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { resolveAdapterOptions } from '@deepseek-ai/dsh-llm-zerix'
-import type { DeepSeekCatalogModel } from '@deepseek-ai/dsh-llm-zerix'
+import { assertNever } from '@foreasylife/zerix-util-values'
+import { resolveAdapterOptions } from '@foreasylife/zerix-llm-zerix'
+import type { DeepSeekCatalogModel } from '@foreasylife/zerix-llm-zerix'
+
 import type { ModelOverride } from './config.ts'
 import type { ListedFacts, ListingEntry } from './listing.ts'
 

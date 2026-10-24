@@ -2,7 +2,8 @@
  * Active Loader-backed plugin package inventory for official DeepSeek requests.
  * Host entries and the requesting agent's standing preset are resolved at request time;
  * installed dependencies and plugin fibers without Loader-backed package identity are excluded.
- * @module @deepseek-ai/dsh-plugin-package-inventory-zerix
+ * @module @foreasylife/zerix-plugin-package-inventory-zerix
+
  */
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -11,13 +12,14 @@ import { dirname, isAbsolute, join, parse } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { FiberState, type Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@foreasylife/zerix-brand'
 import type { EntryTree } from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-zerix-llm-api-extensions'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-app-boot'
+import type {} from '@foreasylife/zerix-agent'
+import type {} from '@foreasylife/zerix-zerix-llm-api-extensions'
+import type { SessionId } from '@foreasylife/zerix-session'
+import type {} from '@foreasylife/zerix-agent-preset-registry'
+import type {} from '@foreasylife/zerix-app-boot'
+
 import type { DeepSeekPluginPackageIdentity, DeepSeekPluginPackageInventoryExtension } from './types.ts'
 import type {} from './types.ts'
 

@@ -36,7 +36,7 @@ kind: "package-reference"
 最小挂载无需任何配置。`refreshIntervalMs` 为正值时，会额外抑制距最近一次注入不足该毫秒数的注入；省略或设为 `0` 时，只要 tmux 状态自上次注入以来发生变化就注入。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tmux-context'
+- name: '@foreasylife/zerix-tmux-context'
   config:
     refreshIntervalMs: 60000
 ```

@@ -1,5 +1,6 @@
 /** Browser tab ownership for one UI-initiated authorization attempt. */
-import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountView, SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
+
 
 /** Keeps a preopened browser tab separate from Host authorization state. */
 export class BrowserLogin {

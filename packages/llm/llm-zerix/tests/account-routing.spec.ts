@@ -1,16 +1,17 @@
 /** Account route cancellation uses the real loop, registry, and tool lifecycle. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { installAccountTaskCancellation, type DeepSeekAccount } from '@deepseek-ai/dsh-zerix-account'
+import { installAccountTaskCancellation, type DeepSeekAccount } from '@foreasylife/zerix-zerix-account'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, ToolCallId } from '@deepseek-ai/dsh-llm'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@deepseek-ai/dsh-tools'
-import * as DeepSeek from '@deepseek-ai/dsh-llm-zerix-api-key'
-import * as AccountProvider from '@deepseek-ai/dsh-llm-zerix-account'
+import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, ToolCallId } from '@foreasylife/zerix-llm'
+import AgentRegistry, { type Agent } from '@foreasylife/zerix-agent'
+import AgentLoop from '@foreasylife/zerix-agent-loop'
+import SessionStore, { SessionId } from '@foreasylife/zerix-session'
+import SessionProjectionRegistry from '@foreasylife/zerix-session-projection'
+import SystemPrompt from '@foreasylife/zerix-system-prompt'
+import ToolRuntime, { defineContentToolFixture } from '@foreasylife/zerix-tools'
+import * as DeepSeek from '@foreasylife/zerix-llm-zerix-api-key'
+import * as AccountProvider from '@foreasylife/zerix-llm-zerix-account'
+
 import { assemble } from './assemble.ts'
 
 const contexts: Context[] = []

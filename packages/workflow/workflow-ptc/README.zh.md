@@ -32,8 +32,8 @@ kind: "package-reference"
 上述依赖可用后，挂载引擎及其面向模型的消费方：
 
 ```yaml
-- name: '@deepseek-ai/dsh-workflow-ptc'
-- name: '@deepseek-ai/dsh-tool-workflow'
+- name: '@foreasylife/zerix-workflow-ptc'
+- name: '@foreasylife/zerix-tool-workflow'
 ```
 
 | 字段 | 默认值 | 含义 |

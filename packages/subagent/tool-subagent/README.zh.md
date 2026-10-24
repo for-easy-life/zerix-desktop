@@ -34,9 +34,9 @@ kind: "package-reference"
 先加载 subagent 服务、一个进程内或远程后端与本工具，然后指定提供方名称。此组合暴露一个委派给 `spawn` 后端的 `subagent` 工具：
 
 ```yaml
-- name: '@deepseek-ai/dsh-subagent'
-- name: '@deepseek-ai/dsh-subagent-spawn-in-process'
-- name: '@deepseek-ai/dsh-tool-subagent'
+- name: '@foreasylife/zerix-subagent'
+- name: '@foreasylife/zerix-subagent-spawn-in-process'
+- name: '@foreasylife/zerix-tool-subagent'
   config:
     provider: spawn
     toolName: subagent

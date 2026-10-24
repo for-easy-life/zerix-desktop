@@ -38,9 +38,9 @@ kind: "package-reference"
 常用路径是 PowerShell 执行器提供方、环境注册表与本工具。
 
 ```yaml
-- name: '@deepseek-ai/dsh-pwsh-local'
-- name: '@deepseek-ai/dsh-shell-env'
-- name: '@deepseek-ai/dsh-tool-pwsh'
+- name: '@foreasylife/zerix-pwsh-local'
+- name: '@foreasylife/zerix-shell-env'
+- name: '@foreasylife/zerix-tool-pwsh'
 ```
 
 配置字段决定后台能力面。

@@ -56,7 +56,7 @@ kind: "package-reference"
 
 ```yaml
 - id: subagent-dsh-sdk
-  name: '@deepseek-ai/dsh-subagent-dsh-sdk'
+  name: '@foreasylife/zerix-subagent-dsh-sdk'
   config:
     providerName: dsh-sdk
     profile: sdk
@@ -66,7 +66,7 @@ kind: "package-reference"
     env:
       DEEPSEEK_API_KEY: !!js process.env.DEEPSEEK_API_KEY
 - id: tool-subagent
-  name: '@deepseek-ai/dsh-tool-subagent'
+  name: '@foreasylife/zerix-tool-subagent'
   config: { provider: dsh-sdk, toolName: subagent, maxDepth: 'provider-managed' }
 ```
 

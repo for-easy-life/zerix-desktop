@@ -36,7 +36,7 @@ kind: "package-reference"
 有效策略取会话中已设置的策略，并回退到配置的默认值。`ask`（默认）委托给已组合的应答者；`never` 在交互式分发之前确定性地拒绝每个请求——这是 CI 与无人值守运行采用的严格无头模式。
 
 ```yaml
-- name: '@deepseek-ai/dsh-user-approval'
+- name: '@foreasylife/zerix-user-approval'
   config:
     policy: ask
 ```

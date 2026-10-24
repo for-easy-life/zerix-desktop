@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
-import type { AccountUserId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountUserId } from '@foreasylife/zerix-zerix-account/types'
+
 import { ContactConfig } from '../src/contact-config.ts'
 import { contactUrl } from '../src/client/contact-url.ts'
 

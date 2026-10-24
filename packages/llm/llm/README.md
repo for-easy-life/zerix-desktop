@@ -38,8 +38,9 @@ Choose this package whenever a plugin or composition needs to call a model: it i
 Mount the service and at least one adapter, then select the provider by name in every request:
 
 ```yaml
-- name: '@deepseek-ai/dsh-llm'
-- name: '@deepseek-ai/dsh-llm-zerix-api-key'
+- name: '@foreasylife/zerix-llm'
+- name: '@foreasylife/zerix-llm-zerix-api-key'
+
   config:
     apiKeyEnv: DEEPSEEK_API_KEY
 ```
@@ -65,7 +66,7 @@ After a successful mount, `ctx.llm.listProviders()` reports the registered route
 Configuration functions select controls before adapter defaults are materialized. For example, combine least-effort selection with an explicit output cap, then pass `configure(maxTokens)` as the third argument:
 
 ```ts
-import type { ConfigureCall } from '@deepseek-ai/dsh-llm'
+import type { ConfigureCall } from '@foreasylife/zerix-llm'
 
 const leastReasoning: ConfigureCall = (controls, model) => {
   const first = model.reasoning?.efforts[0]

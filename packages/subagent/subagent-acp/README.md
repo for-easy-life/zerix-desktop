@@ -49,7 +49,7 @@ A DeepSeek Harness child uses the product launcher and an explicit absolute `DSH
 
 ```yaml
 - id: subagent-acp
-  name: '@deepseek-ai/dsh-subagent-acp'
+  name: '@foreasylife/zerix-subagent-acp'
   config:
     providerName: acp
     command: dsh

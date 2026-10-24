@@ -32,7 +32,7 @@ Mount the registry in any Host or Client composition that stores or consumes gen
 Load the registry plugin; the Client face is installed the same way by the Client runtime's own metadata, and both faces run the same implementation:
 
 ```yaml
-- name: '@deepseek-ai/dsh-typert-registry'
+- name: '@foreasylife/zerix-typert-registry'
 ```
 
 ### Querying schemas and reflection

@@ -105,7 +105,7 @@ Worker 监听后，Host 会记录一个 `devtools://` URL。同一个 Worker 提
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { InspectorJsonValue } from '@deepseek-ai/dsh-experimental-inspector'
+import type { InspectorJsonValue } from '@foreasylife/zerix-experimental-inspector'
 
 declare const ctx: Context
 declare const topic: string

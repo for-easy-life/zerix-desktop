@@ -39,7 +39,8 @@ kind: "package-reference"
 
 ```yaml
 - id: llm-zerix-account
-  name: '@deepseek-ai/dsh-llm-zerix-account'
+  name: '@foreasylife/zerix-llm-zerix-account'
+
   config:
     reasoningEffort: high
     modelOverrides:

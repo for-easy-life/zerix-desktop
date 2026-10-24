@@ -1,4 +1,5 @@
-import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountView, SignInAttemptId } from '@foreasylife/zerix-zerix-account/types'
+
 /** Localized welcome copy and write-only credential actions. */
 
 import { contextBridge, ipcRenderer } from 'electron'

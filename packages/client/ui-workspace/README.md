@@ -113,19 +113,19 @@ Declare `ui-workspace`, `ui-slots`, `ui-renderer`, `client-locale`, and `ui-prim
 
 ```tsx
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { MenuItemButton } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { SessionId } from '@foreasylife/zerix-session/types'
+import type {} from '@foreasylife/zerix-client-locale/client'
+import type {} from '@foreasylife/zerix-client-ui-renderer/client'
+import type {} from '@foreasylife/zerix-client-ui-workspace/client'
+import { MenuItemButton } from '@foreasylife/zerix-client-ui-primitives'
 import type {
   InjectFace, LocaleDictOf, PropsLocale, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots'
+} from '@foreasylife/zerix-client-ui-slots'
 import { exportSession } from './export-session.ts'
 
 const NS = 'acme.sessionActions'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     'acme.sessionActions': 'export'
   }

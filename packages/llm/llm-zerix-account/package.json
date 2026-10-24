@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-llm-zerix-account",
+  "name": "@foreasylife/zerix-llm-zerix-account",
   "description": "Zerix account provider authentication and discovery",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -30,32 +31,34 @@
   "license": "MIT",
   "dependencies": {
     "@deepseek-ai/cosmokit": "workspace:~",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "semver": "^7.8.5"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-zerix": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
+
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*"
+    "@foreasylife/zerix-timeout": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-zerix": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-zerix-account": "workspace:*",
+    "@foreasylife/zerix-llm": "workspace:*",
+    "@foreasylife/zerix-llm-zerix": "workspace:*",
+    "@foreasylife/zerix-launch-environment": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm-zerix-api-key": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
+    "@foreasylife/zerix-llm-zerix-api-key": "workspace:*",
+    "@foreasylife/zerix-timeout": "workspace:*",
     "@types/semver": "^7.8.0"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-zerix-account": {
+    "@foreasylife/zerix-zerix-account": {
+
       "optional": true
     },
     "@deepseek-ai/cordis-plugin-loader": {

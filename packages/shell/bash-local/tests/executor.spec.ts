@@ -3,12 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SubprocessRuntime from '@deepseek-ai/dsh-subprocess'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@deepseek-ai/dsh-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
+import { LocalBashExecutor } from '@foreasylife/zerix-bash-local'
+import LocalSubprocessRuntime from '@foreasylife/zerix-subprocess-local'
+import SubprocessRuntime from '@foreasylife/zerix-subprocess'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@foreasylife/zerix-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@foreasylife/zerix-timeout'
+import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@foreasylife/zerix-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {

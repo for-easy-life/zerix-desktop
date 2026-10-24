@@ -1,5 +1,6 @@
 /** Desktop client identity for one Platform account call. */
-import type { AccountClientMetadata } from '@deepseek-ai/dsh-zerix-account/types'
+import type { AccountClientMetadata } from '@foreasylife/zerix-zerix-account/types'
+
 
 /**
  * Read the client build version inlined by the Desktop build.

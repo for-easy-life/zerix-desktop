@@ -22,13 +22,13 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import picomatch from 'picomatch'
 import { FiberState } from '@deepseek-ai/cordis'
-import { createNodeBuiltins, REPLACED_PREFIXES } from '@deepseek-ai/dsh-experimental-webworker-runtime/src/node/builtins.ts'
+import { createNodeBuiltins, REPLACED_PREFIXES } from '@foreasylife/zerix-experimental-webworker-runtime/src/node/builtins.ts'
 import {
   setActiveModuleLoader, WorkerModuleLoader,
-} from '@deepseek-ai/dsh-experimental-webworker-runtime/src/module-system/module-loader.ts'
-import { inflateImage } from '@deepseek-ai/dsh-experimental-webworker-runtime/src/storage/image-gzip.ts'
-import { loadVfsImage } from '@deepseek-ai/dsh-experimental-webworker-runtime/src/storage/memory.ts'
-import { setActiveVfs } from '@deepseek-ai/dsh-experimental-webworker-runtime/src/storage/active.ts'
+} from '@foreasylife/zerix-experimental-webworker-runtime/src/module-system/module-loader.ts'
+import { inflateImage } from '@foreasylife/zerix-experimental-webworker-runtime/src/storage/image-gzip.ts'
+import { loadVfsImage } from '@foreasylife/zerix-experimental-webworker-runtime/src/storage/memory.ts'
+import { setActiveVfs } from '@foreasylife/zerix-experimental-webworker-runtime/src/storage/active.ts'
 import { indexWorkspacePackages, previewFixtures } from '../src/repository.ts'
 import { DEFAULT_ROOT, MANIFEST_PATH, packVfsImage, packVfsOverlay } from '../src/pack.ts'
 import { PAGE_ASSETS } from '../src/rules.ts'
@@ -36,11 +36,12 @@ import { PAGE_ASSETS } from '../src/rules.ts'
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 
 /** A leaf workspace package: real build output, no dependencies to drag in. */
-const SUBJECT = '@deepseek-ai/dsh-timeout'
+const SUBJECT = '@foreasylife/zerix-timeout'
 const LANDLOCK = '@deepseek-ai/node-addon-system'
 const LANDLOCK_ENTRY = `${LANDLOCK}/landlock-run`
-const PLUGIN_INVENTORY = '@deepseek-ai/dsh-plugin-package-inventory-zerix'
-const WEB_SERVER = '@deepseek-ai/dsh-host-webserver'
+const PLUGIN_INVENTORY = '@foreasylife/zerix-plugin-package-inventory-zerix'
+const WEB_SERVER = '@foreasylife/zerix-host-webserver'
+
 
 const workspaces = indexWorkspacePackages(repoRoot)
 

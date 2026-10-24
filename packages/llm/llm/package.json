@@ -1,6 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-llm",
+  "name": "@foreasylife/zerix-llm",
   "description": "Provider-neutral LLM service interface for Zerix Desktop",
+
   "version": "0.2.1-rc.2",
   "publishConfig": {
     "access": "public"
@@ -61,16 +62,16 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
+    "@foreasylife/zerix-util-crypto": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.4.3",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@foreasylife/zerix-timeout": "workspace:*",
+    "@foreasylife/zerix-brand": "workspace:*",
+    "@foreasylife/zerix-util-values": "workspace:*",
+    "@foreasylife/zerix-typert-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-attachment": "workspace:*",
+    "@foreasylife/zerix-attachment": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

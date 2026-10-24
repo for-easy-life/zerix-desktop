@@ -2,10 +2,11 @@
 import type { Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { isVolatile } from '@deepseek-ai/cosmokit'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { LaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import { catalogModelFields, deepSeekConfigFields, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-zerix'
-import type { Config as ProtocolConfig, DeepSeekCatalogModel, Options as ProtocolOptions, ResolvedDeepSeekOptions } from '@deepseek-ai/dsh-llm-zerix'
+import { MAX_TIMER_DELAY_MS } from '@foreasylife/zerix-timeout'
+import type { LaunchEnvironmentSnapshot } from '@foreasylife/zerix-launch-environment'
+import { catalogModelFields, deepSeekConfigFields, resolveAdapterOptions } from '@foreasylife/zerix-llm-zerix'
+import type { Config as ProtocolConfig, DeepSeekCatalogModel, Options as ProtocolOptions, ResolvedDeepSeekOptions } from '@foreasylife/zerix-llm-zerix'
+
 
 /** Default deadline of one model-listing request and of a first-use wait. */
 export const DEFAULT_MODELS_TIMEOUT_MS = 5_000

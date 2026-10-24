@@ -46,8 +46,8 @@ kind: "package-reference"
 ### 最小可用组合
 
 ```yaml
-- name: '@deepseek-ai/dsh-jobs-local'
-- name: '@deepseek-ai/dsh-tool-jobs'
+- name: '@foreasylife/zerix-jobs-local'
+- name: '@foreasylife/zerix-tool-jobs'
 ```
 
 在已提供 agent、工具与系统提示词服务的 harness 基础上加载这两个插件，即可获得完整功能：`dsh-jobs-local` 提供进程内后台任务注册表，`dsh-tool-jobs` 提供 `job_output`、`job_list`、`job_kill` 工具以及完成通知投递。

@@ -46,7 +46,7 @@ kind: "package-reference"
 不带配置加载插件是常用路径；`waitTimeoutMs` 高于 `maxWaitTimeoutMs` 时会在加载时失败。
 
 ```yaml
-- name: '@deepseek-ai/dsh-tool-jobs'
+- name: '@foreasylife/zerix-tool-jobs'
 ```
 
 | 字段 | 默认值 | 含义 |

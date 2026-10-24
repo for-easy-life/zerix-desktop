@@ -6,10 +6,11 @@ import {
   DEEPSEEK_DEFAULT_MAX_TOKENS,
   DEEPSEEK_DEFAULT_MAX_USES,
   DEEPSEEK_DEFAULT_MODEL,
-} from '@deepseek-ai/dsh-web-search-zerix'
+} from '@foreasylife/zerix-web-search-zerix'
 
 /** Construct the provider over a fixed options value; production passes a live thunk. */
-import type { DeepSeekSearchProviderOptions } from '@deepseek-ai/dsh-web-search-zerix'
+import type { DeepSeekSearchProviderOptions } from '@foreasylife/zerix-web-search-zerix'
+
 
 const searchProvider = (options: DeepSeekSearchProviderOptions): DeepSeekSearchProvider =>
   new DeepSeekSearchProvider(() => options)

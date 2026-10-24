@@ -28,7 +28,7 @@ kind: "package-reference"
 在 Cordis 组合中，将服务与所选 提供方 一起挂载一次：
 
 ```yaml
-- name: '@deepseek-ai/dsh-browser-use'
+- name: '@foreasylife/zerix-browser-use'
 ```
 
 服务没有配置。提供方 插件注入 `browserUse` 并调用 `ctx.browserUse.register(BrowserUseProviderName(name))`；品牌类型从 `@deepseek-ai/dsh-browser-use/brand` 导出。返回的 effect 清理器释放该注册。

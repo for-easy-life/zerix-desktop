@@ -7,8 +7,8 @@ import type {
   ReadBlockLabels,
   SearchBlockLabels,
   WebBlockLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
+} from '@foreasylife/zerix-client-ui-primitives'
+import type { TranslateNS } from '@foreasylife/zerix-client-ui-slots'
 
 type T = TranslateNS<'conversation'>
 
