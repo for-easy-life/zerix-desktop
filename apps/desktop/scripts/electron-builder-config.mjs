@@ -106,7 +106,7 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Zerix Desktop', schemes: ['dsh'] }],
+    protocols: [{ name: 'Zerix Desktop', schemes: ['zerix'] }],
     extraMetadata: {
       dshDesktopAppId: appId,
       dshDesktopUpdateChannel: update?.channel ?? 'nightly',

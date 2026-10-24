@@ -4,9 +4,11 @@ import { renderFileActions } from './file-actions.tsx'
 import { useSyncExternalStore } from 'react'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Context } from '@deepseek-ai/cordis'
 import type { SessionListState } from '@foreasylife/zerix-api-session-controller/client'
 import type { TabId } from '@foreasylife/zerix-client-ui-dockkit'
 import type { SidebarRightTabActions } from '@foreasylife/zerix-client-ui-sidebar-right/client'
+import { SidebarRightTabRegistry } from '@foreasylife/zerix-client-ui-sidebar-right/src/client/tab-registry.ts'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { SessionId } from '@foreasylife/zerix-session/types'
 import { fileAddressFor } from '@foreasylife/zerix-util-workspace-path'
@@ -64,21 +66,27 @@ function hookOf<T>(inst: { subscribe: (fn: () => void) => () => void; getSnapsho
 
 describe('review addresses', () => {
   it('round-trips coordinates and titles the tab by the turn', () => {
-    expect(ADDRESS).toBe('dsh-resource://changes-review/session/viewed/5/2')
+    expect(ADDRESS).toBe('zerix-resource://changes-review/session/viewed/5/2')
     expect(parseChangesReviewAddress(ADDRESS)).toEqual(COORDINATES)
     const definition = changesReviewDefinition(makeTranslate(zh))
-    expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['dsh-resource://changes-review/**'] })
+    expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['zerix-resource://changes-review/**'] })
     expect(definition.canOpen?.(ADDRESS)).toBe(true)
     expect(definition.title(ADDRESS)).toBe('第 2 轮改动')
     for (const bad of [
-      'dsh-resource://file/session/viewed/a.ts', 'dsh-resource://changes-review/session/viewed/5',
-      'dsh-resource://changes-review/session//5/2', 'dsh-resource://changes-review/session/viewed/x/2',
-      'dsh-resource://changes-review/session/viewed/5/0', 'dsh-resource://changes-review/session/%E0%A4%A/5/2',
+      'zerix-resource://file/session/viewed/a.ts', 'zerix-resource://changes-review/session/viewed/5',
+      'zerix-resource://changes-review/session//5/2', 'zerix-resource://changes-review/session/viewed/x/2',
+      'zerix-resource://changes-review/session/viewed/5/0', 'zerix-resource://changes-review/session/%E0%A4%A/5/2',
     ]) {
       expect(parseChangesReviewAddress(bad)).toBeUndefined()
       expect(definition.canOpen?.(bad)).toBe(false)
       expect(definition.title(bad)).toBe(bad)
     }
+  })
+
+  it('claims no address under the retired dsh-resource scheme', () => {
+    const tabs = new SidebarRightTabRegistry(new Context())
+    tabs.register(changesReviewDefinition(makeTranslate(zh)))
+    expect(tabs.candidates('dsh-resource://changes-review/session/viewed/5/2')).toEqual([])
   })
 })
 
@@ -405,7 +413,7 @@ describe('ReviewTab', () => {
 
   it('refuses an address it did not mint', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    expect(() => mount({ address: 'dsh-resource://file/session/viewed/a.ts' })).toThrow('not a review address')
+    expect(() => mount({ address: 'zerix-resource://file/session/viewed/a.ts' })).toThrow('not a review address')
     error.mockRestore()
   })
 })

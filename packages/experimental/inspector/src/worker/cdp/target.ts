@@ -24,9 +24,9 @@ export function handleScaffold(
   const frame = {
     id: 'dsh-inspector-host-frame',
     loaderId: 'dsh-inspector-loader',
-    url: 'dsh://host',
+    url: 'zerix://host',
     domainAndRegistry: '',
-    securityOrigin: 'dsh://host',
+    securityOrigin: 'zerix://host',
     mimeType: 'text/html',
     secureContextType: 'Secure',
     crossOriginIsolatedContextType: 'NotIsolated',

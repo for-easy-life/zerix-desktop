@@ -5,7 +5,7 @@ export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly artifactName: string
   readonly productName: 'Zerix Desktop'
-  readonly protocols: readonly [{ readonly name: 'Zerix Desktop'; readonly schemes: readonly ['dsh'] }]
+  readonly protocols: readonly [{ readonly name: 'Zerix Desktop'; readonly schemes: readonly ['zerix'] }]
   readonly directories: {
     readonly output: string
   }
