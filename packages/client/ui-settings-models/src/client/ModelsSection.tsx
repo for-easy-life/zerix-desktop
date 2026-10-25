@@ -367,7 +367,6 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
   const anyUsable = state.rows.some(providerUsable)
   const configured = state.rows.filter(row =>
     row.configured
-    && row.entry.provider !== 'deepseek-account'
     && row.entry.provider !== 'deepseek-official',
   )
   const configurable = state.rows.filter(row => state.namespaces.has(row.entry.settingsNs))
