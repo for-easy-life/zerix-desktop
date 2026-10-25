@@ -28,7 +28,7 @@ export const en = {
 /** The feedback namespace key union (from the English key set). */
 export type MessageFeedbackKey = keyof typeof en
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The feedback surface's copy: the message controls, the dialog, and the acknowledgement. */
     feedback: MessageFeedbackKey

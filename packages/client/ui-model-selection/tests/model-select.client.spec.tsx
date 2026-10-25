@@ -9,13 +9,45 @@ import type { ComponentProps } from 'react'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect } from '../src/client/ModelSelect.tsx'
 import { en, id } from '../src/client/locales.ts'
-import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
+
+const zh = {
+  'provider.account': 'DeepSeek 账号',
+  'command.label': '模型',
+  'command.description': '选择本会话使用的模型',
+  'option.loadError': '目录加载失败：{message}',
+  'trigger.fallback': '请选择模型',
+  'trigger.loading': '正在加载模型…',
+  'trigger.selectAria': '请选择模型',
+  'trigger.aria': '选择模型，当前 {model}',
+  'trigger.ariaEffort': '选择模型，当前 {model}，推理等级 {effort}',
+  'menu.aria': '模型与推理等级',
+  'menu.model': '模型',
+  'menu.effort': '推理等级',
+  'effort.providerDefault': 'Default',
+  'status.loading': '正在刷新模型列表…',
+  'error.action': '模型操作失败：{message}',
+  'error.sessionInUse': '当前会话已被占用，可能是其他正在运行的 DSH 导致的（如其他 dsh web、桌面端），请退出其他正在运行的 DSH 后重试。',
+  'action.reload': '重新加载',
+  'warning.groupLoad': '{name} 加载失败：{message}',
+  'search.placeholder': '搜索模型…',
+  'search.clear': '清除搜索',
+  'search.empty': '没有匹配的模型。',
+  'empty.models': '暂无可用模型',
+  'empty.efforts': '当前模型未提供推理等级。',
+}
+
+const commonZh = {
+  'retry': '重试',
+  'loading': '加载中…',
+  'cancel': '取消',
+  'close': '关闭',
+}
 
 // The seat's key domain is model ∪ common; the stub mirrors the real lookup
 // chain: package dictionary, then common vocabulary, then the key.
 const t: ComponentProps<typeof ModelSelect>['t'] = (key, params) => {
-  const template = (id as Record<string, string>)[key]
-    ?? (commonId as Record<string, string>)[key]
+  const template = (zh as Record<string, string>)[key]
+    ?? (commonZh as Record<string, string>)[key]
     ?? key
   return params === undefined
     ? template
@@ -965,7 +997,7 @@ it('places account and official models before third-party models', async () => {
 
 it.each([en, id])('localizes the account group while preserving external names', (copy) => {
   const groups = ['zerix-account', 'custom'].map(id => ({
-    id, name: id === 'zerix-account' ? 'DeepSeek Account' : 'My Gateway',
+    id, name: id === 'zerix-account' ? 'Zerix Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],
   }))
   render(<ModelSelect renderSlot={renderLabel} locked={false} available
@@ -977,7 +1009,7 @@ it.each([en, id])('localizes the account group while preserving external names',
 })
 
 it('restores the account model name after login without changing the saved route', () => {
-  const groups = [{ id: 'zerix-account', name: 'DeepSeek Account', models: [
+  const groups = [{ id: 'zerix-account', name: 'Zerix Account', models: [
     { id: 'deepseek-flash', name: 'DeepSeek Flash', reasoning },
   ] }]
   const selected = { provider: 'zerix-account', model: 'deepseek-flash', reasoningEffort: 'high' }

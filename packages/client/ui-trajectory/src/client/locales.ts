@@ -203,7 +203,7 @@ export const en = {
 /** The trajectory namespace key union. */
 export type TrajectoryKey = keyof typeof en
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The complete trajectory ledger, timeline, inspector, and toolbar copy. */
     trajectory: TrajectoryKey
@@ -212,7 +212,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 
 /** Namespace-bound translator threaded through trajectory presentation code. */
 export type TrajectoryTranslate =
-  import('@deepseek-ai/dsh-client-ui-slots').TranslateNS<typeof NS>
+  import('@foreasylife/zerix-client-ui-slots').TranslateNS<typeof NS>
 
 /** Indonesian dictionary, checked complete against the English key set. */
 export const id = {

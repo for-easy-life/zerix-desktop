@@ -67,7 +67,7 @@ it('opens native menus without stealing pointer focus and resets popup state whe
   invoke.mockImplementation(() => new Promise<void>((resolve) => { close = resolve }))
   menu = installWindowsMenu()
   const button = document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelector('button')!
-  vi.spyOn(button, 'getBoundingKlienRect').mockReturnValue(new DOMRect(48, 6, 90, 28))
+  vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(48, 6, 90, 28))
   const pointer = new MouseEvent('pointerdown', { cancelable: true })
   button.dispatchEvent(pointer)
   expect(pointer.defaultPrevented).toBe(true)

@@ -1,1 +1,1 @@
-Selamat datang di DeepSeek HarnessDeepSeek Harness bekerja di folder lokal dan menggunakan alat untuk membaca serta menulis file di komputer Anda. Ia dapat membantu riset dan pengorganisasian informasi, membuat dokumen dan spreadsheet, menulis kode, memecahkan masalah, dan lainnya.Mulai
+Selamat datang di Zerix DesktopZerix Desktop bekerja di folder lokal dan menggunakan alat untuk membaca serta menulis file di komputer Anda. Ia dapat membantu riset dan pengorganisasian informasi, membuat dokumen dan spreadsheet, menulis kode, memecahkan masalah, dan lainnya.Mulai

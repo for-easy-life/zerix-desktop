@@ -119,7 +119,7 @@ export const id = {
   'object.navigation': 'Navigasi data mentah',
 } satisfies Record<SessionInspectorKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Session Inspector tab and table labels. */
     'session-inspector': SessionInspectorKey

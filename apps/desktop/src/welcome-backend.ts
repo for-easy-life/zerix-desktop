@@ -75,7 +75,7 @@ export async function connectDesktopWelcome(
     const official: unknown = settings.namespaces.find((item: unknown) => record(item) && item.ns === 'llm-zerix')
     if (official === undefined) return { settings: { namespaces: settings.namespaces }, ref: undefined }
     if (!record(official) || !record(official.value) || typeof official.value.apiKeyEnv !== 'string') {
-      throw new Error('desktop welcome: missing official DeepSeek credential reference')
+      throw new Error('desktop welcome: missing official Zerix credential reference')
     }
     return { settings: { namespaces: settings.namespaces }, ref: official.value.apiKeyEnv }
   }

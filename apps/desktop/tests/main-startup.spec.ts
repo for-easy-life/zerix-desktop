@@ -125,9 +125,9 @@ const harness = await vi.hoisted(async () => {
     setTitle = vi.fn()
     destroy() { this.destroyed = true; this.emit('closed') }
     close() {
-      const event = { preventBawaan: vi.fn() }
+      const event = { preventDefault: vi.fn() }
       this.emit('close', event)
-      if (event.preventBawaan.mock.calls.length === 0) this.destroy()
+      if (event.preventDefault.mock.calls.length === 0) this.destroy()
     }
   }
   class FakeHost {
@@ -163,14 +163,14 @@ const harness = await vi.hoisted(async () => {
     getPath: vi.fn<(name: string) => string>(),
     setAboutPanelOptions: vi.fn<(options: Electron.AboutPanelOptionsOptions) => void>(),
     requestSingleInstanceLock: () => true,
-    setAsBawaanProtocolKlien: vi.fn(),
+    setAsDefaultProtocolClient: vi.fn(),
     exit: vi.fn(),
     relaunch: vi.fn(),
     focus: vi.fn(),
     quit: vi.fn(() => {
-      const event = { preventBawaan: vi.fn() }
+      const event = { preventDefault: vi.fn() }
       app.emit('before-quit', event)
-      if (event.preventBawaan.mock.calls.length === 0) {
+      if (event.preventDefault.mock.calls.length === 0) {
         if (closeWindowsOnQuit) for (const window of [...windows]) if (!window.isDestroyed()) window.close()
         if (!closeWindowsOnQuit || windows.every(window => window.isDestroyed())) quitCompleted.resolve()
       }
@@ -495,7 +495,7 @@ describe('desktop main startup', () => {
       }
       const head = await handler(new Request('zerix-app://shell/update-dialog.html', { method: 'HEAD' }))
       expect(head.status).toBe(200)
-      expect(await head.text()).toBe(' ')
+      expect(await head.text()).toBe('')
       expect((await handler(new Request('zerix-app://shell/update-dialog.html', { method: 'POST' }))).status).toBe(405)
       expect((await handler(new Request('zerix-app://shell/%'))).status).toBe(400)
       expect((await handler(new Request('zerix-app://shell/%2e%2e%2fpackage.json'))).status).toBe(403)
@@ -949,10 +949,10 @@ describe('desktop main startup', () => {
     listener(event, 'id', 'rgb(249, 250, 251)', '#0f1115')
     expect(window.setTitleBarOverlay).toHaveBeenCalledWith({ color: 'rgb(249, 250, 251)', symbolColor: '#0f1115' })
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
-    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Salin', accelerator: ' ' }])
+    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Salin', accelerator: '' }])
     listener(event, 'en', '#1b1b1c', '#f9fafb')
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
-    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Copy', accelerator: ' ' }])
+    expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Copy', accelerator: '' }])
     window.setTitleBarOverlay.mockClear()
     listener(event, 'en', 'url(file:///bad)', '#fff')
     expect(window.setTitleBarOverlay).not.toHaveBeenCalled()
@@ -1052,9 +1052,9 @@ describe('desktop main startup', () => {
       ['Zerix Chat', 'Zerix Desktop'],
       ['Plan — draft — Zerix Chat', 'Plan — draft — Zerix Desktop'],
     ] as const) {
-      const event = { preventBawaan: vi.fn() }
+      const event = { preventDefault: vi.fn() }
       window.emit('page-title-updated', event, documentTitle)
-      expect(event.preventBawaan).toHaveBeenCalledOnce()
+      expect(event.preventDefault).toHaveBeenCalledOnce()
       expect(window.setTitle).toHaveBeenLastCalledWith(nativeTitle)
     }
   })
@@ -1163,19 +1163,19 @@ describe('desktop main startup', () => {
 
     window.webContents.emit('context-menu', {}, { isEditable: true, selectionText: 'text', editFlags })
     expect(harness.menu).toHaveBeenLastCalledWith([
-      { role: 'undo', enabled: true, accelerator: ' ' }, { role: 'redo', enabled: false, accelerator: ' ' },
-      { type: 'separator', accelerator: ' ' },
-      { role: 'cut', enabled: true, accelerator: ' ' }, { role: 'copy', enabled: true, accelerator: ' ' },
-      { role: 'paste', enabled: true, accelerator: ' ' }, { type: 'separator', accelerator: ' ' },
-      { role: 'selectAll', enabled: true, accelerator: ' ' },
+      { role: 'undo', enabled: true, accelerator: '' }, { role: 'redo', enabled: false, accelerator: '' },
+      { type: 'separator', accelerator: '' },
+      { role: 'cut', enabled: true, accelerator: '' }, { role: 'copy', enabled: true, accelerator: '' },
+      { role: 'paste', enabled: true, accelerator: '' }, { type: 'separator', accelerator: '' },
+      { role: 'selectAll', enabled: true, accelerator: '' },
     ])
     expect(harness.popup).toHaveBeenCalledWith({ window })
 
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags })
-    expect(harness.menu).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, accelerator: ' ' }])
+    expect(harness.menu).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, accelerator: '' }])
 
     harness.menu.mockClear()
-    window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: ' ', editFlags })
+    window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: '', editFlags })
     expect(harness.menu).not.toHaveBeenCalled()
   })
 
@@ -1188,14 +1188,14 @@ describe('desktop main startup', () => {
     expect(openWindow({ url: source })).toEqual({ action: 'deny' })
     expect(harness.openExternal).toHaveBeenCalledWith(source)
     harness.openExternal.mockClear()
-    const external = { preventBawaan: vi.fn() }
+    const external = { preventDefault: vi.fn() }
     window.webContents.emit('will-navigate', external, 'https://example.com/document')
-    expect(external.preventBawaan).toHaveBeenCalledOnce()
+    expect(external.preventDefault).toHaveBeenCalledOnce()
     expect(harness.openExternal).toHaveBeenCalledWith('https://example.com/document')
     harness.openExternal.mockClear()
-    const internal = { preventBawaan: vi.fn() }
+    const internal = { preventDefault: vi.fn() }
     window.webContents.emit('will-navigate', internal, 'zerix-app://app/session/task-1')
-    expect(internal.preventBawaan).not.toHaveBeenCalled()
+    expect(internal.preventDefault).not.toHaveBeenCalled()
     expect(harness.openExternal).not.toHaveBeenCalled()
   })
 
@@ -1591,7 +1591,7 @@ describe('desktop main startup', () => {
     expect(modal.webContents.send.mock.calls.at(-1)).toMatchObject([MANDATORY_IPC.state, { policy: { blocking: false } }])
     expect(host.stop).not.toHaveBeenCalled()
     expect(request.mock.calls[0]![1]!.headers).toMatchObject({
-      'x-client-bundle-id': ' ', 'x-client-platform': 'desktop-win', 'x-client-version': '1.2.3',
+      'x-client-bundle-id': '', 'x-client-platform': 'desktop-win', 'x-client-version': '1.2.3',
       'x-client-arch': 'x64', 'x-client-update-channel': 'nightly', 'x-client-bundled-dsh-version': '1.0.0',
       'x-client-locale': 'en_US', 'x-client-timezone-offset': String(-new Date().getTimezoneOffset() * 60),
     })
