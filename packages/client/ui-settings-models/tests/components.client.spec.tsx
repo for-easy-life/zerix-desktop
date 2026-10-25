@@ -2423,3 +2423,14 @@ it('renders the localized account row as signed in without an edit action', asyn
   expect(within(item).getByText(en.accountSignedIn)).toBeTruthy()
   expect(within(item).queryByText(en.edit)).toBeNull()
 })
+
+it('hides edit and add actions when BYOK is disabled via env flag', async () => {
+  vi.stubEnv('ZERIX_ENABLE_BYOK', 'false')
+  try {
+    await mountSection()
+    expect(screen.queryByRole('button', { name: en.add })).toBeNull()
+    expect(screen.queryByRole('button', { name: en.edit })).toBeNull()
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})

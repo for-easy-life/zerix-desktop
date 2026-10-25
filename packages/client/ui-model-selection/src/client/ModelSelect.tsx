@@ -41,6 +41,7 @@ import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/d
 import type { ModelLabelOwner, ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
 import { orderModelProviders } from './provider-order.ts'
+import { isByokEnabled } from './byok.ts'
 
 /** Which pane the dropdown shows: the two-row root or one drilled-in list. */
 type Pane = 'root' | 'model' | 'effort'
@@ -93,8 +94,11 @@ export function ModelSelect(
 
   const accountProviderName = t('provider.account')
   const groups = useMemo(() => {
-    const nonByok = state.groups.filter(group => group.id !== 'deepseek-official')
-    const candidateGroups = nonByok.length > 0 ? nonByok : state.groups
+    const byok = isByokEnabled()
+    const nonByok = state.groups.filter(group => group.id !== 'deepseek-official' && group.models.length > 0)
+    const candidateGroups = byok
+      ? (nonByok.length > 0 ? nonByok : state.groups)
+      : nonByok.filter(group => group.id === 'deepseek-account')
     return orderModelProviders(candidateGroups).map(group => ({
       ...group,
       provider: {

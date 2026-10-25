@@ -100,6 +100,15 @@ syncNativeTheme()
 contextBridge.exposeInMainWorld('dshDesktop', location.protocol === `${SCHEME}:` && location.hostname === 'app' && process.isMainFrame ? createProductApi() : { protocolVersion: 1 })
 
 if (location.protocol === `${SCHEME}:` && location.hostname === 'app') {
+  const byok = process.env.ZERIX_ENABLE_BYOK === '1'
+    || process.env.ZERIX_ENABLE_BYOK === 'true'
+    || process.env.ENABLE_BYOK === '1'
+    || process.env.ENABLE_BYOK === 'true'
+    || process.env.DSH_ENABLE_BYOK === '1'
+    || process.env.DSH_ENABLE_BYOK === 'true'
+  if (byok) {
+    contextBridge.exposeInMainWorld('__ZERIX_BYOK__', true)
+  }
   contextBridge.exposeInMainWorld('__DSH_LOCALE__', {
     read: () => ipcRenderer.invoke(DESKTOP_IPC.localeBootstrap),
     onChange: (locale: string) => { ipcRenderer.send(DESKTOP_IPC.localeChanged, locale) },

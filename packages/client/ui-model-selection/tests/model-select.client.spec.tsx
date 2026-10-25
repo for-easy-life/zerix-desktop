@@ -990,3 +990,19 @@ it('restores the account model name after login without changing the saved route
   expect(screen.getByRole('button', { name: /选择模型，当前/ }).textContent).toBe('DeepSeek FlashHigh')
   expect(directory.getSnapshot().current).toEqual(selected)
 })
+
+it('hides third-party BYOK models when BYOK is disabled via env flag', async () => {
+  vi.stubEnv('ZERIX_ENABLE_BYOK', 'false')
+  try {
+    const groups = ['custom', 'opencode', 'deepseek-account'].map(id => ({
+      id, name: id, models: [1, 2].map(index => ({ id: `${id}-${index}`, name: `${id}-${index}` })),
+    }))
+    const directory = createSnapshotStore<ModelDirectoryState>(state({ current: null, groups }))
+    render(<ModelSelect renderSlot={renderLabel} locked={false} available directory={directory} load={vi.fn()} select={vi.fn()} t={t} />)
+    fireEvent.click(screen.getByRole('button', { name: '请选择模型' }))
+    const names = screen.getAllByRole('menuitemradio').map(row => row.textContent)
+    expect(names).toEqual(['deepseek-account-1', 'deepseek-account-2'])
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})
