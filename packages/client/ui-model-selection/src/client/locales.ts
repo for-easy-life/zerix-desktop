@@ -9,7 +9,7 @@
  */
 /** English dictionary (the key-set source of truth). */
 export const en = {
-  'provider.account': 'DeepSeek Account',
+  'provider.account': 'Zerix Account',
   'command.label': 'Model',
   'command.description': 'Select the model for this conversation',
   'option.loadError': 'Catalog failed to load: {message}',
@@ -24,7 +24,7 @@ export const en = {
   'effort.providerDefault': 'Default',
   'status.loading': 'Refreshing model list…',
   'error.action': 'Model operation failed: {message}',
-  'error.sessionInUse': 'This session is already in use, possibly by another running DSH instance (such as dsh web or the desktop app). Quit other running DSH instances and try again.',
+  'error.sessionInUse': 'This session is already in use, possibly by another running Zerix Desktop instance. Quit other running Zerix Desktop instances and try again.',
   'action.reload': 'Reload',
   'warning.groupLoad': '{name} failed to load: {message}',
   'search.placeholder': 'Search models…',
@@ -39,7 +39,7 @@ export type ModelKey = keyof typeof en
 
 /** Indonesian dictionary, checked complete against the English key set. */
 export const id = {
-  'provider.account': 'Akun DeepSeek',
+  'provider.account': 'Akun Zerix',
   'command.label': 'Model',
   'command.description': 'Pilih model untuk percakapan ini',
   'option.loadError': 'Katalog gagal dimuat: {message}',
@@ -54,7 +54,7 @@ export const id = {
   'effort.providerDefault': 'Bawaan',
   'status.loading': 'Memuat ulang daftar model…',
   'error.action': 'Operasi model gagal: {message}',
-  'error.sessionInUse': 'Sesi ini sedang digunakan, kemungkinan oleh instance DSH lain yang sedang berjalan (seperti dsh web atau aplikasi desktop). Keluar dari instance DSH lain yang sedang berjalan, lalu coba lagi.',
+  'error.sessionInUse': 'Sesi ini sedang digunakan, kemungkinan oleh instance Zerix Desktop lain yang sedang berjalan. Keluar dari instance Zerix Desktop lain yang sedang berjalan, lalu coba lagi.',
   'action.reload': 'Muat ulang',
   'warning.groupLoad': '{name} gagal dimuat: {message}',
   'search.placeholder': 'Cari model…',

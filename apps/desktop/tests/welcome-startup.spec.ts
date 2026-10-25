@@ -53,7 +53,7 @@ vi.mock('electron', () => ({
     isPackaged: false,
     name: 'Harness',
     requestSingleInstanceLock: () => true,
-    setAsBawaanProtocolKlien: vi.fn(),
+    setAsDefaultProtocolClient: vi.fn(),
     whenReady: () => Promise.resolve(),
     getLocale: () => 'en',
     getVersion: () => '1.0.0',

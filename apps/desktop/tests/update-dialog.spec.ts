@@ -142,11 +142,11 @@ it('denies navigation away from the owned document', async () => {
   const f = setup()
   const pending = f.show()
   const window = fixture.windows.at(-1)!
-  const event = { preventBawaan: vi.fn() }
+  const event = { preventDefault: vi.fn() }
   window.webContents.emit('will-navigate', event, 'https://example.com')
-  expect(event.preventBawaan).toHaveBeenCalledOnce()
+  expect(event.preventDefault).toHaveBeenCalledOnce()
   window.webContents.emit('will-navigate', event, 'zerix-app://shell/update-dialog.html')
-  expect(event.preventBawaan).toHaveBeenCalledOnce()
+  expect(event.preventDefault).toHaveBeenCalledOnce()
   dialogs!.cancel()
   await pending
 })
@@ -156,7 +156,7 @@ it('supplies localized disclosure copy without putting diagnostics in the ordina
   const pending = dialogs!.show(f.parent as unknown as BrowserWindow, {
     message: 'Tidak dapat menghentikan tugas dengan aman. Pembaruan belum dipasang. Silakan coba lagi nanti.', technicalDetails: 'exit 0; shutdown acknowledged false',
   })
-  expect(f.invoke(UPDATE_DIALOG_IPC.status)).toMatchObject({ detail: ' ',
+  expect(f.invoke(UPDATE_DIALOG_IPC.status)).toMatchObject({ detail: '',
     technicalDetails: 'exit 0; shutdown acknowledged false', technicalDetailsLabel: 'Lihat detail teknis' })
   dialogs!.cancel()
   await pending
@@ -206,9 +206,9 @@ it.runIf(process.platform === 'darwin')('blocks parent keyboard input and redire
   const f = setup()
   const pending = f.show()
   const window = fixture.windows.at(-1)!
-  const event = { preventBawaan: vi.fn() }
+  const event = { preventDefault: vi.fn() }
   f.parent.webContents.emit('before-input-event', event)
-  expect(event.preventBawaan).toHaveBeenCalledOnce()
+  expect(event.preventDefault).toHaveBeenCalledOnce()
   f.parent.emit('focus')
   expect(window.focus).toHaveBeenCalledTimes(2)
   dialogs!.dispose()
