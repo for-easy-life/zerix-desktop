@@ -60,15 +60,6 @@ export const en = {
   'time.years': '{n}y',
 } satisfies Record<string, string>
 
-/** The reference namespace key union (from the English key set). */
-export type ReferenceKey = keyof typeof en
-
-declare module '@deepseek-ai/dsh-client-ui-slots' {
-  interface LocaleNamespaceMap {
-    /** Reference menu and per-file navigation feedback. */
-    reference: ReferenceKey
-  }
-}
 
 /** Indonesian dictionary, checked complete against the English key set. */
 export const id = {

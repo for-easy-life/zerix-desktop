@@ -2,7 +2,7 @@
 import type { GlobalStandardProps } from '@foreasylife/zerix-client-ui-slots'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@foreasylife/zerix-client-test-runtime'
+import { allowAllAccess, bindSnapshotSelector } from '@foreasylife/zerix-client-test-runtime'
 import type { GeneralSectionComponentProps } from '../src/client/GeneralSection.tsx'
 import { GeneralSection } from '../src/client/GeneralSection.tsx'
 import { CloseLabel, HeaderContent, TriggerContent } from '../src/client/chrome.tsx'
@@ -132,83 +132,24 @@ describe('GeneralSection', () => {
 })
 
 describe('SettingsDocumentAction', () => {
-  it('appears only for a file-backed provider and requests its Host-owned document', async () => {
-    const openDocument = vi.fn(() => Promise.resolve({
-      ok: true as const, value: { opened: true as const },
-    }))
+  it('is hidden and renders null per CORE-24', () => {
     const controller = derivedDocumentStore({
       settings: {
         describe: vi.fn(() => Promise.resolve({
           ok: true as const,
           value: { writable: true, hasDocument: true, namespaces: [] },
         })),
-        openSettingsDocument: openDocument,
+        openSettingsDocument: vi.fn(),
       },
     })
-    render(<SettingsDocumentAction
+    const { container } = render(<SettingsDocumentAction
       {...kit}
       t={t}
       controller={controller}
       useSnapshot={bindSnapshotSelector(controller.store)}
     />)
-    const action = await screen.findByRole('button', { name: 'Open configuration file' })
-    fireEvent.click(action)
-    await waitFor(() => { expect(openDocument).toHaveBeenCalledWith() })
-  })
-
-  it('stays absent without a document and follows a mirror refresh to available', async () => {
-    const describe = vi.fn()
-      .mockResolvedValueOnce({ ok: true as const, value: { writable: true, hasDocument: false, namespaces: [] } })
-      .mockResolvedValueOnce({ ok: true as const, value: { writable: true, hasDocument: true, namespaces: [] } })
-    const ctx = { remote: { settings: { describe, openSettingsDocument: vi.fn() } } } as never
-    const mirror = new SettingsDescribeMirror(ctx)
-    const controller = new SettingsDocumentStore(ctx, mirror)
-    const first = render(<SettingsDocumentAction
-      {...kit}
-      t={t}
-      controller={controller}
-      useSnapshot={bindSnapshotSelector(controller.store)}
-    />)
-    await waitFor(() => { expect(controller.store.getSnapshot().status).toBe('unavailable') })
     expect(screen.queryByRole('button', { name: 'Open configuration file' })).toBeNull()
-    first.unmount()
-    render(<SettingsDocumentAction
-      {...kit}
-      t={t}
-      controller={controller}
-      useSnapshot={bindSnapshotSelector(controller.store)}
-    />)
-    // A remount alone re-reads nothing; availability moves with the mirror's
-    // own refresh (a document commit or reconnect in production).
-    await waitFor(() => { expect(controller.store.getSnapshot().status).toBe('unavailable') })
-    expect(describe).toHaveBeenCalledTimes(1)
-    await mirror.load()
-    expect(await screen.findByRole('button', { name: 'Open configuration file' })).toBeTruthy()
-    expect(describe).toHaveBeenCalledTimes(2)
-  })
-
-  it('keeps the action available and reports a native-open failure', async () => {
-    const controller = derivedDocumentStore({
-      settings: {
-        describe: vi.fn(() => Promise.resolve({
-          ok: true as const,
-          value: { writable: true, hasDocument: true, namespaces: [] },
-        })),
-        openSettingsDocument: vi.fn(() => Promise.resolve({
-          ok: false as const,
-          error: new RemoteError('gateway/internal', 'xdg-open missing', {}),
-        })),
-      },
-    })
-    render(<SettingsDocumentAction
-      {...kit}
-      t={t}
-      controller={controller}
-      useSnapshot={bindSnapshotSelector(controller.store)}
-    />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Open configuration file' }))
-    expect((await screen.findByRole('alert')).textContent).toBe('Could not open configuration file')
-    expect(screen.getByRole('button', { name: 'Open configuration file' })).toBeTruthy()
+    expect(container.firstChild).toBeNull()
   })
 })
 
