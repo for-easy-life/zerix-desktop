@@ -10,14 +10,14 @@ import { webCardModel, webFetchHref } from '../src/client/tool/models/web-card-m
 import { GenericToolCard } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { WebRow, webToolview } from '../src/client/tool/toolviews/web-row.tsx'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
+import { id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 
 afterEach(cleanup)
 
 
-const t = makeTranslate(zh, commonZh)
+const t = makeTranslate(id, commonId)
 
 const SEARCH_ARGS = '{"queries":["deepseek harness"]}'
 const FETCH_ARGS = '{"url":"https://example.com/page"}'

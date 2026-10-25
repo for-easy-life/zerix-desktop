@@ -5,14 +5,14 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 
 import type { StartedToolCall, ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { localizeAutoReviewDenial, normalizeAutoReviewReason } from '../src/client/tool/models/auto-review-denial.ts'
 import {
   classifyTool, formatToolBody, resultText, toolRowModel,
 } from '../src/client/tool/models/tool-call-model.ts'
 import { ToolRow } from '../src/client/tool/components/ToolRow.tsx'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 
 afterEach(() => {
@@ -20,7 +20,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const t: GenericToolCardProps['t'] = makeTranslate(zh, commonZh)
+const t: GenericToolCardProps['t'] = makeTranslate(id, commonId)
 
 const running = (over?: Partial<StartedToolCall>): StartedToolCall => {
   const argsRaw = over?.argsRaw ?? '{"command":"ls -la","description":"List files"}'

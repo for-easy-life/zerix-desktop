@@ -30,13 +30,13 @@ import {
 } from '@foreasylife/zerix-client-test-runtime'
 import type { SessionStatusSnapshot } from '@foreasylife/zerix-client-ui-session/client'
 import type { SessionId } from '@foreasylife/zerix-session/types'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { DraftAttachmentId } from '../src/client/contract/input.ts'
 import { SessionInputShell } from '../src/client/input/facade.ts'
 import { $replaceDetectSpanWithText } from '../src/client/input/editor/span-map.ts'
 import { InputBar } from '../src/client/skeleton/InputBar.tsx'
 import type { InputBarProps } from '../src/client/skeleton/InputBar.tsx'
-import { zh } from '../src/client/locales.ts'
+import { id } from '../src/client/locales.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined })) as GlobalStandardProps['useResource']
@@ -201,7 +201,7 @@ async function scopedBench(register?: (inputTriggers: InputTriggerService) => vo
     renderSlot: (() => null) as InputBarProps['renderSlot'],
     stop: vi.fn(),
     useStopShortcut: bindSnapshotSelector(createSnapshotStore<readonly string[]>([])),
-    t: makeTranslate(zh, commonZh),
+    t: makeTranslate(id, commonId),
     variant: 'composer',
   }
   const view = render(<InputBar {...barProps} />)

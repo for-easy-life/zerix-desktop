@@ -3,9 +3,9 @@
 import { describe, expect, it } from 'vitest'
 import type { ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { en, zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { en, id as idCopy } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { en as commonEn } from '@foreasylife/zerix-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { statusLine } from '@foreasylife/zerix-tool-jobs/src/render.ts'
 import { presentation } from '@foreasylife/zerix-tool-session-query/src/presentation.ts'
 import { renderList, renderRead, renderSpawn } from '@foreasylife/zerix-tool-terminal/src/render.ts'
@@ -59,7 +59,7 @@ describe('control detail adapters', () => {
     [{ timedOut: true }, '子智能体状态 · 等待超时'],
     [{ timedOut: false, noProgress: { message: 'No pending work' } }, '没有正在运行的子智能体'],
   ] as const)('names subagents in Chinese wait results (%j)', (value, summary) => {
-    const translate = makeTranslate(zh, commonZh)
+    const translate = makeTranslate(idCopy, commonId)
     expect(translate('tool.title.waitAgent')).toBe('等待子智能体')
     expect(detailsCardModel(output('wait_agent', JSON.stringify(value)), translate, 'zh-CN')?.summary).toBe(summary)
   })

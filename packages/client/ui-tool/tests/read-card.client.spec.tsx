@@ -6,13 +6,13 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { Context } from '@deepseek-ai/cordis'
 import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { StartedToolCall, ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import type { SessionListState } from '@foreasylife/zerix-api-session-controller/client'
 import type { SessionId } from '@foreasylife/zerix-session/types'
 import { CHAT_READ_MAX_LINES, readCallLine, readCardModel } from '../src/client/tool/models/read-card-model.ts'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 import { ReadRow, readToolview } from '../src/client/tool/toolviews/read-row.tsx'
 
@@ -21,7 +21,7 @@ afterEach(cleanup)
 const SID = 's1' as SessionId
 
 /** The chat-view locale seat: this package's namespace over the common fallback. */
-const t: GenericToolCardProps['t'] = makeTranslate(zh, commonZh)
+const t: GenericToolCardProps['t'] = makeTranslate(id, commonId)
 
 // The read tool's real schema key is `file_path`; the top-level read samples
 // use it so the row exercises a production-shaped call. `web_fetch` (below) has

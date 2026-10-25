@@ -3,15 +3,15 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { AssistantMarkdown, type AssistantMarkdownProps } from '../src/client/chat/AssistantMarkdown.tsx'
 import { useDetailedPresentation } from './presentation-fixture.client.ts'
 import { unusedImageLoader } from './reasoning-component-fixture.tsx'
 import { useDisclosure } from '../src/client/chat/use-disclosure.ts'
 import { useSearchableHidden } from '../src/client/chat/searchable-hidden.ts'
-import { zh } from '../src/client/locale.ts'
+import { id } from '../src/client/locale.ts'
 
-const t: AssistantMarkdownProps['t'] = makeTranslate(zh, commonZh)
+const t: AssistantMarkdownProps['t'] = makeTranslate(id, commonId)
 
 afterEach(cleanup)
 

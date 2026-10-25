@@ -93,7 +93,7 @@ export function ModelSelect(
 
   const accountProviderName = t('provider.account')
   const groups = useMemo(() => {
-    const nonByok = state.groups.filter(group => group.id !== 'deepseek-official')
+    const nonByok = state.groups.filter(group => group.id !== 'deepseek-official' && group.models.length > 0)
     const candidateGroups = nonByok.length > 0 ? nonByok : state.groups
     return orderModelProviders(candidateGroups).map(group => ({
       ...group,

@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { useDisclosure } from '@foreasylife/zerix-client-ui-chat/src/client/chat/use-disclosure.ts'
-import { zh } from '../src/client/locales.ts'
+import { id } from '../src/client/locales.ts'
 import { QuestionReplyBubble, QuestionReplyView } from '../src/client/QuestionReplyView.tsx'
 import type { QuestionReplyData } from '../src/client/question-reply.ts'
 
@@ -29,7 +29,7 @@ function renderView(data: QuestionReplyData) {
   return render(<QuestionReplyView {...props as ComponentProps<typeof QuestionReplyView>} />)
 }
 
-const t = makeTranslate(zh)
+const t = makeTranslate(id)
 const data = {
   callId: 'call-reply',
   outcome: 'answered',

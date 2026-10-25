@@ -13,12 +13,12 @@ import { useDisclosure } from '@foreasylife/zerix-client-ui-chat/src/client/chat
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { ToolCallBlock, ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 // Export discipline: packages/client/AGENTS.md.
 import { AskQuestionRow, askQuestionToolview } from '../src/client/tool/toolviews/ask-question-row.tsx'
 import type { UserQuestionPanels } from '../src/client/contract/slots.ts'
 import type { SessionId } from '@foreasylife/zerix-session/types'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 
 afterEach(cleanup)
@@ -45,7 +45,7 @@ const resultNode = (argsRaw: string, resultText: string | null, over?: Partial<T
 const runningCall = (argsRaw: string): ToolCallBlock =>
   ({ phase: 'start', args: PartialArguments.fromText(argsRaw), callId: 'c1', name: 'ask_user_question', argsRaw, turn: 1, step: 1, time: 1_000, subCalls: [] })
 
-const t = makeTranslate(zh, commonZh)
+const t = makeTranslate(id, commonId)
 
 /** What the row's environment says about the call, beyond the recorded block. */
 interface RowEnvironment {

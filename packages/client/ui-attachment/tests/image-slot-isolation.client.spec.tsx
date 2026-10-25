@@ -7,7 +7,7 @@ import { SessionId } from '@foreasylife/zerix-session/types'
 import { SlotTestRuntime } from '@foreasylife/zerix-client-test-runtime'
 import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
 import { UiConversation } from '@foreasylife/zerix-client-ui-conversation/src/client/conversation/assembly.ts'
-import { en, zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { en, id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import type { MessageImagesOwnerProps } from '@foreasylife/zerix-client-ui-conversation/client'
 import * as attachmentPlugin from '../src/client/index.ts'
 
@@ -22,7 +22,7 @@ async function bench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
-  locale.register('conversation', { en, zh })
+  locale.register('conversation', { en, id })
   locale.setLocale('en')
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)

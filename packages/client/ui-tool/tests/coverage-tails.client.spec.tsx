@@ -8,16 +8,16 @@ import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-t
 import type { SessionListState } from '@foreasylife/zerix-api-session-controller/client'
 import type { StartedToolCall, ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import type { SessionId } from '@foreasylife/zerix-session/types'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { ToolRow } from '../src/client/tool/components/ToolRow.tsx'
 import { BashRow } from '../src/client/tool/toolviews/bash-sample.tsx'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 
 type BashRowProps = Parameters<typeof BashRow>[0]
 
-const t: GenericToolCardProps['t'] = makeTranslate(zh, commonZh)
+const t: GenericToolCardProps['t'] = makeTranslate(id, commonId)
 
 afterEach(cleanup)
 

@@ -8,9 +8,9 @@ import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import type { ComponentProps } from 'react'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect } from '../src/client/ModelSelect.tsx'
-import { en, id } from '../src/client/locales.ts'
+import { en, id as modelLocalesId } from '../src/client/locales.ts'
 
-const zh = {
+const id = {
   'provider.account': 'DeepSeek 账号',
   'command.label': '模型',
   'command.description': '选择本会话使用的模型',
@@ -36,7 +36,7 @@ const zh = {
   'empty.efforts': '当前模型未提供推理等级。',
 }
 
-const commonZh = {
+const commonId = {
   'retry': '重试',
   'loading': '加载中…',
   'cancel': '取消',
@@ -46,8 +46,8 @@ const commonZh = {
 // The seat's key domain is model ∪ common; the stub mirrors the real lookup
 // chain: package dictionary, then common vocabulary, then the key.
 const t: ComponentProps<typeof ModelSelect>['t'] = (key, params) => {
-  const template = (zh as Record<string, string>)[key]
-    ?? (commonZh as Record<string, string>)[key]
+  const template = (id as Record<string, string>)[key]
+    ?? (commonId as Record<string, string>)[key]
     ?? key
   return params === undefined
     ? template
@@ -287,7 +287,7 @@ describe('ModelSelect reasoning effort', () => {
     expect(trigger.textContent).toBe('请选择模型')
     expect(directory.getSnapshot().current).toEqual(state().current)
     fireEvent.click(trigger)
-    expect(screen.getByRole('status').textContent).toBe(zh['empty.models'])
+    expect(screen.getByRole('status').textContent).toBe(id['empty.models'])
     fireEvent.keyDown(trigger, { key: 'Tab', shiftKey: true })
     expect(screen.queryByRole('group', { name: '模型与推理等级' })).toBeNull()
   })
@@ -353,7 +353,7 @@ describe('ModelSelect reasoning effort', () => {
     const toast = await screen.findByRole('alert')
     expect(document.activeElement).toBe(trigger)
     expect(toast.textContent).toBe(sessionInUse
-      ? zh['error.sessionInUse']
+      ? id['error.sessionInUse']
       : '模型操作失败：session/model-unavailable: session already contains images')
     // The selection failure does not render the in-menu load strip (no Retry).
     expect(screen.queryByRole('button', { name: '重试' })).toBeNull()
@@ -693,7 +693,7 @@ describe('ModelSelect catalog size', () => {
       expect(document.activeElement).toBe(count === 0 ? trigger : rows[count > 1 ? 1 : 0])
       expect(rows.every(row => row.tabIndex === 0)).toBe(true)
     }
-    if (count === 0) expect(screen.getByRole('status').textContent).toBe(zh['empty.models'])
+    if (count === 0) expect(screen.getByRole('status').textContent).toBe(id['empty.models'])
   })
 
   it.each([0, 1, 4, 5])('opens an unselected %i-model catalog on search or its first row', (count) => {
@@ -827,7 +827,7 @@ describe('ModelSelect search', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: /模型/ }))
     expect(screen.queryByRole('group', { name: 'Empty Provider' })).toBeNull()
     act(() => { directory.set(state({ groups: [] })) })
-    expect(screen.getByRole('status').textContent).toBe(zh['empty.models'])
+    expect(screen.getByRole('status').textContent).toBe(id['empty.models'])
     expect(screen.getByRole('status').closest('[role="menu"]')).toBeNull()
   })
 
@@ -854,9 +854,9 @@ describe('ModelSelect search', () => {
   it.each(['Enter', 'Tab'])('keeps typing focus while arrows wrap across groups and %s accepts the highlight', async (key) => {
     const select = vi.fn().mockResolvedValue({ ok: true, value: undefined })
     const directory = createSnapshotStore(state({
-      current: { provider: 'deepseek-official', model: 'beta' },
+      current: { provider: 'zerix-account', model: 'beta' },
       groups: [
-        { id: 'deepseek-official', name: 'DeepSeek', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+        { id: 'zerix-account', name: 'Zerix Account', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
         { id: 'other', name: 'Other', models: [
           { id: 'delta', name: 'Delta' }, { id: 'epsilon', name: 'Epsilon' }, { id: 'gamma', name: 'Gamma' },
         ] },
@@ -909,10 +909,22 @@ describe('ModelSelect search', () => {
   })
 
   it('filters model names fuzzily, hides empty groups, clears on reopening, and selects a result', async () => {
-    const directory = createSnapshotStore(state({ groups: [
-      ...modelGroups(4),
-      { id: 'other', name: 'Other', models: [{ id: 'gemini', name: 'Gemini Flash' }] },
-    ] }))
+    const directory = createSnapshotStore(state({
+      current: { provider: 'zerix-account', model: 'deepseek-v4-flash' },
+      groups: [
+        {
+          id: 'zerix-account',
+          name: 'Zerix Account',
+          models: [
+            { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', description: 'Fast catalog description', reasoning },
+            { id: 'model-2', name: 'Model 2' },
+            { id: 'model-3', name: 'Model 3' },
+            { id: 'model-4', name: 'Model 4' },
+          ],
+        },
+        { id: 'other', name: 'Other', models: [{ id: 'gemini', name: 'Gemini Flash' }] },
+      ],
+    }))
     const select = vi.fn().mockResolvedValue({ ok: true, value: undefined })
     render(<ModelSelect renderSlot={renderLabel} locked={false} available directory={directory} load={vi.fn()} select={select} t={t} />)
     const trigger = screen.getByRole('button', { name: /选择模型/ })
@@ -927,7 +939,7 @@ describe('ModelSelect search', () => {
     expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['Gemini Flash'])
     expect(screen.getByRole('searchbox')).toBe(search)
     expect(document.activeElement).toBe(search)
-    expect(screen.queryByRole('group', { name: 'DeepSeek' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Zerix Account' })).toBeNull()
     expect(trigger.textContent).toContain('DeepSeek-V4-Flash')
     fireEvent.change(search, { target: { value: 'zzzz' } })
     const status = screen.getByRole('status')
@@ -979,7 +991,7 @@ it('hides the inherited effort until a listed model is selected', async () => {
 })
 
 
-it('places account and official models before third-party models', async () => {
+it('places account models before third-party models and hides byok official models', async () => {
   const groups = ['custom', 'deepseek-official', 'zerix-account', 'another'].map(id => ({
     id, name: id, models: [1, 2].map(index => ({ id: `${id}-${index}`, name: `${id}-${index}` })),
   }))
@@ -988,14 +1000,14 @@ it('places account and official models before third-party models', async () => {
   fireEvent.click(screen.getByRole('button', { name: '请选择模型' }))
   const names = screen.getAllByRole('menuitemradio').map(row => row.textContent)
   expect(names).toEqual([
-    'zerix-account-1', 'zerix-account-2', 'deepseek-official-1', 'deepseek-official-2',
+    'zerix-account-1', 'zerix-account-2',
     'custom-1', 'custom-2', 'another-1', 'another-2',
   ])
   expect(groups.map(group => group.id)).toEqual(['custom', 'deepseek-official', 'zerix-account', 'another'])
   await expect(`${names.join('\n')}\n`).toMatchFileSnapshot('./expected/account-first.txt')
 })
 
-it.each([en, id])('localizes the account group while preserving external names', (copy) => {
+it.each([en, modelLocalesId])('localizes the account group while preserving external names', (copy) => {
   const groups = ['zerix-account', 'custom'].map(id => ({
     id, name: id === 'zerix-account' ? 'Zerix Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],

@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { PresentedFileCard } from '../src/client/PresentedFileCard.tsx'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 const props = () => ({
@@ -18,8 +18,8 @@ const props = () => ({
 })
 it('localizes reveal failures and accurately reports a directory-only action', () => {
   const p = props()
-  const view = render(<PresentedFileCard {...p} phase="revealError" t={makeTranslate(zh)} />)
-  expect(view.getByText(zh['presented.revealError'])).toBeTruthy()
+  const view = render(<PresentedFileCard {...p} phase="revealError" t={makeTranslate(id)} />)
+  expect(view.getByText(id['presented.revealError'])).toBeTruthy()
   view.rerender(<PresentedFileCard {...p} phase="revealed" host={{ ...p.host, fileManager: 'directory' }} />)
   expect(view.getByText(en['presented.directoryOpened'])).toBeTruthy()
   view.rerender(<PresentedFileCard {...p} phase="revealed" />)
@@ -49,7 +49,7 @@ it.each([
 })
 
 
-it.each([en, zh])('distinguishes directory-only progress and errors in each locale', (dictionary) => {
+it.each([en, id])('distinguishes directory-only progress and errors in each locale', (dictionary) => {
   const p = { ...props(), t: makeTranslate(dictionary) }
   const view = render(<PresentedFileCard {...p} phase="revealing" />)
   expect(view.getByText(dictionary['presented.revealing'])).toBeTruthy()

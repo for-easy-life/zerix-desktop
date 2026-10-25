@@ -17,13 +17,13 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { Context } from '@deepseek-ai/cordis'
 import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { StartedToolCall, ToolResultNode } from '@foreasylife/zerix-client-ui-chat/client'
 import type { SessionListState } from '@foreasylife/zerix-api-session-controller/client'
 import type { SessionId } from '@foreasylife/zerix-session/types'
 import type { PropsRenderSlots } from '@foreasylife/zerix-client-ui-slots'
 import type { MessageImageLoader } from '@foreasylife/zerix-client-ui-conversation/client'
-import { zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { id as idCopy } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@foreasylife/zerix-util-values'
 import { AttachmentId, type ImageAttachmentRef } from '@foreasylife/zerix-attachment'
 import type { ToolImagesOwnerProps, ToolTreeProps } from '../src/client/contract/slots.ts'
@@ -33,7 +33,7 @@ import { ReadImageRow, readImageToolview } from '../src/client/tool/toolviews/re
 afterEach(cleanup)
 
 const SID = 's1' as SessionId
-const t: ToolTreeProps['t'] = makeTranslate(zh, commonZh)
+const t: ToolTreeProps['t'] = makeTranslate(idCopy, commonId)
 const ARGS = '{"file_path":"shots/card.png"}'
 
 /** The envelope read_image writes beside its image block. */

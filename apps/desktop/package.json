@@ -44,23 +44,30 @@
     "upload:latest:win:x64": "tsx scripts/upload-target.ts win-x64 --latest"
   },
   "dependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@foreasylife/zerix-api-gateway": "workspace:*",
     "electron-updater": "^6.8.9",
     "semver": "^7.8.5",
-    "ws": "^8.21.3",
-    "@foreasylife/zerix-api-gateway": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "ws": "^8.21.3"
   },
   "devDependencies": {
-    "@foreasylife/zerix-app-boot": "workspace:*",
-    "@foreasylife/zerix-client-ui-settings-general": "workspace:*",
-    "@foreasylife/zerix-client-ui-sidebar-browser": "workspace:*",
-    "@foreasylife/zerix-home-paths": "workspace:*",
     "@deepseek-ai/node-addon-system": "workspace:~",
     "@electron/get": "^5.1.0",
     "@electron/notarize": "2.5.0",
+    "@foreasylife/zerix-app-boot": "workspace:*",
+    "@foreasylife/zerix-atomic-write": "workspace:*",
+    "@foreasylife/zerix-client-product-analytics": "workspace:*",
+    "@foreasylife/zerix-client-shortcuts": "workspace:*",
+    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
+    "@foreasylife/zerix-client-ui-settings-general": "workspace:*",
+    "@foreasylife/zerix-client-ui-sidebar-browser": "workspace:*",
+    "@foreasylife/zerix-client-ui-theme": "workspace:*",
+    "@foreasylife/zerix-home-paths": "workspace:*",
+    "@foreasylife/zerix-zerix-account": "workspace:*",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.20.1",
     "@types/semver": "^7.8.0",
+    "@types/ws": "^8.18.1",
     "app-builder-lib": "26.17.0",
     "cos-nodejs-sdk-v5": "3.0.0",
     "electron": "^44.7.0",
@@ -68,19 +75,12 @@
     "extract-zip": "^2.0.1",
     "js-yaml": "^4.3.2",
     "koffi": "3.1.1",
+    "playwright": "^1.61.1",
     "pnpm": "11.28.5",
-    "sharp": "0.35.5",
-    "typescript": "^6.0.3",
-    "@foreasylife/zerix-zerix-account": "workspace:*",
-
-    "@types/ws": "^8.18.1",
-    "@foreasylife/zerix-client-ui-primitives": "workspace:*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "vite": "^6.4.3",
-    "@foreasylife/zerix-client-ui-theme": "workspace:*",
-    "@foreasylife/zerix-client-shortcuts": "workspace:*",
-    "@foreasylife/zerix-atomic-write": "workspace:*",
-    "@foreasylife/zerix-client-product-analytics": "workspace:*"
+    "sharp": "0.35.5",
+    "typescript": "^6.0.3",
+    "vite": "^6.4.3"
   }
 }

@@ -8,7 +8,7 @@ import { AttachmentId } from '@foreasylife/zerix-attachment'
 import { SessionId } from '@foreasylife/zerix-session/types'
 import { SlotTestRuntime } from '@foreasylife/zerix-client-test-runtime'
 import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
-import { en, zh } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
+import { en, id } from '@foreasylife/zerix-client-ui-conversation/src/client/locales.ts'
 import { UiConversation } from '@foreasylife/zerix-client-ui-conversation/src/client/conversation/assembly.ts'
 import { ImageGallery, MessageImage } from '../src/MessageImage.tsx'
 import type { MessageImageLabels } from '../src/MessageImage.tsx'
@@ -272,7 +272,7 @@ describe('ImageGallery', () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
-    locale.register('conversation', { en, zh })
+    locale.register('conversation', { en, id })
     locale.setLocale('en')
     runtime.ctx.provide('locale', locale)
     runtime.slots.installLocale(locale)
@@ -310,8 +310,8 @@ describe('ImageGallery', () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
-    locale.register('conversation', { en, zh })
-    locale.setLocale('zh')
+    locale.register('conversation', { en, id })
+    locale.setLocale('id')
     runtime.ctx.provide('locale', locale)
     new UiConversation(runtime.ctx, runtime.sessions)
     runtime.slots.installLocale(locale)
@@ -325,17 +325,17 @@ describe('ImageGallery', () => {
     }, { session })
     const { view, container } = slot
     await waitFor(() => { expect(view.getByAltText('history.png')).toBeTruthy() })
-    expect(view.getByRole('button', { name: 'history.png，点击查看原图' })).toBeTruthy()
+    expect(view.getByRole('button', { name: 'history.png, klik untuk melihat asli' })).toBeTruthy()
     expect(container.querySelector('[data-align="end"]')).not.toBeNull()
     expect(loadImage).toHaveBeenCalledWith(attachment)
-    expect(view.getByRole('button', { name: 'history.png，点击查看原图' }).getAttribute('data-variant')).toBe('single')
+    expect(view.getByRole('button', { name: 'history.png, klik untuk melihat asli' }).getAttribute('data-variant')).toBe('single')
     for (const [compact, thumbnail, variant] of [
       [true, false, 'tile'],
       [false, true, 'thumbnail'],
       [false, false, 'single'],
     ] as const) {
       slot.update({ images: [{ attachment }], loadImage, align: 'end', compact, thumbnail })
-      expect(view.getByRole('button', { name: 'history.png，点击查看原图' }).getAttribute('data-variant')).toBe(variant)
+      expect(view.getByRole('button', { name: 'history.png, klik untuk melihat asli' }).getAttribute('data-variant')).toBe(variant)
       expect(view.getByAltText('history.png').getAttribute('src')).toBe('blob:slot-image')
       expect(container.querySelector('[data-align="end"]')).not.toBeNull()
     }

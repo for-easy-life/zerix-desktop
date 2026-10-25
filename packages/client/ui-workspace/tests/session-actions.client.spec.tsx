@@ -21,7 +21,7 @@ import { registerToasts } from '../src/client/toast/register.ts'
 import { ArchiveToastEntry } from '../src/client/toast/Toast.tsx'
 import type { ArchiveToastEntryProps } from '../src/client/contract/toast.ts'
 import { en as commonEn } from '@foreasylife/zerix-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type {
   MenuOpenState, RowToast, RowToastState, SessionArchiveConfirmInjected, SessionArchiveConfirmRequest,
   SessionRenameDialogInjected, SessionRenameTarget,
@@ -35,7 +35,7 @@ import { RenameSessionMenuItem, SessionRenameDialog } from '../src/client/sessio
 import { RowActionToast } from '../src/client/session-actions/RowActionToast.tsx'
 import { SessionIdMenuItem } from '../src/client/session-actions/SessionId.tsx'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id as idCopy } from '../src/client/locales.ts'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
 import type { ShortcutCommandId } from '@foreasylife/zerix-client-shortcuts/client'
 
@@ -43,7 +43,7 @@ afterEach(cleanup)
 
 // The seat's key domain is workspace ∪ common; the stub mirrors the real
 // lookup chain (namespace, then common vocabulary, then the key).
-const t: PropsLocale<'workspace'>['t'] = makeTranslate(zh, commonZh)
+const t: PropsLocale<'workspace'>['t'] = makeTranslate(idCopy, commonId)
 const tEn: PropsLocale<'workspace'>['t'] = makeTranslate(en, commonEn)
 
 const sid = (id: string) => id as SessionId
@@ -557,7 +557,7 @@ describe('RowActionToast', () => {
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
     locale.setLocale(translate === tEn ? 'en' : 'zh')
-    locale.register('workspace', { en, zh })
+    locale.register('workspace', { en, id: idCopy })
     runtime.ctx.provide('locale', locale)
     runtime.slots.installLocale(locale)
     await runtime.root.declare({ 'shell.overlay': { kind: 'list', scope: 'root' } }, ToastFrame)

@@ -4,12 +4,12 @@ import { act, cleanup, createEvent, fireEvent, render, screen, waitFor } from '@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { GoalSnapshot } from '@foreasylife/zerix-goal/client'
 import { makeTranslate, RemoteError } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { GoalBar } from '../src/client/GoalBar.tsx'
 import type { GoalActionResult, GoalBarActions } from '../src/client/slots.ts'
-import { zh } from '../src/client/locales.ts'
+import { id } from '../src/client/locales.ts'
 
-const t: Parameters<typeof GoalBar>[0]['t'] = makeTranslate(zh, commonZh)
+const t: Parameters<typeof GoalBar>[0]['t'] = makeTranslate(id, commonId)
 
 afterEach(cleanup)
 

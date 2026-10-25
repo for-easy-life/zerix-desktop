@@ -3,7 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { createElement, type ComponentProps, type ReactNode } from 'react'
 import { onTestFinished } from 'vitest'
 import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { UserTextInput, UserTextNodeOwnerProps } from '../src/client/contract/slots.ts'
 import type { UserTextNode } from '../src/client/contract/user-text.ts'
 import { UserTextRegistry } from '../src/client/conversation/user-text-registry.ts'
@@ -14,7 +14,7 @@ import { skillReferenceRule } from '../../ui-skill/src/client/user-text-rules.ts
 import { SkillReference } from '../../ui-skill/src/client/SkillReference.tsx'
 import { fileReferenceRule, folderReferenceRule } from '../../ui-reference/src/client/user-text-rules.ts'
 import { FileReference, FolderReference } from '../../ui-reference/src/client/FileReference.tsx'
-import { zh as referenceZh } from '../../ui-reference/src/client/locales.ts'
+import { id as referenceId } from '../../ui-reference/src/client/locales.ts'
 import { goalCommandReferenceRule } from '../../ui-goal/src/client/user-text-rules.ts'
 import { GoalCommandReference } from '../../ui-goal/src/client/GoalCommandReference.tsx'
 
@@ -48,7 +48,7 @@ export function createUserTextFixture(actions: UserTextFixtureActions = {}): (in
   const reportTransformFailure = (error: unknown): never => { throw error }
   const openFile = actions.openFile ?? (() => { throw new Error('This fixture has no file navigation action') })
   const openSkill = actions.openSkill ?? (() => { throw new Error('This fixture has no skill navigation action') })
-  const t = makeTranslate(referenceZh, commonZh)
+  const t = makeTranslate(referenceId, commonId)
   const renderSlot: UserTextProps['renderSlot'] = (name: string, input: object, options?: { fallback?: ReactNode }) => {
     if (name !== 'conversation.user.text.node') throw new Error(`Unexpected UserText Slot: ${name}`)
     const owner = input as UserTextNodeOwnerProps & { node: UserTextNode }

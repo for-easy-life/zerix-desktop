@@ -6,13 +6,13 @@ import type { PropsLocale } from '@foreasylife/zerix-client-ui-slots'
 import { DesktopUpdateIndicator } from '../src/client/DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge, DesktopUpdatePresentation } from '../src/types.ts'
 import { DesktopUpdateSource } from '../src/client/desktop-update-source.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 type SettingsTranslate = PropsLocale<'settings'>['t']
 
-function translate(dictionary: typeof zh | typeof en): SettingsTranslate {
+function translate(dictionary: typeof id | typeof en): SettingsTranslate {
   const messages: Readonly<Record<string, string>> = dictionary
   return (key, params) => Object.entries(params ?? {})
     .reduce((message, [name, value]) => message.replaceAll(`{${name}}`, String(value)),
@@ -32,10 +32,10 @@ function fixture() {
   const source = new DesktopUpdateSource(bridge)
   const subscribe = (notify: () => void) => source.store.subscribe(notify)
   const snapshot = () => source.store.getSnapshot()
-  function Indicator({ wide = true, hidden = false, dictionary = zh }: {
+  function Indicator({ wide = true, hidden = false, dictionary = id }: {
     wide?: boolean
     hidden?: boolean
-    dictionary?: typeof zh | typeof en
+    dictionary?: typeof id | typeof en
   }) {
     const state = useSyncExternalStore(subscribe, snapshot)
     return <DesktopUpdateIndicator wide={wide} hidden={hidden} t={translate(dictionary)} view={state} onOpen={() => { source.open() }} />
@@ -52,7 +52,7 @@ const available = { phase: 'available', version: '1.0.1' } as const
 
 it('renders nothing outside the Desktop carrier', () => {
   const source = new DesktopUpdateSource(undefined)
-  const view = render(<DesktopUpdateIndicator wide hidden={false} t={translate(zh)}
+  const view = render(<DesktopUpdateIndicator wide hidden={false} t={translate(id)}
     view={source.store.getSnapshot()} onOpen={() => { source.open() }} />)
   source.open()
   source.dispose()

@@ -11,8 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
-import { zh } from '../src/client/locales.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
+import { id } from '../src/client/locales.ts'
 import type {
   InputTriggerCrumb, MenuState, TriggerHit,
 } from '@foreasylife/zerix-client-ui-input-trigger/client'
@@ -54,10 +54,8 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-// The framework-injected t seat, stubbed over the zh dictionaries (the
-// default locale); the stub mirrors the LocaleRuntime key fallback, so an
-// unknown source comes back verbatim (its raw name).
-const t = makeTranslate(zh, commonZh)
+// The framework-injected t seat, stubbed over the id dictionaries.
+const t = makeTranslate(id, commonId)
 
 function mount(state: MenuState, crumbs: ReadonlyMap<string, readonly InputTriggerCrumb[]> = new Map()) {
   const menu = createSnapshotStore<MenuState>(state)

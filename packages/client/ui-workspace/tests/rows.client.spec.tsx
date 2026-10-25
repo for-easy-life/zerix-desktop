@@ -9,17 +9,17 @@ import { en as commonEn } from '@foreasylife/zerix-client-locale/src/locales/en.
 import { HoverCardGroup, MenuItemButton, Tooltip } from '@foreasylife/zerix-client-ui-primitives'
 import type { PropsRenderSlots } from '@foreasylife/zerix-client-ui-slots'
 import type { MenuOpenState, SessionRowOwnerProps } from '../src/client/contract/slots.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { RowDragProps } from '../src/client/rows/Rows.tsx'
 import {
   ProjectRowItem, SearchResultItem, SessionNodeItem as SessionNodeItemComponent,
 } from '../src/client/rows/Rows.tsx'
 import type { GroupNode, SearchResultNode, SessionNode } from '../src/client/tree.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id as idCopy } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 
-const t = makeTranslate(zh, commonZh) as never
+const t = makeTranslate(idCopy, commonId) as never
 const tEn = makeTranslate(en, commonEn) as never
 
 const sid = (id: string) => id as SessionId

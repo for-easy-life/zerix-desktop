@@ -1,14 +1,14 @@
 /** Child-renderer stubs for component units; registry behavior uses the real runtime fixture. */
 import { createElement, type ComponentProps } from 'react'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import type { PropsRenderFactories } from '@foreasylife/zerix-client-ui-slots'
 import type { ReasoningContentInput } from '../src/client/contract/slots.ts'
 import type { AssistantMarkdownProps } from '../src/client/chat/AssistantMarkdown.tsx'
 import { ReasoningContent } from '../src/client/chat/ReasoningContent.tsx'
-import { zh } from '../src/client/locale.ts'
+import { id } from '../src/client/locale.ts'
 
-const t = makeTranslate(zh, commonZh)
+const t = makeTranslate(id, commonId)
 
 /** Reject attachment loads in component fixtures without durable images. */
 export const unusedImageLoader: AssistantMarkdownProps['loadImage'] = async () => {

@@ -4,8 +4,8 @@ import { renderReasoningSlot as renderSlot, unusedImageLoader } from './reasonin
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-test-runtime'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
-import { zh } from '../src/client/locale.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
+import { id } from '../src/client/locale.ts'
 import { AssistantMarkdown, type AssistantMarkdownProps } from '../src/client/chat/AssistantMarkdown.tsx'
 import { useDetailedPresentation } from './presentation-fixture.client.ts'
 import type { TranscriptViewMode } from '../src/chat-settings.ts'
@@ -18,7 +18,7 @@ afterEach(() => {
   cleanup()
 })
 
-const t = makeTranslate(zh, commonZh)
+const t = makeTranslate(id, commonId)
 
 describe('AssistantMarkdown reasoning blocks', () => {
   const props = {

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { attachmentErrorText, imageSizeText } from '../src/client/image-labels.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id } from '../src/client/locales.ts'
 
-const t = makeTranslate(zh, commonZh)
-const enT = makeTranslate(en, commonZh)
+const t = makeTranslate(id, commonId)
+const enT = makeTranslate(en, commonId)
 
 describe('attachment rejection copy', () => {
   const limits = {

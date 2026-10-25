@@ -5,11 +5,11 @@ import { onTestFinished } from 'vitest'
 import { SlotTestRuntime } from '@foreasylife/zerix-client-test-runtime'
 import { LocaleRuntime } from '@foreasylife/zerix-client-locale/client'
 import { en as commonEn } from '@foreasylife/zerix-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import { SessionId } from '@foreasylife/zerix-session/types'
 import type { PropsRenderFactories, PropsRenderSlots } from '@foreasylife/zerix-client-ui-slots'
-import { en, NS, zh } from '../src/client/locale.ts'
+import { en, NS, id } from '../src/client/locale.ts'
 import { derivePresentationPolicy, type CollapseTiming } from '../src/client/presentation-policy.ts'
 import { registerChatNodeRenderers } from '../src/client/chat/register-node-renderers.ts'
 import type { PerformanceUsageMode, TranscriptViewMode } from '../src/chat-settings.ts'
@@ -21,13 +21,13 @@ type RenderSeats = PropsRenderSlots<'conversation.chat.reasoning.body'> & PropsR
  * @param language - active locale for the official default labels.
  * @returns rendering seats and the registry for replacement/lifecycle assertions.
  */
-export async function createReasoningRenderFixture(language = 'zh') {
+export async function createReasoningRenderFixture(language = 'id') {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
   runtime.ctx.provide('locale', locale)
-  locale.register('common', { en: commonEn, zh: commonZh })
-  locale.register(NS, { en, zh })
+  locale.register('common', { en: commonEn, id: commonId })
+  locale.register(NS, { en, id })
   locale.setLocale(language)
   runtime.slots.installLocale(locale)
   const captured: { seats?: RenderSeats; setContent?: (content: ReactNode) => void } = {}

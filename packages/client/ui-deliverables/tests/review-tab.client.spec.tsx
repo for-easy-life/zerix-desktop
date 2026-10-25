@@ -25,7 +25,7 @@ import {
 import { hunkRows, MAX_RENDERED_LINES, renderedHunks, splitRows } from '../src/client/FileDiff.tsx'
 import { changesReviewDefinition } from '../src/client/review-definition.ts'
 import { createReviewStore } from '../src/client/review-store.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id } from '../src/client/locales.ts'
 
 afterEach(() => {
   cleanup()
@@ -68,7 +68,7 @@ describe('review addresses', () => {
   it('round-trips coordinates and titles the tab by the turn', () => {
     expect(ADDRESS).toBe('zerix-resource://changes-review/session/viewed/5/2')
     expect(parseChangesReviewAddress(ADDRESS)).toEqual(COORDINATES)
-    const definition = changesReviewDefinition(makeTranslate(zh))
+    const definition = changesReviewDefinition(makeTranslate(id))
     expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['zerix-resource://changes-review/**'] })
     expect(definition.canOpen?.(ADDRESS)).toBe(true)
     expect(definition.title(ADDRESS)).toBe('第 2 轮改动')
@@ -85,7 +85,7 @@ describe('review addresses', () => {
 
   it('claims no address under the retired dsh-resource scheme', () => {
     const tabs = new SidebarRightTabRegistry(new Context())
-    tabs.register(changesReviewDefinition(makeTranslate(zh)))
+    tabs.register(changesReviewDefinition(makeTranslate(id)))
     expect(tabs.candidates('dsh-resource://changes-review/session/viewed/5/2')).toEqual([])
   })
 })
@@ -366,31 +366,31 @@ describe('ReviewTab', () => {
   it('states the summary and comparison that stand in for hunks, and retries a failed read', () => {
     const summaries = new ChangesSummaryStore()
     summaries.state.set({ [SUMMARY_URL]: 'missing' })
-    const missing = mount({ summaries, locale: zh })
-    expect(missing.view.getByText(zh['diff.missing'])).toBeTruthy()
+    const missing = mount({ summaries, locale: id })
+    expect(missing.view.getByText(id['diff.missing'])).toBeTruthy()
     expect(missing.view.getByText('第 2 轮改动')).toBeTruthy()
     missing.view.unmount()
     summaries.state.set({ [SUMMARY_URL]: summary })
     const diffs = new ChangesDiffStore()
-    const { view, injected } = mount({ summaries, diffs, locale: zh })
+    const { view, injected } = mount({ summaries, diffs, locale: id })
     const url = changesDiffUrl(SESSION, 5, 0)
-    expect(view.getByRole('status').textContent).toBe(zh['diff.loading'])
+    expect(view.getByRole('status').textContent).toBe(id['diff.loading'])
     act(() => { diffs.state.set({ [url]: 'error' }) })
-    fireEvent.click(view.getByRole('button', { name: zh['presented.retry'] }))
+    fireEvent.click(view.getByRole('button', { name: id['presented.retry'] }))
     expect(injected.loadChangesDiff).toHaveBeenCalledTimes(2)
     act(() => { diffs.state.set({ [url]: 'missing' }) })
-    expect(view.getByText(zh['diff.missing'])).toBeTruthy()
+    expect(view.getByText(id['diff.missing'])).toBeTruthy()
     act(() => { diffs.state.set({ [url]: { kind: 'binary', path: 'p', display: 'p' } }) })
-    expect(view.getByText(zh['diff.binary'])).toBeTruthy()
+    expect(view.getByText(id['diff.binary'])).toBeTruthy()
     act(() => { diffs.state.set({ [url]: { kind: 'oversized', path: 'p', display: 'p' } }) })
-    expect(view.getByText(zh['diff.oversized'])).toBeTruthy()
+    expect(view.getByText(id['diff.oversized'])).toBeTruthy()
     act(() => { diffs.state.set({ [url]: { ...text, before: false, coarse: true } }) })
-    expect(view.getByText(zh['diff.created'])).toBeTruthy()
-    expect(view.container.querySelector('[data-diff-coarse]')?.textContent).toBe(zh['diff.coarse'])
+    expect(view.getByText(id['diff.created'])).toBeTruthy()
+    expect(view.container.querySelector('[data-diff-coarse]')?.textContent).toBe(id['diff.coarse'])
     act(() => { diffs.state.set({ [url]: { ...text, after: false } }) })
-    expect(view.getByText(zh['diff.deleted'])).toBeTruthy()
+    expect(view.getByText(id['diff.deleted'])).toBeTruthy()
     act(() => { diffs.state.set({ [url]: { ...text, hunks: [] } }) })
-    expect(view.getByText(zh['diff.unchanged'])).toBeTruthy()
+    expect(view.getByText(id['diff.unchanged'])).toBeTruthy()
     const long = Array.from({ length: MAX_RENDERED_LINES + 1 }, (_, at) => `+line ${at}`)
     act(() => {
       diffs.state.set({ [url]: { ...text, hunks: [{ oldStart: 1, oldLines: 0, newStart: 1, newLines: long.length, lines: long }] } })

@@ -11,9 +11,9 @@ import type { SessionListState, SessionSnapshot, SessionSummary, UseProjection }
 import type { SessionStatusSnapshot } from '@foreasylife/zerix-client-ui-session/client'
 import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import { bindSnapshotSelector, makeTranslate } from '@foreasylife/zerix-client-test-runtime'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { TeamAction, type TeamActionInjected, type TeamActionProps } from '../src/client/TeamAction.tsx'
-import { zh } from '../src/client/locales.ts'
+import { id as idCopy } from '../src/client/locales.ts'
 
 afterEach(() => {
   cleanup()
@@ -98,7 +98,7 @@ function bench(options: {
     useSessions,
     useSessionStatus: bindSnapshotSelector(statuses),
     ...injected,
-    t: makeTranslate(zh, commonZh),
+    t: makeTranslate(idCopy, commonId),
   } as TeamActionProps
   return { props, injected, sessions, statuses, session }
 }
@@ -126,7 +126,7 @@ describe('TeamAction', () => {
   it('renders the Lead projection and applies later projection frames without any user action', async () => {
     const b = bench()
     render(<TeamAction {...b.props} />)
-    expect(screen.getByRole('button', { name: /智能体团队/u }).textContent).toBe(zh.trigger)
+    expect(screen.getByRole('button', { name: /智能体团队/u }).textContent).toBe(idCopy.trigger)
     openPanel()
     expect(await screen.findByText('Implement runtime')).toBeTruthy()
     expect(screen.getByText('write scopes overlap with task-2')).toBeTruthy()
@@ -159,8 +159,8 @@ describe('TeamAction', () => {
     })
     render(<TeamAction {...b.props} />)
     openPanel()
-    expect(screen.getByRole('button', { name: new RegExp(`lead.*${zh['memberStatus.running']}.*lead-model`, 'u') })).toBeTruthy()
-    const row = screen.getByRole('button', { name: new RegExp(`worker.*${zh['memberStatus.running']}.*worker-model`, 'u') })
+    expect(screen.getByRole('button', { name: new RegExp(`lead.*${idCopy['memberStatus.running']}.*lead-model`, 'u') })).toBeTruthy()
+    const row = screen.getByRole('button', { name: new RegExp(`worker.*${idCopy['memberStatus.running']}.*worker-model`, 'u') })
     expect(row.querySelector('[data-state="ongoing"]')).not.toBeNull()
 
     act(() => { b.statuses.set(new Map([[WORKER, { running: false, pendingInteraction: undefined, completionUnread: false }]])) })
@@ -190,16 +190,16 @@ describe('TeamAction', () => {
     })
     render(<TeamAction {...b.props} />)
     openPanel()
-    expect(screen.getByRole('status').textContent).toBe(zh.loading)
+    expect(screen.getByRole('status').textContent).toBe(idCopy.loading)
     act(() => { b.session.set({ ...b.session.getSnapshot(), openState: 'open' }) })
-    expect(screen.getByRole('status').textContent).toBe(zh.unavailable)
+    expect(screen.getByRole('status').textContent).toBe(idCopy.unavailable)
     setProjectionSnapshot(b.sessions, SESSION, { state: 'idle', error: null, values: { agentTeam: team } })
     expect(screen.getByText('Implement runtime')).toBeTruthy()
     expect(screen.queryByRole('status')).toBeNull()
     setProjectionSnapshot(b.sessions, SESSION, { state: 'idle', error: null, values: {} })
-    expect(screen.getByRole('status').textContent).toBe(zh.unavailable)
+    expect(screen.getByRole('status').textContent).toBe(idCopy.unavailable)
     setProjection(b.sessions, SESSION, { members: [lead], tasks: [] })
-    expect(screen.getByText(zh.empty)).toBeTruthy()
+    expect(screen.getByText(idCopy.empty)).toBeTruthy()
   })
 
   it('waits for the shared Session list and accepts cached projections without an explicit read', () => {
@@ -207,7 +207,7 @@ describe('TeamAction', () => {
     b.sessions.update((draft) => { draft.phase = 'pending' })
     render(<TeamAction {...b.props} />)
     openPanel()
-    expect(screen.getByRole('status').textContent).toBe(zh.loading)
+    expect(screen.getByRole('status').textContent).toBe(idCopy.loading)
     act(() => { b.sessions.set({
       ...b.sessions.getSnapshot(), phase: 'ready',
       projectionsBySession: { [SESSION]: { state: 'idle', error: null, values: { agentTeam: team } } },
@@ -252,7 +252,7 @@ describe('TeamAction', () => {
     const b = bench({ projections: { [SESSION]: { state: 'ready', error: null, values: {} } } })
     render(<TeamAction {...b.props} />)
     openPanel()
-    expect(screen.queryByText(zh.loading)).toBeNull()
+    expect(screen.queryByText(idCopy.loading)).toBeNull()
     expect(screen.getByRole('status').textContent).toBe('Team 暂不可用')
   })
 
@@ -294,8 +294,8 @@ describe('TeamAction', () => {
     render(<TeamAction {...b.props} {...b.injected} />)
     openPanel()
     expect(screen.getByText('provider failed')).toBeTruthy()
-    expect(screen.getByText(zh.ready)).toBeTruthy()
-    expect(screen.getByText(zh.blocked)).toBeTruthy()
+    expect(screen.getByText(idCopy.ready)).toBeTruthy()
+    expect(screen.getByText(idCopy.blocked)).toBeTruthy()
     expect(screen.getAllByText('Owner: 未分配')).toHaveLength(2)
     expect(screen.getByText('Owner: worker')).toBeTruthy()
     const failedMember = screen.getByRole<HTMLButtonElement>('button', { name: /failed-worker/u })
@@ -330,7 +330,7 @@ describe('TeamAction', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     openPanel()
     expect(screen.queryByRole('alert')).toBeNull()
-    expect(screen.getByRole('status').textContent).toBe(zh.loading)
+    expect(screen.getByRole('status').textContent).toBe(idCopy.loading)
   })
 
   it('keeps panel interactions open and dismisses on outside pointer or Escape', () => {
@@ -364,18 +364,18 @@ describe('TeamAction', () => {
     try {
       render(<TeamAction {...bench().props} />)
       fireEvent.click(screen.getByRole('button', { name: /智能体团队/u }))
-      const expand = await screen.findByRole('button', { name: zh['task.expand'] })
+      const expand = await screen.findByRole('button', { name: idCopy['task.expand'] })
       const description = screen.getByText('Build the Team runtime')
       expect(expand.getAttribute('aria-expanded')).toBe('false')
       expect(description.className).not.toBe('')
 
       fireEvent.click(expand)
-      const collapse = screen.getByRole('button', { name: zh['task.collapse'] })
+      const collapse = screen.getByRole('button', { name: idCopy['task.collapse'] })
       expect(collapse.getAttribute('aria-expanded')).toBe('true')
       expect(screen.getByText('Build the Team runtime').className).toBe('')
 
       fireEvent.click(collapse)
-      expect(screen.getByRole('button', { name: zh['task.expand'] })).toBeTruthy()
+      expect(screen.getByRole('button', { name: idCopy['task.expand'] })).toBeTruthy()
     } finally {
       scrollHeight.mockRestore()
       clientHeight.mockRestore()
@@ -462,7 +462,7 @@ describe('TeamAction', () => {
     }
     render(<TeamAction {...bench().props} />)
     const trigger = screen.getByRole('button', { name: /智能体团队/u })
-    const label = screen.getByText(zh.trigger)
+    const label = screen.getByText(idCopy.trigger)
     const computedStyle = window.getComputedStyle.bind(window)
     vi.spyOn(window, 'getComputedStyle').mockImplementation(element =>
       element === label ? { display: 'none' } as CSSStyleDeclaration : computedStyle(element))
@@ -487,8 +487,8 @@ describe('TeamAction', () => {
 
   it('keeps an accessible trigger name when its label is collapsed', () => {
     render(<TeamAction {...bench().props} />)
-    screen.getByText(zh.trigger).style.display = 'none'
-    expect(screen.getByRole('button', { name: zh.trigger })).toBeTruthy()
+    screen.getByText(idCopy.trigger).style.display = 'none'
+    expect(screen.getByRole('button', { name: idCopy.trigger })).toBeTruthy()
   })
 
   it('dismisses a hovered panel with Escape without stealing composer focus', async () => {
@@ -496,7 +496,7 @@ describe('TeamAction', () => {
     render(<><textarea aria-label="Composer" /><TeamAction {...bench().props} /></>)
     const composer = screen.getByRole('textbox')
     composer.focus()
-    fireEvent.mouseEnter(screen.getByRole('button', { name: zh.trigger }))
+    fireEvent.mouseEnter(screen.getByRole('button', { name: idCopy.trigger }))
     await act(async () => { await vi.advanceTimersByTimeAsync(150) })
     expect(screen.getByRole('dialog')).toBeTruthy()
     fireEvent.keyDown(composer, { key: 'a' })
@@ -510,7 +510,7 @@ describe('TeamAction', () => {
 it('keeps the hover panel open when the pointer returns directly to its trigger', async () => {
   vi.useFakeTimers()
   render(<TeamAction {...bench().props} />)
-  const trigger = screen.getByRole('button', { name: zh.trigger })
+  const trigger = screen.getByRole('button', { name: idCopy.trigger })
   fireEvent.mouseOver(trigger, { relatedTarget: document.body })
   await act(async () => { await vi.advanceTimersByTimeAsync(150) })
   const panel = screen.getByRole('dialog')
@@ -527,7 +527,7 @@ it('keeps the hover panel open when the pointer returns directly to its trigger'
 it('cancels pending hover dismissal when the trigger is activated from the keyboard', async () => {
   vi.useFakeTimers()
   render(<TeamAction {...bench().props} />)
-  const trigger = screen.getByRole('button', { name: zh.trigger })
+  const trigger = screen.getByRole('button', { name: idCopy.trigger })
   trigger.focus()
   fireEvent.mouseOver(trigger, { relatedTarget: document.body })
   await act(async () => { await vi.advanceTimersByTimeAsync(150) })
@@ -553,13 +553,13 @@ it('updates expansion availability on paragraph resize and disconnects its obser
   const paragraph = screen.getByText('Build the Team runtime')
   const observer = observers.find(item => item.observe.mock.calls.some(([target]) => target === paragraph))!
   expect(observer).toBeDefined()
-  expect(screen.queryByRole('button', { name: zh['task.expand'] })).toBeNull()
+  expect(screen.queryByRole('button', { name: idCopy['task.expand'] })).toBeNull()
   scrollHeight.mockReturnValue(72)
   act(() => { observer.callback([], observer) })
-  expect(screen.getByRole('button', { name: zh['task.expand'] })).toBeTruthy()
+  expect(screen.getByRole('button', { name: idCopy['task.expand'] })).toBeTruthy()
   scrollHeight.mockReturnValue(36)
   act(() => { observer.callback([], observer) })
-  expect(screen.queryByRole('button', { name: zh['task.expand'] })).toBeNull()
+  expect(screen.queryByRole('button', { name: idCopy['task.expand'] })).toBeNull()
   view.unmount()
   expect(observer.disconnect).toHaveBeenCalledOnce()
 })

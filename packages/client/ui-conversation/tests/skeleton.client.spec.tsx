@@ -14,12 +14,12 @@ import type { SessionId } from '@foreasylife/zerix-session/types'
 import type { SessionStatusSnapshot } from '@foreasylife/zerix-client-ui-session/client'
 import type { WorkspaceId } from '@foreasylife/zerix-workspace/types'
 import { en as commonEn } from '@foreasylife/zerix-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 import { EMPTY_CONVERSATION_SNAPSHOT } from '../src/client/contract/snapshot.ts'
 import type { ConversationSnapshot } from '../src/client/contract/snapshot.ts'
 import { createConversationStore } from '../src/client/stores.ts'
 import { SessionInputShell } from '../src/client/input/facade.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, id as idCopy } from '../src/client/locales.ts'
 import { ConversationContent } from '../src/client/skeleton/ConversationContent.tsx'
 import { ConversationHeader } from '../src/client/skeleton/ConversationHeader.tsx'
 import { ConversationMainPanel } from '../src/client/skeleton/ConversationMainPanel.tsx'
@@ -93,7 +93,7 @@ beforeEach(() => {
   vi.stubGlobal('ResizeObserver', ResizeObserverStub)
 })
 
-const t: ConversationContentProps['t'] = makeTranslate(zh, commonZh)
+const t: ConversationContentProps['t'] = makeTranslate(idCopy, commonId)
 
 const sid = (id: string) => id as SessionId
 const wid = (id: string) => id as WorkspaceId

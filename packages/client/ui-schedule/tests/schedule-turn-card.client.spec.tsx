@@ -24,7 +24,7 @@ import {
   scheduleTasksForClosing, scheduleTurnDefinition, selectScheduleTasks,
   type ScheduleTurnData, type ScheduleTurnOwner,
 } from '../src/client/schedule-turn.ts'
-import { en, zh } from '../src/client/task-manager-locales.ts'
+import { en, id } from '../src/client/task-manager-locales.ts'
 
 const CALL = 'call-created'
 const PROMPT = 'Check the deployment\nand report'
@@ -551,9 +551,9 @@ describe('ScheduleTurnCard', () => {
   it('opens the task and shows the weekly frequency in the active locale', () => {
     const openTaskDetail = vi.fn()
     render(<ScheduleTurnCard {...cardProps(
-      [settledBlock(weeklyTask)], openTaskDetail, makeTranslate(zh),
+      [settledBlock(weeklyTask)], openTaskDetail, makeTranslate(id),
     )} />)
-    expect(screen.getByText(`每周一、三 09:00（${zoneLabel('Asia/Shanghai', makeTranslate(zh))}）`)).toBeDefined()
+    expect(screen.getByText(`每周一、三 09:00（${zoneLabel('Asia/Shanghai', makeTranslate(id))}）`)).toBeDefined()
     fireEvent.click(screen.getByRole('button', { name: '打开任务详情：Check the deployment' }))
     expect(openTaskDetail).toHaveBeenCalledExactlyOnceWith('task-weekly' as ScheduleId)
   })
