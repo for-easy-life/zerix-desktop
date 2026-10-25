@@ -8,14 +8,14 @@ import { createSnapshotStore } from '@foreasylife/zerix-client-store'
 import type { ComponentProps } from 'react'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect } from '../src/client/ModelSelect.tsx'
-import { en, zh } from '../src/client/locales.ts'
-import { zh as commonZh } from '@foreasylife/zerix-client-locale/src/locales/zh.ts'
+import { en, id } from '../src/client/locales.ts'
+import { id as commonId } from '@foreasylife/zerix-client-locale/src/locales/id.ts'
 
 // The seat's key domain is model ∪ common; the stub mirrors the real lookup
 // chain: package dictionary, then common vocabulary, then the key.
 const t: ComponentProps<typeof ModelSelect>['t'] = (key, params) => {
-  const template = (zh as Record<string, string>)[key]
-    ?? (commonZh as Record<string, string>)[key]
+  const template = (id as Record<string, string>)[key]
+    ?? (commonId as Record<string, string>)[key]
     ?? key
   return params === undefined
     ? template
@@ -963,7 +963,7 @@ it('places account and official models before third-party models', async () => {
   await expect(`${names.join('\n')}\n`).toMatchFileSnapshot('./expected/account-first.txt')
 })
 
-it.each([en, zh])('localizes the account group while preserving external names', (copy) => {
+it.each([en, id])('localizes the account group while preserving external names', (copy) => {
   const groups = ['zerix-account', 'custom'].map(id => ({
     id, name: id === 'zerix-account' ? 'DeepSeek Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],
