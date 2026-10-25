@@ -248,6 +248,7 @@ export function createElectronBuilderConfig(
       )
     },
     win: {
+      executableName: 'zerix',
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
       forceCodeSigning: !unsigned,
       signtoolOptions: {
@@ -258,6 +259,7 @@ export function createElectronBuilderConfig(
       target: ['nsis'],
     },
     linux: {
+      executableName: 'zerix',
       category: 'Development',
       target: ['AppImage'],
     },

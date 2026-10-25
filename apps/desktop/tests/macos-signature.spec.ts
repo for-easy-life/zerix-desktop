@@ -170,7 +170,7 @@ describe('desktop macOS release signature', () => {
     expect(portablePath(config.directories.output)).toContain('/targets/win-x64/unsigned-artifacts')
     expect(portablePath(config.nsis.include)).toMatch(/\/scripts\/installer\.nsh$/u)
     expect(config).toMatchObject({
-      win: { forceCodeSigning: false, signtoolOptions: { sign: undefined } },
+      win: { executableName: 'zerix', forceCodeSigning: false, signtoolOptions: { sign: undefined } },
       publish: null,
     })
   })

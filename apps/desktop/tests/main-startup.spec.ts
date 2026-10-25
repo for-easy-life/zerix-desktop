@@ -977,7 +977,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 Zerix Desktop', 'separator', '检查更新…', '管理 dsh 命令…', 'separator', '退出',
+      '关于 Zerix Desktop', 'separator', '检查更新…', '管理 zerix 命令…', 'separator', '退出',
     ])
     expect(JSON.stringify(harness.menu.buildFromTemplate.mock.lastCall![0])).not.toContain('Zerix Chat')
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })

@@ -5,8 +5,8 @@ const read = (path: string): string => readFileSync(new URL(`../../../${path}`, 
 
 /** Name carriers a user meets before or during the first launch; each names the product. */
 const nameCarriers = [
-  'apps/desktop/cli/dsh',
-  'apps/desktop/cli/dsh.cmd',
+  'apps/desktop/cli/zerix',
+  'apps/desktop/cli/zerix.cmd',
   'apps/desktop/electron-builder.config.d.mts',
   'apps/desktop/installer/extract-report.h',
   'apps/desktop/installer/strings.nsh',
