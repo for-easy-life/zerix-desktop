@@ -2,9 +2,9 @@
   "dialogs": [
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Tambahkan perintah Desktop ke terminal Anda.",
-      "detail": "Perintah Desktop: /usr/local/bin/dsh",
+      "detail": "Perintah Desktop: /usr/local/bin/zerix",
       "buttons": [
         "Pasang",
         "Batal"
@@ -14,9 +14,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop terpasang.",
-      "detail": "Perintah Desktop: /usr/local/bin/dsh\n\nPerintah dsh saat ini: /usr/local/bin/dsh",
+      "detail": "Perintah Desktop: /usr/local/bin/zerix\n\nPerintah zerix saat ini: /usr/local/bin/zerix",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -27,9 +27,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop perlu diperbaiki.",
-      "detail": "Perintah Desktop: /usr/local/bin/dsh",
+      "detail": "Perintah Desktop: /usr/local/bin/zerix",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -40,9 +40,9 @@
     },
     {
       "type": "warning",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop terpasang.",
-      "detail": "Perintah Desktop: /usr/local/bin/dsh\n\nPerintah dsh saat ini: /opt/homebrew/bin/dsh\n\ndsh lain yang diprioritaskan. Hapus atau ubah urutan instalasi tersebut untuk memakai perintah Desktop secara bawaan. Anda juga dapat menjalankan perintah Desktop lewat path lengkapnya.",
+      "detail": "Perintah Desktop: /usr/local/bin/zerix\n\nPerintah zerix saat ini: /opt/homebrew/bin/zerix\n\nzerix lain yang diprioritaskan. Hapus atau ubah urutan instalasi tersebut untuk memakai perintah Desktop secara bawaan. Anda juga dapat menjalankan perintah Desktop lewat path lengkapnya.",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -53,9 +53,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Tambahkan perintah Desktop ke terminal Anda.",
-      "detail": "Perintah Desktop: /usr/local/bin/dsh\n\nPerintah shell Anda tidak dapat diverifikasi. Alias atau instalasi dsh lain mungkin diprioritaskan.",
+      "detail": "Perintah Desktop: /usr/local/bin/zerix\n\nPerintah shell Anda tidak dapat diverifikasi. Alias atau instalasi zerix lain mungkin diprioritaskan.",
       "buttons": [
         "Pasang",
         "Batal"

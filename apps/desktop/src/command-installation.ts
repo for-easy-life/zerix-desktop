@@ -8,11 +8,22 @@ import { basename, dirname, isAbsolute, join } from 'node:path'
 import { promisify } from 'node:util'
 import { withFileLock, writeFileAtomic } from '@foreasylife/zerix-atomic-write'
 
+/** Secondary command symlink managed alongside the primary command entry. */
+export interface FileCommandAlias {
+  readonly destination: string
+  readonly launcher: string
+}
+
 /** Fixed installation locations supplied by the Desktop shell. */
 export interface FileCommandInstallation {
   readonly destination: string
   readonly launcher: string
   readonly linkHelper: string
+  readonly aliases?: readonly FileCommandAlias[]
+}
+
+interface SingleCommandInstallation extends FileCommandInstallation {
+  readonly receiptName?: string
 }
 
 type Entry = { readonly kind: 'symlink'; readonly fingerprint: string; readonly target: string }
@@ -52,8 +63,17 @@ function digest(value: unknown): string {
   return createHash('sha256').update(JSON.stringify(value)).digest('hex')
 }
 
-function receiptPath(options: FileCommandInstallation): string {
-  return join(dirname(options.destination), '.dsh-desktop-command.json')
+function receiptPath(options: SingleCommandInstallation): string {
+  return join(dirname(options.destination), options.receiptName ?? '.dsh-desktop-command.json')
+}
+
+function aliasOptions(options: FileCommandInstallation, alias: FileCommandAlias): SingleCommandInstallation {
+  return {
+    destination: alias.destination,
+    launcher: alias.launcher,
+    linkHelper: options.linkHelper,
+    receiptName: `.dsh-desktop-command-${basename(alias.destination)}.json`,
+  }
 }
 
 async function readEntry(path: string): Promise<Entry> {
@@ -113,7 +133,7 @@ async function available(path: string): Promise<boolean> {
   }
 }
 
-async function readSnapshot(options: FileCommandInstallation) {
+async function readSnapshot(options: SingleCommandInstallation) {
   const entry = await readEntry(options.destination)
   const receipt = await readReceipt(options)
   const state: CommandInspection = {
@@ -127,13 +147,37 @@ async function readSnapshot(options: FileCommandInstallation) {
   return { entry, receipt, state }
 }
 
+function combineSnapshots(
+  options: FileCommandInstallation,
+  primary: CommandInspection,
+  aliases: readonly CommandInspection[],
+): CommandInspection {
+  if (aliases.length === 0) return primary
+  const managed = primary.managed || aliases.some(alias => alias.managed)
+  const isAvailable = primary.managed && primary.available && aliases.every(alias => alias.managed && alias.available)
+  const kind = primary.kind !== 'missing'
+    ? primary.kind
+    : (aliases.find(alias => alias.kind !== 'missing')?.kind ?? 'missing')
+  return {
+    ...primary,
+    fingerprint: digest({ primary: primary.fingerprint, aliases: aliases.map(alias => alias.fingerprint) }),
+    kind,
+    managed,
+    available: isAvailable,
+    launcher: options.launcher,
+  }
+}
+
 /**
  * Read the command and receipt without changing either.
  * @param options - Fixed command destination and current installed launcher.
  * @returns A fingerprint to bind a later user decision to the observed entries.
  */
 export async function inspectFileCommand(options: FileCommandInstallation): Promise<CommandInspection> {
-  return (await readSnapshot(options)).state
+  const primary = await readSnapshot(options)
+  if (!options.aliases || options.aliases.length === 0) return primary.state
+  const aliases = await Promise.all(options.aliases.map(alias => readSnapshot(aliasOptions(options, alias))))
+  return combineSnapshots(options, primary.state, aliases.map(alias => alias.state))
 }
 
 async function restoreEntry(options: FileCommandInstallation, source: string, destination: string, expected?: string): Promise<void> {
@@ -176,6 +220,45 @@ async function withdraw(options: FileCommandInstallation, destination: string, e
   return path
 }
 
+async function installSingleCommand(options: SingleCommandInstallation, expected: string): Promise<CommandInspection> {
+  const { state, entry, receipt } = await readSnapshot(options)
+  if (state.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
+  if (!await available(options.launcher)) throw new CommandInstallationError('ENOENT', 'The installed launcher is unavailable.')
+  const moved = await withdraw(options, options.destination, entry)
+  const pending = join(dirname(options.destination), '.dsh-command-new-' + randomUUID())
+  let created: Entry | undefined
+  try {
+    await symlink(options.launcher, pending)
+    created = await readEntry(pending)
+    await linkEntry(options, pending, options.destination)
+    const backup = state.managed || moved === undefined ? receipt?.backup
+      : { name: basename(moved), fingerprint: entry.fingerprint }
+    const next: Receipt = { schemaVersion: 1, launcher: options.launcher, installedFingerprint: created.fingerprint,
+      ...backup === undefined ? {} : { backup } }
+    await writeFileAtomic(receiptPath(options), JSON.stringify(next) + '\n', { mode: 0o644 })
+  } catch (error) {
+    if (created !== undefined && (await readEntry(options.destination)).fingerprint === created.fingerprint) {
+      const rollback = await withdraw(options, options.destination, created)
+      if (rollback !== undefined) await unlink(rollback)
+    }
+    if (moved !== undefined) {
+      try { await restoreEntry(options, moved, options.destination, entry.fingerprint) } catch (restoreError) {
+        throw new AggregateError([error, restoreError], 'The previous command is preserved at ' + moved)
+      }
+    }
+    throw error
+  } finally {
+    try { await unlink(pending) } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    }
+  }
+  if (state.managed && moved !== undefined) await unlink(moved)
+  const result = (await readSnapshot(options)).state
+  const previousBackup = receipt?.backup === undefined ? undefined : join(dirname(options.destination), receipt.backup.name)
+  return previousBackup !== undefined && !state.managed && moved !== undefined && (await readEntry(previousBackup)).kind !== 'missing'
+    ? { ...result, preservedBackup: previousBackup } : result
+}
+
 /**
  * Install or repair a link, keeping the previous launcher available for removal.
  * @param options - Fixed command destination and current installed launcher.
@@ -184,44 +267,60 @@ async function withdraw(options: FileCommandInstallation, destination: string, e
  */
 export async function installFileCommand(options: FileCommandInstallation, expected: string): Promise<CommandInspection> {
   await mkdir(dirname(options.destination), { recursive: true })
+  for (const alias of options.aliases ?? []) await mkdir(dirname(alias.destination), { recursive: true })
   return withFileLock(receiptPath(options), async () => {
-    const { state, entry, receipt } = await readSnapshot(options)
-    if (state.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
-    if (!await available(options.launcher)) throw new CommandInstallationError('ENOENT', 'The installed launcher is unavailable.')
-    const moved = await withdraw(options, options.destination, entry)
-    const pending = join(dirname(options.destination), '.dsh-command-new-' + randomUUID())
-    let created: Entry | undefined
+    if (!options.aliases || options.aliases.length === 0) return installSingleCommand(options, expected)
+    const primary = await readSnapshot(options)
+    const aliases = await Promise.all(options.aliases.map(alias => readSnapshot(aliasOptions(options, alias))))
+    const combined = combineSnapshots(options, primary.state, aliases.map(alias => alias.state))
+    if (combined.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
+    for (const launcher of [options.launcher, ...options.aliases.map(alias => alias.launcher)]) {
+      if (!await available(launcher)) throw new CommandInstallationError('ENOENT', 'The installed launcher is unavailable.')
+    }
+    const primaryResult = await installSingleCommand(options, primary.state.fingerprint)
+    for (const [index, alias] of options.aliases.entries()) {
+      const aliasSnapshot = aliases[index]
+      if (aliasSnapshot === undefined) continue
+      await installSingleCommand(aliasOptions(options, alias), aliasSnapshot.state.fingerprint)
+    }
+    const result = await inspectFileCommand(options)
+    return primaryResult.preservedBackup !== undefined ? { ...result, preservedBackup: primaryResult.preservedBackup } : result
+  }, { waitMs: 5000 })
+}
+
+async function removeSingleCommand(options: SingleCommandInstallation, expected: string): Promise<CommandInspection> {
+  const { state, entry, receipt } = await readSnapshot(options)
+  if (state.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
+  if (receipt === undefined) return state
+  const backup = receipt.backup === undefined ? undefined : join(dirname(options.destination), receipt.backup.name)
+  if (state.managed && backup !== undefined && receipt.backup !== undefined
+    && (await readEntry(backup)).fingerprint !== receipt.backup.fingerprint) {
+    throw new CommandInstallationError('EOWNERSHIP', 'The previous command backup changed or is missing.')
+  }
+  if (state.managed) {
+    const removed = await withdraw(options, options.destination, entry)
     try {
-      await symlink(options.launcher, pending)
-      created = await readEntry(pending)
-      await linkEntry(options, pending, options.destination)
-      const backup = state.managed || moved === undefined ? receipt?.backup
-        : { name: basename(moved), fingerprint: entry.fingerprint }
-      const next: Receipt = { schemaVersion: 1, launcher: options.launcher, installedFingerprint: created.fingerprint,
-        ...backup === undefined ? {} : { backup } }
-      await writeFileAtomic(receiptPath(options), JSON.stringify(next) + '\n', { mode: 0o644 })
+      if (backup !== undefined) await restoreEntry(options, backup, options.destination, receipt.backup?.fingerprint)
+      await unlink(receiptPath(options))
     } catch (error) {
-      if (created !== undefined && (await readEntry(options.destination)).fingerprint === created.fingerprint) {
-        const rollback = await withdraw(options, options.destination, created)
-        if (rollback !== undefined) await unlink(rollback)
-      }
-      if (moved !== undefined) {
-        try { await restoreEntry(options, moved, options.destination, entry.fingerprint) } catch (restoreError) {
-          throw new AggregateError([error, restoreError], 'The previous command is preserved at ' + moved)
+      if (removed !== undefined) {
+        try {
+          if ((await readEntry(options.destination)).kind === 'missing') await restoreEntry(options, removed, options.destination, entry.fingerprint)
+          else await unlink(removed)
+        } catch (restoreError) {
+          throw new AggregateError([error, restoreError], 'The Desktop command link is preserved at ' + removed)
         }
       }
       throw error
-    } finally {
-      try { await unlink(pending) } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-      }
     }
-    if (state.managed && moved !== undefined) await unlink(moved)
-    const result = await inspectFileCommand(options)
-    const previousBackup = receipt?.backup === undefined ? undefined : join(dirname(options.destination), receipt.backup.name)
-    return previousBackup !== undefined && !state.managed && moved !== undefined && (await readEntry(previousBackup)).kind !== 'missing'
-      ? { ...result, preservedBackup: previousBackup } : result
-  }, { waitMs: 5000 })
+    if (removed !== undefined) await unlink(removed)
+  } else {
+    // Another installer owns the current entry. Keep it and the old backup.
+    await unlink(receiptPath(options))
+  }
+  const result = (await readSnapshot(options)).state
+  return !state.managed && backup !== undefined && (await readEntry(backup)).kind !== 'missing'
+    ? { ...result, preservedBackup: backup } : result
 }
 
 /**
@@ -232,37 +331,18 @@ export async function installFileCommand(options: FileCommandInstallation, expec
  */
 export async function removeFileCommand(options: FileCommandInstallation, expected: string): Promise<CommandInspection> {
   return withFileLock(receiptPath(options), async () => {
-    const { state, entry, receipt } = await readSnapshot(options)
-    if (state.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
-    if (receipt === undefined) return state
-    const backup = receipt.backup === undefined ? undefined : join(dirname(options.destination), receipt.backup.name)
-    if (state.managed && backup !== undefined && receipt.backup !== undefined
-      && (await readEntry(backup)).fingerprint !== receipt.backup.fingerprint) {
-      throw new CommandInstallationError('EOWNERSHIP', 'The previous command backup changed or is missing.')
-    }
-    if (state.managed) {
-      const removed = await withdraw(options, options.destination, entry)
-      try {
-        if (backup !== undefined) await restoreEntry(options, backup, options.destination, receipt.backup?.fingerprint)
-        await unlink(receiptPath(options))
-      } catch (error) {
-        if (removed !== undefined) {
-          try {
-            if ((await readEntry(options.destination)).kind === 'missing') await restoreEntry(options, removed, options.destination, entry.fingerprint)
-            else await unlink(removed)
-          } catch (restoreError) {
-            throw new AggregateError([error, restoreError], 'The Desktop command link is preserved at ' + removed)
-          }
-        }
-        throw error
-      }
-      if (removed !== undefined) await unlink(removed)
-    } else {
-      // Another installer owns the current entry. Keep it and the old backup.
-      await unlink(receiptPath(options))
+    if (!options.aliases || options.aliases.length === 0) return removeSingleCommand(options, expected)
+    const primary = await readSnapshot(options)
+    const aliases = await Promise.all(options.aliases.map(alias => readSnapshot(aliasOptions(options, alias))))
+    const combined = combineSnapshots(options, primary.state, aliases.map(alias => alias.state))
+    if (combined.fingerprint !== expected) throw new CommandInstallationError('ESTALE', 'The command changed after confirmation.')
+    const primaryResult = await removeSingleCommand(options, primary.state.fingerprint)
+    for (const [index, alias] of options.aliases.entries()) {
+      const aliasSnapshot = aliases[index]
+      if (aliasSnapshot === undefined) continue
+      await removeSingleCommand(aliasOptions(options, alias), aliasSnapshot.state.fingerprint)
     }
     const result = await inspectFileCommand(options)
-    return !state.managed && backup !== undefined && (await readEntry(backup)).kind !== 'missing'
-      ? { ...result, preservedBackup: backup } : result
+    return primaryResult.preservedBackup !== undefined ? { ...result, preservedBackup: primaryResult.preservedBackup } : result
   }, { waitMs: 5000 })
 }
