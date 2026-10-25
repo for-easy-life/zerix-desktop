@@ -92,13 +92,17 @@ export function ModelSelect(
   const id = useId()
 
   const accountProviderName = t('provider.account')
-  const groups = useMemo(() => orderModelProviders(state.groups).map(group => ({
-    ...group,
-    provider: {
-      id: group.id,
-      name: group.id === 'deepseek-account' ? accountProviderName : group.name,
-    },
-  })), [state.groups, accountProviderName])
+  const groups = useMemo(() => {
+    const customOnly = state.groups.filter(group => group.id !== 'deepseek-account' && group.id !== 'deepseek-official')
+    const candidateGroups = customOnly.length > 0 ? customOnly : state.groups
+    return orderModelProviders(candidateGroups).map(group => ({
+      ...group,
+      provider: {
+        id: group.id,
+        name: group.id === 'deepseek-account' ? accountProviderName : group.name,
+      },
+    }))
+  }, [state.groups, accountProviderName])
   const choices = useMemo(() => groups.flatMap(group =>
     group.models.map(model => ({
       group,

@@ -141,6 +141,28 @@ describe('ui-sidebar apply', () => {
     }
   })
 
+  it('filters out the plugins panel entry per CORE-24', async () => {
+    const b = await bench()
+    const sidebar = b.ctx.plugin({ inject: [...inject], apply })
+    await sidebar.await()
+    const injected = (b.slots.entries('sidebar')[0]!.inject as () => SidebarRootInjected)()
+    const panel = b.ctx.plugin({
+      inject: ['slots'],
+      apply(ctx: Context) {
+        ctx.slots.register({
+          name: 'sidebar.panellist', id: 'plugins', order: 0, label: 'Plugins',
+        }, () => null)
+      },
+    })
+    try {
+      await panel.await()
+      expect(injected.hooks.panels.getSnapshot()).toEqual([])
+    } finally {
+      await panel.dispose()
+      await sidebar.dispose()
+    }
+  })
+
   it('removes the entry and child declaration on teardown', async () => {
     const b = await bench()
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
