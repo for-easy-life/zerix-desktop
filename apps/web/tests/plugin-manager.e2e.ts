@@ -65,13 +65,13 @@ describe('web e2e: plugin manager', () => {
   }
 
   /** Change the UI language through Settings and close the dialog. */
-  async function setLanguage(language: 'en' | 'zh'): Promise<void> {
+  async function setLanguage(language: 'en' | 'id'): Promise<void> {
     if (await page.locator('html').getAttribute('lang') === language) return
     const settings = language === 'en' ? '设置' : 'Settings'
     const source = language === 'en' ? '中文' : 'English'
     const target = language === 'en' ? 'English' : '中文'
     if (await page.getByRole('dialog', { name: settings }).count() === 0) {
-      await openSettings(page, language === 'en' ? 'zh' : 'en')
+      await openSettings(page, language === 'en' ? 'id' : 'en')
     }
     await page.getByRole('dialog', { name: settings }).getByRole('button', { name: source }).click()
     await page.getByRole('menuitem', { name: target }).click()
@@ -722,7 +722,7 @@ describe('web e2e: plugin manager', () => {
       expect(await englishPreview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(640)
       expect(await englishPreview.getAttribute('src')).not.toBe(chineseSource)
     } finally {
-      await setLanguage('zh')
+      await setLanguage('id')
     }
     expect(await preview.getAttribute('src')).toBe(chineseSource)
     await panel.getByRole('button', { name: '返回 实验性插件', exact: true }).click()
@@ -760,7 +760,7 @@ describe('web e2e: plugin manager', () => {
       }), MODE)
       expect(await panel.locator('[data-plugin-name]').textContent()).toBe('@fixture/bundle')
     } finally {
-      await setLanguage('zh')
+      await setLanguage('id')
     }
     await panel.getByRole('button', { name: '返回插件' }).click()
     expect(tripwire.pageErrors).toEqual([])
@@ -794,7 +794,7 @@ describe('web e2e: plugin manager', () => {
         await panel.getByRole('button', { name: `View ${title}`, exact: true }).waitFor()
       }
     } finally {
-      await setLanguage('zh')
+      await setLanguage('id')
     }
     await panel.getByRole('button', { name: '查看 智能体团队', exact: true }).waitFor()
     expect(tripwire.pageErrors).toEqual([])
