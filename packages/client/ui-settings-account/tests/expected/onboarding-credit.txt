@@ -1,1 +1,1 @@
-Siapkan kreditDeepSeek Harness memotong kredit berdasarkan token yang digunakan model dan alat. Tambahkan kredit lebih awal agar tugas Anda berjalan tanpa terputus. Saldo Anda hanya terpakai saat agen sedang mengerjakan tugas.Tambahkan kreditBerikutnyaKembaliLewati
+Siapkan kreditZerix Desktop memotong kredit berdasarkan token yang digunakan model dan alat. Tambahkan kredit lebih awal agar tugas Anda berjalan tanpa terputus. Saldo Anda hanya terpakai saat agen sedang mengerjakan tugas.Tambahkan kreditBerikutnyaKembaliLewati

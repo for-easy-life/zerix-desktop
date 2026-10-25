@@ -78,11 +78,11 @@ describe('desktop welcome presentation', () => {
     expect(view.button('#back-to-login').disabled).toBe(true)
     expect(view.document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(false)
     saved.resolve({ ok: true })
-    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
+    await vi.waitFor(() => { expect(view.input.value).toBe('') })
     expect(view.document.body.textContent).not.toContain('sk-desktop-example')
   })
 
-  it.each([' ', 'bad key', '密钥', 'DEEPSEEK_API_KEY=sk-example', '"sk-example"', '`sk-example`'])(
+  it.each(['', 'bad key', '密钥', 'DEEPSEEK_API_KEY=sk-example', 'ZERIX_API_KEY=sk-example', '"sk-example"', '`sk-example`'])(
     'rejects invalid input before sending it: %s', (value) => {
       const view = mount()
       fireEvent.click(view.button('#api-key'))
@@ -105,7 +105,7 @@ describe('desktop welcome presentation', () => {
     expect(view.document.querySelector('#key-error')!.textContent).toBe(view.api.messages.welcomeKeyFailed)
     view.api.saveApiKey.mockResolvedValue({ ok: true })
     view.submit()
-    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
+    await vi.waitFor(() => { expect(view.input.value).toBe('') })
   })
 
   it('skips without saving and starts a fresh renderer at the entry again', async () => {
@@ -128,7 +128,7 @@ describe('desktop welcome presentation', () => {
     } finally {
       skipped.resolve(undefined)
     }
-    await vi.waitFor(() => { expect(view.input.value).toBe(' ') })
+    await vi.waitFor(() => { expect(view.input.value).toBe('') })
     expect(view.api.skip).toHaveBeenCalledOnce()
     expect(view.api.saveApiKey).not.toHaveBeenCalled()
     expect(mount().document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(true)
@@ -142,11 +142,11 @@ describe('desktop welcome presentation', () => {
     fireEvent.click(view.button('#back-to-login'))
     expect(view.document.querySelector<HTMLElement>('#key-form')!.hidden).toBe(true)
     expect(view.document.activeElement).toBe(view.button('#api-key'))
-    expect(view.input.value).toBe(' ')
+    expect(view.input.value).toBe('')
     expect(view.api.saveApiKey).not.toHaveBeenCalled()
     expect(view.api.skip).not.toHaveBeenCalled()
     fireEvent.click(view.button('#api-key'))
-    expect(view.input.value).toBe(' ')
+    expect(view.input.value).toBe('')
     expect(view.document.querySelector<HTMLElement>('#key-error')!.hidden).toBe(true)
     expect(view.button('#save-key').disabled).toBe(true)
   })

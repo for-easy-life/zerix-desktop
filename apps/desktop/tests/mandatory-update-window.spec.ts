@@ -142,9 +142,9 @@ it('rejects same-URL child frames and removes quit from renderer privileges', ()
 
 it('exits the application when the mandatory window is closed without clearing the policy', () => {
   const f = setup()
-  const event = { preventBawaan: vi.fn() }
+  const event = { preventDefault: vi.fn() }
   window.emit('close', event)
-  expect(event.preventBawaan).toHaveBeenCalledOnce()
+  expect(event.preventDefault).toHaveBeenCalledOnce()
   expect(native.quit).toHaveBeenCalledOnce()
   expect(f.view().policy.blocking).toBe(true)
 })

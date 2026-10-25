@@ -27,7 +27,7 @@ function createWindow() {
     webContents: {
       mainFrame: {},
       setWindowOpenHandler: vi.fn<(handler: () => { action: string }) => void>(),
-      on: vi.fn<(name: string, handler: (event: { preventBawaan(): void }) => void) => void>(),
+      on: vi.fn<(name: string, handler: (event: { preventDefault(): void }) => void) => void>(),
     },
     loadFile: vi.fn<(path: string) => Promise<undefined>>().mockResolvedValue(undefined),
     isDestroyed: vi.fn().mockReturnValue(false),
@@ -84,9 +84,9 @@ describe('desktop welcome window', () => {
     expect(window.show).not.toHaveBeenCalled()
     expect(window.loadFile).toHaveBeenCalledWith(join(electron.root, 'renderer', 'welcome.html'))
     expect(window.webContents.setWindowOpenHandler.mock.calls[0]![0]()).toEqual({ action: 'deny' })
-    const event = { preventBawaan: vi.fn() }
+    const event = { preventDefault: vi.fn() }
     window.webContents.on.mock.calls[0]![1](event)
-    expect(event.preventBawaan).toHaveBeenCalledOnce()
+    expect(event.preventDefault).toHaveBeenCalledOnce()
     loaded.resolve(undefined)
     expect(await opening).toBe(window)
     expect(window.show).toHaveBeenCalledOnce()

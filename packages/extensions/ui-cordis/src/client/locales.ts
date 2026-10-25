@@ -116,7 +116,7 @@ export const id = {
   'body.copied': 'Disalin',
 } satisfies Record<CordisKey, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@foreasylife/zerix-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Dynamic Cordis UI copy. */
     cordis: CordisKey

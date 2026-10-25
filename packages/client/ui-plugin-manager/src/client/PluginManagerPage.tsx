@@ -158,10 +158,9 @@ function orderOptionalBundles(packages: readonly PackageView[]): PackageView[] {
 }
 
 /** Feature previews of official bundles, shown on their detail pages and selected by UI language. */
-const BUNDLE_PREVIEWS = new Map<string, Readonly<Record<'en' | 'zh', string>>>([
+const BUNDLE_PREVIEWS = new Map<string, Readonly<Record<'en' | 'id', string>>>([
   ['@foreasylife/zerix-experimental-badge-skill-bundle', { en: badgeSkillPreview, id: badgeSkillPreview }],
   ['@foreasylife/zerix-experimental-voice-input-bundle', { en: voiceInputPreview, id: voiceInputPreview }],
-
 ])
 
 /** How long a toast holds: long enough to read a failure that names what broke. */

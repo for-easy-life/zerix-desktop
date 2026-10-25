@@ -223,7 +223,7 @@ describe('web e2e: settings modal and General preferences', () => {
     onTestFailed(() => saveFailureShot(overflowPage, 'web-e2e-settings-navigation'))
     const console = watchConsole(overflowPage)
     await overflowPage.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-    await openSettings(overflowPage, 'zh')
+    await openSettings(overflowPage, 'id')
     const dialog = overflowPage.getByRole('dialog', { name: 'Pengaturan', exact: true })
     const navigation = dialog.getByRole('navigation')
     const list = navigation.locator('[class*="_navList"]')
@@ -738,7 +738,7 @@ describe('web e2e: settings modal and General preferences', () => {
       expect(second.baseUrl).not.toBe(scaffold.baseUrl)
       await secondPage.goto(second.authenticatedUrl, { waitUntil: 'load' })
       await secondPage.waitForSelector('[class*="frame"]', { timeout: 30_000 })
-      await openSettings(secondPage, 'zh')
+      await openSettings(secondPage, 'id')
       await secondPage.getByRole('dialog', { name: 'Pengaturan' })
         .getByRole('button', { name: 'Arahkan pesan' }).waitFor({ timeout: 10_000 })
       expect(await secondPage.evaluate(() => localStorage.getItem('dsh.conversation.busyEnter'))).toBeNull()
@@ -959,7 +959,7 @@ describe('web e2e: Host-backed collapse timing preference', () => {
 
   it.each([
     {
-      locale: 'zh', browserLocale: ID_BROWSER_LOCALE, theme: 'dark',
+      locale: 'id', browserLocale: ID_BROWSER_LOCALE, theme: 'dark',
       settings: 'Pengaturan', close: 'Tutup', details: 'Detail pekerjaan', compact: 'Ringkas', detailed: 'Terperinci',
       title: 'Kapan Detail Pekerjaan Diciutkan', completion: 'Saat selesai', nextInput: 'Pada pesan berikutnya',
       description: 'Pilih kapan detail pekerjaan diciutkan secara otomatis',
