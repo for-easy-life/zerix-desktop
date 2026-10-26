@@ -3,7 +3,7 @@ description: "Localization for the web GUI: the id/en preference, browser-derive
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-locale
+# @foreasylife/zerix-client-locale
 
 ## Summary
 

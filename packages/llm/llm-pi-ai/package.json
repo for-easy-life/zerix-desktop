@@ -2,7 +2,7 @@
   "name": "@foreasylife/zerix-llm-pi-ai",
   "description": "pi-ai-backed Zerix adapter for the Zerix Desktop LLM seam (design-verification twin of dsh-llm-zerix)",
 
-  "version": "0.2.1-rc.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },

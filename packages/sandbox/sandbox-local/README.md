@@ -3,7 +3,7 @@ description: "Local per-platform sandbox backends for users and maintainers choo
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-sandbox-local
+# @foreasylife/zerix-sandbox-local
 
 ## Summary
 

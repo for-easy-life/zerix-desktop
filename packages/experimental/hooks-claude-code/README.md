@@ -3,7 +3,7 @@ description: "Run your existing Claude Code hooks.json or settings hook config d
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-hooks-claude-code
+# @foreasylife/zerix-hooks-claude-code
 
 ## Summary
 

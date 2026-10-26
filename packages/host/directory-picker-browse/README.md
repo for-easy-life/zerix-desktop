@@ -3,7 +3,7 @@ description: "In-app browsing backend of the directory-picker seam: one-level di
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-host-directory-picker-browse
+# @foreasylife/zerix-host-directory-picker-browse
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Official Zerix brand occupants for the sidebar and conversation he
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-brand-official
+# @foreasylife/zerix-client-ui-brand-official
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "The same-session continuation driver for users and maintainers cho
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-goal-round-driver
+# @foreasylife/zerix-goal-round-driver
 
 ## Summary
 

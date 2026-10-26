@@ -3,7 +3,7 @@ description: "First-message LLM session-title provider for users and maintainers
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-title-first-prompt-llm
+# @foreasylife/zerix-session-title-first-prompt-llm
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Whole-log turn outline for clients and maintainers composing or de
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-turn-outline
+# @foreasylife/zerix-session-turn-outline
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Read the Session’s current directory or enter an existing direct
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-working-directory
+# @foreasylife/zerix-tool-working-directory
 
 ## Summary
 

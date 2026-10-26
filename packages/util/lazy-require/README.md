@@ -3,7 +3,7 @@ description: "Caller-relative lazy loading for CommonJS-compatible Host dependen
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-lazy-require
+# @foreasylife/zerix-lazy-require
 
 ## Summary
 

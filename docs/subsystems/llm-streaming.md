@@ -969,7 +969,7 @@ register<K extends keyof DeepSeekLlmApiExtensionMap>( field: K, provider: DeepSe
 async prepare(request: DeepSeekLlmApiExtensionRequest): Promise<PreparedDeepSeekLlmApiExtensions>
 ```
 
-Source: [`packages/llm/deepseek-llm-api-extensions/src/index.ts`](../../packages/llm/deepseek-llm-api-extensions/src/index.ts)
+Source: [`packages/llm/zerix-llm-api-extensions/src/index.ts`](../../packages/llm/zerix-llm-api-extensions/src/index.ts)
 
 <a id="ctxllm--llmruntime"></a>
 

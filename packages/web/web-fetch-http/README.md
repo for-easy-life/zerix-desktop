@@ -3,7 +3,7 @@ description: "The anonymous public HTTP(S) fetch backend for ctx.web: how deploy
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web-fetch-http
+# @foreasylife/zerix-web-fetch-http
 
 ## Summary
 

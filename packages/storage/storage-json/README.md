@@ -3,7 +3,7 @@ description: "JSON storage backend for hosts and maintainers choosing, configuri
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-storage-json
+# @foreasylife/zerix-storage-json
 
 ## Summary
 

@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-benchmarks",
-  "version": "0.1.3-alpha.1",
+  "name": "@foreasylife/zerix-benchmarks",
+  "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "type": "module",

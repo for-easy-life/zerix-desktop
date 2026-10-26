@@ -3,7 +3,7 @@ description: "Permission preset surfaces for the Web GUI: the General settings d
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-permission-presets
+# @foreasylife/zerix-client-ui-permission-presets
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Declare accessible files as deliverables with present; configurati
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-present
+# @foreasylife/zerix-tool-present
 
 ## Summary
 

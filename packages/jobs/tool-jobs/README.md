@@ -3,7 +3,7 @@ description: "The model-facing background-job controls for users and maintainers
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-jobs
+# @foreasylife/zerix-tool-jobs
 
 ## Summary
 

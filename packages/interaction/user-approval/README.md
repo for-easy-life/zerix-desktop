@@ -3,7 +3,7 @@ description: "Channel-neutral one-shot approval seam for users and maintainers c
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-user-approval
+# @foreasylife/zerix-user-approval
 
 ## Summary
 

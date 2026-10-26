@@ -3,7 +3,7 @@ description: "Session-addressed browser file uploads with streaming intake, prog
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-file-upload
+# @foreasylife/zerix-client-file-upload
 
 ## Summary
 

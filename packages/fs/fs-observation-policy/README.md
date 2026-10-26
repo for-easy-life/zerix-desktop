@@ -3,7 +3,7 @@ description: "The read-before-edit filesystem policy plugin for deployments and 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-fs-observation-policy
+# @foreasylife/zerix-fs-observation-policy
 
 ## Summary
 

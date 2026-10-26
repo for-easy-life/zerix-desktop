@@ -3,7 +3,7 @@ description: "The skill provider registry for users and maintainers choosing, co
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-skill
+# @foreasylife/zerix-skill
 
 ## Summary
 

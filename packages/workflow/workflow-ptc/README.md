@@ -3,7 +3,7 @@ description: "Run workflow orchestration through the shared sandboxed PTC Node p
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-workflow-ptc
+# @foreasylife/zerix-workflow-ptc
 
 ## Summary
 

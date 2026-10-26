@@ -3,7 +3,7 @@ description: "Browser-worker harness hosting for maintainers building or debuggi
 kind: "package-library"
 ---
 
-# `@deepseek-ai/dsh-experimental-webworker-runtime`
+# `@foreasylife/zerix-experimental-webworker-runtime`
 
 ## Summary
 

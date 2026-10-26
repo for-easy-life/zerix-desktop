@@ -363,7 +363,7 @@ abstract getPlatformSession(): Promise<PlatformSession | null>
 abstract getDeviceIdentity(): Promise<{ deviceId?: string; userId?: AccountUserId; osVersion: string }>
 ```
 
-Source: [`packages/credentials/deepseek-account/src/index.ts`](../../packages/credentials/deepseek-account/src/index.ts)
+Source: [`packages/credentials/zerix-account/src/index.ts`](../../packages/credentials/zerix-account/src/index.ts)
 
 <a id="authorization-events"></a>
 
@@ -436,13 +436,13 @@ Committed change to a provider-managed credential source: a `set`, an `unset`, o
 
 Source: [`packages/credentials/credentials/src/types.ts`](../../packages/credentials/credentials/src/types.ts)
 
-<a id="deepseek-account-events"></a>
+<a id="zerix-account-events"></a>
 
-### `deepseek-account/*` events
+### `zerix-account/*` events
 
-<a id="deepseek-accountmodel-sign-in-required--emit"></a>
+<a id="zerix-accountmodel-sign-in-required--emit"></a>
 
-#### `deepseek-account/model-sign-in-required` — emit
+#### `zerix-account/model-sign-in-required` — emit
 
 An account model request requires the user to sign in.
 
@@ -450,14 +450,14 @@ An account model request requires the user to sign in.
 /** An account model request requires the user to sign in.
  * @mode emit
  */
-'deepseek-account/model-sign-in-required'(): void
+'zerix-account/model-sign-in-required'(): void
 ```
 
-Source: [`packages/credentials/deepseek-account/src/types.ts`](../../packages/credentials/deepseek-account/src/types.ts)
+Source: [`packages/credentials/zerix-account/src/types.ts`](../../packages/credentials/zerix-account/src/types.ts)
 
-<a id="deepseek-accountsession-expired--emit"></a>
+<a id="zerix-accountsession-expired--emit"></a>
 
-#### `deepseek-account/session-expired` — emit
+#### `zerix-account/session-expired` — emit
 
 Server rejection removed the current account credential; this notification is not replayed.
 
@@ -465,14 +465,14 @@ Server rejection removed the current account credential; this notification is no
 /** Server rejection removed the current account credential; this notification is not replayed.
  * @mode emit
  */
-'deepseek-account/session-expired'(): void
+'zerix-account/session-expired'(): void
 ```
 
-Source: [`packages/credentials/deepseek-account/src/types.ts`](../../packages/credentials/deepseek-account/src/types.ts)
+Source: [`packages/credentials/zerix-account/src/types.ts`](../../packages/credentials/zerix-account/src/types.ts)
 
-<a id="deepseek-accountsigned-out--emit"></a>
+<a id="zerix-accountsigned-out--emit"></a>
 
-#### `deepseek-account/signed-out` — emit
+#### `zerix-account/signed-out` — emit
 
 Local grant removal has completed.
 
@@ -480,10 +480,10 @@ Local grant removal has completed.
 /** Local grant removal has completed.
  * @mode emit
  */
-'deepseek-account/signed-out'(): void
+'zerix-account/signed-out'(): void
 ```
 
-Source: [`packages/credentials/deepseek-account/src/index.ts`](../../packages/credentials/deepseek-account/src/index.ts)
+Source: [`packages/credentials/zerix-account/src/index.ts`](../../packages/credentials/zerix-account/src/index.ts)
 <!-- END GENERATED cordis-surface -->
 
 The account Service Definition exposes getState, getProfile, getBalance, getUnnotifiedBonuses, ackBonusNotified, startSignIn, cancelSignIn, signOut, watch, and Host-only resolveToken and getPlatformSession. The platform provider implements it with an AuthorizationFlow and a private GrantRecord. AccountView distinguishes stored presence from server validation; attempt IDs bind cancellation to one local flow. See [the account package](../../packages/credentials/deepseek-account/README.md).

@@ -10,24 +10,24 @@
 
 - insert:
     - id: agent-preset-registry
-      name: '@deepseek-ai/dsh-agent-preset-registry'
+      name: '@foreasylife/zerix-agent-preset-registry'
       config:
         default: parent
     - id: preset-parent
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@foreasylife/zerix-agent-preset'
       config:
         id: parent
         plugins:
-          - name: '@deepseek-ai/dsh-tool-fs'
-          - name: '@deepseek-ai/dsh-tool-fs-search'
+          - name: '@foreasylife/zerix-tool-fs'
+          - name: '@foreasylife/zerix-tool-fs-search'
             config:
               sampleOverCapGlobResults: false
-          - name: '@deepseek-ai/dsh-tool-web'
+          - name: '@foreasylife/zerix-tool-web'
             config:
               fetch: true
               searchTimeoutMs: 60000
     - id: preset-child
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@foreasylife/zerix-agent-preset'
       config:
         id: child
         plugins: []
@@ -35,7 +35,7 @@
       name: '../../../packages/test-support/session-snapshot/tests/fixtures/parent-agent-preset.ts'
 
 - id: tool-subagent
-  name: '@deepseek-ai/dsh-tool-subagent'
+  name: '@foreasylife/zerix-tool-subagent'
   inject: [agentPresets]
   config:
     provider: spawn

@@ -3,7 +3,7 @@ description: "Local-workspace @file completion provider for users and maintainer
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-file-reference-local
+# @foreasylife/zerix-file-reference-local
 
 ## Summary
 

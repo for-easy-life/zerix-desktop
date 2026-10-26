@@ -3,7 +3,7 @@ description: "The DeepSeek-backed search provider for ctx.web: how deployments m
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web-search-zerix
+# @foreasylife/zerix-web-search-zerix
 
 ## Summary
 

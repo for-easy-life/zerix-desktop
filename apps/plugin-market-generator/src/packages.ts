@@ -25,7 +25,7 @@ export interface Manifest {
 /** Depth limit of the fallback scan, counted in directories below the repository root. */
 const SCAN_DEPTH = 3
 const SKIPPED_DIRECTORIES = new Set(['node_modules', 'test', 'tests', 'fixtures', 'examples', 'example'])
-const DSH_PEER = /^@deepseek-ai\/dsh(?:-|$)/u
+const DSH_PEER = /^@foreasylife\/zerix(?:-|$)/u
 /** Ranges that installation reads as the running DSH version. */
 const CURRENT_DSH = new Set(['workspace:*', 'workspace:^', 'workspace:~'])
 
@@ -72,7 +72,7 @@ const MAX_RANGE_ALTERNATIVES = 256
 
 /**
  * The `engines.zerix` range an index lists for a manifest: its own `engines.zerix` string, otherwise the conjunction of
- * its `@deepseek-ai/dsh` and `@foreasylife/zerix-*` peer ranges. A peer of exactly `workspace:*`, `workspace:^`, or
+ * its `@foreasylife/zerix` and `@foreasylife/zerix-*` peer ranges. A peer of exactly `workspace:*`, `workspace:^`, or
 
  * `workspace:~` means the running DSH version, and a `*` range admits every version; both impose nothing. A single
  * remaining range is listed as written. Several ranges are combined: the conjunction combines one `||` alternative of

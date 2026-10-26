@@ -3,7 +3,7 @@ description: "Summarize each top-level turn's changed files from git working-tre
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-workspace-changes
+# @foreasylife/zerix-workspace-changes
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "The local PowerShell executor for deployments and maintainers choo
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-pwsh-local
+# @foreasylife/zerix-pwsh-local
 
 ## Summary
 

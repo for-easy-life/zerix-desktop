@@ -3,7 +3,7 @@ description: "Global send_message, interrupt_agent, and list_agents tools for us
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-subagent-control
+# @foreasylife/zerix-tool-subagent-control
 
 ## Summary
 

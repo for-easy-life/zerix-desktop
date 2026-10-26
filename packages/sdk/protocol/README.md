@@ -3,7 +3,7 @@ description: "The SDK wire protocol for client and server implementers: the newl
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-sdk-protocol
+# @foreasylife/zerix-sdk-protocol
 
 ## Summary
 

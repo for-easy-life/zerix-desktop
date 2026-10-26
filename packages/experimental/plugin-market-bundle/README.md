@@ -3,7 +3,7 @@ description: "Enable experimental custom plugin markets from the plugin manager.
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-plugin-market-bundle
+# @foreasylife/zerix-experimental-plugin-market-bundle
 
 ## Summary
 

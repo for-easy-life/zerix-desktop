@@ -3,7 +3,7 @@ description: "Attachment presentation for the conversation UI: mixed draft-attac
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-attachment
+# @foreasylife/zerix-client-ui-attachment
 
 ## Summary
 

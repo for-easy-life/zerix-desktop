@@ -3,7 +3,7 @@
 import { delimiter, join } from 'node:path'
 import { inspect } from 'node:util'
 import { loadLayeredEnv, loadProfileDirectory, reportSkippedBundles } from '@foreasylife/zerix-app-boot'
-import { runProfile } from '@deepseek-ai/dsh/profile-boot'
+import { runProfile } from '@foreasylife/zerix/profile-boot'
 import type {} from '@foreasylife/zerix-client-connection'
 import type {} from '@foreasylife/zerix-host-webserver'
 import type {} from '@foreasylife/zerix-zerix-account'
@@ -20,7 +20,7 @@ async function main(): Promise<void> {
   const runtimeDir = process.argv[2] as string
   const projectDir = process.argv[3] as string
   installOfficeEngineResolution(runtimeDir)
-  const installAnchor = join(runtimeDir, 'node_modules', '@deepseek-ai', 'dsh', 'package.json')
+  const installAnchor = join(runtimeDir, 'node_modules', '@foreasylife', 'zerix', 'package.json')
   const profile = loadProfileDirectory('dsh', projectDir, installAnchor)
   reportSkippedBundles('dsh', profile)
   const application = runProfile({

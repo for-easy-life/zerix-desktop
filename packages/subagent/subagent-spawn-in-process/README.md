@@ -3,7 +3,7 @@ description: "In-process spawn subagent backend for users and maintainers choosi
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-subagent-spawn-in-process
+# @foreasylife/zerix-subagent-spawn-in-process
 
 ## Summary
 

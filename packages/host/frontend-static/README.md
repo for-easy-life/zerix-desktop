@@ -3,7 +3,7 @@ description: "SPA dist server for the Web shell: claims the webserver fallback s
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-host-frontend-static
+# @foreasylife/zerix-host-frontend-static
 
 ## Summary
 

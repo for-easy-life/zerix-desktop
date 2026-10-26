@@ -3,7 +3,7 @@ description: "Discover and read MCP resources on demand with shared tools, expli
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-mcp-resources
+# @foreasylife/zerix-mcp-resources
 
 ## Summary
 

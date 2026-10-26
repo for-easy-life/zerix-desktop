@@ -3,7 +3,7 @@ description: "Anonymous per-harness-home identity for users and maintainers trac
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-anonymous-user-id
+# @foreasylife/zerix-anonymous-user-id
 
 ## Summary
 

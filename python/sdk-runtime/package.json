@@ -1,7 +1,7 @@
 {
   "name": "dsh-python-runtime-closure",
   "description": "Dependency-only deploy root defining the dsh executable shipped by the Python runtime wheel.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -11,7 +11,7 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-timer": "workspace:~",
     "@deepseek-ai/cosmokit": "workspace:~",
-    "@deepseek-ai/dsh": "workspace:*",
+    "@foreasylife/zerix": "workspace:*",
     "@foreasylife/zerix-acp": "workspace:*",
     "@foreasylife/zerix-agent": "workspace:*",
     "@foreasylife/zerix-agent-default-model": "workspace:*",

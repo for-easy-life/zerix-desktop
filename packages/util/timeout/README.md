@@ -3,7 +3,7 @@ description: "Shared timeout arithmetic, deadline fusion, and timeout-versus-can
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-timeout
+# @foreasylife/zerix-timeout
 
 ## Summary
 

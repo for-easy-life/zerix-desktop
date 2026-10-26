@@ -3,7 +3,7 @@ description: "Immutable append-only lists for projection state, with bounded app
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-chunked-list
+# @foreasylife/zerix-chunked-list
 
 ## Summary
 

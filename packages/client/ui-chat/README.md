@@ -2,7 +2,7 @@
 description: "Browser Chat target that renders Session conversation nodes, historical images, actions, localization, and scroll state."
 kind: "package-reference"
 ---
-# @deepseek-ai/dsh-client-ui-chat
+# @foreasylife/zerix-client-ui-chat
 
 Desktop product events use the optional [product analytics service](../product-analytics/README.md); ordinary Web interactions are excluded.
 

@@ -3,7 +3,7 @@ description: "The model-facing goal tools for users and maintainers choosing, co
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-goal
+# @foreasylife/zerix-tool-goal
 
 ## Summary
 

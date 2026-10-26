@@ -3,7 +3,7 @@ description: "Lossless JSON validation, detached snapshots, deep freezing, struc
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-util-values
+# @foreasylife/zerix-util-values
 
 ## Summary
 

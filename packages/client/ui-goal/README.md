@@ -3,7 +3,7 @@ description: "Goal surface for the Web GUI: the composer-context strip that show
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-goal
+# @foreasylife/zerix-client-ui-goal
 
 ## Summary
 

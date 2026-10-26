@@ -3,7 +3,7 @@ description: "The model-facing workflow tool: run a JavaScript orchestration scr
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-workflow
+# @foreasylife/zerix-tool-workflow
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "The image offload executor for deployments composing compaction: w
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-compaction-image-offload
+# @foreasylife/zerix-compaction-image-offload
 
 ## Summary
 

@@ -9,14 +9,20 @@
 
 import type { Duplex, Readable, Writable } from 'node:stream'
 
-/** Namespace prefix reserved for DeepSeek Harness-managed child environment facts. */
-export const DSH_ENV_PREFIX = 'DSH_' as const
+/** Namespace prefix reserved for Zerix-managed child environment facts. */
+export const ZERIX_ENV_PREFIX = 'ZERIX_' as const
+/** Legacy alias for {@link ZERIX_ENV_PREFIX}. */
+export const DSH_ENV_PREFIX = ZERIX_ENV_PREFIX
 
-/** One environment key inside the managed {@link DSH_ENV_PREFIX} namespace. */
-export type DshEnvironmentKey = `${typeof DSH_ENV_PREFIX}${string}`
+/** One environment key inside the managed {@link ZERIX_ENV_PREFIX} namespace. */
+export type ZerixEnvironmentKey = `${typeof ZERIX_ENV_PREFIX}${string}`
+/** Legacy alias for {@link ZerixEnvironmentKey}. */
+export type DshEnvironmentKey = ZerixEnvironmentKey
 
-/** Trusted DeepSeek Harness variables for one child-process execution. */
-export type DshEnvironment = Readonly<Record<DshEnvironmentKey, string>>
+/** Trusted Zerix variables for one child-process execution. */
+export type ZerixEnvironment = Readonly<Record<ZerixEnvironmentKey, string>>
+/** Legacy alias for {@link ZerixEnvironment}. */
+export type DshEnvironment = ZerixEnvironment
 
 /** One captured stream: the (possibly truncated) text plus recovery info. */
 export interface CollectedOutput {

@@ -3,7 +3,7 @@ description: "The host-filesystem backend for ctx.fs for deployments and maintai
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-fs-local
+# @foreasylife/zerix-fs-local
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Progressive Office authoring and CLI operation skills for document
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-skill-office
+# @foreasylife/zerix-skill-office
 
 ## Summary
 

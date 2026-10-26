@@ -3,7 +3,7 @@ description: "The model-facing persistent bash tool for users and maintainers ch
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-bash-persistent
+# @foreasylife/zerix-tool-bash-persistent
 
 ## Summary
 

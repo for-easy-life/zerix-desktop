@@ -91,13 +91,13 @@ it('lists every non-deprecated bundle version from the registry document and rea
   const packages: Packages = {
     'dsh-a': {
       '0.9.0': { time: '2026-01-01T00:00:00.000Z' },
-      '1.0.0': { time: '2026-02-01T00:00:00.000Z', manifest: { ...BUNDLE, keywords: ['old'], engines: { zerix: '>=0.2.0' }, peerDependencies: { '@deepseek-ai/dsh': '9' } } },
+      '1.0.0': { time: '2026-02-01T00:00:00.000Z', manifest: { ...BUNDLE, keywords: ['old'], engines: { zerix: '>=0.2.0' }, peerDependencies: { '@foreasylife/zerix': '9' } } },
       '1.1.0': { time: '2026-03-01T00:00:00.000Z', manifest: { ...BUNDLE, deprecated: 'broken' } },
       '1.2.0': {
         time: '2026-04-01T00:00:00.000Z',
         manifest: {
           ...BUNDLE, deprecated: '',
-          peerDependencies: { '@deepseek-ai/dsh': '>=0.2.0', '@foreasylife/zerix-agent': '>=0.2.0', '@foreasylife/zerix-tools': '^0.2.0 || ^0.3.0', react: '18' },
+          peerDependencies: { '@foreasylife/zerix': '>=0.2.0', '@foreasylife/zerix-agent': '>=0.2.0', '@foreasylife/zerix-tools': '^0.2.0 || ^0.3.0', react: '18' },
         },
       },
       '1.3.0': { time: '2026-05-01T00:00:00.000Z', manifest: { ...BUNDLE, peerDependencies: { '@foreasylife/zerix-agent': 'workspace:>=1' } } },

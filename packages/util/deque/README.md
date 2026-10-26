@@ -3,7 +3,7 @@ description: "Circular deque for Host and browser packages that need amortized c
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-deque
+# @foreasylife/zerix-deque
 
 ## Summary
 

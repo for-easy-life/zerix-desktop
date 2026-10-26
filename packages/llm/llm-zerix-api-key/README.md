@@ -3,7 +3,7 @@ description: "DeepSeek api-key authentication and model discovery."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-llm-zerix-api-key
+# @foreasylife/zerix-llm-zerix-api-key
 
 ## Summary
 

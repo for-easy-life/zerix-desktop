@@ -3,7 +3,7 @@ description: "Active Loader package inventory metadata for deployments sending o
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-plugin-package-inventory-zerix
+# @foreasylife/zerix-plugin-package-inventory-zerix
 
 ## Summary
 

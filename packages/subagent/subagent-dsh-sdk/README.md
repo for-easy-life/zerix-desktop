@@ -3,7 +3,7 @@ description: "The out-of-process SDK subagent backend for users and maintainers 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-subagent-dsh-sdk
+# @foreasylife/zerix-subagent-dsh-sdk
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "In-process fork subagent backend for users and maintainers choosin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-subagent-fork-in-process
+# @foreasylife/zerix-subagent-fork-in-process
 
 ## Summary
 

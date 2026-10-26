@@ -3,7 +3,7 @@ description: "Run Cua Driver computer-use tools from its native npm SDK, with du
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-computer-use-cua-driver-native
+# @foreasylife/zerix-experimental-computer-use-cua-driver-native
 
 ## Summary
 

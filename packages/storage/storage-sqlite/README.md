@@ -3,7 +3,7 @@ description: "SQLite storage backend for hosts and maintainers choosing, configu
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-storage-sqlite
+# @foreasylife/zerix-storage-sqlite
 
 ## Summary
 

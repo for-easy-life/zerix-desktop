@@ -3,7 +3,7 @@ description: "The standalone str_replace_editor tool over ctx.fs for users and m
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-str-replace-editor
+# @foreasylife/zerix-tool-str-replace-editor
 
 ## Summary
 

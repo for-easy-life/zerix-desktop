@@ -3,7 +3,7 @@ description: "Atomic file replacement and cross-process writer locking for packa
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-atomic-write
+# @foreasylife/zerix-atomic-write
 
 ## Summary
 

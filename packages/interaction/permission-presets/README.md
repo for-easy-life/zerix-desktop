@@ -3,7 +3,7 @@ description: "User-facing permission presets for users and maintainers choosing,
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-permission-presets
+# @foreasylife/zerix-permission-presets
 
 ## Summary
 

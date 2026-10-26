@@ -3,7 +3,7 @@ description: "Give Agents tools to search and read earlier sessions from the cur
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-session-search
+# @foreasylife/zerix-experimental-session-search
 
 ## Summary
 

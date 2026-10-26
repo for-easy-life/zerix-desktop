@@ -3,7 +3,7 @@ description: "One-shot task mode for zerix: run a single task from the command l
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-headless
+# @foreasylife/zerix-headless
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "The local filesystem spill backend: how spilled text is saved to p
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-spill-local
+# @foreasylife/zerix-spill-local
 
 ## Summary
 

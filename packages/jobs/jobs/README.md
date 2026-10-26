@@ -3,7 +3,7 @@ description: "The background-job registry contract for users and maintainers com
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-jobs
+# @foreasylife/zerix-jobs
 
 ## Summary
 

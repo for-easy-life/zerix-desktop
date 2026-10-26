@@ -3,7 +3,7 @@ description: "The process-local background-job registry for users and maintainer
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-jobs-local
+# @foreasylife/zerix-jobs-local
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Nominal string and number types with stateless constructors for pa
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-brand
+# @foreasylife/zerix-brand
 
 ## Summary
 

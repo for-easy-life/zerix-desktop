@@ -3,7 +3,7 @@ description: "Opt-in per-turn tmux location context for users and maintainers en
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tmux-context
+# @foreasylife/zerix-tmux-context
 
 ## Summary
 

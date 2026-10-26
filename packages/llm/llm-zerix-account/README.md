@@ -3,7 +3,7 @@ description: "DeepSeek account authentication, model listing, and model gating."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-llm-zerix-account
+# @foreasylife/zerix-llm-zerix-account
 
 ## Summary
 

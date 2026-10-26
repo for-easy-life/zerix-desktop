@@ -3,7 +3,7 @@ description: "Host reader of the plugin market indexes a user configures, with i
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-plugin-market
+# @foreasylife/zerix-plugin-market
 
 ## Summary
 

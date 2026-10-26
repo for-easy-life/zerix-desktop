@@ -1,7 +1,7 @@
 {
   "name": "@foreasylife/zerix-web-app",
   "description": "The dsh browser-surface bundle: the web patch layer over dsh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
-  "version": "0.2.1-rc.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },
@@ -175,7 +175,7 @@
     "@foreasylife/zerix-tool-web": "workspace:*",
     "@foreasylife/zerix-tool-workflow": "workspace:*",
 
-    "@deepseek-ai/dsh-web-frontend": "workspace:*",
+    "@foreasylife/zerix-web-frontend": "workspace:*",
     "@foreasylife/zerix-workflow-ptc": "workspace:*",
     "@foreasylife/zerix-workspace": "workspace:*",
     "@foreasylife/zerix-workspace-changes": "workspace:*",

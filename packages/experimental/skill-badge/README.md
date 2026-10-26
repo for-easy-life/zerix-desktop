@@ -3,7 +3,7 @@ description: "The bundled 'powered by dsh' badge skill for users and maintainers
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-skill-badge
+# @foreasylife/zerix-skill-badge
 
 ## Summary
 
@@ -33,7 +33,7 @@ Choose this provider when content produced with DeepSeek Harness should carry of
 
 ### Enable the plugin
 
-Install `@deepseek-ai/dsh-skill-badge` into the profile and insert its plugin row. The default composition does not declare it.
+Install `@foreasylife/zerix-skill-badge` into the profile and insert its plugin row. The default composition does not declare it.
 
 ```yaml
 - insert:

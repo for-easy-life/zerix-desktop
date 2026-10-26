@@ -3,7 +3,7 @@ description: "The default POSIX Bash executor for deployments and maintainers ch
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-bash-local
+# @foreasylife/zerix-bash-local
 
 ## Summary
 

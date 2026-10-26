@@ -3,7 +3,7 @@ description: "Incremental canonical session-log upload for deployments enabling 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-log-zerix
+# @foreasylife/zerix-session-log-zerix
 
 ## Summary
 

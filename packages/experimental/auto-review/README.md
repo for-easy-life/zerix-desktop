@@ -3,7 +3,7 @@ description: "Add experimental per-call Auto review to a Web profile, using the 
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-auto-review
+# @foreasylife/zerix-experimental-auto-review
 
 ## Summary
 

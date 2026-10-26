@@ -3,7 +3,7 @@ description: "Standalone SDK profile with a persistent shell, image reading, aut
 kind: "package-bundle"
 ---
 
-# `@deepseek-ai/dsh-sdk-minimal`
+# `@foreasylife/zerix-sdk-minimal`
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Web Session-log ZIP export: Host streaming, the authenticated down
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-log-export
+# @foreasylife/zerix-session-log-export
 
 ## Summary
 

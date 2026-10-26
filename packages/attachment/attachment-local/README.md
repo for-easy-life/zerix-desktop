@@ -3,7 +3,7 @@ description: "Local storage for your attached images below DSH_HOME, for users a
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-attachment-local
+# @foreasylife/zerix-attachment-local
 
 ## Summary
 

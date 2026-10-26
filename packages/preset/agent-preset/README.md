@@ -3,7 +3,7 @@ description: "Define an Agent’s child plugins in ordinary Cordis YAML. Declare
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-agent-preset
+# @foreasylife/zerix-agent-preset
 
 ## Summary
 

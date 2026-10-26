@@ -137,7 +137,7 @@ describe('web-app runtime glue', () => {
       'open:http://127.0.0.1:4567/?token=test-token',
     ])
     const webRuntime = contributions.find(contribution => contribution.name === 'web-runtime')
-    expect(webRuntime?.resolve()).toEqual({ DSH_WEB_URL: 'http://127.0.0.1:4567' })
+    expect(webRuntime?.resolve()).toEqual({ ZERIX_WEB_URL: 'http://127.0.0.1:4567' })
     expect(ctx.webApp.getAdvertisedUrl()).toBe('http://127.0.0.1:4567')
   })
 
@@ -174,7 +174,7 @@ describe('web-app runtime glue', () => {
       'open:https://proxy.example:8443/web/?token=test-token',
     ])
     const urlContribution = contributions.find(contribution => contribution.name === 'web-runtime')
-    expect(urlContribution?.resolve()).toEqual({ DSH_WEB_URL: 'https://proxy.example:8443/web/' })
+    expect(urlContribution?.resolve()).toEqual({ ZERIX_WEB_URL: 'https://proxy.example:8443/web/' })
     // The service advertises the row's effective publicUrl, whether it came from --public-url or a profile override.
     expect(ctx.webApp.getAdvertisedUrl()).toBe('https://proxy.example:8443/web/')
   })

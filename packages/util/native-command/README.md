@@ -3,7 +3,7 @@ description: "Host-native command and path-opening utilities with shell-free exe
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-native-command
+# @foreasylife/zerix-native-command
 
 ## Summary
 

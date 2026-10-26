@@ -3,7 +3,7 @@ description: "Client command API for the Web GUI: the / command source, three di
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-commands
+# @foreasylife/zerix-client-ui-commands
 
 ## Summary
 

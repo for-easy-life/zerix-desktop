@@ -3,7 +3,7 @@ description: "The Perplexity-backed search provider for ctx.web: how deployments
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web-search-perplexity
+# @foreasylife/zerix-web-search-perplexity
 
 ## Summary
 

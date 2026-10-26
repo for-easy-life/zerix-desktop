@@ -3,7 +3,7 @@ description: "The agent-plane presentation selector for users and maintainers ch
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-agent-tool-presentation
+# @foreasylife/zerix-agent-tool-presentation
 
 ## Summary
 

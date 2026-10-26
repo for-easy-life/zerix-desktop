@@ -3,7 +3,7 @@ description: "Inspect and edit live plugin configuration through Config-derived 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-settings
+# @foreasylife/zerix-settings
 
 ## Summary
 

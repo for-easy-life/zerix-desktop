@@ -3,7 +3,7 @@ description: "The spill storage service: save oversized tool text or captured se
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-spill
+# @foreasylife/zerix-spill
 
 ## Summary
 

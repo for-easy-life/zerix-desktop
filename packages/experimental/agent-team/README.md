@@ -3,7 +3,7 @@ description: "Run named teammates with direct inbox messages and a durable share
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-agent-team
+# @foreasylife/zerix-experimental-agent-team
 
 ## Summary
 
@@ -23,7 +23,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## Use this package
 
-Add this package when one agent needs named helpers in a shared working directory, direct peer messages, and durable roster and task state. Mount it with `@deepseek-ai/dsh-experimental-tool-agent-team` to expose the model tools.
+Add this package when one agent needs named helpers in a shared working directory, direct peer messages, and durable roster and task state. Mount it with `@foreasylife/zerix-experimental-tool-agent-team` to expose the model tools.
 
 ### When to choose it
 
@@ -183,7 +183,7 @@ Each peer message is a user-role message prefixed with its sender name, followed
 
 #### Token effect
 
-Each peer delivery adds the sender prefix plus message content to the target history. Task and roster mutations add no model tokens; their model-facing representation belongs to `@deepseek-ai/dsh-experimental-tool-agent-team` results.
+Each peer delivery adds the sender prefix plus message content to the target history. Task and roster mutations add no model tokens; their model-facing representation belongs to `@foreasylife/zerix-experimental-tool-agent-team` results.
 
 #### KV Cache effect
 

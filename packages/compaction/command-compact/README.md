@@ -3,7 +3,7 @@ description: "The on-demand /compact command for interactive compositions: what 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-command-compact
+# @foreasylife/zerix-command-compact
 
 ## Summary
 

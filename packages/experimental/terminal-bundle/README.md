@@ -3,7 +3,7 @@ description: "Keep shell processes alive across tool calls."
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-terminal-bundle
+# @foreasylife/zerix-experimental-terminal-bundle
 
 ## Summary
 

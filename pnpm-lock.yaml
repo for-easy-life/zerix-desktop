@@ -778,12 +778,12 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../vendor/cordis
-      '@deepseek-ai/dsh':
-        specifier: workspace:*
-        version: link:../cli
       '@deepseek-ai/libreoffice-kit':
         specifier: ^0.1.5
         version: 0.1.5
+      '@foreasylife/zerix':
+        specifier: workspace:*
+        version: link:../cli
       '@foreasylife/zerix-agent':
         specifier: workspace:*
         version: link:../../packages/core/agent
@@ -2691,9 +2691,6 @@ importers:
 
   packages/bundle/web-app:
     dependencies:
-      '@deepseek-ai/dsh-web-frontend':
-        specifier: workspace:*
-        version: link:../../../apps/web
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -3078,6 +3075,9 @@ importers:
       '@foreasylife/zerix-tool-workflow':
         specifier: workspace:*
         version: link:../../workflow/tool-workflow
+      '@foreasylife/zerix-web-frontend':
+        specifier: workspace:*
+        version: link:../../../apps/web
       '@foreasylife/zerix-workflow-ptc':
         specifier: workspace:*
         version: link:../../workflow/workflow-ptc
@@ -11988,7 +11988,7 @@ importers:
 
   packages/sdk/client:
     dependencies:
-      '@deepseek-ai/dsh':
+      '@foreasylife/zerix':
         specifier: workspace:*
         version: link:../../../apps/cli
     devDependencies:
@@ -15502,12 +15502,12 @@ importers:
       '@deepseek-ai/cosmokit':
         specifier: link:../../vendor/cosmokit
         version: link:../../vendor/cosmokit
-      '@deepseek-ai/dsh':
-        specifier: workspace:*
-        version: link:../../apps/cli
       '@deepseek-ai/schemastery':
         specifier: link:../../vendor/schemastery
         version: link:../../vendor/schemastery
+      '@foreasylife/zerix':
+        specifier: workspace:*
+        version: link:../../apps/cli
       '@foreasylife/zerix-acp':
         specifier: workspace:*
         version: link:../../packages/acp/acp

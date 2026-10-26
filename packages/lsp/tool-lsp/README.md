@@ -3,7 +3,7 @@ description: "The model-facing lsp tool: four read-only code-navigation operatio
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-lsp
+# @foreasylife/zerix-tool-lsp
 
 ## Summary
 

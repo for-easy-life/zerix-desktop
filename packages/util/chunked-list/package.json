@@ -1,7 +1,7 @@
 {
   "name": "@foreasylife/zerix-chunked-list",
   "description": "Persistent append-only chunked lists with bounded copying and JSON checkpoint validation",
-  "version": "0.2.1-rc.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },

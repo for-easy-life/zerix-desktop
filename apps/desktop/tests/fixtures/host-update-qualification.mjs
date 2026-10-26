@@ -15,9 +15,9 @@ const project = join(root, 'project')
 const require = createRequire(join(project, 'package.json'))
 const { LlmAdapter, createUserMessage } = await import(pathToFileURL(require.resolve('@foreasylife/zerix-llm')).href)
 const observed = []
-const { runProfile } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh/profile-boot')).href)
+const { runProfile } = await import(pathToFileURL(require.resolve('@foreasylife/zerix/profile-boot')).href)
 const { loadLayeredEnv, loadProfileDirectory } = await import(pathToFileURL(require.resolve('@foreasylife/zerix-app-boot')).href)
-const installAnchor = require.resolve('@deepseek-ai/dsh/package.json')
+const installAnchor = require.resolve('@foreasylife/zerix/package.json')
 const running = await runProfile({ environment: loadLayeredEnv('dsh'), profile: 'desktop',
   resolvedProfile: { profile: loadProfileDirectory('dsh', project, installAnchor), installAnchor },
   patchFiles: [], args: ['--no-open', '--port', '0'] })

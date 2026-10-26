@@ -3,7 +3,7 @@ description: "Create and enter a retained Git worktree under the calling Session
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-worktree
+# @foreasylife/zerix-experimental-worktree
 
 ## Summary
 

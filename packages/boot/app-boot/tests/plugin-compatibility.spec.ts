@@ -8,7 +8,7 @@ import { evaluatePluginCompatibility, getDshRuntimeVersion, pluginCompatibilityW
 
 const runtime = '0.1.7-alpha.1'
 const identity = { name: '@example/plugin', version: '2.0.0' }
-const incompatible = { ...identity, peerDependencies: { '@deepseek-ai/dsh': '^0.2.0' } }
+const incompatible = { ...identity, peerDependencies: { '@foreasylife/zerix': '^0.2.0' } }
 
 function check(peerDependencies: object) {
   return evaluatePluginCompatibility({ ...identity, peerDependencies }, {}, runtime)
@@ -48,13 +48,13 @@ describe('dsh runtime version', () => {
 describe('plugin compatibility', () => {
   it('defaults to the installed runtime and needs no identity without mismatches', () => {
     expect(evaluatePluginCompatibility({})).toBeUndefined()
-    expect(evaluatePluginCompatibility({ peerDependencies: { '@deepseek-ai/dsh': getDshRuntimeVersion() } })).toBeUndefined()
+    expect(evaluatePluginCompatibility({ peerDependencies: { '@foreasylife/zerix': getDshRuntimeVersion() } })).toBeUndefined()
     expect(check({})).toBeUndefined()
   })
 
   it.each(['*', '^0.1.0', '~0.1.0', '>=0.1.0 <0.2.0', '0.1.x', '0.1.0 - 0.1.9', '^0.2.0 || ^0.1.0', runtime])(
     'includes prereleases in supported semver range %s', (range) => {
-      expect(check({ '@deepseek-ai/dsh': range, '@foreasylife/zerix-session': range })).toBeUndefined()
+      expect(check({ '@foreasylife/zerix': range, '@foreasylife/zerix-session': range })).toBeUndefined()
     },
   )
 
@@ -64,7 +64,7 @@ describe('plugin compatibility', () => {
 
   it('checks the intersection of dsh requirements and returns only mismatches', () => {
     expect(check({
-      '@deepseek-ai/dsh': '^0.1.0',
+      '@foreasylife/zerix': '^0.1.0',
       '@foreasylife/zerix-session': '>=0.2.0',
       '@foreasylife/zerix-tools': '<0.1.0',
       '@deepseek-ai/cordis': '^99.0.0',
@@ -78,7 +78,7 @@ describe('plugin compatibility', () => {
 
   it.each(['^0.2.0', '>=0.1.7', 'broken', '', ' ', 'workspace:>=0.2.0', 'file:../dsh', 'npm:dsh@*'])(
     'fails closed for an incompatible or malformed range %j', (range) => {
-      expect(check({ '@deepseek-ai/dsh': range })?.requirements).toEqual({ '@deepseek-ai/dsh': range })
+      expect(check({ '@foreasylife/zerix': range })?.requirements).toEqual({ '@foreasylife/zerix': range })
     },
   )
 
@@ -88,7 +88,7 @@ describe('plugin compatibility', () => {
       '@other/dsh': '^99', '@deepseek-ai/dshx': '^99', zerix: '^99',
       constructor: '^99', hasOwnProperty: '^99', ['__proto__']: '^99',
     })).toBeUndefined()
-    expect(evaluatePluginCompatibility({ dependencies: { '@deepseek-ai/dsh': '^99' } }, {}, runtime)).toBeUndefined()
+    expect(evaluatePluginCompatibility({ dependencies: { '@foreasylife/zerix': '^99' } }, {}, runtime)).toBeUndefined()
   })
 
   it.each([null, [], 'bad', 1, false, undefined])('rejects malformed peerDependencies: %j', (peerDependencies) => {
@@ -96,7 +96,7 @@ describe('plugin compatibility', () => {
   })
 
   it.each([null, [], {}, 1, false, undefined])('rejects non-string peer ranges: %j', (range) => {
-    for (const name of ['@deepseek-ai/dsh', '@deepseek-ai/cordis']) {
+    for (const name of ['@foreasylife/zerix', '@deepseek-ai/cordis']) {
       expect(() => check({ [name]: range })).toThrow(`peerDependencies[${JSON.stringify(name)}] must be a string`)
     }
   })
@@ -116,7 +116,7 @@ describe('plugin compatibility', () => {
   it('ignores inherited peer declarations and inherited peer entries', () => {
     expect(evaluatePluginCompatibility(Object.create(incompatible) as object, {}, runtime)).toBeUndefined()
     expect(check(Object.create(incompatible.peerDependencies) as object)).toBeUndefined()
-    expect(check(Object.assign(Object.create({ '@deepseek-ai/dsh': '^99' }) as object, { '@foreasylife/zerix-session': '*' }))).toBeUndefined()
+    expect(check(Object.assign(Object.create({ '@foreasylife/zerix': '^99' }) as object, { '@foreasylife/zerix-session': '*' }))).toBeUndefined()
   })
 
   it('rejects an invalid explicit runtime even when no peers are declared', () => {
@@ -129,8 +129,8 @@ describe('plugin compatibility', () => {
 })
 
 describe('engines.zerix', () => {
-  const failingPeers = { '@deepseek-ai/dsh': '^0.2.0' }
-  const passingPeers = { '@deepseek-ai/dsh': '*' }
+  const failingPeers = { '@foreasylife/zerix': '^0.2.0' }
+  const passingPeers = { '@foreasylife/zerix': '*' }
   function engines(zerix: unknown, peerDependencies: object = {}) {
     return evaluatePluginCompatibility({ ...identity, engines: { zerix: zerix }, peerDependencies }, {}, runtime)
   }
@@ -211,7 +211,7 @@ describe('exact-version exemptions', () => {
   })
 
   it('does not produce issues for compatible exempted plugins', () => {
-    expect(evaluatePluginCompatibility({ ...identity, peerDependencies: { '@deepseek-ai/dsh': '*' } }, exemptions, runtime)).toBeUndefined()
+    expect(evaluatePluginCompatibility({ ...identity, peerDependencies: { '@foreasylife/zerix': '*' } }, exemptions, runtime)).toBeUndefined()
   })
 })
 
@@ -219,10 +219,10 @@ describe('compatibility warning', () => {
   it.each([false, true])('retains mismatch details and risk when exemption status is %s', (exempted) => {
     expect(pluginCompatibilityWarning({
       ...identity, runtimeVersion: runtime,
-      requirements: { '@deepseek-ai/dsh': '^0.2.0', '@foreasylife/zerix-session': 'broken' }, exempted,
+      requirements: { '@foreasylife/zerix': '^0.2.0', '@foreasylife/zerix-session': 'broken' }, exempted,
     })).toBe(
       'Plugin @example/plugin@2.0.0 is incompatible with dsh 0.1.7-alpha.1: '
-      + 'requirements {"@deepseek-ai/dsh":"^0.2.0","@foreasylife/zerix-session":"broken"}. '
+      + 'requirements {"@foreasylife/zerix":"^0.2.0","@foreasylife/zerix-session":"broken"}. '
       + 'Running it may cause crashes or data loss. '
       + 'Update the plugin or install a plugin version compatible with this dsh runtime. '
       + 'To accept this risk explicitly, grant the exact-version exemption for @example/plugin@2.0.0 on dsh 0.1.7-alpha.1 '

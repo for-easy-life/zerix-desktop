@@ -3,7 +3,7 @@ description: "The process-sandbox service contract for users and maintainers com
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-sandbox
+# @foreasylife/zerix-sandbox
 
 ## Summary
 

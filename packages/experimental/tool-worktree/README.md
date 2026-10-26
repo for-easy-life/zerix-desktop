@@ -3,7 +3,7 @@ description: "Model tool that creates a new local Git worktree and changes the c
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-experimental-tool-worktree
+# @foreasylife/zerix-experimental-tool-worktree
 
 ## Summary
 

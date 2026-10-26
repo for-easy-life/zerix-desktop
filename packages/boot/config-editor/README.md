@@ -3,7 +3,7 @@ description: "Save active profile configuration and apply it through Loader."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-config-editor
+# @foreasylife/zerix-config-editor
 
 ## Summary
 

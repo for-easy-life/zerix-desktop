@@ -3,7 +3,7 @@ description: "Run your existing Codex hooks.json hook config during agent runs â
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-hooks-codex
+# @foreasylife/zerix-hooks-codex
 
 ## Summary
 

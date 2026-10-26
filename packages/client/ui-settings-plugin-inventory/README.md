@@ -3,7 +3,7 @@ description: "Scope-grouped read-only plugin inventory tab in Web Plugins settin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-settings-plugin-inventory
+# @foreasylife/zerix-client-ui-settings-plugin-inventory
 
 ## Summary
 

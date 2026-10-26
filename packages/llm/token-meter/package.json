@@ -2,7 +2,7 @@
   "name": "@foreasylife/zerix-token-meter",
   "description": "Replay-aware token measurement service (ctx.tokenMeter) for Zerix Desktop",
 
-  "version": "0.2.1-rc.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },

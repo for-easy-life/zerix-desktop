@@ -3,7 +3,7 @@ description: "Plan mode for users and maintainers choosing, configuring, or debu
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-plan-mode
+# @foreasylife/zerix-plan-mode
 
 ## Summary
 

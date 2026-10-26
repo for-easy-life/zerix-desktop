@@ -3,7 +3,7 @@ description: "Advisory loop-hygiene guard that nudges the model out of identical
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-repeat-tool-reminder
+# @foreasylife/zerix-repeat-tool-reminder
 
 ## Summary
 

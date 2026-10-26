@@ -3,7 +3,7 @@ description: "Build and verify SSH helper executables with an embedded Node runt
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-ssh-helper-runtime
+# @foreasylife/zerix-ssh-helper-runtime
 
 ## Summary
 

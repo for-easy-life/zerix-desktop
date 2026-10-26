@@ -3,7 +3,7 @@ description: "DeepSeek Search and Fetch API providers, their shared authenticati
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web-zerix-api
+# @foreasylife/zerix-web-zerix-api
 
 ## Summary
 

@@ -3,7 +3,7 @@ description: "Per-step clock context with the current time, browser zone, and el
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-time-context
+# @foreasylife/zerix-time-context
 
 ## Summary
 

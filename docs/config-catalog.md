@@ -10,7 +10,7 @@ This file is GENERATED from source (`scripts/gen-config-catalog.ts`) and verifie
 Each package entry labels its data with three identifiers: `inject` lists the service keys the plugin injects, so its `cordis.yml` tree must also load providers for those services; `refs` lists the referenced types that are not pasted here; `source` links the file that declares the config. Scope is the harness tier (`packages/`); the vendored cordis plugins a config tree may also load (the console logger, …) are pinned upstream source ([vendoring policy](../vendor/README.md)) and not catalogued here.
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-acp -->
-<a id="deepseek-aidsh-acp"></a>
+<a id="foreasylifezerix-acp"></a>
 
 ## `@foreasylife/zerix-acp`
 
@@ -34,7 +34,7 @@ export interface AcpConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-default-model -->
-<a id="deepseek-aidsh-agent-default-model"></a>
+<a id="foreasylifezerix-agent-default-model"></a>
 
 ## `@foreasylife/zerix-agent-default-model`
 
@@ -55,7 +55,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-default-model -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-instructions -->
-<a id="deepseek-aidsh-agent-instructions"></a>
+<a id="foreasylifezerix-agent-instructions"></a>
 
 ## `@foreasylife/zerix-agent-instructions`
 
@@ -86,7 +86,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-instructions -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-loop -->
-<a id="deepseek-aidsh-agent-loop"></a>
+<a id="foreasylifezerix-agent-loop"></a>
 
 ## `@foreasylife/zerix-agent-loop`
 
@@ -118,7 +118,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-loop -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-preset -->
-<a id="deepseek-aidsh-agent-preset"></a>
+<a id="foreasylifezerix-agent-preset"></a>
 
 ## `@foreasylife/zerix-agent-preset`
 
@@ -133,7 +133,7 @@ export type Config = PresetDefinition
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-preset -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-preset-registry -->
-<a id="deepseek-aidsh-agent-preset-registry"></a>
+<a id="foreasylifezerix-agent-preset-registry"></a>
 
 ## `@foreasylife/zerix-agent-preset-registry`
 
@@ -153,7 +153,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-preset-registry -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-agent-tool-presentation -->
-<a id="deepseek-aidsh-agent-tool-presentation"></a>
+<a id="foreasylifezerix-agent-tool-presentation"></a>
 
 ## `@foreasylife/zerix-agent-tool-presentation`
 
@@ -177,7 +177,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-agent-tool-presentation -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-gateway -->
-<a id="deepseek-aidsh-api-gateway"></a>
+<a id="foreasylifezerix-api-gateway"></a>
 
 ## `@foreasylife/zerix-api-gateway`
 
@@ -196,7 +196,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-gateway -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-job-controller -->
-<a id="deepseek-aidsh-api-job-controller"></a>
+<a id="foreasylifezerix-api-job-controller"></a>
 
 ## `@foreasylife/zerix-api-job-controller`
 
@@ -215,7 +215,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-job-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-session-controller -->
-<a id="deepseek-aidsh-api-session-controller"></a>
+<a id="foreasylifezerix-api-session-controller"></a>
 
 ## `@foreasylife/zerix-api-session-controller`
 
@@ -234,7 +234,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-session-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-settings-controller -->
-<a id="deepseek-aidsh-api-settings-controller"></a>
+<a id="foreasylifezerix-api-settings-controller"></a>
 
 ## `@foreasylife/zerix-api-settings-controller`
 
@@ -250,7 +250,7 @@ export interface SettingsControllerInternals {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-settings-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-terminal-controller -->
-<a id="deepseek-aidsh-api-terminal-controller"></a>
+<a id="foreasylifezerix-api-terminal-controller"></a>
 
 ## `@foreasylife/zerix-api-terminal-controller`
 
@@ -296,7 +296,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-terminal-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-workspace-controller -->
-<a id="deepseek-aidsh-api-workspace-controller"></a>
+<a id="foreasylifezerix-api-workspace-controller"></a>
 
 ## `@foreasylife/zerix-api-workspace-controller`
 
@@ -315,7 +315,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-workspace-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-api-workspace-files -->
-<a id="deepseek-aidsh-api-workspace-files"></a>
+<a id="foreasylifezerix-api-workspace-files"></a>
 
 ## `@foreasylife/zerix-api-workspace-files`
 
@@ -344,7 +344,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-api-workspace-files -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-attachment-local -->
-<a id="deepseek-aidsh-attachment-local"></a>
+<a id="foreasylifezerix-attachment-local"></a>
 
 ## `@foreasylife/zerix-attachment-local`
 
@@ -381,7 +381,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-bash-local -->
-<a id="deepseek-aidsh-bash-local"></a>
+<a id="foreasylifezerix-bash-local"></a>
 
 ## `@foreasylife/zerix-bash-local`
 
@@ -409,12 +409,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-bash-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-bash-sandbox -->
-<a id="deepseek-aidsh-bash-sandbox"></a>
+<a id="foreasylifezerix-bash-sandbox"></a>
 
 ## `@foreasylife/zerix-bash-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-bash-local)
+- `refs`: [`LocalConfig`](#foreasylifezerix-bash-local)
 - `source`: [`packages/shell/bash-sandbox/src/index.ts:36`](../packages/shell/bash-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -430,7 +430,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-bash-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-connection -->
-<a id="deepseek-aidsh-client-connection"></a>
+<a id="foreasylifezerix-client-connection"></a>
 
 ## `@foreasylife/zerix-client-connection`
 
@@ -475,7 +475,7 @@ export interface ConnectionRecoveryConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-hmr -->
-<a id="deepseek-aidsh-client-hmr"></a>
+<a id="foreasylifezerix-client-hmr"></a>
 
 ## `@foreasylife/zerix-client-hmr`
 
@@ -492,13 +492,13 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-product-analytics -->
-<a id="deepseek-aidsh-client-product-analytics"></a>
+<a id="foreasylifezerix-client-product-analytics"></a>
 
 ## `@foreasylife/zerix-client-product-analytics`
 
 - `inject`: `deepseekAccount` · `productTelemetry`
 - `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/client/product-analytics/src/index.ts:15`](../packages/client/product-analytics/src/index.ts)
+- `source`: [`packages/client/product-analytics/src/index.ts:16`](../packages/client/product-analytics/src/index.ts)
 
 ```ts config-catalog
 /** Application-owned collection policy; no user settings surface. */
@@ -516,7 +516,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-product-analytics -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-shortcuts -->
-<a id="deepseek-aidsh-client-shortcuts"></a>
+<a id="foreasylifezerix-client-shortcuts"></a>
 
 ## `@foreasylife/zerix-client-shortcuts`
 
@@ -532,7 +532,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-shortcuts -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-ui-plugin-manager -->
-<a id="deepseek-aidsh-client-ui-plugin-manager"></a>
+<a id="foreasylifezerix-client-ui-plugin-manager"></a>
 
 ## `@foreasylife/zerix-client-ui-plugin-manager`
 
@@ -552,7 +552,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-ui-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-ui-settings-account -->
-<a id="deepseek-aidsh-client-ui-settings-account"></a>
+<a id="foreasylifezerix-client-ui-settings-account"></a>
 
 ## `@foreasylife/zerix-client-ui-settings-account`
 
@@ -602,7 +602,7 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-ui-settings-account -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-ui-settings-models -->
-<a id="deepseek-aidsh-client-ui-settings-models"></a>
+<a id="foreasylifezerix-client-ui-settings-models"></a>
 
 ## `@foreasylife/zerix-client-ui-settings-models`
 
@@ -618,7 +618,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-ui-settings-models -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-ui-sidebar-documentpreview -->
-<a id="deepseek-aidsh-client-ui-sidebar-documentpreview"></a>
+<a id="foreasylifezerix-client-ui-sidebar-documentpreview"></a>
 
 ## `@foreasylife/zerix-client-ui-sidebar-documentpreview`
 
@@ -652,7 +652,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-ui-sidebar-documentpreview -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-client-ui-theme -->
-<a id="deepseek-aidsh-client-ui-theme"></a>
+<a id="foreasylifezerix-client-ui-theme"></a>
 
 ## `@foreasylife/zerix-client-ui-theme`
 
@@ -684,7 +684,7 @@ export type ThemePreference = typeof THEME_PREFERENCES[number]
 <!-- END GENERATED config-catalog:@foreasylife/zerix-client-ui-theme -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-compaction-basic -->
-<a id="deepseek-aidsh-compaction-basic"></a>
+<a id="foreasylifezerix-compaction-basic"></a>
 
 ## `@foreasylife/zerix-compaction-basic`
 
@@ -733,7 +733,7 @@ export interface ModelCompactPolicyConfig extends CompactionPolicyConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-compaction-basic -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-compaction-tool-result-pruner -->
-<a id="deepseek-aidsh-compaction-tool-result-pruner"></a>
+<a id="foreasylifezerix-compaction-tool-result-pruner"></a>
 
 ## `@foreasylife/zerix-compaction-tool-result-pruner`
 
@@ -754,7 +754,7 @@ export interface ToolResultPruneConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-compaction-tool-result-pruner -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-cordis-host-runner -->
-<a id="deepseek-aidsh-cordis-host-runner"></a>
+<a id="foreasylifezerix-cordis-host-runner"></a>
 
 ## `@foreasylife/zerix-cordis-host-runner`
 
@@ -773,7 +773,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-cordis-host-runner -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-credentials-local -->
-<a id="deepseek-aidsh-credentials-local"></a>
+<a id="foreasylifezerix-credentials-local"></a>
 
 ## `@foreasylife/zerix-credentials-local`
 
@@ -794,49 +794,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-credentials-local -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-deepseek-account-platform -->
-<a id="deepseek-aidsh-deepseek-account-platform"></a>
-
-## `@foreasylife/zerix-deepseek-account-platform`
-
-- `inject`: `credentials` · `authorization`
-- `source`: [`packages/credentials/deepseek-account-platform/src/index.ts:23`](../packages/credentials/deepseek-account-platform/src/index.ts)
-
-```ts config-catalog
-/** Deployment-specific platform and request deadlines. */
-export interface Config {
-  /** Platform origin serving auth-api and browser pages. */
-  platformOrigin?: string
-  /** Native desktop identity for Host API and embedded Platform requests; null identifies the client as web. */
-  desktopPlatform?: 'darwin' | 'win32' | null
-  /** Optional frontend deployment selector for embedded Usage and Top-up pages. */
-  embeddedPageDist?: string
-  /** Exact HTTP(S) origin allowed to receive account tokens for inference and files. */
-  inferenceOrigin?: string
-  /** Allow HTTP only on loopback for the development Mock. */
-  allowLoopbackHttp?: boolean
-  /** Map authorization and completion pages to platformOrigin for private development proxies. */
-  rewriteBrowserOrigin?: boolean
-  /** Host-only headers sent exclusively to platformOrigin; account authorization cannot be overridden. */
-  requestHeaders?: Record<string, string>
-  /** Overrides for profile, balance and embedded Platform requests; Cookie pairs merge by name. Logout retains requestHeaders. */
-  accountRequestHeaders?: Record<string, string>
-  /** Deadline for each platform HTTP request. */
-  requestTimeoutMs?: number
-  /** Deadline for recharge-wallet queries; timeout returns a failed balance outcome. */
-  balanceTimeoutMs?: number
-  /** Additional logout attempts after the first request fails, at most five. */
-  logoutMaxRetries?: number
-  /** Delay before the first logout retry; each later delay doubles. */
-  logoutRetryDelayMs?: number
-  /** Upper bound for the entire local attempt, even if the server advertises a longer TTL. */
-  attemptTimeoutMs?: number
-}
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-deepseek-account-platform -->
-
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-agent-team -->
-<a id="deepseek-aidsh-experimental-agent-team"></a>
+<a id="foreasylifezerix-experimental-agent-team"></a>
 
 ## `@foreasylife/zerix-experimental-agent-team`
 
@@ -859,7 +818,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-api-speech-to-text -->
-<a id="deepseek-aidsh-experimental-api-speech-to-text"></a>
+<a id="foreasylifezerix-experimental-api-speech-to-text"></a>
 
 ## `@foreasylife/zerix-experimental-api-speech-to-text`
 
@@ -878,7 +837,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-api-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-chrome-devtools-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-chrome-devtools-mcp"></a>
+<a id="foreasylifezerix-experimental-browser-use-chrome-devtools-mcp"></a>
 
 ## `@foreasylife/zerix-experimental-browser-use-chrome-devtools-mcp`
 
@@ -893,7 +852,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-chrome-devtools-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-playwright-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-playwright-mcp"></a>
+<a id="foreasylifezerix-experimental-browser-use-playwright-mcp"></a>
 
 ## `@foreasylife/zerix-experimental-browser-use-playwright-mcp`
 
@@ -908,7 +867,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-playwright-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-stagehand-native -->
-<a id="deepseek-aidsh-experimental-browser-use-stagehand-native"></a>
+<a id="foreasylifezerix-experimental-browser-use-stagehand-native"></a>
 
 ## `@foreasylife/zerix-experimental-browser-use-stagehand-native`
 
@@ -950,7 +909,7 @@ export interface StagehandModelConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-browser-use-stagehand-native -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-claude-code-mods -->
-<a id="deepseek-aidsh-experimental-claude-code-mods"></a>
+<a id="foreasylifezerix-experimental-claude-code-mods"></a>
 
 ## `@foreasylife/zerix-experimental-claude-code-mods`
 
@@ -977,7 +936,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-claude-code-mods -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-client-ui-cot-translation -->
-<a id="deepseek-aidsh-experimental-client-ui-cot-translation"></a>
+<a id="foreasylifezerix-experimental-client-ui-cot-translation"></a>
 
 ## `@foreasylife/zerix-experimental-client-ui-cot-translation`
 
@@ -1005,7 +964,7 @@ export interface CotTranslationPreferences {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-client-ui-cot-translation -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-computer-use-cua-driver-mcp -->
-<a id="deepseek-aidsh-experimental-computer-use-cua-driver-mcp"></a>
+<a id="foreasylifezerix-experimental-computer-use-cua-driver-mcp"></a>
 
 ## `@foreasylife/zerix-experimental-computer-use-cua-driver-mcp`
 
@@ -1029,7 +988,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-computer-use-cua-driver-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-cua-macos -->
-<a id="deepseek-aidsh-experimental-cua-macos"></a>
+<a id="foreasylifezerix-experimental-cua-macos"></a>
 
 ## `@foreasylife/zerix-experimental-cua-macos`
 
@@ -1044,7 +1003,7 @@ export type Config = CuaConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-cua-macos -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-inspector -->
-<a id="deepseek-aidsh-experimental-inspector"></a>
+<a id="foreasylifezerix-experimental-inspector"></a>
 
 ## `@foreasylife/zerix-experimental-inspector`
 
@@ -1113,7 +1072,7 @@ export interface InspectorOptions {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-inspector -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-ptc-runtime-python -->
-<a id="deepseek-aidsh-experimental-ptc-runtime-python"></a>
+<a id="foreasylifezerix-experimental-ptc-runtime-python"></a>
 
 ## `@foreasylife/zerix-experimental-ptc-runtime-python`
 
@@ -1182,7 +1141,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-ptc-runtime-python -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-speech-to-text -->
-<a id="deepseek-aidsh-experimental-speech-to-text"></a>
+<a id="foreasylifezerix-experimental-speech-to-text"></a>
 
 ## `@foreasylife/zerix-experimental-speech-to-text`
 
@@ -1201,7 +1160,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-speech-to-text-sensevoice -->
-<a id="deepseek-aidsh-experimental-speech-to-text-sensevoice"></a>
+<a id="foreasylifezerix-experimental-speech-to-text-sensevoice"></a>
 
 ## `@foreasylife/zerix-experimental-speech-to-text-sensevoice`
 
@@ -1262,7 +1221,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-speech-to-text-sensevoice -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-tool-agent-team -->
-<a id="deepseek-aidsh-experimental-tool-agent-team"></a>
+<a id="foreasylifezerix-experimental-tool-agent-team"></a>
 
 ## `@foreasylife/zerix-experimental-tool-agent-team`
 
@@ -1283,7 +1242,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-tool-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-translator -->
-<a id="deepseek-aidsh-experimental-translator"></a>
+<a id="foreasylifezerix-experimental-translator"></a>
 
 ## `@foreasylife/zerix-experimental-translator`
 
@@ -1317,12 +1276,12 @@ export type TranslationProvider = AnonymousTranslationProvider | PaidTranslation
 export type AnonymousTranslationProvider = 'google' | 'bing'
 
 /** Explicit native DeepSeek credential route selected for paid translation. */
-export type PaidTranslationProvider = 'deepseek-account' | 'deepseek-official'
+export type PaidTranslationProvider = 'zerix-account' | 'deepseek-official'
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-translator -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-experimental-worktree -->
-<a id="deepseek-aidsh-experimental-worktree"></a>
+<a id="foreasylifezerix-experimental-worktree"></a>
 
 ## `@foreasylife/zerix-experimental-worktree`
 
@@ -1351,7 +1310,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-experimental-worktree -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-file-reference-local -->
-<a id="deepseek-aidsh-file-reference-local"></a>
+<a id="foreasylifezerix-file-reference-local"></a>
 
 ## `@foreasylife/zerix-file-reference-local`
 
@@ -1372,7 +1331,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-file-reference-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-fs-local -->
-<a id="deepseek-aidsh-fs-local"></a>
+<a id="foreasylifezerix-fs-local"></a>
 
 ## `@foreasylife/zerix-fs-local`
 
@@ -1393,12 +1352,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-fs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-fs-sandbox -->
-<a id="deepseek-aidsh-fs-sandbox"></a>
+<a id="foreasylifezerix-fs-sandbox"></a>
 
 ## `@foreasylife/zerix-fs-sandbox`
 
 - `inject`: `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-fs-local)
+- `refs`: [`LocalConfig`](#foreasylifezerix-fs-local)
 - `source`: [`packages/fs/fs-sandbox/src/index.ts:45`](../packages/fs/fs-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -1413,7 +1372,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-fs-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-goal -->
-<a id="deepseek-aidsh-goal"></a>
+<a id="foreasylifezerix-goal"></a>
 
 ## `@foreasylife/zerix-goal`
 
@@ -1430,7 +1389,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-headless -->
-<a id="deepseek-aidsh-headless"></a>
+<a id="foreasylifezerix-headless"></a>
 
 ## `@foreasylife/zerix-headless`
 
@@ -1451,7 +1410,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-headless -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-hmr -->
-<a id="deepseek-aidsh-hmr"></a>
+<a id="foreasylifezerix-hmr"></a>
 
 ## `@foreasylife/zerix-hmr`
 
@@ -1474,7 +1433,7 @@ export interface HmrConfig extends ChokidarOptions {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-hooks-claude-code -->
-<a id="deepseek-aidsh-hooks-claude-code"></a>
+<a id="foreasylifezerix-hooks-claude-code"></a>
 
 ## `@foreasylife/zerix-hooks-claude-code`
 
@@ -1513,7 +1472,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-hooks-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-hooks-codex -->
-<a id="deepseek-aidsh-hooks-codex"></a>
+<a id="foreasylifezerix-hooks-codex"></a>
 
 ## `@foreasylife/zerix-hooks-codex`
 
@@ -1541,7 +1500,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-hooks-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-host-directory-picker-browse -->
-<a id="deepseek-aidsh-host-directory-picker-browse"></a>
+<a id="foreasylifezerix-host-directory-picker-browse"></a>
 
 ## `@foreasylife/zerix-host-directory-picker-browse`
 
@@ -1557,7 +1516,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-host-directory-picker-browse -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-host-frontend-static -->
-<a id="deepseek-aidsh-host-frontend-static"></a>
+<a id="foreasylifezerix-host-frontend-static"></a>
 
 ## `@foreasylife/zerix-host-frontend-static`
 
@@ -1574,7 +1533,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-host-frontend-static -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-host-open-in-app -->
-<a id="deepseek-aidsh-host-open-in-app"></a>
+<a id="foreasylifezerix-host-open-in-app"></a>
 
 ## `@foreasylife/zerix-host-open-in-app`
 
@@ -1606,7 +1565,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-host-open-in-app -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-host-product-telemetry-otel -->
-<a id="deepseek-aidsh-host-product-telemetry-otel"></a>
+<a id="foreasylifezerix-host-product-telemetry-otel"></a>
 
 ## `@foreasylife/zerix-host-product-telemetry-otel`
 
@@ -1643,7 +1602,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-host-product-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-host-webserver -->
-<a id="deepseek-aidsh-host-webserver"></a>
+<a id="foreasylifezerix-host-webserver"></a>
 
 ## `@foreasylife/zerix-host-webserver`
 
@@ -1696,7 +1655,7 @@ export interface TlsConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-host-webserver -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-jobs-local -->
-<a id="deepseek-aidsh-jobs-local"></a>
+<a id="foreasylifezerix-jobs-local"></a>
 
 ## `@foreasylife/zerix-jobs-local`
 
@@ -1724,54 +1683,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-jobs-local -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-deepseek-account -->
-<a id="deepseek-aidsh-llm-deepseek-account"></a>
-
-## `@foreasylife/zerix-llm-deepseek-account`
-
-- `inject`: `llm`
-- `refs`: [`DeepSeekCatalogModel`](../packages/llm/llm-deepseek/src/index.ts) · [`ProtocolConfig`](../packages/llm/llm-deepseek/src/index.ts) · `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/llm/llm-deepseek-account/src/config.ts:19`](../packages/llm/llm-deepseek-account/src/config.ts)
-
-```ts config-catalog
-/** Account route configuration; authentication comes exclusively from the account service. */
-export interface Config extends Omit<ProtocolConfig, 'models'> {
-  /** Deadline of one listing request, which also bounds a first-use wait (default five seconds). */
-  modelsTimeoutMs: Volatile<number>
-  /**
-   * Listing age after which the next access refreshes it in the background;
-   * a failed load retries after the same age (default ten minutes).
-   */
-  modelsMaxAgeMs: Volatile<number>
-  /** Field overrides by model id, layered over the account listing and the built-in catalog. */
-  modelOverrides: Volatile<Record<string, ModelOverride>>
-}
-
-/** Field overrides for one model; unset fields and empty lists inherit the underlying entry. */
-export type ModelOverride = Omit<DeepSeekCatalogModel, 'id'>
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-llm-deepseek-account -->
-
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-deepseek-api-key -->
-<a id="deepseek-aidsh-llm-deepseek-api-key"></a>
-
-## `@foreasylife/zerix-llm-deepseek-api-key`
-
-- `inject`: `llm`
-- `refs`: [`ProtocolConfig`](../packages/llm/llm-deepseek/src/index.ts) · `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/llm/llm-deepseek-api-key/src/config.ts:10`](../packages/llm/llm-deepseek-api-key/src/config.ts)
-
-```ts config-catalog
-/** Messages configuration with a per-request API-key reference. */
-export interface Config extends ProtocolConfig {
-  /** Credential reference resolved per request; defaults to DEEPSEEK_API_KEY. */
-  apiKeyEnv: Volatile<string>
-}
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-llm-deepseek-api-key -->
-
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-pi-ai -->
-<a id="deepseek-aidsh-llm-pi-ai"></a>
+<a id="foreasylifezerix-llm-pi-ai"></a>
 
 ## `@foreasylife/zerix-llm-pi-ai`
 
@@ -2046,13 +1959,13 @@ export type PiAiThinkingTokenBudgetField = NonNullable<OpenAICompletionsCompat['
 <!-- END GENERATED config-catalog:@foreasylife/zerix-llm-pi-ai -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-replay -->
-<a id="deepseek-aidsh-llm-replay"></a>
+<a id="foreasylifezerix-llm-replay"></a>
 
 ## `@foreasylife/zerix-llm-replay`
 
 - `inject`: `llm`
 - `refs`: [`ModelModality`](../packages/llm/llm/src/index.ts) · [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts) · [`SystemPromptUpdate`](../packages/llm/llm/src/index.ts) · [`ToolUpdate`](../packages/llm/llm/src/index.ts)
-- `source`: [`packages/test-support/llm-replay/src/index.ts:1129`](../packages/test-support/llm-replay/src/index.ts)
+- `source`: [`packages/test-support/llm-replay/src/index.ts:1130`](../packages/test-support/llm-replay/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: the {@link ReplayConfig} inputs, each defaulting to its `DSH_SNAPSHOT_*` env var in `apply`. */
@@ -2127,7 +2040,7 @@ export interface ReplayModelConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-llm-replay -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-retry -->
-<a id="deepseek-aidsh-llm-retry"></a>
+<a id="foreasylifezerix-llm-retry"></a>
 
 ## `@foreasylife/zerix-llm-retry`
 
@@ -2140,8 +2053,54 @@ export type Config = Readonly<Record<string, never>>
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-llm-retry -->
 
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-zerix-account -->
+<a id="foreasylifezerix-llm-zerix-account"></a>
+
+## `@foreasylife/zerix-llm-zerix-account`
+
+- `inject`: `llm`
+- `refs`: [`DeepSeekCatalogModel`](../packages/llm/llm-zerix/src/index.ts) · [`ProtocolConfig`](../packages/llm/llm-zerix/src/index.ts) · `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/llm/llm-zerix-account/src/config.ts:20`](../packages/llm/llm-zerix-account/src/config.ts)
+
+```ts config-catalog
+/** Account route configuration; authentication comes exclusively from the account service. */
+export interface Config extends Omit<ProtocolConfig, 'models'> {
+  /** Deadline of one listing request, which also bounds a first-use wait (default five seconds). */
+  modelsTimeoutMs: Volatile<number>
+  /**
+   * Listing age after which the next access refreshes it in the background;
+   * a failed load retries after the same age (default ten minutes).
+   */
+  modelsMaxAgeMs: Volatile<number>
+  /** Field overrides by model id, layered over the account listing and the built-in catalog. */
+  modelOverrides: Volatile<Record<string, ModelOverride>>
+}
+
+/** Field overrides for one model; unset fields and empty lists inherit the underlying entry. */
+export type ModelOverride = Omit<DeepSeekCatalogModel, 'id'>
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-llm-zerix-account -->
+
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-llm-zerix-api-key -->
+<a id="foreasylifezerix-llm-zerix-api-key"></a>
+
+## `@foreasylife/zerix-llm-zerix-api-key`
+
+- `inject`: `llm`
+- `refs`: [`ProtocolConfig`](../packages/llm/llm-zerix/src/index.ts) · `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/llm/llm-zerix-api-key/src/config.ts:11`](../packages/llm/llm-zerix-api-key/src/config.ts)
+
+```ts config-catalog
+/** Messages configuration with a per-request API-key reference. */
+export interface Config extends ProtocolConfig {
+  /** Credential reference resolved per request; defaults to DEEPSEEK_API_KEY. */
+  apiKeyEnv: Volatile<string>
+}
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-llm-zerix-api-key -->
+
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-lsp-stdio -->
-<a id="deepseek-aidsh-lsp-stdio"></a>
+<a id="foreasylifezerix-lsp-stdio"></a>
 
 ## `@foreasylife/zerix-lsp-stdio`
 
@@ -2184,7 +2143,7 @@ export interface LspLocalServerConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-lsp-stdio -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-mcp-client -->
-<a id="deepseek-aidsh-mcp-client"></a>
+<a id="foreasylifezerix-mcp-client"></a>
 
 ## `@foreasylife/zerix-mcp-client`
 
@@ -2262,7 +2221,7 @@ export interface ReconnectConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-mcp-client -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-message-feedback -->
-<a id="deepseek-aidsh-message-feedback"></a>
+<a id="foreasylifezerix-message-feedback"></a>
 
 ## `@foreasylife/zerix-message-feedback`
 
@@ -2279,7 +2238,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-message-feedback -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-office-to-pdf -->
-<a id="deepseek-aidsh-office-to-pdf"></a>
+<a id="foreasylifezerix-office-to-pdf"></a>
 
 ## `@foreasylife/zerix-office-to-pdf`
 
@@ -2331,7 +2290,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-office-to-pdf -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-permission-presets -->
-<a id="deepseek-aidsh-permission-presets"></a>
+<a id="foreasylifezerix-permission-presets"></a>
 
 ## `@foreasylife/zerix-permission-presets`
 
@@ -2371,7 +2330,7 @@ export interface PresetSpec {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-permission-presets -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-persona -->
-<a id="deepseek-aidsh-persona"></a>
+<a id="foreasylifezerix-persona"></a>
 
 ## `@foreasylife/zerix-persona`
 
@@ -2401,7 +2360,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-persona -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-plan-mode -->
-<a id="deepseek-aidsh-plan-mode"></a>
+<a id="foreasylifezerix-plan-mode"></a>
 
 ## `@foreasylife/zerix-plan-mode`
 
@@ -2418,12 +2377,12 @@ export interface PlanModeConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-plan-mode -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-plugin-manager -->
-<a id="deepseek-aidsh-plugin-manager"></a>
+<a id="foreasylifezerix-plugin-manager"></a>
 
 ## `@foreasylife/zerix-plugin-manager`
 
 - `inject`: `loader` · `profileContext`
-- `source`: [`packages/boot/plugin-manager/src/index.ts:42`](../packages/boot/plugin-manager/src/index.ts)
+- `source`: [`packages/boot/plugin-manager/src/index.ts:43`](../packages/boot/plugin-manager/src/index.ts)
 
 ```ts config-catalog
 /** The pnpm executable, registries, and limits for diagnostics, lookups and connection checks. */
@@ -2453,7 +2412,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-plugin-market -->
-<a id="deepseek-aidsh-plugin-market"></a>
+<a id="foreasylifezerix-plugin-market"></a>
 
 ## `@foreasylife/zerix-plugin-market`
 
@@ -2476,13 +2435,13 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-plugin-market -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-plugin-package-inventory-deepseek -->
-<a id="deepseek-aidsh-plugin-package-inventory-deepseek"></a>
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-plugin-package-inventory-zerix -->
+<a id="foreasylifezerix-plugin-package-inventory-zerix"></a>
 
-## `@foreasylife/zerix-plugin-package-inventory-deepseek`
+## `@foreasylife/zerix-plugin-package-inventory-zerix`
 
 - `inject`: `agents` · `deepseekLlmApiExtensions` · `loader`
-- `source`: [`packages/llm/plugin-package-inventory-deepseek/src/index.ts:32`](../packages/llm/plugin-package-inventory-deepseek/src/index.ts)
+- `source`: [`packages/llm/plugin-package-inventory-zerix/src/index.ts:34`](../packages/llm/plugin-package-inventory-zerix/src/index.ts)
 
 ```ts config-catalog
 /** Plugin-package request contribution configuration. */
@@ -2491,10 +2450,10 @@ export interface Config {
   enabled?: boolean
 }
 ```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-plugin-package-inventory-deepseek -->
+<!-- END GENERATED config-catalog:@foreasylife/zerix-plugin-package-inventory-zerix -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-ptc-runtime-node -->
-<a id="deepseek-aidsh-ptc-runtime-node"></a>
+<a id="foreasylifezerix-ptc-runtime-node"></a>
 
 ## `@foreasylife/zerix-ptc-runtime-node`
 
@@ -2542,7 +2501,7 @@ export type LaunchConfig = {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-ptc-runtime-node -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-pwsh-local -->
-<a id="deepseek-aidsh-pwsh-local"></a>
+<a id="foreasylifezerix-pwsh-local"></a>
 
 ## `@foreasylife/zerix-pwsh-local`
 
@@ -2577,12 +2536,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-pwsh-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-pwsh-sandbox -->
-<a id="deepseek-aidsh-pwsh-sandbox"></a>
+<a id="foreasylifezerix-pwsh-sandbox"></a>
 
 ## `@foreasylife/zerix-pwsh-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-pwsh-local)
+- `refs`: [`LocalConfig`](#foreasylifezerix-pwsh-local)
 - `source`: [`packages/shell/pwsh-sandbox/src/index.ts:40`](../packages/shell/pwsh-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -2599,7 +2558,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@foreasylife/zerix-pwsh-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-repeat-tool-reminder -->
-<a id="deepseek-aidsh-repeat-tool-reminder"></a>
+<a id="foreasylifezerix-repeat-tool-reminder"></a>
 
 ## `@foreasylife/zerix-repeat-tool-reminder`
 
@@ -2635,7 +2594,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-repeat-tool-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-sandbox-local -->
-<a id="deepseek-aidsh-sandbox-local"></a>
+<a id="foreasylifezerix-sandbox-local"></a>
 
 ## `@foreasylife/zerix-sandbox-local`
 
@@ -2669,7 +2628,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-sandbox-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-sandbox-policy -->
-<a id="deepseek-aidsh-sandbox-policy"></a>
+<a id="foreasylifezerix-sandbox-policy"></a>
 
 ## `@foreasylife/zerix-sandbox-policy`
 
@@ -2698,7 +2657,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-sandbox-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-schedule -->
-<a id="deepseek-aidsh-schedule"></a>
+<a id="foreasylifezerix-schedule"></a>
 
 ## `@foreasylife/zerix-schedule`
 
@@ -2723,7 +2682,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-schedule -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-sdk-app -->
-<a id="deepseek-aidsh-sdk-app"></a>
+<a id="foreasylifezerix-sdk-app"></a>
 
 ## `@foreasylife/zerix-sdk-app`
 
@@ -2740,7 +2699,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-sdk-app -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-sdk-jsonrpc-server -->
-<a id="deepseek-aidsh-sdk-jsonrpc-server"></a>
+<a id="foreasylifezerix-sdk-jsonrpc-server"></a>
 
 ## `@foreasylife/zerix-sdk-jsonrpc-server`
 
@@ -2763,32 +2722,8 @@ export interface JsonRpcConfig {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-sdk-jsonrpc-server -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-log-deepseek -->
-<a id="deepseek-aidsh-session-log-deepseek"></a>
-
-## `@foreasylife/zerix-session-log-deepseek`
-
-- `inject`: `deepseekLlmApiExtensions` · `sessions`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/session/session-log-deepseek/src/index.ts:39`](../packages/session/session-log-deepseek/src/index.ts)
-
-```ts config-catalog
-/** Session-log request contribution configuration. */
-export interface Config {
-  /** Contribute `dsh_session_log` to official DeepSeek requests. Defaults to `true`. */
-  enabled: Volatile<boolean>
-  /**
-   * Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries.
-   * A request uploads the longest pending event prefix that fits; later requests continue
-   * after its acceptance. Defaults to 8 MiB.
-   */
-  maxBytes: number
-}
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-session-log-deepseek -->
-
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-log-export -->
-<a id="deepseek-aidsh-session-log-export"></a>
+<a id="foreasylifezerix-session-log-export"></a>
 
 ## `@foreasylife/zerix-session-log-export`
 
@@ -2807,8 +2742,32 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-log-export -->
 
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-log-zerix -->
+<a id="foreasylifezerix-session-log-zerix"></a>
+
+## `@foreasylife/zerix-session-log-zerix`
+
+- `inject`: `deepseekLlmApiExtensions` · `sessions`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/session/session-log-zerix/src/index.ts:41`](../packages/session/session-log-zerix/src/index.ts)
+
+```ts config-catalog
+/** Session-log request contribution configuration. */
+export interface Config {
+  /** Contribute `dsh_session_log` to official DeepSeek requests. Defaults to `true`. */
+  enabled: Volatile<boolean>
+  /**
+   * Largest serialized `dsh_session_log` field, in UTF-8 bytes, that one request carries.
+   * A request uploads the longest pending event prefix that fits; later requests continue
+   * after its acceptance. Defaults to 8 MiB.
+   */
+  maxBytes: number
+}
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-session-log-zerix -->
+
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-persistence-jsonl -->
-<a id="deepseek-aidsh-session-persistence-jsonl"></a>
+<a id="foreasylifezerix-session-persistence-jsonl"></a>
 
 ## `@foreasylife/zerix-session-persistence-jsonl`
 
@@ -2841,7 +2800,7 @@ export type JsonlCompression = 'zstd' | 'none'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-persistence-jsonl -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-projection-cache -->
-<a id="deepseek-aidsh-session-projection-cache"></a>
+<a id="foreasylifezerix-session-projection-cache"></a>
 
 ## `@foreasylife/zerix-session-projection-cache`
 
@@ -2866,7 +2825,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-projection-cache -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-query-sqlite -->
-<a id="deepseek-aidsh-session-query-sqlite"></a>
+<a id="foreasylifezerix-session-query-sqlite"></a>
 
 ## `@foreasylife/zerix-session-query-sqlite`
 
@@ -2914,7 +2873,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-query-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-reference -->
-<a id="deepseek-aidsh-session-reference"></a>
+<a id="foreasylifezerix-session-reference"></a>
 
 ## `@foreasylife/zerix-session-reference`
 
@@ -2937,7 +2896,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-reference -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-telemetry-otel -->
-<a id="deepseek-aidsh-session-telemetry-otel"></a>
+<a id="foreasylifezerix-session-telemetry-otel"></a>
 
 ## `@foreasylife/zerix-session-telemetry-otel`
 
@@ -2984,7 +2943,7 @@ export enum SessionTelemetryMode {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-title -->
-<a id="deepseek-aidsh-session-title"></a>
+<a id="foreasylifezerix-session-title"></a>
 
 ## `@foreasylife/zerix-session-title`
 
@@ -3005,7 +2964,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-title -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-title-all-prompts-llm -->
-<a id="deepseek-aidsh-session-title-all-prompts-llm"></a>
+<a id="foreasylifezerix-session-title-all-prompts-llm"></a>
 
 ## `@foreasylife/zerix-session-title-all-prompts-llm`
 
@@ -3025,7 +2984,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-title-all-prompts-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-session-title-first-prompt-llm -->
-<a id="deepseek-aidsh-session-title-first-prompt-llm"></a>
+<a id="foreasylifezerix-session-title-first-prompt-llm"></a>
 
 ## `@foreasylife/zerix-session-title-first-prompt-llm`
 
@@ -3045,7 +3004,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-session-title-first-prompt-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-shell-env -->
-<a id="deepseek-aidsh-shell-env"></a>
+<a id="foreasylifezerix-shell-env"></a>
 
 ## `@foreasylife/zerix-shell-env`
 
@@ -3061,7 +3020,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-shell-env -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-skill -->
-<a id="deepseek-aidsh-skill"></a>
+<a id="foreasylifezerix-skill"></a>
 
 ## `@foreasylife/zerix-skill`
 
@@ -3077,7 +3036,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-skill-filesystem -->
-<a id="deepseek-aidsh-skill-filesystem"></a>
+<a id="foreasylifezerix-skill-filesystem"></a>
 
 ## `@foreasylife/zerix-skill-filesystem`
 
@@ -3116,7 +3075,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-skill-filesystem -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-skill-office -->
-<a id="deepseek-aidsh-skill-office"></a>
+<a id="foreasylifezerix-skill-office"></a>
 
 ## `@foreasylife/zerix-skill-office`
 
@@ -3137,7 +3096,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-skill-office -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-spill-local -->
-<a id="deepseek-aidsh-spill-local"></a>
+<a id="foreasylifezerix-spill-local"></a>
 
 ## `@foreasylife/zerix-spill-local`
 
@@ -3168,7 +3127,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-spill-local -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-spill-policy -->
-<a id="deepseek-aidsh-spill-policy"></a>
+<a id="foreasylifezerix-spill-policy"></a>
 
 ## `@foreasylife/zerix-spill-policy`
 
@@ -3185,7 +3144,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-spill-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-ssh -->
-<a id="deepseek-aidsh-ssh"></a>
+<a id="foreasylifezerix-ssh"></a>
 
 ## `@foreasylife/zerix-ssh`
 
@@ -3232,7 +3191,7 @@ export type HelperLaunch = {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-storage-domain -->
-<a id="deepseek-aidsh-storage-domain"></a>
+<a id="foreasylifezerix-storage-domain"></a>
 
 ## `@foreasylife/zerix-storage-domain`
 
@@ -3256,7 +3215,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-storage-domain -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-storage-json -->
-<a id="deepseek-aidsh-storage-json"></a>
+<a id="foreasylifezerix-storage-json"></a>
 
 ## `@foreasylife/zerix-storage-json`
 
@@ -3278,7 +3237,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-storage-json -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-storage-sqlite -->
-<a id="deepseek-aidsh-storage-sqlite"></a>
+<a id="foreasylifezerix-storage-sqlite"></a>
 
 ## `@foreasylife/zerix-storage-sqlite`
 
@@ -3319,7 +3278,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-storage-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent -->
-<a id="deepseek-aidsh-subagent"></a>
+<a id="foreasylifezerix-subagent"></a>
 
 ## `@foreasylife/zerix-subagent`
 
@@ -3339,7 +3298,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-acp -->
-<a id="deepseek-aidsh-subagent-acp"></a>
+<a id="foreasylifezerix-subagent-acp"></a>
 
 ## `@foreasylife/zerix-subagent-acp`
 
@@ -3385,7 +3344,7 @@ export type PermissionPolicy = 'allow' | 'reject'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-claude-code -->
-<a id="deepseek-aidsh-subagent-claude-code"></a>
+<a id="foreasylifezerix-subagent-claude-code"></a>
 
 ## `@foreasylife/zerix-subagent-claude-code`
 
@@ -3421,7 +3380,7 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-codex -->
-<a id="deepseek-aidsh-subagent-codex"></a>
+<a id="foreasylifezerix-subagent-codex"></a>
 
 ## `@foreasylife/zerix-subagent-codex`
 
@@ -3455,7 +3414,7 @@ export type CodexPermissionMode =
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-dsh-sdk -->
-<a id="deepseek-aidsh-subagent-dsh-sdk"></a>
+<a id="foreasylifezerix-subagent-dsh-sdk"></a>
 
 ## `@foreasylife/zerix-subagent-dsh-sdk`
 
@@ -3503,7 +3462,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-dsh-sdk -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-fork-in-process -->
-<a id="deepseek-aidsh-subagent-fork-in-process"></a>
+<a id="foreasylifezerix-subagent-fork-in-process"></a>
 
 ## `@foreasylife/zerix-subagent-fork-in-process`
 
@@ -3520,7 +3479,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-fork-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-subagent-spawn-in-process -->
-<a id="deepseek-aidsh-subagent-spawn-in-process"></a>
+<a id="foreasylifezerix-subagent-spawn-in-process"></a>
 
 ## `@foreasylife/zerix-subagent-spawn-in-process`
 
@@ -3537,7 +3496,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-subagent-spawn-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-system-prompt -->
-<a id="deepseek-aidsh-system-prompt"></a>
+<a id="foreasylifezerix-system-prompt"></a>
 
 ## `@foreasylife/zerix-system-prompt`
 
@@ -3571,7 +3530,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-system-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-terminal-bash -->
-<a id="deepseek-aidsh-terminal-bash"></a>
+<a id="foreasylifezerix-terminal-bash"></a>
 
 ## `@foreasylife/zerix-terminal-bash`
 
@@ -3631,7 +3590,7 @@ export type ShellDialect = 'bash' | 'pwsh'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-terminal-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-time-context -->
-<a id="deepseek-aidsh-time-context"></a>
+<a id="foreasylifezerix-time-context"></a>
 
 ## `@foreasylife/zerix-time-context`
 
@@ -3650,7 +3609,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-time-context -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tmux-context -->
-<a id="deepseek-aidsh-tmux-context"></a>
+<a id="foreasylifezerix-tmux-context"></a>
 
 ## `@foreasylife/zerix-tmux-context`
 
@@ -3667,7 +3626,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tmux-context -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-token-meter -->
-<a id="deepseek-aidsh-token-meter"></a>
+<a id="foreasylifezerix-token-meter"></a>
 
 ## `@foreasylife/zerix-token-meter`
 
@@ -3681,7 +3640,7 @@ export type TokenMeterConfig = Record<string, never>
 <!-- END GENERATED config-catalog:@foreasylife/zerix-token-meter -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-ask-user -->
-<a id="deepseek-aidsh-tool-ask-user"></a>
+<a id="foreasylifezerix-tool-ask-user"></a>
 
 ## `@foreasylife/zerix-tool-ask-user`
 
@@ -3700,7 +3659,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-ask-user -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-bash -->
-<a id="deepseek-aidsh-tool-bash"></a>
+<a id="foreasylifezerix-tool-bash"></a>
 
 ## `@foreasylife/zerix-tool-bash`
 
@@ -3730,7 +3689,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-bash-persistent -->
-<a id="deepseek-aidsh-tool-bash-persistent"></a>
+<a id="foreasylifezerix-tool-bash-persistent"></a>
 
 ## `@foreasylife/zerix-tool-bash-persistent`
 
@@ -3753,7 +3712,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-bash-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-fs -->
-<a id="deepseek-aidsh-tool-fs"></a>
+<a id="foreasylifezerix-tool-fs"></a>
 
 ## `@foreasylife/zerix-tool-fs`
 
@@ -3784,7 +3743,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-fs -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-fs-search -->
-<a id="deepseek-aidsh-tool-fs-search"></a>
+<a id="foreasylifezerix-tool-fs-search"></a>
 
 ## `@foreasylife/zerix-tool-fs-search`
 
@@ -3820,7 +3779,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-fs-search -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-goal -->
-<a id="deepseek-aidsh-tool-goal"></a>
+<a id="foreasylifezerix-tool-goal"></a>
 
 ## `@foreasylife/zerix-tool-goal`
 
@@ -3837,7 +3796,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-jobs -->
-<a id="deepseek-aidsh-tool-jobs"></a>
+<a id="foreasylifezerix-tool-jobs"></a>
 
 ## `@foreasylife/zerix-tool-jobs`
 
@@ -3874,7 +3833,7 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-jobs -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-lsp -->
-<a id="deepseek-aidsh-tool-lsp"></a>
+<a id="foreasylifezerix-tool-lsp"></a>
 
 ## `@foreasylife/zerix-tool-lsp`
 
@@ -3895,7 +3854,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-lsp -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-present -->
-<a id="deepseek-aidsh-tool-present"></a>
+<a id="foreasylifezerix-tool-present"></a>
 
 ## `@foreasylife/zerix-tool-present`
 
@@ -3912,7 +3871,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-present -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-pwsh -->
-<a id="deepseek-aidsh-tool-pwsh"></a>
+<a id="foreasylifezerix-tool-pwsh"></a>
 
 ## `@foreasylife/zerix-tool-pwsh`
 
@@ -3942,7 +3901,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-pwsh -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-pwsh-persistent -->
-<a id="deepseek-aidsh-tool-pwsh-persistent"></a>
+<a id="foreasylifezerix-tool-pwsh-persistent"></a>
 
 ## `@foreasylife/zerix-tool-pwsh-persistent`
 
@@ -3965,7 +3924,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-ralph -->
-<a id="deepseek-aidsh-tool-ralph"></a>
+<a id="foreasylifezerix-tool-ralph"></a>
 
 ## `@foreasylife/zerix-tool-ralph`
 
@@ -3988,7 +3947,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-ralph -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-session-query -->
-<a id="deepseek-aidsh-tool-session-query"></a>
+<a id="foreasylifezerix-tool-session-query"></a>
 
 ## `@foreasylife/zerix-tool-session-query`
 
@@ -4007,7 +3966,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-session-query -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-skill -->
-<a id="deepseek-aidsh-tool-skill"></a>
+<a id="foreasylifezerix-tool-skill"></a>
 
 ## `@foreasylife/zerix-tool-skill`
 
@@ -4024,7 +3983,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-str-replace-editor -->
-<a id="deepseek-aidsh-tool-str-replace-editor"></a>
+<a id="foreasylifezerix-tool-str-replace-editor"></a>
 
 ## `@foreasylife/zerix-tool-str-replace-editor`
 
@@ -4043,7 +4002,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-str-replace-editor -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-subagent -->
-<a id="deepseek-aidsh-tool-subagent"></a>
+<a id="foreasylifezerix-tool-subagent"></a>
 
 ## `@foreasylife/zerix-tool-subagent`
 
@@ -4094,7 +4053,7 @@ export interface PresetSelectionConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-terminal -->
-<a id="deepseek-aidsh-tool-terminal"></a>
+<a id="foreasylifezerix-tool-terminal"></a>
 
 ## `@foreasylife/zerix-tool-terminal`
 
@@ -4113,7 +4072,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-terminal -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-todo -->
-<a id="deepseek-aidsh-tool-todo"></a>
+<a id="foreasylifezerix-tool-todo"></a>
 
 ## `@foreasylife/zerix-tool-todo`
 
@@ -4136,7 +4095,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-todo -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-web -->
-<a id="deepseek-aidsh-tool-web"></a>
+<a id="foreasylifezerix-tool-web"></a>
 
 ## `@foreasylife/zerix-tool-web`
 
@@ -4165,7 +4124,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-web -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-workflow -->
-<a id="deepseek-aidsh-tool-workflow"></a>
+<a id="foreasylifezerix-tool-workflow"></a>
 
 ## `@foreasylife/zerix-tool-workflow`
 
@@ -4192,7 +4151,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-workflow -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tool-workspace-dependencies -->
-<a id="deepseek-aidsh-tool-workspace-dependencies"></a>
+<a id="foreasylifezerix-tool-workspace-dependencies"></a>
 
 ## `@foreasylife/zerix-tool-workspace-dependencies`
 
@@ -4215,12 +4174,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tool-workspace-dependencies -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-tools -->
-<a id="deepseek-aidsh-tools"></a>
+<a id="foreasylifezerix-tools"></a>
 
 ## `@foreasylife/zerix-tools`
 
 - `inject`: `systemPrompt`
-- `source`: [`packages/core/tools/src/index.ts:675`](../packages/core/tools/src/index.ts)
+- `source`: [`packages/core/tools/src/index.ts:674`](../packages/core/tools/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: how the registered tools are presented to the model. */
@@ -4252,7 +4211,7 @@ export type ToolPresentationMode = 'native' | 'ptc'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-tools -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-typert-loader -->
-<a id="deepseek-aidsh-typert-loader"></a>
+<a id="foreasylifezerix-typert-loader"></a>
 
 ## `@foreasylife/zerix-typert-loader`
 
@@ -4269,7 +4228,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-typert-loader -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-user-approval -->
-<a id="deepseek-aidsh-user-approval"></a>
+<a id="foreasylifezerix-user-approval"></a>
 
 ## `@foreasylife/zerix-user-approval`
 
@@ -4302,7 +4261,7 @@ export type ApprovalPolicy = 'ask' | 'never'
 <!-- END GENERATED config-catalog:@foreasylife/zerix-user-approval -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web -->
-<a id="deepseek-aidsh-web"></a>
+<a id="foreasylifezerix-web"></a>
 
 ## `@foreasylife/zerix-web`
 
@@ -4328,12 +4287,12 @@ export interface WebRuntimeConfig {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-web -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-app -->
-<a id="deepseek-aidsh-web-app"></a>
+<a id="foreasylifezerix-web-app"></a>
 
 ## `@foreasylife/zerix-web-app`
 
 - `inject`: `webServer`
-- `source`: [`packages/bundle/web-app/src/index.ts:55`](../packages/bundle/web-app/src/index.ts)
+- `source`: [`packages/bundle/web-app/src/index.ts:56`](../packages/bundle/web-app/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: composed deployment settings plus per-invocation command-line values. */
@@ -4343,13 +4302,13 @@ export interface Config {
   /** Print the URL line on activation; a non-interactive layer can turn it off. */
   printUrl: boolean
   /**
-   * Register the `DSH_WEB_URL` bash variable naming this GUI. A one-shot
+   * Register the `ZERIX_WEB_URL` bash variable naming this GUI. A one-shot
    * non-interactive layer can turn it off when its user is not in the GUI.
    */
   surfaceContext: boolean
   /**
    * Canonical HTTP(S) root to advertise in the printed and opened URL,
-   * `DSH_WEB_URL`, and `webApp.getAdvertisedUrl()`, which supplies the Web GUI
+   * `ZERIX_WEB_URL`, and `webApp.getAdvertisedUrl()`, which supplies the Web GUI
    * URL in agent runtime context, e.g. `https://app.example/ui/`, normalized to end in `/`. Configures no routing
    * or authentication; see [public deployments](../README.md#public-deployments).
    * Absent or YAML `null` advertises the bind-address URL.
@@ -4359,34 +4318,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-web-app -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-deepseek-api -->
-<a id="deepseek-aidsh-web-deepseek-api"></a>
-
-## `@foreasylife/zerix-web-deepseek-api`
-
-- `inject`: `web`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/web/web-deepseek-api/src/index.ts:34`](../packages/web/web-deepseek-api/src/index.ts)
-
-```ts config-catalog
-/** Settings read by the next search or fetch without re-registering either provider. */
-export interface Config {
-  /** Literal DeepSeek API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
-  apiKey: Volatile<string | undefined>
-  /** Credential reference resolved for each operation; defaults to `DEEPSEEK_API_KEY`. */
-  apiKeyEnv: Volatile<string>
-  /** API base including its path prefix; `/search` and `/fetch` are appended. */
-  baseURL: Volatile<string>
-  /** Search API results per search, from 1 through 50; a smaller request bound wins. Defaults to 10. */
-  count: Volatile<number>
-  /** Send the triggering user question, bounded to 128 characters, as `ori_question`. Defaults to true. */
-  sendOriginalQuestion: Volatile<boolean>
-}
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-web-deepseek-api -->
-
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-fetch-http -->
-<a id="deepseek-aidsh-web-fetch-http"></a>
+<a id="foreasylifezerix-web-fetch-http"></a>
 
 ## `@foreasylife/zerix-web-fetch-http`
 
@@ -4410,38 +4343,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-web-fetch-http -->
 
-<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-search-deepseek -->
-<a id="deepseek-aidsh-web-search-deepseek"></a>
-
-## `@foreasylife/zerix-web-search-deepseek`
-
-- `inject`: `web`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/web/web-search-deepseek/src/index.ts:49`](../packages/web/web-search-deepseek/src/index.ts)
-
-```ts config-catalog
-/** Plugin config (all optional — `apply` fills env-var and constant defaults). */
-export interface Config {
-  /** Literal DeepSeek API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
-  apiKey: Volatile<string | undefined>
-  /** Credential reference resolved for each search; defaults to `DEEPSEEK_API_KEY`. */
-  apiKeyEnv: Volatile<string>
-  /** Anthropic-compatible endpoint base; `/messages` is appended. */
-  baseURL: Volatile<string | undefined>
-  /** Anthropic-format model name. Defaults to `deepseek-v4-flash`. */
-  model: Volatile<string>
-  /** `anthropic-version` header value. Defaults to `2023-06-01`. */
-  apiVersion: Volatile<string>
-  /** Upper bound on generated tokens for the Messages request. Defaults to 4096. */
-  maxTokens: Volatile<number>
-  /** Maximum `web_search` server-tool uses per request. Defaults to 5. */
-  maxUses: Volatile<number>
-}
-```
-<!-- END GENERATED config-catalog:@foreasylife/zerix-web-search-deepseek -->
-
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-search-exa -->
-<a id="deepseek-aidsh-web-search-exa"></a>
+<a id="foreasylifezerix-web-search-exa"></a>
 
 ## `@foreasylife/zerix-web-search-exa`
 
@@ -4466,7 +4369,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-web-search-exa -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-search-perplexity -->
-<a id="deepseek-aidsh-web-search-perplexity"></a>
+<a id="foreasylifezerix-web-search-perplexity"></a>
 
 ## `@foreasylife/zerix-web-search-perplexity`
 
@@ -4490,8 +4393,64 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-web-search-perplexity -->
 
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-search-zerix -->
+<a id="foreasylifezerix-web-search-zerix"></a>
+
+## `@foreasylife/zerix-web-search-zerix`
+
+- `inject`: `web`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/web/web-search-zerix/src/index.ts:51`](../packages/web/web-search-zerix/src/index.ts)
+
+```ts config-catalog
+/** Plugin config (all optional — `apply` fills env-var and constant defaults). */
+export interface Config {
+  /** Literal DeepSeek API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
+  apiKey: Volatile<string | undefined>
+  /** Credential reference resolved for each search; defaults to `DEEPSEEK_API_KEY`. */
+  apiKeyEnv: Volatile<string>
+  /** Anthropic-compatible endpoint base; `/messages` is appended. */
+  baseURL: Volatile<string | undefined>
+  /** Anthropic-format model name. Defaults to `deepseek-v4-flash`. */
+  model: Volatile<string>
+  /** `anthropic-version` header value. Defaults to `2023-06-01`. */
+  apiVersion: Volatile<string>
+  /** Upper bound on generated tokens for the Messages request. Defaults to 4096. */
+  maxTokens: Volatile<number>
+  /** Maximum `web_search` server-tool uses per request. Defaults to 5. */
+  maxUses: Volatile<number>
+}
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-web-search-zerix -->
+
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-web-zerix-api -->
+<a id="foreasylifezerix-web-zerix-api"></a>
+
+## `@foreasylife/zerix-web-zerix-api`
+
+- `inject`: `web`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/web/web-zerix-api/src/index.ts:35`](../packages/web/web-zerix-api/src/index.ts)
+
+```ts config-catalog
+/** Settings read by the next search or fetch without re-registering either provider. */
+export interface Config {
+  /** Literal DeepSeek API key; prefer {@link apiKeyEnv} so no secret enters configuration files. */
+  apiKey: Volatile<string | undefined>
+  /** Credential reference resolved for each operation; defaults to `DEEPSEEK_API_KEY`. */
+  apiKeyEnv: Volatile<string>
+  /** API base including its path prefix; `/search` and `/fetch` are appended. */
+  baseURL: Volatile<string>
+  /** Search API results per search, from 1 through 50; a smaller request bound wins. Defaults to 10. */
+  count: Volatile<number>
+  /** Send the triggering user question, bounded to 128 characters, as `ori_question`. Defaults to true. */
+  sendOriginalQuestion: Volatile<boolean>
+}
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-web-zerix-api -->
+
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-webhook-github -->
-<a id="deepseek-aidsh-webhook-github"></a>
+<a id="foreasylifezerix-webhook-github"></a>
 
 ## `@foreasylife/zerix-webhook-github`
 
@@ -4514,7 +4473,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-webhook-github -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-workflow-ptc -->
-<a id="deepseek-aidsh-workflow-ptc"></a>
+<a id="foreasylifezerix-workflow-ptc"></a>
 
 ## `@foreasylife/zerix-workflow-ptc`
 
@@ -4539,7 +4498,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-workflow-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-working-directory -->
-<a id="deepseek-aidsh-working-directory"></a>
+<a id="foreasylifezerix-working-directory"></a>
 
 ## `@foreasylife/zerix-working-directory`
 
@@ -4556,7 +4515,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@foreasylife/zerix-working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-workspace-changes -->
-<a id="deepseek-aidsh-workspace-changes"></a>
+<a id="foreasylifezerix-workspace-changes"></a>
 
 ## `@foreasylife/zerix-workspace-changes`
 
@@ -4582,6 +4541,47 @@ export interface Config {
 }
 ```
 <!-- END GENERATED config-catalog:@foreasylife/zerix-workspace-changes -->
+
+<!-- BEGIN GENERATED config-catalog:@foreasylife/zerix-zerix-account-platform -->
+<a id="foreasylifezerix-zerix-account-platform"></a>
+
+## `@foreasylife/zerix-zerix-account-platform`
+
+- `inject`: `credentials` · `authorization`
+- `source`: [`packages/credentials/zerix-account-platform/src/index.ts:24`](../packages/credentials/zerix-account-platform/src/index.ts)
+
+```ts config-catalog
+/** Deployment-specific platform and request deadlines. */
+export interface Config {
+  /** Platform origin serving auth-api and browser pages. */
+  platformOrigin?: string
+  /** Native desktop identity for Host API and embedded Platform requests; null identifies the client as web. */
+  desktopPlatform?: 'darwin' | 'win32' | null
+  /** Optional frontend deployment selector for embedded Usage and Top-up pages. */
+  embeddedPageDist?: string
+  /** Exact HTTP(S) origin allowed to receive account tokens for inference and files. */
+  inferenceOrigin?: string
+  /** Allow HTTP only on loopback for the development Mock. */
+  allowLoopbackHttp?: boolean
+  /** Map authorization and completion pages to platformOrigin for private development proxies. */
+  rewriteBrowserOrigin?: boolean
+  /** Host-only headers sent exclusively to platformOrigin; account authorization cannot be overridden. */
+  requestHeaders?: Record<string, string>
+  /** Overrides for profile, balance and embedded Platform requests; Cookie pairs merge by name. Logout retains requestHeaders. */
+  accountRequestHeaders?: Record<string, string>
+  /** Deadline for each platform HTTP request. */
+  requestTimeoutMs?: number
+  /** Deadline for recharge-wallet queries; timeout returns a failed balance outcome. */
+  balanceTimeoutMs?: number
+  /** Additional logout attempts after the first request fails, at most five. */
+  logoutMaxRetries?: number
+  /** Delay before the first logout retry; each later delay doubles. */
+  logoutRetryDelayMs?: number
+  /** Upper bound for the entire local attempt, even if the server advertises a longer TTL. */
+  attemptTimeoutMs?: number
+}
+```
+<!-- END GENERATED config-catalog:@foreasylife/zerix-zerix-account-platform -->
 
 ## Loadable plugins with no config
 
@@ -4609,7 +4609,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@foreasylife/zerix-client-ui-commands` | — | [`packages/client/ui-commands/src/index.ts`](../packages/client/ui-commands/src/index.ts) |
 | `@foreasylife/zerix-client-ui-conversation` | — | [`packages/client/ui-conversation/src/index.ts`](../packages/client/ui-conversation/src/index.ts) |
 | `@foreasylife/zerix-client-ui-cordis` | — | [`packages/extensions/ui-cordis/src/index.ts`](../packages/extensions/ui-cordis/src/index.ts) |
-| `@foreasylife/zerix-client-ui-deepseek-model-label-1017` | — | [`packages/client/ui-deepseek-model-label-1017/src/index.ts`](../packages/client/ui-deepseek-model-label-1017/src/index.ts) |
 | `@foreasylife/zerix-client-ui-deliverables` | `systemPrompt` · `connection` · `sessionQuery` · `sessionController` · `workspaceFiles` · `fs` · `sandboxPolicy` · `workspaceChanges` | [`packages/client/ui-deliverables/src/index.ts`](../packages/client/ui-deliverables/src/index.ts) |
 | `@foreasylife/zerix-client-ui-directory-picker-browse` | — | [`packages/client/ui-directory-picker-browse/src/index.ts`](../packages/client/ui-directory-picker-browse/src/index.ts) |
 | `@foreasylife/zerix-client-ui-directory-picker-native` | — | [`packages/client/ui-directory-picker-native/src/index.ts`](../packages/client/ui-directory-picker-native/src/index.ts) |
@@ -4650,6 +4649,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@foreasylife/zerix-client-ui-user-questions` | — | [`packages/client/ui-user-questions/src/index.ts`](../packages/client/ui-user-questions/src/index.ts) |
 | `@foreasylife/zerix-client-ui-workflow-run` | — | [`packages/client/ui-workflow-run/src/index.ts`](../packages/client/ui-workflow-run/src/index.ts) |
 | `@foreasylife/zerix-client-ui-workspace` | — | [`packages/client/ui-workspace/src/index.ts`](../packages/client/ui-workspace/src/index.ts) |
+| `@foreasylife/zerix-client-ui-zerix-model-label-1017` | — | [`packages/client/ui-zerix-model-label-1017/src/index.ts`](../packages/client/ui-zerix-model-label-1017/src/index.ts) |
 | `@foreasylife/zerix-command-compact` | `commands` · `compaction` | [`packages/compaction/command-compact/src/index.ts`](../packages/compaction/command-compact/src/index.ts) |
 | `@foreasylife/zerix-command-feedback` | `commands` | [`packages/feedback/command-feedback/src/index.ts`](../packages/feedback/command-feedback/src/index.ts) |
 | `@foreasylife/zerix-command-goal` | `commands` · `goals` | [`packages/goal/command-goal/src/index.ts`](../packages/goal/command-goal/src/index.ts) |
@@ -4658,7 +4658,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@foreasylife/zerix-computer-use` | — | [`packages/computer-use/computer-use/src/index.ts`](../packages/computer-use/computer-use/src/index.ts) |
 | `@foreasylife/zerix-config-editor` | `loader` · `profileContext` | [`packages/boot/config-editor/src/index.ts`](../packages/boot/config-editor/src/index.ts) |
 | `@foreasylife/zerix-cordis-client-runner` | — | [`packages/extensions/cordis-client-runner/src/index.ts`](../packages/extensions/cordis-client-runner/src/index.ts) |
-| `@foreasylife/zerix-deepseek-llm-api-extensions` | — | [`packages/llm/deepseek-llm-api-extensions/src/index.ts`](../packages/llm/deepseek-llm-api-extensions/src/index.ts) |
 | `@foreasylife/zerix-experimental-auto-review` | `approval` · `llm` · `permissionPresets` · `sessions` · `tools` · `workingDirectory` | [`packages/experimental/auto-review/src/index.ts`](../packages/experimental/auto-review/src/index.ts) |
 | `@foreasylife/zerix-experimental-client-ui-agent-team` | — | [`packages/experimental/client-ui-agent-team/src/index.ts`](../packages/experimental/client-ui-agent-team/src/index.ts) |
 | `@foreasylife/zerix-experimental-client-ui-claude-code-mods` | — | [`packages/experimental/client-ui-claude-code-mods/src/index.ts`](../packages/experimental/client-ui-claude-code-mods/src/index.ts) |
@@ -4697,6 +4696,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@foreasylife/zerix-user-questions` | — | [`packages/interaction/user-questions/src/index.ts`](../packages/interaction/user-questions/src/index.ts) |
 | `@foreasylife/zerix-webhook` | `agents` · `agentDefaultModel` · `agentPresets` · `permissionPresets` · `sessionTitle` · `workspaceRegistry` | [`packages/experimental/webhook/src/index.ts`](../packages/experimental/webhook/src/index.ts) |
 | `@foreasylife/zerix-workspace` | `storageDomain` · `sessionPersistence` | [`packages/workspace/workspace/src/index.ts`](../packages/workspace/workspace/src/index.ts) |
+| `@foreasylife/zerix-zerix-llm-api-extensions` | — | [`packages/llm/zerix-llm-api-extensions/src/index.ts`](../packages/llm/zerix-llm-api-extensions/src/index.ts) |
 <!-- END GENERATED config-catalog:no-config -->
 
 ## Seam packages (not directly loadable)
@@ -4709,7 +4709,6 @@ Abstract service classes — a deployment loads a concrete implementation packag
 | `@foreasylife/zerix-attachment` | `AttachmentStore` | — | [`packages/attachment/attachment/src/index.ts`](../packages/attachment/attachment/src/index.ts) |
 | `@foreasylife/zerix-compaction` | `CompactionEngine` | — | [`packages/compaction/compaction/src/index.ts`](../packages/compaction/compaction/src/index.ts) |
 | `@foreasylife/zerix-credentials` | `CredentialProvider` | — | [`packages/credentials/credentials/src/index.ts`](../packages/credentials/credentials/src/index.ts) |
-| `@foreasylife/zerix-deepseek-account` | `DeepSeekAccount` | — | [`packages/credentials/deepseek-account/src/index.ts`](../packages/credentials/deepseek-account/src/index.ts) |
 | `@foreasylife/zerix-file-reference` | `FileReferenceService` | — | [`packages/context/file-reference/src/index.ts`](../packages/context/file-reference/src/index.ts) |
 | `@foreasylife/zerix-fs` | `FileSystem` | — | [`packages/fs/fs/src/index.ts`](../packages/fs/fs/src/index.ts) |
 | `@foreasylife/zerix-host-directory-picker` | `DirectoryPicker` | — | [`packages/host/directory-picker/src/index.ts`](../packages/host/directory-picker/src/index.ts) |
@@ -4722,6 +4721,7 @@ Abstract service classes — a deployment loads a concrete implementation packag
 | `@foreasylife/zerix-spill` | `SpillStore` | — | [`packages/spill/spill/src/index.ts`](../packages/spill/spill/src/index.ts) |
 | `@foreasylife/zerix-subprocess` | `SubprocessRuntime` | — | [`packages/subprocess/subprocess/src/index.ts`](../packages/subprocess/subprocess/src/index.ts) |
 | `@foreasylife/zerix-workflow` | `WorkflowEngine` | — | [`packages/workflow/workflow/src/index.ts`](../packages/workflow/workflow/src/index.ts) |
+| `@foreasylife/zerix-zerix-account` | `DeepSeekAccount` | — | [`packages/credentials/zerix-account/src/index.ts`](../packages/credentials/zerix-account/src/index.ts) |
 <!-- END GENERATED config-catalog:seam -->
 
 ## Library packages (no plugin entry)
@@ -4765,8 +4765,8 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@foreasylife/zerix-http-proxy` | — | [`packages/util/http-proxy/src/index.ts`](../packages/util/http-proxy/src/index.ts) |
 | `@foreasylife/zerix-launch-environment` | — | [`packages/util/launch-environment/src/index.ts`](../packages/util/launch-environment/src/index.ts) |
 | `@foreasylife/zerix-lazy-require` | — | [`packages/util/lazy-require/src/index.ts`](../packages/util/lazy-require/src/index.ts) |
-| `@foreasylife/zerix-llm-deepseek` | — | [`packages/llm/llm-deepseek/src/index.ts`](../packages/llm/llm-deepseek/src/index.ts) |
 | `@foreasylife/zerix-llm-mock-server` | — | [`packages/test-support/llm-mock-server/src/index.ts`](../packages/test-support/llm-mock-server/src/index.ts) |
+| `@foreasylife/zerix-llm-zerix` | — | [`packages/llm/llm-zerix/src/index.ts`](../packages/llm/llm-zerix/src/index.ts) |
 | `@foreasylife/zerix-loader-smoke` | — | [`packages/test-support/loader-smoke/src/index.ts`](../packages/test-support/loader-smoke/src/index.ts) |
 | `@foreasylife/zerix-native-command` | — | [`packages/util/native-command/src/index.ts`](../packages/util/native-command/src/index.ts) |
 | `@foreasylife/zerix-output-retention` | — | [`packages/util/output-retention/src/index.ts`](../packages/util/output-retention/src/index.ts) |

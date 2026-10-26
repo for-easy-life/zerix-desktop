@@ -3,7 +3,7 @@ description: "Configure DeepSeek Messages, reasoning, and image input."
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-llm-zerix
+# @foreasylife/zerix-llm-zerix
 
 ## Summary
 

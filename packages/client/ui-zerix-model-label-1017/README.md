@@ -3,7 +3,7 @@ description: "Show a temporary 1017 badge beside DeepSeek Flash in the composer 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-zerix-model-label-1017
+# @foreasylife/zerix-client-ui-zerix-model-label-1017
 
 ## Summary
 

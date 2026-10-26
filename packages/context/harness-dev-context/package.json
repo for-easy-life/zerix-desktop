@@ -1,7 +1,7 @@
 {
   "name": "@foreasylife/zerix-harness-dev-context",
   "description": "Model context naming the DeepSeek Harness checkout and Web GUI URL without letting either change the system prompt",
-  "version": "0.2.1-rc.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },

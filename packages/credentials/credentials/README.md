@@ -3,7 +3,7 @@ description: "The credential seam for users and maintainers resolving, describin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-credentials
+# @foreasylife/zerix-credentials
 
 ## Summary
 

@@ -27,7 +27,7 @@ import {
 } from '@foreasylife/zerix-app-boot'
 
 const PROJECT_NAME = '@foreasylife/zerix-desktop-runtime'
-const DSH_PACKAGE = '@deepseek-ai/dsh'
+const DSH_PACKAGE = '@foreasylife/zerix'
 const CORE_BUILD_PACKAGE = '@foreasylife/zerix-subprocess-local'
 const WEB_PROFILE = PROFILE_TEMPLATES.web as ProfileTemplate
 const WORKSPACE_SETTINGS = 'nodeLinker: hoisted\nautoInstallPeers: false\n'

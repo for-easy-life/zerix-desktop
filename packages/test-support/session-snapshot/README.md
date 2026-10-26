@@ -3,7 +3,7 @@ description: "Session-log snapshot support for keyless profile tests: manifests,
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-session-snapshot
+# @foreasylife/zerix-session-snapshot
 
 ## Summary
 

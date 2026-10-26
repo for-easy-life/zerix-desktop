@@ -3,7 +3,7 @@ description: "Workspace-directory picking seam for the web GUI host: the service
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-host-directory-picker
+# @foreasylife/zerix-host-directory-picker
 
 ## Summary
 

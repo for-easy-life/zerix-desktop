@@ -3,7 +3,7 @@ description: "Storage hub (ctx.storage) for compositions and maintainers choosin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-storage
+# @foreasylife/zerix-storage
 
 ## Summary
 

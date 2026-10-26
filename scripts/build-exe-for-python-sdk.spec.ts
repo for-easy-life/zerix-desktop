@@ -115,7 +115,7 @@ describe('Python runtime executable builder CLI', () => {
     expect(cliManifest.dependencies).not.toHaveProperty('@foreasylife/zerix-subprocess-local')
     expect(cliManifest.devDependencies).toHaveProperty('@foreasylife/zerix-subprocess-local')
     expect(runtimeManifest.dependencies).toHaveProperty('@foreasylife/zerix-subprocess-local')
-    expect(bootstrap).toContain("import('@deepseek-ai/dsh/lib/bin.js')")
+    expect(bootstrap).toContain("import('@foreasylife/zerix/lib/bin.js')")
     expect(bootstrap).toContain('await runCli()')
     expect(bootstrap).toContain("import('@foreasylife/zerix-subprocess-local/runner')")
     expect(bootstrap).toContain('await runSelectedSubprocessRunner(selection)')

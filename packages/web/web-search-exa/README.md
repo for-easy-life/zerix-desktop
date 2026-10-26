@@ -3,7 +3,7 @@ description: "The Exa-backed search provider for ctx.web: how deployments mount 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web-search-exa
+# @foreasylife/zerix-web-search-exa
 
 ## Summary
 

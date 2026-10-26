@@ -30,18 +30,18 @@ export function writePackage(modules: string, name: string, fields: Record<strin
  * @returns Sealed runtime metadata.
  */
 export function runtimeFixture(root: string, version = '1.0.0', nodeVersion = '24.17.0'): DesktopRuntimeDescriptor {
-  const names = ['@deepseek-ai/dsh', '@deepseek-ai/dsh-desktop-host', '@foreasylife/zerix-base', '@foreasylife/zerix-web-app', '@deepseek-ai/cordis']
+  const names = ['@foreasylife/zerix', '@foreasylife/zerix-desktop-host', '@foreasylife/zerix-base', '@foreasylife/zerix-web-app', '@deepseek-ai/cordis']
   for (const name of names) {
     const bundle = name === '@foreasylife/zerix-base' || name === '@foreasylife/zerix-web-app'
     const path = writePackage(join(root, 'node_modules'), name, {
       version,
-      ...(name === '@deepseek-ai/dsh' ? { dependencies: Object.fromEntries(names.slice(1).map(dependency => [dependency, version])) } : {}),
+      ...(name === '@foreasylife/zerix' ? { dependencies: Object.fromEntries(names.slice(1).map(dependency => [dependency, version])) } : {}),
       ...(bundle ? { zerix: { bundle: { patch: './bundle.yml' } } } : {}),
     })
     if (bundle) writeFileSync(join(path, 'bundle.yml'), '[]\n')
   }
   for (const file of DESKTOP_HOST_RUNTIME_FILES) {
-    const path = join(root, 'node_modules', '@deepseek-ai/dsh-desktop-host', file)
+    const path = join(root, 'node_modules', '@foreasylife/zerix-desktop-host', file)
     mkdirSync(join(path, '..'), { recursive: true })
     writeFileSync(path, ' ')
   }

@@ -254,7 +254,7 @@ describe('web e2e: fresh round trip through the real assembly', () => {
           callId: ToolCallId('web-url-probe'),
           name: 'bash',
           arguments: {
-            command: 'printf \'%s\\n\' "$DSH_WEB_URL"',
+            command: 'printf \'%s\\n\' "$ZERIX_WEB_URL"',
             description: 'Print current Web runtime',
           },
           agent: handle.agent,

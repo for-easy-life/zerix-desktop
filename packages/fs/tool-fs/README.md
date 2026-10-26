@@ -3,7 +3,7 @@ description: "The model-facing read, read_image, write, and edit tools for users
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-fs
+# @foreasylife/zerix-tool-fs
 
 ## Summary
 

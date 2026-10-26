@@ -3,7 +3,7 @@ description: "Bounded model-facing output for tools that must cap how much conte
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-output-retention
+# @foreasylife/zerix-output-retention
 
 ## Summary
 

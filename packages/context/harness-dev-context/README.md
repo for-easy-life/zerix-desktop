@@ -3,7 +3,7 @@ description: "Model context for users and maintainers of the Web GUI that names 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-harness-dev-context
+# @foreasylife/zerix-harness-dev-context
 
 ## Summary
 
@@ -27,7 +27,7 @@ The shipped Web bundle mounts this plugin as its `harness-dev-context` row. Disa
 
 ### What the model gets
 
-Two system-prompt sections explain that the checkout differs from the working directory and that "this page" means this GUI, together with the GUI update contract. Two runtime-context lines state the current values: the installation root four directories above this package, and the Web GUI's advertised URL from `webApp.getAdvertisedUrl()`, the same value as `DSH_WEB_URL` and the startup URL. Runtime context follows the shared snapshot rules: an unchanged value adds nothing, and a changed one appends a snapshot before the step's input instead of rewriting earlier messages.
+Two system-prompt sections explain that the checkout differs from the working directory and that "this page" means this GUI, together with the GUI update contract. Two runtime-context lines state the current values: the installation root four directories above this package, and the Web GUI's advertised URL from `webApp.getAdvertisedUrl()`, the same value as `ZERIX_WEB_URL` and the startup URL. Runtime context follows the shared snapshot rules: an unchanged value adds nothing, and a changed one appends a snapshot before the step's input instead of rewriting earlier messages.
 
 ### Sessions from earlier releases
 

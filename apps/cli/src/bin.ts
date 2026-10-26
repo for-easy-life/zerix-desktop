@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Command-line entry for dsh.
- * @module @deepseek-ai/dsh/bin
+ * @module @foreasylife/zerix/bin
  */
 
 /* v8 ignore file -- built-bin acceptance exercises this self-executing dispatch. */

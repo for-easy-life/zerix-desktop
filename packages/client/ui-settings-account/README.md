@@ -3,7 +3,7 @@ description: "Account settings display DeepSeek login state and offer browser au
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-settings-account
+# @foreasylife/zerix-client-ui-settings-account
 
 Desktop product events use the optional [product analytics service](../product-analytics/README.md); ordinary Web interactions are excluded. Workspace login dialogs emit no authentication events; native welcome owns authentication analytics.
 

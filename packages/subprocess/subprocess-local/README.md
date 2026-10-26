@@ -3,7 +3,7 @@ description: "The local host provider for the subprocess service: run OS-owned m
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-subprocess-local
+# @foreasylife/zerix-subprocess-local
 
 ## Summary
 

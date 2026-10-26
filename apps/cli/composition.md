@@ -15,18 +15,15 @@ flowchart LR
   plugin_dsh_base_timer["timer<br/>@deepseek-ai/cordis-plugin-timer"]
   cfg --> plugin_dsh_base_timer
   plugin_dsh_base_hmr["hmr<br/>@foreasylife/zerix-hmr"]
-
   cfg --> plugin_dsh_base_hmr
   plugin_dsh_base_llm["llm<br/>@foreasylife/zerix-llm"]
   cfg --> plugin_dsh_base_llm
-  plugin_dsh_base_deepseek_llm_api_extensions["zerix-llm-api-extensions<br/>@foreasylife/zerix-zerix-llm-api-extensions"]
-
-  cfg --> plugin_dsh_base_deepseek_llm_api_extensions
+  plugin_dsh_base_zerix_llm_api_extensions["zerix-llm-api-extensions<br/>@foreasylife/zerix-zerix-llm-api-extensions"]
+  cfg --> plugin_dsh_base_zerix_llm_api_extensions
   plugin_dsh_base_session["session<br/>@foreasylife/zerix-session"]
   cfg --> plugin_dsh_base_session
-  plugin_dsh_base_session_log_deepseek["session-log-zerix<br/>@foreasylife/zerix-session-log-zerix"]
-
-  cfg --> plugin_dsh_base_session_log_deepseek
+  plugin_dsh_base_session_log_zerix["session-log-zerix<br/>@foreasylife/zerix-session-log-zerix"]
+  cfg --> plugin_dsh_base_session_log_zerix
   plugin_dsh_base_typert["typert<br/>@foreasylife/zerix-typert-registry"]
   cfg --> plugin_dsh_base_typert
   plugin_dsh_base_typert_loader["typert-loader<br/>@foreasylife/zerix-typert-loader"]
@@ -43,9 +40,8 @@ flowchart LR
   cfg --> plugin_dsh_base_user_questions
   plugin_dsh_base_agent["agent<br/>@foreasylife/zerix-agent"]
   cfg --> plugin_dsh_base_agent
-  plugin_dsh_base_plugin_package_inventory_deepseek["plugin-package-inventory-zerix<br/>@foreasylife/zerix-plugin-package-inventory-zerix"]
-
-  cfg --> plugin_dsh_base_plugin_package_inventory_deepseek
+  plugin_dsh_base_plugin_package_inventory_zerix["plugin-package-inventory-zerix<br/>@foreasylife/zerix-plugin-package-inventory-zerix"]
+  cfg --> plugin_dsh_base_plugin_package_inventory_zerix
   plugin_dsh_base_agent_default_model["agent-default-model<br/>@foreasylife/zerix-agent-default-model"]
   cfg --> plugin_dsh_base_agent_default_model
   plugin_dsh_base_jobs["jobs<br/>@foreasylife/zerix-jobs-local"]
@@ -58,9 +54,8 @@ flowchart LR
   cfg --> plugin_dsh_base_settings
   plugin_dsh_base_authorization["authorization<br/>@foreasylife/zerix-authorization"]
   cfg --> plugin_dsh_base_authorization
-  plugin_dsh_base_deepseek_account["zerix-account<br/>@foreasylife/zerix-zerix-account-platform"]
-
-  cfg --> plugin_dsh_base_deepseek_account
+  plugin_dsh_base_zerix_account["zerix-account<br/>@foreasylife/zerix-zerix-account-platform"]
+  cfg --> plugin_dsh_base_zerix_account
   plugin_dsh_base_credentials["credentials<br/>@foreasylife/zerix-credentials-local"]
   cfg --> plugin_dsh_base_credentials
   plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@foreasylife/zerix-llm-pi-ai"]
@@ -183,11 +178,10 @@ flowchart LR
   cfg --> plugin_dsh_base_repeat_tool_reminder
   plugin_dsh_base_web["web<br/>@foreasylife/zerix-web"]
   cfg --> plugin_dsh_base_web
-  plugin_dsh_base_web_search_deepseek["web-search-zerix<br/>@foreasylife/zerix-web-search-zerix"]
-  cfg --> plugin_dsh_base_web_search_deepseek
-  plugin_dsh_base_web_deepseek_api["web-zerix-api<br/>@foreasylife/zerix-web-zerix-api"]
-
-  cfg --> plugin_dsh_base_web_deepseek_api
+  plugin_dsh_base_web_search_zerix["web-search-zerix<br/>@foreasylife/zerix-web-search-zerix"]
+  cfg --> plugin_dsh_base_web_search_zerix
+  plugin_dsh_base_web_zerix_api["web-zerix-api<br/>@foreasylife/zerix-web-zerix-api"]
+  cfg --> plugin_dsh_base_web_zerix_api
   plugin_dsh_base_web_fetch_http["web-fetch-http<br/>@foreasylife/zerix-web-fetch-http"]
   cfg --> plugin_dsh_base_web_fetch_http
   plugin_dsh_base_tool_web["tool-web<br/>@foreasylife/zerix-tool-web"]
@@ -202,111 +196,110 @@ flowchart LR
   cfg --> plugin_dsh_base_agent_loop
   plugin_dsh_base_fs_sandbox["fs-sandbox<br/>@foreasylife/zerix-fs-sandbox"]
   cfg --> plugin_dsh_base_fs_sandbox
-  plugin_dsh_base_llm_deepseek["llm-zerix<br/>@foreasylife/zerix-llm-zerix-api-key"]
-  cfg --> plugin_dsh_base_llm_deepseek
-  plugin_dsh_base_llm_deepseek_account["llm-zerix-account<br/>@foreasylife/zerix-llm-zerix-account"]
-
-  cfg --> plugin_dsh_base_llm_deepseek_account
+  plugin_dsh_base_llm_zerix["llm-zerix<br/>@foreasylife/zerix-llm-zerix-api-key"]
+  cfg --> plugin_dsh_base_llm_zerix
+  plugin_dsh_base_llm_zerix_account["llm-zerix-account<br/>@foreasylife/zerix-llm-zerix-account"]
+  cfg --> plugin_dsh_base_llm_zerix_account
 ```
 
 | Plugin id | Package / module |
 | --- | --- |
-| `tool-plugin-manager` | `@deepseek-ai/dsh-plugin-manager/tools` |
-| `plugin-manager` | `@deepseek-ai/dsh-plugin-manager` |
+| `tool-plugin-manager` | `@foreasylife/zerix-plugin-manager/tools` |
+| `plugin-manager` | `@foreasylife/zerix-plugin-manager` |
 | `timer` | `@deepseek-ai/cordis-plugin-timer` |
-| `hmr` | `@deepseek-ai/zerix-hmr` |
-| `llm` | `@deepseek-ai/dsh-llm` |
-| `zerix-llm-api-extensions` | `@deepseek-ai/dsh-zerix-llm-api-extensions` |
-| `session` | `@deepseek-ai/dsh-session` |
-| `session-log-zerix` | `@deepseek-ai/dsh-session-log-zerix` |
-| `typert` | `@deepseek-ai/dsh-typert-registry` |
-| `typert-loader` | `@deepseek-ai/dsh-typert-loader` |
-| `typert-gateway` | `@deepseek-ai/dsh-api-gateway` |
-| `remote-access` | `@deepseek-ai/dsh-api-remote-access` |
-| `session-title` | `@deepseek-ai/dsh-session-title` |
-| `session-title-llm` | `@deepseek-ai/dsh-session-title-first-prompt-llm` |
-| `user-questions` | `@deepseek-ai/dsh-user-questions` |
-| `agent` | `@deepseek-ai/dsh-agent` |
-| `plugin-package-inventory-zerix` | `@deepseek-ai/dsh-plugin-package-inventory-zerix` |
-| `agent-default-model` | `@deepseek-ai/dsh-agent-default-model` |
-| `jobs` | `@deepseek-ai/dsh-jobs-local` |
-| `llm-retry` | `@deepseek-ai/dsh-llm-retry` |
-| `config-editor` | `@deepseek-ai/dsh-config-editor` |
-| `settings` | `@deepseek-ai/dsh-settings` |
-| `authorization` | `@deepseek-ai/dsh-authorization` |
-| `zerix-account` | `@deepseek-ai/dsh-zerix-account-platform` |
-| `credentials` | `@deepseek-ai/dsh-credentials-local` |
-| `llm-pi-ai` | `@deepseek-ai/dsh-llm-pi-ai` |
-| `session-persistence-jsonl` | `@deepseek-ai/dsh-session-persistence-jsonl` |
-| `attachment-local` | `@deepseek-ai/dsh-attachment-local` |
-| `session-query-sqlite` | `@deepseek-ai/dsh-session-query-sqlite` |
-| `working-directory` | `@deepseek-ai/dsh-working-directory` |
-| `tool-working-directory` | `@deepseek-ai/dsh-tool-working-directory` |
-| `session-projection` | `@deepseek-ai/dsh-session-projection` |
-| `storage` | `@deepseek-ai/dsh-storage` |
-| `storage-json` | `@deepseek-ai/dsh-storage-json` |
-| `storage-domain` | `@deepseek-ai/dsh-storage-domain` |
-| `session-projection-cache` | `@deepseek-ai/dsh-session-projection-cache` |
-| `otel` | `@deepseek-ai/dsh-otel` |
-| `session-telemetry-otel` | `@deepseek-ai/dsh-session-telemetry-otel` |
-| `subprocess` | `@deepseek-ai/dsh-subprocess-local` |
-| `sandbox` | `@deepseek-ai/dsh-sandbox-local` |
-| `sandbox-policy` | `@deepseek-ai/dsh-sandbox-policy` |
-| `bash-sandbox` | `@deepseek-ai/dsh-bash-sandbox` |
-| `pwsh-sandbox` | `@deepseek-ai/dsh-pwsh-sandbox` |
-| `approval` | `@deepseek-ai/dsh-user-approval` |
-| `permission` | `@deepseek-ai/dsh-permission-presets` |
-| `shell-env` | `@deepseek-ai/dsh-shell-env` |
-| `tool-bash` | `@deepseek-ai/dsh-tool-bash` |
-| `tool-pwsh` | `@deepseek-ai/dsh-tool-pwsh` |
-| `tool-jobs` | `@deepseek-ai/dsh-tool-jobs` |
-| `fs-observation-policy` | `@deepseek-ai/dsh-fs-observation-policy` |
-| `tool-fs` | `@deepseek-ai/dsh-tool-fs` |
-| `tool-fs-search` | `@deepseek-ai/dsh-tool-fs-search` |
-| `agent-instructions` | `@deepseek-ai/dsh-agent-instructions` |
-| `skill` | `@deepseek-ai/dsh-skill` |
-| `skill-filesystem` | `@deepseek-ai/dsh-skill-filesystem` |
-| `tool-skill` | `@deepseek-ai/dsh-tool-skill` |
-| `commands` | `@deepseek-ai/dsh-commands` |
-| `command-feedback` | `@deepseek-ai/dsh-command-feedback` |
-| `goal` | `@deepseek-ai/dsh-goal` |
-| `goal-round-driver` | `@deepseek-ai/dsh-goal-round-driver` |
-| `command-goal` | `@deepseek-ai/dsh-command-goal` |
-| `plan-mode` | `@deepseek-ai/dsh-plan-mode` |
-| `token-meter` | `@deepseek-ai/dsh-token-meter` |
-| `compaction-basic` | `@deepseek-ai/dsh-compaction-basic` |
-| `command-compact` | `@deepseek-ai/dsh-command-compact` |
-| `subagent` | `@deepseek-ai/dsh-subagent` |
-| `subagent-spawn-in-process` | `@deepseek-ai/dsh-subagent-spawn-in-process` |
-| `subagent-fork-in-process` | `@deepseek-ai/dsh-subagent-fork-in-process` |
-| `tool-subagent-control` | `@deepseek-ai/dsh-tool-subagent-control` |
-| `tool-subagent-list-agents` | `@deepseek-ai/dsh-tool-subagent-control/list-agents` |
-| `tool-subagent` | `@deepseek-ai/dsh-tool-subagent` |
-| `tool-subagent-fork` | `@deepseek-ai/dsh-tool-subagent` |
-| `ptc-runtime` | `@deepseek-ai/dsh-ptc-runtime-node` |
-| `workflow-ptc` | `@deepseek-ai/dsh-workflow-ptc` |
-| `tool-workflow` | `@deepseek-ai/dsh-tool-workflow` |
-| `timeout-policy` | `@deepseek-ai/dsh-tool-call-timeout-policy` |
-| `spill-local` | `@deepseek-ai/dsh-spill-local` |
-| `spill-policy` | `@deepseek-ai/dsh-spill-policy` |
-| `session-checkpoint-policy` | `@deepseek-ai/dsh-session-checkpoint-policy` |
-| `tool-result-pruner` | `@deepseek-ai/dsh-compaction-tool-result-pruner` |
-| `image-offload` | `@deepseek-ai/dsh-compaction-image-offload` |
-| `tool-todo` | `@deepseek-ai/dsh-tool-todo` |
-| `tool-goal` | `@deepseek-ai/dsh-tool-goal` |
-| `repeat-tool-reminder` | `@deepseek-ai/dsh-repeat-tool-reminder` |
-| `web` | `@deepseek-ai/dsh-web` |
-| `web-search-zerix` | `@deepseek-ai/dsh-web-search-zerix` |
-| `web-zerix-api` | `@deepseek-ai/dsh-web-zerix-api` |
-| `web-fetch-http` | `@deepseek-ai/dsh-web-fetch-http` |
-| `tool-web` | `@deepseek-ai/dsh-tool-web` |
-| `mcp-resources` | `@deepseek-ai/dsh-mcp-resources` |
-| `tools` | `@deepseek-ai/dsh-tools` |
-| `system-prompt` | `@deepseek-ai/dsh-system-prompt` |
-| `agent-loop` | `@deepseek-ai/dsh-agent-loop` |
-| `fs-sandbox` | `@deepseek-ai/dsh-fs-sandbox` |
-| `llm-zerix` | `@deepseek-ai/dsh-llm-zerix-api-key` |
-| `llm-zerix-account` | `@deepseek-ai/dsh-llm-zerix-account` |
+| `hmr` | `@foreasylife/zerix-hmr` |
+| `llm` | `@foreasylife/zerix-llm` |
+| `zerix-llm-api-extensions` | `@foreasylife/zerix-zerix-llm-api-extensions` |
+| `session` | `@foreasylife/zerix-session` |
+| `session-log-zerix` | `@foreasylife/zerix-session-log-zerix` |
+| `typert` | `@foreasylife/zerix-typert-registry` |
+| `typert-loader` | `@foreasylife/zerix-typert-loader` |
+| `typert-gateway` | `@foreasylife/zerix-api-gateway` |
+| `remote-access` | `@foreasylife/zerix-api-remote-access` |
+| `session-title` | `@foreasylife/zerix-session-title` |
+| `session-title-llm` | `@foreasylife/zerix-session-title-first-prompt-llm` |
+| `user-questions` | `@foreasylife/zerix-user-questions` |
+| `agent` | `@foreasylife/zerix-agent` |
+| `plugin-package-inventory-zerix` | `@foreasylife/zerix-plugin-package-inventory-zerix` |
+| `agent-default-model` | `@foreasylife/zerix-agent-default-model` |
+| `jobs` | `@foreasylife/zerix-jobs-local` |
+| `llm-retry` | `@foreasylife/zerix-llm-retry` |
+| `config-editor` | `@foreasylife/zerix-config-editor` |
+| `settings` | `@foreasylife/zerix-settings` |
+| `authorization` | `@foreasylife/zerix-authorization` |
+| `zerix-account` | `@foreasylife/zerix-zerix-account-platform` |
+| `credentials` | `@foreasylife/zerix-credentials-local` |
+| `llm-pi-ai` | `@foreasylife/zerix-llm-pi-ai` |
+| `session-persistence-jsonl` | `@foreasylife/zerix-session-persistence-jsonl` |
+| `attachment-local` | `@foreasylife/zerix-attachment-local` |
+| `session-query-sqlite` | `@foreasylife/zerix-session-query-sqlite` |
+| `working-directory` | `@foreasylife/zerix-working-directory` |
+| `tool-working-directory` | `@foreasylife/zerix-tool-working-directory` |
+| `session-projection` | `@foreasylife/zerix-session-projection` |
+| `storage` | `@foreasylife/zerix-storage` |
+| `storage-json` | `@foreasylife/zerix-storage-json` |
+| `storage-domain` | `@foreasylife/zerix-storage-domain` |
+| `session-projection-cache` | `@foreasylife/zerix-session-projection-cache` |
+| `otel` | `@foreasylife/zerix-otel` |
+| `session-telemetry-otel` | `@foreasylife/zerix-session-telemetry-otel` |
+| `subprocess` | `@foreasylife/zerix-subprocess-local` |
+| `sandbox` | `@foreasylife/zerix-sandbox-local` |
+| `sandbox-policy` | `@foreasylife/zerix-sandbox-policy` |
+| `bash-sandbox` | `@foreasylife/zerix-bash-sandbox` |
+| `pwsh-sandbox` | `@foreasylife/zerix-pwsh-sandbox` |
+| `approval` | `@foreasylife/zerix-user-approval` |
+| `permission` | `@foreasylife/zerix-permission-presets` |
+| `shell-env` | `@foreasylife/zerix-shell-env` |
+| `tool-bash` | `@foreasylife/zerix-tool-bash` |
+| `tool-pwsh` | `@foreasylife/zerix-tool-pwsh` |
+| `tool-jobs` | `@foreasylife/zerix-tool-jobs` |
+| `fs-observation-policy` | `@foreasylife/zerix-fs-observation-policy` |
+| `tool-fs` | `@foreasylife/zerix-tool-fs` |
+| `tool-fs-search` | `@foreasylife/zerix-tool-fs-search` |
+| `agent-instructions` | `@foreasylife/zerix-agent-instructions` |
+| `skill` | `@foreasylife/zerix-skill` |
+| `skill-filesystem` | `@foreasylife/zerix-skill-filesystem` |
+| `tool-skill` | `@foreasylife/zerix-tool-skill` |
+| `commands` | `@foreasylife/zerix-commands` |
+| `command-feedback` | `@foreasylife/zerix-command-feedback` |
+| `goal` | `@foreasylife/zerix-goal` |
+| `goal-round-driver` | `@foreasylife/zerix-goal-round-driver` |
+| `command-goal` | `@foreasylife/zerix-command-goal` |
+| `plan-mode` | `@foreasylife/zerix-plan-mode` |
+| `token-meter` | `@foreasylife/zerix-token-meter` |
+| `compaction-basic` | `@foreasylife/zerix-compaction-basic` |
+| `command-compact` | `@foreasylife/zerix-command-compact` |
+| `subagent` | `@foreasylife/zerix-subagent` |
+| `subagent-spawn-in-process` | `@foreasylife/zerix-subagent-spawn-in-process` |
+| `subagent-fork-in-process` | `@foreasylife/zerix-subagent-fork-in-process` |
+| `tool-subagent-control` | `@foreasylife/zerix-tool-subagent-control` |
+| `tool-subagent-list-agents` | `@foreasylife/zerix-tool-subagent-control/list-agents` |
+| `tool-subagent` | `@foreasylife/zerix-tool-subagent` |
+| `tool-subagent-fork` | `@foreasylife/zerix-tool-subagent` |
+| `ptc-runtime` | `@foreasylife/zerix-ptc-runtime-node` |
+| `workflow-ptc` | `@foreasylife/zerix-workflow-ptc` |
+| `tool-workflow` | `@foreasylife/zerix-tool-workflow` |
+| `timeout-policy` | `@foreasylife/zerix-tool-call-timeout-policy` |
+| `spill-local` | `@foreasylife/zerix-spill-local` |
+| `spill-policy` | `@foreasylife/zerix-spill-policy` |
+| `session-checkpoint-policy` | `@foreasylife/zerix-session-checkpoint-policy` |
+| `tool-result-pruner` | `@foreasylife/zerix-compaction-tool-result-pruner` |
+| `image-offload` | `@foreasylife/zerix-compaction-image-offload` |
+| `tool-todo` | `@foreasylife/zerix-tool-todo` |
+| `tool-goal` | `@foreasylife/zerix-tool-goal` |
+| `repeat-tool-reminder` | `@foreasylife/zerix-repeat-tool-reminder` |
+| `web` | `@foreasylife/zerix-web` |
+| `web-search-zerix` | `@foreasylife/zerix-web-search-zerix` |
+| `web-zerix-api` | `@foreasylife/zerix-web-zerix-api` |
+| `web-fetch-http` | `@foreasylife/zerix-web-fetch-http` |
+| `tool-web` | `@foreasylife/zerix-tool-web` |
+| `mcp-resources` | `@foreasylife/zerix-mcp-resources` |
+| `tools` | `@foreasylife/zerix-tools` |
+| `system-prompt` | `@foreasylife/zerix-system-prompt` |
+| `agent-loop` | `@foreasylife/zerix-agent-loop` |
+| `fs-sandbox` | `@foreasylife/zerix-fs-sandbox` |
+| `llm-zerix` | `@foreasylife/zerix-llm-zerix-api-key` |
+| `llm-zerix-account` | `@foreasylife/zerix-llm-zerix-account` |
 
 Source config: [`packages/bundle/base/cordis.patch.yml`](../../packages/bundle/base/cordis.patch.yml).
 

@@ -3,7 +3,7 @@ description: "Change one Session’s working directory while existing processes 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-working-directory
+# @foreasylife/zerix-working-directory
 
 ## Summary
 

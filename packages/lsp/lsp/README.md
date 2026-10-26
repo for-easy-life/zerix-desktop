@@ -3,7 +3,7 @@ description: "The LSP capability seam (ctx.lsp): provider selection by file exte
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-lsp
+# @foreasylife/zerix-lsp
 
 ## Summary
 

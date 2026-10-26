@@ -3,7 +3,7 @@ description: "Loader integration for generated Typert artifacts: how mounted pac
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-typert-loader
+# @foreasylife/zerix-typert-loader
 
 ## Summary
 

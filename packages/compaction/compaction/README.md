@@ -3,7 +3,7 @@ description: "Shared compaction contract for backend implementers and deployers:
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-compaction
+# @foreasylife/zerix-compaction
 
 ## Summary
 
