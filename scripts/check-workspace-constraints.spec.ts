@@ -217,7 +217,7 @@ describe('experimental workspace constraints', () => {
     const installation = { dir: 'apps/cli', manifest: { name: '@foreasylife/zerix', dependencies: listed } } satisfies WorkspaceManifest
     expect(checkExperimentalDependencyIsolation([experimental, installation], ['@foreasylife/zerix-experimental-prototype'])).toEqual([])
     expect(checkExperimentalDependencyIsolation([experimental, installation], [])).toEqual([
-      '@deepseek-ai/zerix: dependencies.@foreasylife/zerix-experimental-prototype must not reference an experimental package',
+      '@foreasylife/zerix: dependencies.@foreasylife/zerix-experimental-prototype must not reference an experimental package',
 
     ])
     // Only a plain dependency edge is offered; a peer would make the bundle a requirement of every consumer.
@@ -225,7 +225,7 @@ describe('experimental workspace constraints', () => {
       dir: 'apps/cli',
       manifest: { name: '@foreasylife/zerix', peerDependencies: listed },
     }], ['@foreasylife/zerix-experimental-prototype'])).toEqual([
-      '@deepseek-ai/zerix: peerDependencies.@foreasylife/zerix-experimental-prototype must not reference an experimental package',
+      '@foreasylife/zerix: peerDependencies.@foreasylife/zerix-experimental-prototype must not reference an experimental package',
 
     ])
   })
@@ -269,7 +269,7 @@ describe('dsh family version coherence', () => {
     expect(checkDshFamilyVersion(
       { name: '@foreasylife/zerix', version: '0.1.2-alpha.5' },
       '0.1.2-rc.1',
-    )).toBe('@deepseek-ai/zerix: package.json version must match root version 0.1.2-rc.1')
+    )).toBe('@foreasylife/zerix: package.json version must match root version 0.1.2-rc.1')
   })
 
   it('accepts a manifest carrying the shared version', () => {
@@ -403,7 +403,7 @@ it('publishes CLI runtime declarations and rejects a payload that omits them', (
   const manifest = JSON.parse(readFileSync(new URL('../apps/cli/package.json', import.meta.url), 'utf8')) as WorkspaceManifest['manifest']
   expect(checkWorkspaceManifest({ dir: 'apps/cli', manifest })).toEqual([])
   expect(checkWorkspaceManifest({ dir: 'apps/cli', manifest: { ...manifest, files: ['lib/*.js'] } }))
-    .toEqual([expect.stringContaining('@deepseek-ai/zerix: package.json files must be ["lib/*.js","lib/types/*.d.ts"]')])
+    .toEqual([expect.stringContaining('@foreasylife/zerix: package.json files must be ["lib/*.js","lib/types/*.d.ts"]')])
 })
 
 it('requires the shared Web injection entry in the published payload', () => {

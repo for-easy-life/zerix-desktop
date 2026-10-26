@@ -242,7 +242,7 @@ describe('optional bundles', () => {
     expect(meta?.error).toBeUndefined()
     for (const field of [meta?.title, meta?.description]) {
       expect(typeof field).toBe('object')
-      for (const language of ['en', 'zh']) expect((field as Record<string, string>)[language]).toMatch(/\S/)
+      for (const language of ['en', 'id']) expect((field as Record<string, string>)[language]).toMatch(/\S/)
     }
     expect(meta?.icon).toMatch(/^data:image\//)
   })

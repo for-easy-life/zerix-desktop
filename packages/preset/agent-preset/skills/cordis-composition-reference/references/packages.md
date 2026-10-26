@@ -36,7 +36,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@foreasylife/zerix-config-editor` | no | Persist plugin configuration through profile patches and Loader reconciliation |
-| `@deepseek-ai/zerix-hmr` | yes | Coordinated module and profile configuration hot reload |
+| `@foreasylife/zerix-hmr` | yes | Coordinated module and profile configuration hot reload |
 | `@foreasylife/zerix-plugin-manager` | yes | Current-profile plugin and bundle management shared by dsh CLI, Web and agent tools |
 | `@foreasylife/zerix-plugin-market` | yes | Configured plugin market indexes for the Web Discover page and the plugin_market agent tool |
 

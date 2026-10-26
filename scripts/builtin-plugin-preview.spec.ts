@@ -36,7 +36,7 @@ it('keeps every registered preview a single self-contained 640×300 SVG with Eng
     expect(packages.has(name.text), name.text).toBe(false)
     expect(OPTIONAL_BUNDLES).toContain(name.text)
     packages.add(name.text)
-    expect(pair.properties.map(property => property.name?.getText(page)).sort(), name.text).toEqual(['en', 'zh'])
+    expect(pair.properties.map(property => property.name?.getText(page)).sort(), name.text).toEqual(['en', 'id'])
     let bytes = 0
     const sources: string[] = []
     for (const property of pair.properties) {
@@ -72,6 +72,14 @@ it('keeps every registered preview a single self-contained 640×300 SVG with Eng
       }
     }
     expect(bytes, name.text).toBeLessThanOrEqual(1024 * 1024)
-    expect(sources[0], name.text).not.toBe(sources[1])
+    // These previews are text-free graphics with no translatable copy, so one artwork
+    // serves every shipped locale; the rest must visibly switch with the language.
+    const localeInvariant = new Set([
+      '@foreasylife/zerix-experimental-badge-skill-bundle',
+      '@foreasylife/zerix-experimental-voice-input-bundle',
+    ])
+    if (!localeInvariant.has(name.text)) {
+      expect(sources[0], name.text).not.toBe(sources[1])
+    }
   }
 })

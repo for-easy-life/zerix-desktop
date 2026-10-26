@@ -900,7 +900,7 @@ describe('runtime resolution', { concurrent: false }, () => {
   it('keeps a local legacy main outside its package directory ahead of the resolution', async () => {
     const f = fixture()
     const local = join(f.profile.dir, 'node_modules', '@foreasylife/zerix-core')
-    const outside = join(f.profile.dir, 'node_modules', '@deepseek-ai', 'outside.cjs')
+    const outside = join(f.profile.dir, 'node_modules', '@foreasylife', 'outside.cjs')
     file(join(local, 'package.json'), JSON.stringify({ name: '@foreasylife/zerix-core', main: '../outside.cjs' }))
     file(outside, 'module.exports = { marker: 2 }\n')
     const require = createRequire(join(f.profile.dir, 'entry.cjs'))
