@@ -34,7 +34,7 @@ describe('dsh-skill-badge', () => {
       icon: './icon.svg',
       exports: { './locale/*.json': './locale/*.json' },
     })
-    for (const language of ['en', 'zh']) {
+    for (const language of ['en', 'id']) {
       expect(JSON.parse(await readFile(new URL(`../locale/${language}.json`, import.meta.url), 'utf8')))
         .toMatchObject({ meta: { title: 'DSH' } })
     }

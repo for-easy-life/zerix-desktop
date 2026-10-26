@@ -12,7 +12,7 @@ describe('Official on-demand catalog', () => {
       for (const text of [entry.meta.title, entry.meta.description]) {
         if (typeof text === 'string') throw new Error('Official metadata requires both shipped languages')
         expect(text.en).toMatch(/\S/)
-        expect(text.zh).toMatch(/\S/)
+        expect(text.id).toMatch(/\S/)
       }
       expect(entry).not.toHaveProperty('version')
     }

@@ -169,7 +169,7 @@ it('keeps modal arbitration and updates locale without replacing the iframe', as
   } finally { modal.remove() }
   press()
   const frame = body.view.getByTitle('NodeJS Inspector')
-  act(() => { locale.setLocale('zh') })
+  act(() => { locale.setLocale('id') })
   expect(body.view.getByTitle('NodeJS 诊断')).toBe(frame)
   act(() => { body.view.getByRole('button', { name: '收起' }).click() })
   expect(body.container.querySelector('section')?.hidden).toBe(true)
