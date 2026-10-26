@@ -469,7 +469,7 @@ describe('client bundle module requests', () => {
 
   it('rejects a malformed declaration instead of reading past it', () => {
     expect(() => requestedExternals('@foreasylife/zerix-client-fixture', { external: 'react' }))
-      .toThrow(/dsh\.client\.external must be a string array/)
+      .toThrow(/zerix\.client\.external must be a string array/)
   })
 })
 

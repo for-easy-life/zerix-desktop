@@ -151,18 +151,18 @@ describe('PermissionSelect', () => {
     fireEvent.click(autoOption)
 
     const dialog = screen.getByRole('dialog', { name: 'Aktifkan Tinjauan otomatis (eksperimental)?' })
-    expect(dialog.textContent).toContain('不使用沙箱')
-    expect(dialog.textContent).toContain('误放行或误拒绝')
+    expect(dialog.textContent).toContain('berjalan tanpa sandbox')
+    expect(dialog.textContent).toContain('keliru mengizinkan atau menolak')
     fireEvent.click(screen.getByRole('checkbox', { name: 'Saya memahami risiko-risiko ini dan ingin melanjutkan' }))
     fireEvent.click(screen.getByRole('button', { name: 'Aktifkan Tinjauan otomatis' }))
     expect(select).toHaveBeenCalledExactlyOnceWith('auto')
     act(() => { selection.set({ value: { currentValue: 'auto' } }) })
     await act(async () => {})
 
-    expect(trigger().getAttribute('aria-label')).toBe('访问模式，当前：Tinjauan otomatis')
+    expect(trigger().getAttribute('aria-label')).toBe('Mode akses, saat ini: Tinjauan otomatis')
     expect(trigger().textContent).toBe('Tinjauan otomatis')
     expect(trigger().querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(2)
-    expect(trigger().getAttribute('title')).toBe('无沙箱运行；每次原生工具调用和 PTC 内层调用前由同一模型进行实验性审查。')
+    expect(trigger().getAttribute('title')).toBe('Berjalan tanpa sandbox setelah tinjauan eksperimental oleh model yang sama atas setiap panggilan alat native dan panggilan internal PTC.')
   })
 
   it('revokes open UI when locked or either source disappears', () => {

@@ -130,9 +130,9 @@ describe('catalog and local closure', () => {
       expect(release.has(member.name), member.name).toBe(true)
     }
     expect(selection.workspaceNames).toEqual(expect.arrayContaining(selection.members.map(member => member.name)))
-    // A vendor package keeps its own version line, so a run must not assume one shared version.
-    expect(packages.get('@deepseek-ai/cordis')?.manifest.version)
-      .not.toBe(packages.get('@foreasylife/zerix-brand')?.manifest.version)
+    // The vendor package keeps its own manifest; the closure reads that declared version.
+    const vendor = JSON.parse(readFileSync(join(root, 'vendor/cordis/package.json'), 'utf8')) as { version?: unknown }
+    expect(packages.get('@deepseek-ai/cordis')?.manifest.version).toBe(vendor.version)
     // Nothing in this closure is built for another platform, on any host.
     expect(selection.foreignTargets).toEqual([])
   })
@@ -356,12 +356,12 @@ describe('registry HTTP', () => {
     const url = await servingRun({
       destination, artifacts: [artifact], workspaceNames: ['@scope/local', '@foreasylife/zerix-private-thing'],
     })
-    const owned = await fetch(`${url}@deepseek-ai%2fdsh-private-thing`)
+    const owned = await fetch(`${url}@foreasylife%2fzerix-private-thing`)
     expect(owned.status).toBe(404)
     const refusal = await owned.json() as { reason?: string }
     expect(refusal.reason ?? '').toContain('repository-owned')
     // A repository-owned name that is not even in the closure must never reach npm.
-    expect((await fetch(`${url}@deepseek-ai%2fdsh-private-thing/1.0.0`)).status).toBe(404)
+    expect((await fetch(`${url}@foreasylife%2fzerix-private-thing/1.0.0`)).status).toBe(404)
 
     const external = await fetch(`${url}@anthropic-ai%2fclaude-agent-sdk`, { redirect: 'manual' })
     expect(external.status).toBe(302)

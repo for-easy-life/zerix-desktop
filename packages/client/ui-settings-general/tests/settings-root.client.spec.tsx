@@ -174,18 +174,18 @@ describe('SettingsRoot trigger', () => {
     const presentation = { phase: 'installing' as const, version: '1.0.1' }
     const f = mount({ dictionary: idCopy, connectionState: 'connecting',
       desktopUpdate: { failed: false, opening: false, presentation } })
-    expect(screen.getByRole('button', { name: '正在准备重启…' })).toBeTruthy()
-    expect(screen.queryByText('重新连接中')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Bersiap untuk memulai ulang…' })).toBeTruthy()
+    expect(screen.queryByText('Menyambungkan kembali')).toBeNull()
     f.setDesktopUpdate({ failed: false, opening: false,
       presentation: { phase: 'error', version: presentation.version, failure: 'install' } })
-    expect(screen.queryByRole('button', { name: '重试更新' })).toBeNull()
-    expect(screen.getByText('重新连接中')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Coba lagi pembaruan' })).toBeNull()
+    expect(screen.getByText('Menyambungkan kembali')).toBeTruthy()
   })
   it.each([
     { column: 'expanded English', wide: true, dictionary: en, name: 'Settings' },
     { column: 'collapsed English', wide: false, dictionary: en, name: 'Settings' },
-    { column: 'expanded Chinese', wide: true, dictionary: idCopy, name: '设置' },
-    { column: 'collapsed Chinese', wide: false, dictionary: idCopy, name: '设置' },
+    { column: 'expanded Indonesian', wide: true, dictionary: idCopy, name: 'Pengaturan' },
+    { column: 'collapsed Indonesian', wide: false, dictionary: idCopy, name: 'Pengaturan' },
   ])('uses the locale name and accepts keyboard-style activation for the $column trigger', ({
     wide, dictionary, name,
   }) => {
@@ -236,21 +236,21 @@ describe('SettingsRoot trigger', () => {
     vi.useFakeTimers()
     const mounted = mount({ dictionary: idCopy })
     mounted.setConnectionState('connecting')
-    const attempt = screen.getByRole('button', { name: '连接中断，正在重试，点击立即重连' })
-    expect(attempt.textContent).toContain('重新连接中')
+    const attempt = screen.getByRole('button', { name: 'Menyambungkan kembali, sambungkan sekarang' })
+    expect(attempt.textContent).toContain('Menyambungkan kembali')
     fireEvent.click(attempt)
     expect(mounted.reconnect).toHaveBeenCalledOnce()
-    expect(attempt.textContent).toContain('重新连接中')
+    expect(attempt.textContent).toContain('Menyambungkan kembali')
     // An attempt that resolves mid-hold keeps its label until the hold ends.
     act(() => { vi.advanceTimersByTime(100) })
     mounted.setConnectionState('connected')
-    expect(screen.getByRole('button', { name: '连接中断，正在重试，点击立即重连' }).textContent)
-      .toContain('重新连接中')
+    expect(screen.getByRole('button', { name: 'Menyambungkan kembali, sambungkan sekarang' }).textContent)
+      .toContain('Menyambungkan kembali')
     act(() => { vi.advanceTimersByTime(700) })
-    expect(screen.getByRole('status', { name: '连接成功' })).toBeTruthy()
+    expect(screen.getByRole('status', { name: 'Terhubung' })).toBeTruthy()
     // The full two-second confirmation follows the delayed appearance.
     act(() => { vi.advanceTimersByTime(1_999) })
-    expect(screen.getByRole('status', { name: '连接成功' })).toBeTruthy()
+    expect(screen.getByRole('status', { name: 'Terhubung' })).toBeTruthy()
     act(() => { vi.advanceTimersByTime(1) })
     act(() => { vi.advanceTimersByTime(150) })
     expect(screen.queryByRole('status')).toBeNull()

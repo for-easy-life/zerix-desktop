@@ -106,7 +106,7 @@ async function write(path: string, content: string): Promise<void> {
 /**
  * Pin the harness home for the current test; the plugin resolves it from the
  * process environment and ignores row configuration.
- * @param home - absolute harness home that `$DSH_HOME` names.
+ * @param home - absolute harness home that `$ZERIX_HOME` names.
  */
 function pinHarnessHome(home: string): void {
   vi.stubEnv('DSH_HOME', home)
@@ -406,7 +406,7 @@ describe('workspace context instruction discovery', () => {
       const files = await discoverBaselineInstructionFiles({ cwd })
 
       expect(files.map(file => file.displayPath)).toEqual([
-        '$DSH_HOME/AGENTS.md',
+        '$ZERIX_HOME/AGENTS.md',
         'AGENTS.md',
         'CLAUDE.md',
         join('packages', 'CLAUDE.md'),
@@ -690,9 +690,9 @@ describe('workspace context instruction discovery', () => {
     const root = await tempRepo()
     const emptyHome = await tempRepo()
     // Isolate the default-home fallback: blank DSH_HOME is treated as unset, and
-    // the home dirs point at an empty dir so the default ~/.dsh holds no global
+    // the home dirs point at an empty dir so the default ~/.zerix holds no global
     // scope. Windows homedir() reads USERPROFILE (not HOME), so both must be
-    // stubbed or a real ~/.dsh/AGENTS.md would otherwise leak in.
+    // stubbed or a real ~/.zerix/AGENTS.md would otherwise leak in.
     vi.stubEnv('DSH_HOME', '')
     vi.stubEnv('HOME', emptyHome)
     if (process.platform === 'win32') vi.stubEnv('USERPROFILE', emptyHome)
@@ -725,7 +725,7 @@ describe('workspace context instruction discovery', () => {
       const files = await discoverBaselineInstructionFiles({ cwd: root, dshHome: ownerHome })
       const loaded = await loadBaselineInstructions({ cwd: root, dshHome: ownerHome, maxBytes: 65536 })
 
-      expect(files).toEqual([{ absolutePath: join(ownerHome, 'AGENTS.md'), displayPath: '$DSH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(ownerHome, 'AGENTS.md'), displayPath: '$ZERIX_HOME/AGENTS.md' }])
       expect(loaded?.text).toContain('owner-resolved rule')
       expect(loaded?.text).not.toContain('environment rule')
     } finally {
@@ -745,7 +745,7 @@ describe('workspace context instruction discovery', () => {
 
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(envHome, 'AGENTS.md'), displayPath: '$DSH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(envHome, 'AGENTS.md'), displayPath: '$ZERIX_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -764,7 +764,7 @@ describe('workspace context instruction discovery', () => {
       pinHarnessHome(emptyHome)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(envAgents, 'AGENTS.md'), displayPath: '$DSH_AGENTS_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(envAgents, 'AGENTS.md'), displayPath: '$ZERIX_AGENTS_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -787,8 +787,8 @@ describe('workspace context instruction discovery', () => {
       const loaded = await loadBaselineInstructions({ cwd: root, maxBytes: 65536 })
       const text = loaded?.text ?? ''
 
-      expect(text).toContain('Instructions from: $DSH_HOME/AGENTS.md\n\nharness home rule')
-      expect(text).toContain('Instructions from: $DSH_AGENTS_HOME/AGENTS.md\n\nshared agents rule')
+      expect(text).toContain('Instructions from: $ZERIX_HOME/AGENTS.md\n\nharness home rule')
+      expect(text).toContain('Instructions from: $ZERIX_AGENTS_HOME/AGENTS.md\n\nshared agents rule')
       expect(text.indexOf('harness home rule')).toBeLessThan(text.indexOf('shared agents rule'))
     } finally {
       vi.unstubAllEnvs()
@@ -823,11 +823,11 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('labels the default DSH home as ~/.dsh when HOME points at the configured default', async () => {
+  it('labels the default DSH home as ~/.zerix when HOME points at the configured default', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
-      await write(join(home, '.dsh/AGENTS.md'), 'global default rule')
+      await write(join(home, '.zerix/AGENTS.md'), 'global default rule')
 
       // A set DSH_HOME would override the homedir default and relabel the home.
       vi.stubEnv('DSH_HOME', '')
@@ -836,7 +836,7 @@ describe('workspace context instruction discovery', () => {
       const isolated = await import('@foreasylife/zerix-agent-instructions')
       const files = await isolated.discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files.map(file => file.displayPath)).toEqual(['~/.dsh/AGENTS.md'])
+      expect(files.map(file => file.displayPath)).toEqual(['~/.zerix/AGENTS.md'])
     } finally {
       vi.unstubAllEnvs()
       vi.doUnmock('node:os')
@@ -846,19 +846,19 @@ describe('workspace context instruction discovery', () => {
     }
   })
 
-  it('expands a ~/.dsh DSH_HOME to the operating-system home directory', async () => {
+  it('expands a ~/.zerix DSH_HOME to the operating-system home directory', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
-      await write(join(home, '.dsh/AGENTS.md'), 'global tilde rule')
+      await write(join(home, '.zerix/AGENTS.md'), 'global tilde rule')
 
       vi.resetModules()
       vi.doMock('node:os', () => ({ homedir: () => home }))
       const isolated = await import('@foreasylife/zerix-agent-instructions')
-      pinHarnessHome('~/.dsh')
+      pinHarnessHome('~/.zerix')
       const files = await isolated.discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(home, '.dsh/AGENTS.md'), displayPath: '~/.dsh/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(home, '.zerix/AGENTS.md'), displayPath: '~/.zerix/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       vi.doUnmock('node:os')
@@ -877,7 +877,7 @@ describe('workspace context instruction discovery', () => {
       pinHarnessHome(root)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files).toEqual([{ absolutePath: join(root, 'AGENTS.md'), displayPath: '$DSH_HOME/AGENTS.md' }])
+      expect(files).toEqual([{ absolutePath: join(root, 'AGENTS.md'), displayPath: '$ZERIX_HOME/AGENTS.md' }])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -1465,7 +1465,7 @@ describe('workspace context request injection', () => {
       const contexts = original.session.snapshotEvents().filter(event => event.type === 'user/message'
         && event.data.source.kind === 'agent-instructions')
       expect(contexts).toHaveLength(1)
-      expect(derivedText(original)).toContain('omitted $DSH_HOME/AGENTS.md')
+      expect(derivedText(original)).toContain('omitted $ZERIX_HOME/AGENTS.md')
       expect(derivedText(original)).not.toContain('global instruction')
       await syncAgentInstructions(ctx, original)
       await syncAgentInstructions(ctx, original)
@@ -2060,7 +2060,7 @@ describe('workspace context request injection', () => {
         kind: 'agent-instructions',
         changes: [{ action: 'remove', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE) }],
       })
-      expect(blocksText(pending?.content)).toContain('Instructions removed: $DSH_AGENTS_HOME/AGENTS.md')
+      expect(blocksText(pending?.content)).toContain('Instructions removed: $ZERIX_AGENTS_HOME/AGENTS.md')
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -2087,7 +2087,7 @@ describe('workspace context request injection', () => {
       await syncAgentInstructions(ctx, agent)
 
       const text = blocksText((await agentInstructionsOf(agent))?.content)
-      expect(text).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Additional instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
       expect(text).toContain('These user-global instructions apply to all work.')
       expect(text).toContain('shared delta rule')
       expect(text).not.toContain(AGENTS_GLOBAL_DIRECTORY)
@@ -2126,7 +2126,7 @@ describe('workspace context request injection', () => {
         await composeBaselinePrefix(ctx, agent)
 
         expect(derivedText(agent).match(/shared global rule/g)).toHaveLength(1)
-        expect(derivedText(agent)).not.toContain('$DSH_AGENTS_HOME/AGENTS.md')
+        expect(derivedText(agent)).not.toContain('$ZERIX_AGENTS_HOME/AGENTS.md')
         await syncAgentInstructions(ctx, agent)
         expect(agent.inbox.nextStep.filter(message => message.source.kind === 'agent-instructions')).toEqual([])
 
@@ -2152,14 +2152,14 @@ describe('workspace context request injection', () => {
             {
               action: winner === 'edit' ? 'replace' : 'remove',
               scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-              path: '$DSH_HOME/AGENTS.md',
+              path: '$ZERIX_HOME/AGENTS.md',
             },
-            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$DSH_AGENTS_HOME/AGENTS.md' },
+            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$ZERIX_AGENTS_HOME/AGENTS.md' },
           ],
         })
         const recoveredText = blocksText(pending[0]?.content)
-        expect(recoveredText).toContain(`${winner === 'edit' ? 'Updated instructions from:' : 'Instructions removed:'} $DSH_HOME/AGENTS.md`)
-        expect(recoveredText).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+        expect(recoveredText).toContain(`${winner === 'edit' ? 'Updated instructions from:' : 'Instructions removed:'} $ZERIX_HOME/AGENTS.md`)
+        expect(recoveredText).toContain('Additional instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
         expect(recoveredText).toContain('These user-global instructions apply to all work.')
         expect(recoveredText.match(/shared global rule/g)).toHaveLength(1)
         if (winner === 'edit') expect(recoveredText).toContain('new harness rule')
@@ -2227,8 +2227,8 @@ describe('workspace context request injection', () => {
           { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE) },
         ],
       })
-      expect(blocksText(recovered.content)).toContain('Updated instructions from: $DSH_HOME/AGENTS.md')
-      expect(blocksText(recovered.content)).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+      expect(blocksText(recovered.content)).toContain('Updated instructions from: $ZERIX_HOME/AGENTS.md')
+      expect(blocksText(recovered.content)).toContain('Additional instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
       expect(blocksText(recovered.content)).not.toContain('Additional instructions from: AGENTS.md')
       await appendAdditionalContexts(ctx, agent)
       await syncAgentInstructions(ctx, agent)
@@ -2256,7 +2256,7 @@ describe('workspace context request injection', () => {
       const agent = await stubAgent(root)
       const baseline = baselineInstructionState([{
         absolutePath: harnessPath,
-        displayPath: '$DSH_HOME/AGENTS.md',
+        displayPath: '$ZERIX_HOME/AGENTS.md',
         content: 'shared global rule',
         version: FsVersion('harness-v1'),
       }])
@@ -2287,8 +2287,8 @@ describe('workspace context request injection', () => {
       expect(recovered?.context.source).toMatchObject({
         kind: 'agent-instructions',
         changes: [
-          { action: 'replace', scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$DSH_HOME/AGENTS.md' },
-          { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$DSH_AGENTS_HOME/AGENTS.md' },
+          { action: 'replace', scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$ZERIX_HOME/AGENTS.md' },
+          { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$ZERIX_AGENTS_HOME/AGENTS.md' },
         ],
       })
       expect(blocksText(recovered?.context.content)).toContain('These user-global instructions apply to all work.')
@@ -2322,8 +2322,8 @@ describe('workspace context request injection', () => {
       await syncAgentInstructions(ctx, agent)
 
       const text = blocksText((await agentInstructionsOf(agent))?.content)
-      expect(text).toContain('Instructions removed: $DSH_HOME/AGENTS.md')
-      expect(text).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Instructions removed: $ZERIX_HOME/AGENTS.md')
+      expect(text).toContain('Additional instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
       expect(text).toContain('shared global rule')
       expect(text).not.toContain('agents-global')
     } finally {
@@ -2400,8 +2400,8 @@ describe('workspace context request injection', () => {
         await mountAgentInstructionsPlugin(ctx, { maxBytes: 65536 })
         const agent = await stubAgent(root)
         await composeBaselinePrefix(ctx, agent)
-        expect(derivedText(agent)).toContain('Instructions from: $DSH_HOME/AGENTS.md')
-        expect(derivedText(agent)).toContain('Instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+        expect(derivedText(agent)).toContain('Instructions from: $ZERIX_HOME/AGENTS.md')
+        expect(derivedText(agent)).toContain('Instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
 
         if (formation === 'shared-edited') {
           fs.entries.set(sharedPath, { type: 'file', content: duplicateText, version: FsVersion('shared-v2') })
@@ -2413,9 +2413,9 @@ describe('workspace context request injection', () => {
         expect(removal.source.changes).toContainEqual({
           action: 'remove',
           scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-          path: '$DSH_AGENTS_HOME/AGENTS.md',
+          path: '$ZERIX_AGENTS_HOME/AGENTS.md',
         })
-        expect(blocksText(removal.content)).toContain('Instructions removed: $DSH_AGENTS_HOME/AGENTS.md')
+        expect(blocksText(removal.content)).toContain('Instructions removed: $ZERIX_AGENTS_HOME/AGENTS.md')
         await appendAdditionalContexts(ctx, agent)
 
         fs.readTargets.length = 0
@@ -2436,13 +2436,13 @@ describe('workspace context request injection', () => {
             {
               action: winner === 'edit' ? 'replace' : 'remove',
               scope: sk(USER_GLOBAL_DIRECTORY, USER_GLOBAL_FILE),
-              path: '$DSH_HOME/AGENTS.md',
+              path: '$ZERIX_HOME/AGENTS.md',
             },
-            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$DSH_AGENTS_HOME/AGENTS.md' },
+            { action: 'set', scope: sk(AGENTS_GLOBAL_DIRECTORY, USER_GLOBAL_FILE), path: '$ZERIX_AGENTS_HOME/AGENTS.md' },
           ],
         })
         const promotedText = blocksText(promotion.content)
-        expect(promotedText).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+        expect(promotedText).toContain('Additional instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
         expect(promotedText).toContain('These user-global instructions apply to all work.')
         expect(promotedText.match(/global rule B/g)).toHaveLength(1)
         expect(fs.readTargets.filter(path => path === sharedPath)).toHaveLength(1)
@@ -2891,8 +2891,8 @@ describe('workspace context request injection', () => {
 
       const text = derivedText(agent)
       expect(text.match(/shared global rule/g)).toHaveLength(1)
-      expect(text).toContain('Instructions from: $DSH_HOME/AGENTS.md')
-      expect(text).not.toContain('Instructions from: $DSH_AGENTS_HOME/AGENTS.md')
+      expect(text).toContain('Instructions from: $ZERIX_HOME/AGENTS.md')
+      expect(text).not.toContain('Instructions from: $ZERIX_AGENTS_HOME/AGENTS.md')
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })
@@ -3484,7 +3484,7 @@ describe('workspace context request injection', () => {
     }
   })
 
-  it('labels a custom DSH_HOME as $DSH_HOME instead of pretending it is ~/.dsh', async () => {
+  it('labels a custom DSH_HOME as $ZERIX_HOME instead of pretending it is ~/.zerix', async () => {
     const root = await tempRepo()
     const home = await tempRepo()
     try {
@@ -3492,7 +3492,7 @@ describe('workspace context request injection', () => {
       pinHarnessHome(home)
       const files = await discoverBaselineInstructionFiles({ cwd: root })
 
-      expect(files.map(file => file.displayPath)).toEqual(['$DSH_HOME/AGENTS.md'])
+      expect(files.map(file => file.displayPath)).toEqual(['$ZERIX_HOME/AGENTS.md'])
     } finally {
       vi.unstubAllEnvs()
       await rm(root, { recursive: true, force: true })

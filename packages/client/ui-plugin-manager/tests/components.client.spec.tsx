@@ -793,15 +793,16 @@ describe('PluginManagerPage', () => {
     expect(english).toMatch(/badge-skill-preview\.svg$/)
     setLanguage(idCopy)
     const chinese = screen.getByRole('img', { name: idCopy.previewAlt.replace('{name}', name) })
-    expect(chinese.getAttribute('src')).toMatch(/badge-skill-preview\.zh\.svg$/)
+    expect(chinese.getAttribute('src')).toMatch(/badge-skill-preview\.svg$/)
     fireEvent.error(chinese)
     expect(screen.queryByRole('img')).toBeNull()
     expect(screen.getByRole('status').textContent).toBe(idCopy.previewUnavailable)
     fireEvent.click(screen.getByRole('switch', { name: idCopy.enableToggle.replace('{name}', name) }))
     expect(actions.setEnabled).toHaveBeenCalledWith(name, true)
+    // Indonesian shares the English asset, so its decode failure persists across the language switch.
     setLanguage(en)
-    expect(screen.getByRole('img').getAttribute('src')).toBe(english)
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('img')).toBeNull()
+    expect(screen.getByRole('status').textContent).toBe(en.previewUnavailable)
   })
 
   it('shows no preview for bundles without one', () => {
@@ -822,7 +823,7 @@ describe('PluginManagerPage', () => {
       .toBeTruthy()
     setLanguage(idCopy)
     expect(screen.getAllByRole('img')).toHaveLength(1)
-    expect(screen.getByRole('img').getAttribute('src')).toMatch(/voice-input-preview\.zh\.svg$/u)
+    expect(screen.getByRole('img').getAttribute('src')).toMatch(/voice-input-preview\.svg$/u)
   })
 
   it('shows metadata diagnostics without blocking management or displaying legacy descriptions', () => {
@@ -1269,7 +1270,7 @@ describe('PluginManagerPage', () => {
 
   it.each([
     { locale: en, placeholder: 'for example dsh-plugin-whale-pet' },
-    { locale: idCopy, placeholder: '例如 dsh-plugin-whale-pet' },
+    { locale: idCopy, placeholder: 'misalnya dsh-plugin-whale-pet' },
   ])('uses the package example in $placeholder and the install guide', ({ locale, placeholder }) => {
     const { actions, setLanguage } = renderTab({ install: { ...IDLE_INSTALL, open: true } })
     setLanguage(locale)
@@ -1799,8 +1800,8 @@ describe('PluginManagerPage', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: en.cancel }))
     expect(actions.closeInstall).toHaveBeenCalledOnce()
     setLanguage(idCopy)
-    expect(screen.getByRole('dialog', { name: kind === 'timeout' ? '连接 GitHub 超时' : '无法访问 GitHub' })).toBeTruthy()
-    expect(screen.getByText('请尝试其他安装来源。')).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: kind === 'timeout' ? 'Koneksi GitHub melebihi batas waktu' : 'Tidak dapat mengakses GitHub' })).toBeTruthy()
+    expect(screen.getByText('Coba sumber pemasangan lain.')).toBeTruthy()
     set({ install: { ...IDLE_INSTALL, open: true, mirrorRecovery: true, registries: REGISTRIES, registry: { kind: 'offered', registry: MIRROR } } })
     const form = within(screen.getByRole('dialog', { name: idCopy.installTitle }))
     expect(form.queryByText(idCopy.installDescription)).toBeNull()
@@ -1812,7 +1813,7 @@ describe('PluginManagerPage', () => {
     expect(form.getAllByRole('button')).toEqual([
       form.getByRole('button', { name: idCopy.close }),
       form.getByRole('button', { name: idCopy.installGuideToggle }),
-      form.getByRole('button', { name: '安装源 中国大陆镜像源' }),
+      form.getByRole('button', { name: `${idCopy.registryToggle} ${idCopy.registryNpmmirror}` }),
       form.getByRole('button', { name: idCopy.installRun }),
     ])
   })
@@ -1853,8 +1854,8 @@ describe('PluginManagerPage', () => {
     expect(screen.getByRole('button', { name: en.installUseGithubMirror })).toBeTruthy()
     setLanguage(idCopy)
     set({ install: failed })
-    expect(screen.getByRole('button', { name: '试试其他方式' })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: '改用国内镜像' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Coba cara lain' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Gunakan mirror Tiongkok daratan' })).toBeNull()
   })
 
   it('keeps the ordinary failure view for registry errors, other hosts, and unavailable mirrors', () => {

@@ -1761,7 +1761,7 @@ describe('plugin registration and config', () => {
     expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Zerix' }])
     expect(ctx.llm.listConfigurableProviders()).toEqual([{
       provider: 'deepseek-official',
-      displayName: 'DeepSeek',
+      displayName: 'Zerix',
       settingsNs: 'llm-zerix-api-key',
       settingsPath: [],
     }])

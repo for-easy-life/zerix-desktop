@@ -123,7 +123,7 @@ describe('PermissionRow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Hanya Baca' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'Akses Penuh' }))
     const dialog = screen.getByRole('dialog', { name: 'Aktifkan Akses Penuh?' })
-    const enable = screen.getByRole('button', { name: '启用Akses Penuh' })
+    const enable = screen.getByRole('button', { name: 'Aktifkan Akses Penuh' })
     expect((enable as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(enable)

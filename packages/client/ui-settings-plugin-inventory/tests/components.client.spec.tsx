@@ -109,9 +109,9 @@ const presetToggle = (): HTMLElement => screen.getByRole('button', { name: en.pr
 describe('PluginInventorySettingsTab', () => {
   it.each(['global', 'preset'])('shortens package and module name fallbacks in the %s inventory', async (scope) => {
     const names = [
-      ['@foreasylife/zerix-tool-subagent', 'tool-subagent'],
-      ['@foreasylife/zerix-host-web', 'web'],
-      ['@foreasylife/zerix-client-tabs', 'tabs'],
+      ['@foreasylife/zerix-tool-subagent', 'zerix-tool-subagent'],
+      ['@foreasylife/zerix-host-web', 'zerix-host-web'],
+      ['@foreasylife/zerix-client-tabs', 'zerix-client-tabs'],
       ['@deepseek-ai/cordis-plugin-hmr', 'hmr'],
       ['cordis:timer', 'timer'],
       ['@acme/dsh-sidebar/navigation', 'sidebar/navigation'],
@@ -146,7 +146,7 @@ describe('PluginInventorySettingsTab', () => {
       target: { value: '@foreasylife/zerix-tool-subagent' },
     })
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
-    expect(screen.getAllByRole('button', { name: /^tool-subagent, include:short-0-/ })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: /^zerix-tool-subagent, include:short-0-/ })).toHaveLength(2)
   })
 
   it('keeps authored locale titles verbatim when they resemble module names', async () => {
@@ -162,7 +162,7 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByRole('button', { name: 'dsh-Navigation, include:navigation, Enabled' })).toBeTruthy()
     locale.setLocale('id')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
-    expect(screen.getByRole('button', { name: 'dsh-导航, include:navigation, 已启用' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'dsh-导航, include:navigation, Aktif' })).toBeTruthy()
   })
 
   it('localizes global and preset metadata at render time while preserving identities and query state', async () => {
@@ -213,8 +213,8 @@ describe('PluginInventorySettingsTab', () => {
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
     expect(screen.getByText(idCopy.presetSubtitle).textContent).toBe(idCopy.presetSubtitle)
     expect(screen.getByText(idCopy.globalSubtitle).textContent).toBe(idCopy.globalSubtitle)
-    expect(screen.getByRole('button', { name: '导航, include:global-navigation, 已启用' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, 已启用' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '导航, include:global-navigation, Aktif' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, Aktif' })).toBeTruthy()
     expect(screen.getByText('全局导航控件')).toBeTruthy()
     expect(screen.getByText('运行会话命令')).toBeTruthy()
     expect(screen.getByText(idCopy.metadataError.replace('{error}', presetError))).toBeTruthy()
@@ -223,11 +223,11 @@ describe('PluginInventorySettingsTab', () => {
     for (const query of ['导航', '全局导航控件', '@acme/navigation', 'include:global-navigation']) {
       fireEvent.change(search, { target: { value: query } })
       expect(screen.getAllByRole('listitem')).toHaveLength(1)
-      expect(screen.getByRole('button', { name: '导航, include:global-navigation, 已启用' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: '导航, include:global-navigation, Aktif' })).toBeTruthy()
     }
     fireEvent.change(search, { target: { value: '运行会话命令' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
-    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, 已启用' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, Aktif' })).toBeTruthy()
     fireEvent.change(search, { target: { value: 'Run per session' } })
     expect(screen.getByText(idCopy.emptySearch)).toBeTruthy()
     locale.setLocale('en')
@@ -271,16 +271,16 @@ describe('PluginInventorySettingsTab', () => {
     locale.setLocale('id')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
     for (const [name, description] of [
-      ['sidebar/navigation, include:navigation, 已启用', 'Navigation description.'],
-      ['English title, include:commands, 已启用', '中文命令说明。'],
-      ['主题插件, include:theme, 已启用', '中文主题说明。'],
+      ['sidebar/navigation, include:navigation, Aktif', 'Navigation description.'],
+      ['English title, include:commands, Aktif', '中文命令说明。'],
+      ['主题插件, include:theme, Aktif', '中文主题说明。'],
     ] as const) {
       const card = screen.getByRole('button', { name })
       expect(screen.getByText(description)).toBeTruthy()
       expect(document.getElementById(card.getAttribute('aria-describedby')!)?.textContent).toBe(description)
     }
     expect(screen.queryByText('Package description.')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '主题插件, include:theme, 已启用' }))
+    fireEvent.click(screen.getByRole('button', { name: '主题插件, include:theme, Aktif' }))
     expect(view.container.querySelector('[data-loader-entry]')?.textContent).toBe('include:theme')
     expect(screen.getByText(idCopy.moduleLabel).nextElementSibling?.textContent).toBe('@acme/dsh-theme/client')
 
@@ -406,9 +406,9 @@ describe('PluginInventorySettingsTab', () => {
       }],
     })
 
-    expect(screen.getByRole('button', { name: 'tool-subagent, tool-subagent-primary, Enabled' })
+    expect(screen.getByRole('button', { name: 'zerix-tool-subagent, tool-subagent-primary, Enabled' })
       .getAttribute('aria-expanded')).toBe('false')
-    const secondary = screen.getByRole('button', { name: `tool-subagent, ${longId}, Disabled` })
+    const secondary = screen.getByRole('button', { name: `zerix-tool-subagent, ${longId}, Disabled` })
     expect(secondary.getAttribute('aria-expanded')).toBe('false')
     expect(secondary.children).toHaveLength(2)
     expect(secondary.children[0]?.textContent).toContain('tool-subagent')
@@ -417,8 +417,8 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByTitle(longId).textContent).toBe(subtitle)
 
     fireEvent.change(screen.getByRole('searchbox', { name: en.search }), { target: { value: 'include:agent-presets:tool-subagent-secondary' } })
-    expect(screen.queryByRole('button', { name: 'tool-subagent, tool-subagent-primary, Enabled' })).toBeNull()
-    const filteredSecondary = screen.getByRole('button', { name: `tool-subagent, ${longId}, Disabled` })
+    expect(screen.queryByRole('button', { name: 'zerix-tool-subagent, tool-subagent-primary, Enabled' })).toBeNull()
+    const filteredSecondary = screen.getByRole('button', { name: `zerix-tool-subagent, ${longId}, Disabled` })
     fireEvent.click(filteredSecondary)
     expect(filteredSecondary.getAttribute('aria-expanded')).toBe('true')
   })
@@ -456,7 +456,7 @@ describe('PluginInventorySettingsTab', () => {
     // Rows the presets took over sit inline, marked instead of plainly disabled.
     expect(screen.getAllByText(en.presetEnabledTag)).toHaveLength(2)
 
-    fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash-host, Via presets' }))
+    fireEvent.click(screen.getByRole('button', { name: 'zerix-tool-bash, bash-host, Via presets' }))
     expect(screen.getByText(en.presetProvidedDetail)).toBeTruthy()
     expect(screen.getByText(en.enabledIn)).toBeTruthy()
     expect(screen.getByText('标准模式 · ptc')).toBeTruthy()
@@ -487,7 +487,7 @@ describe('PluginInventorySettingsTab', () => {
 
     pickPreset('ptc')
     expect(view.container.querySelectorAll('[data-plugin-scope="preset"] li')).toHaveLength(3)
-    fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash, Enabled' }))
+    fireEvent.click(screen.getByRole('button', { name: 'zerix-tool-bash, bash, Enabled' }))
     // An unnamed preset labels its source by id.
     expect(screen.getByText(en.fromPreset).nextElementSibling?.textContent).toBe('ptc')
 
@@ -540,7 +540,7 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByText(en.fromPreset).nextElementSibling?.textContent).toBe('Localized standard')
 
     fireEvent.click(globalToggle())
-    fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash-host, Via presets' }))
+    fireEvent.click(screen.getByRole('button', { name: 'zerix-tool-bash, bash-host, Via presets' }))
     expect(screen.getByText('Localized standard · Localized ptc')).toBeTruthy()
   })
 

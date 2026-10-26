@@ -170,7 +170,7 @@ it('reports a failed developer-tool write and allows retry', async () => {
 describe('current version', () => {
   it.each([
     ['Current version: 1.2.3-rc.4', en],
-    ['当前版本：1.2.3-rc.4', id],
+    ['Versi saat ini: 1.2.3-rc.4', id],
   ])('renders the localized release label %s', (expected, dictionary) => {
     vi.stubEnv('DSH_CLIENT_VERSION', '1.2.3-rc.4')
     const translate: TriggerContentProps['t'] = (key, params) => {
@@ -241,8 +241,8 @@ describe('Host release change confirmation', () => {
     expect(screen.getByRole('dialog').textContent).toContain('Serviceaaaaaaabbbbbbb' + 'Page0.2.00.2.1')
     cleanup()
     prompt({ page: { version: '0.2.1' }, previous: { version: '0.2.1' }, host: { version: '0.2.1', commit: 'bbbbbbb' } }, id)
-    expect(screen.getByRole('dialog', { name: '服务版本变化' }).textContent)
-      .toContain('服务未解析bbbbbbb页面未解析bbbbbbb')
+    expect(screen.getByRole('dialog', { name: 'Versi layanan berubah' }).textContent)
+      .toContain('LayananTidak diketahuibbbbbbbHalamanTidak diketahuibbbbbbb')
     cleanup()
     prompt({ page: undefined, previous: undefined, host: { version: '0.2.1' } })
     expect(screen.getByRole('dialog').textContent).toContain('ServiceUnknown0.2.1PageUnknown0.2.1')

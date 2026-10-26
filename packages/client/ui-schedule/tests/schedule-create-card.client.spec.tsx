@@ -229,13 +229,13 @@ describe('ScheduleCreateCard', () => {
 
   it('opens the task in the active locale', () => {
     render(<ScheduleCreateCard {...props(settled(dailyTask), vi.fn(), makeTranslate(id))} />)
-    expect(screen.getByRole('button', { name: '打开任务详情：Check the deployment' })).toBeDefined()
-    expect(screen.getByRole('button', { name: '打开' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Buka detail tugas: Check the deployment' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Buka' })).toBeDefined()
   })
 
   it('shows the weekly frequency in the active locale', () => {
     render(<ScheduleCreateCard {...props(settled(weeklyTask), vi.fn(), makeTranslate(id))} />)
-    expect(screen.getByText(`每周一、三 09:00（${zoneLabel('Asia/Shanghai', makeTranslate(id))}）`)).toBeDefined()
+    expect(screen.getByText(`Setiap Sen, Rab pukul 09:00 (${zoneLabel('Asia/Shanghai', makeTranslate(id))})`)).toBeDefined()
   })
 
   it('keeps a pending call as a title row with no open action and no result body', () => {

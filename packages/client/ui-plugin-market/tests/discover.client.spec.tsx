@@ -448,8 +448,8 @@ describe('DiscoverSection', () => {
 
   it('renders the Chinese copy and dates', () => {
     renderTab({}, id)
-    expect(screen.getByRole('button', { name: '切换插件市场，当前为 甲市场' })).toBeTruthy()
-    expect(card('dsh-a').getByText('甲')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Ganti pasar plugin, saat ini Alpha market' })).toBeTruthy()
+    expect(card('dsh-a').getByText('Alpha')).toBeTruthy()
     expect(card('dsh-a').getByText(/^1\.0\.0 · Jane · 2026年9月/)).toBeTruthy()
     expect(card('dsh-b').getByText(id.statusInstalled)).toBeTruthy()
   })
