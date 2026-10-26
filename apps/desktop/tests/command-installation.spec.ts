@@ -257,6 +257,35 @@ describe.skipIf(process.platform === 'win32')('macOS command entry ownership', (
     expect(await readFile(f.options.launcher, 'utf8')).toBe('desktop\n')
   })
 
+  it('installs, repairs and removes secondary alias links alongside the primary command', async () => {
+    const f = await fixture()
+    const aliasLauncher = join(f.root, 'desktop-alias-launcher')
+    const aliasDestination = join(f.root, 'zrx')
+    await writeFile(aliasLauncher, 'desktop-alias\n', { mode: 0o755 })
+    const options = {
+      ...f.options,
+      destination: join(f.root, 'zerix'),
+      aliases: [{ destination: aliasDestination, launcher: aliasLauncher }],
+    }
+    const before = await inspectFileCommand(options)
+    expect(before.managed).toBe(false)
+    const installed = await installFileCommand(options, before.fingerprint)
+    expect(installed.managed).toBe(true)
+    expect(installed.available).toBe(true)
+    expect(await readlink(options.destination)).toBe(options.launcher)
+    expect(await readlink(aliasDestination)).toBe(aliasLauncher)
+    await unlink(aliasDestination)
+    const broken = await inspectFileCommand(options)
+    expect(broken.managed).toBe(true)
+    expect(broken.available).toBe(false)
+    const repaired = await installFileCommand(options, broken.fingerprint)
+    expect(repaired.available).toBe(true)
+    expect(await readlink(aliasDestination)).toBe(aliasLauncher)
+    await removeFileCommand(options, repaired.fingerprint)
+    await expect(lstat(options.destination)).rejects.toMatchObject({ code: 'ENOENT' })
+    await expect(lstat(aliasDestination)).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('serializes simultaneous choices so only one stale snapshot can install', async () => {
     const f = await fixture()
     const state = await inspectFileCommand(f.options)
