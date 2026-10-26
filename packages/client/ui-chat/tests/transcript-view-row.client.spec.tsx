@@ -69,7 +69,7 @@ describe('TranscriptViewRow', () => {
   it.each([
     [en, 'Work details', 'When to Collapse Work Details',
       'Choose when to automatically collapse work details', 'On completion', 'On next message'],
-    [id, '工作步骤展示', '工作步骤收起时机', '选择何时自动收起工作步骤', '回答结束后', '下次有新消息时'],
+    [id, 'Detail pekerjaan', 'Kapan Detail Pekerjaan Diciutkan', 'Pilih kapan detail pekerjaan diciutkan secara otomatis', 'Saat selesai', 'Pada pesan berikutnya'],
   ] as const)('selects either collapse timing independently with localized labels (%s)', (dictionary, detailTitle, title, description, completion, nextInput) => {
     const b = mount('standard', dictionary)
     const titleElement = screen.getByText(title)
@@ -146,18 +146,18 @@ describe('TranscriptViewRow', () => {
 
   it('shows all four work-detail values in Chinese', () => {
     const b = mount('compact', id)
-    expect(screen.getByText('工作步骤展示')).toBeDefined()
-    expect(screen.getByText('选择希望看到多少工具调用细节')).toBeDefined()
-    fireEvent.click(screen.getByRole('button', { name: '简洁' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: '标准' }))
+    expect(screen.getByText('Detail pekerjaan')).toBeDefined()
+    expect(screen.getByText('Pilih berapa banyak detail yang ditampilkan untuk panggilan alat')).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Ringkas' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Standar' }))
     expect(b.setTranscriptView).toHaveBeenLastCalledWith('standard')
-    fireEvent.click(screen.getByRole('button', { name: '标准' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: '详细' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Standar' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Terperinci' }))
     expect(b.setTranscriptView).toHaveBeenLastCalledWith('detailed')
-    fireEvent.click(screen.getByRole('button', { name: '详细' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: '完全展开' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Terperinci' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Lengkap' }))
     expect(b.setTranscriptView).toHaveBeenLastCalledWith('verbose')
-    expect(screen.getByRole('button', { name: '完全展开' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Lengkap' })).toBeDefined()
   })
 
   it('returns focus before publishing a mode change without refocusing after the menu closes', async () => {
@@ -207,7 +207,7 @@ describe('LinkOpeningRow', () => {
 
   it.each([
     [en, 'Open chat links in', 'Choose where to open web links', 'In-App Sidebar', 'Default Browser'],
-    [id, '网页链接默认打开方式', '对话中网页链接的打开位置', '应用内侧边栏', '默认浏览器'],
+    [id, 'Buka tautan obrolan di', 'Pilih tempat membuka tautan web', 'Bilah Samping Dalam Aplikasi', 'Browser Bawaan'],
   ] as const)('selects either destination using localized labels (%s)', (dictionary, title, description, sidebar, newTab) => {
     const b = mount('compact', dictionary)
     const source = createSnapshotStore<LinkOpening>('sidebar')

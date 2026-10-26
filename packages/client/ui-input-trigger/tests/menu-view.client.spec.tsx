@@ -108,7 +108,7 @@ describe('MenuView', () => {
     // The icon token renders as an SVG glyph, not text.
     expect(options[0]?.querySelector('svg')).not.toBeNull()
     expect(options[1]?.querySelector('svg')).toBeNull()
-    const status = screen.getByRole('status', { name: '正在加载…' })
+    const status = screen.getByRole('status', { name: 'Memuat…' })
     expect(status.children).toHaveLength(2)
   })
 
@@ -138,7 +138,7 @@ describe('MenuView', () => {
       highlight: null,
     }))
     expect(screen.queryByText('reference')).toBeNull()
-    expect(screen.getByRole('status', { name: '正在加载…' })).toBeTruthy()
+    expect(screen.getByRole('status', { name: 'Memuat…' })).toBeTruthy()
   })
 
   it('renders retained items instead of skeletons while a refinement is pending', () => {
@@ -159,7 +159,7 @@ describe('MenuView', () => {
         { source: 'skill', status: 'pending', items: [] },
       ],
     }))
-    expect(titles(view.container)).toEqual(['指令', 'mystery', '技能'])
+    expect(titles(view.container)).toEqual(['Perintah', 'mystery', 'Skill'])
   })
 
   it('renders contiguous candidate sections once without changing option indexes', () => {
@@ -200,7 +200,7 @@ describe('MenuView', () => {
       }],
       highlight: { source: 'reference', index: 0 },
     }))
-    const chevrons = screen.getAllByRole('button', { name: '进入目录' })
+    const chevrons = screen.getAllByRole('button', { name: 'Telusuri folder' })
     expect(chevrons).toHaveLength(1)
     // The chevron drills; the row body still settles the pick untouched.
     fireEvent.mouseDown(chevrons[0]!)
@@ -346,7 +346,7 @@ describe('MenuView', () => {
       { label: 'src', value: 'src' },
       { label: 'module1', value: 'module1', current: true },
     ]]]))
-    const nav = screen.getByRole('navigation', { name: '目录导航' })
+    const nav = screen.getByRole('navigation', { name: 'Navigasi folder' })
     expect([...nav.querySelectorAll('button')].map(button => button.textContent))
       .toEqual(['Workspace', 'src', 'module1'])
     // The listbox holds options alone; the header is its sibling, not a row.
@@ -358,7 +358,7 @@ describe('MenuView', () => {
       { label: 'Workspace', value: 'root' },
       { label: 'src', value: 'src', current: true },
     ]]]))
-    const crumbs = screen.getByRole('navigation', { name: '目录导航' }).querySelectorAll('button')
+    const crumbs = screen.getByRole('navigation', { name: 'Navigasi folder' }).querySelectorAll('button')
     expect(fireEvent.mouseDown(crumbs[0]!)).toBe(false)
     expect(onCrumb).toHaveBeenCalledWith('command', 0)
     onCrumb.mockClear()

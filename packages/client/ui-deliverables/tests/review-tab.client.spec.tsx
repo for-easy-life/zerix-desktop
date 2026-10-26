@@ -71,7 +71,7 @@ describe('review addresses', () => {
     const definition = changesReviewDefinition(makeTranslate(id))
     expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['zerix-resource://changes-review/**'] })
     expect(definition.canOpen?.(ADDRESS)).toBe(true)
-    expect(definition.title(ADDRESS)).toBe('第 2 轮改动')
+    expect(definition.title(ADDRESS)).toBe('Tinjauan · giliran 2')
     for (const bad of [
       'zerix-resource://file/session/viewed/a.ts', 'zerix-resource://changes-review/session/viewed/5',
       'zerix-resource://changes-review/session//5/2', 'zerix-resource://changes-review/session/viewed/x/2',
@@ -368,7 +368,7 @@ describe('ReviewTab', () => {
     summaries.state.set({ [SUMMARY_URL]: 'missing' })
     const missing = mount({ summaries, locale: id })
     expect(missing.view.getByText(id['diff.missing'])).toBeTruthy()
-    expect(missing.view.getByText('第 2 轮改动')).toBeTruthy()
+    expect(missing.view.getByText('Tinjauan · giliran 2')).toBeTruthy()
     missing.view.unmount()
     summaries.state.set({ [SUMMARY_URL]: summary })
     const diffs = new ChangesDiffStore()
@@ -397,7 +397,7 @@ describe('ReviewTab', () => {
     })
     expect(view.container.querySelector('[data-review-view]')?.getAttribute('data-review-view')).toBe('unified')
     expect(view.container.querySelectorAll('[data-diff-line]')).toHaveLength(MAX_RENDERED_LINES)
-    expect(view.container.querySelector('[data-diff-truncated]')?.textContent).toBe(`只显示前 ${MAX_RENDERED_LINES} 行`)
+    expect(view.container.querySelector('[data-diff-truncated]')?.textContent).toBe(`Menampilkan ${MAX_RENDERED_LINES} baris pertama`)
   })
 
   it('falls back to the first file for an index the summary does not list, and forgets its state with the tab', () => {

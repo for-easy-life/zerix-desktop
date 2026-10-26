@@ -74,14 +74,14 @@ describe('JobListAction visibility', () => {
       outputJob(),
       job({ id: 'subagent-1' as JobView['id'], kind: 'subagent', label: 'explore' }),
     ])} />)
-    expect(screen.getByRole('button', { name: '2 个后台任务运行中' })).toBeDefined()
+    expect(screen.getByRole('button', { name: '2 tugas latar belakang berjalan' })).toBeDefined()
   })
 
   it('falls back to the total when nothing is live', () => {
     render(<JobListAction {...props([
       job({ status: 'completed', finishedAt: 1_700_000_003_000 }),
     ])} />)
-    expect(screen.getByRole('button', { name: '1 个后台任务' })).toBeDefined()
+    expect(screen.getByRole('button', { name: '1 tugas latar belakang' })).toBeDefined()
   })
 })
 
@@ -90,7 +90,7 @@ describe('JobListAction rows', () => {
     render(<JobListAction {...props([
       job({ id: 'subagent-1' as JobView['id'], kind: 'subagent', label: 'explore the repo', status: 'completed', finishedAt: 1_700_000_003_000 }),
     ])} />)
-    expect(screen.getByRole('button', { name: '1 个后台任务' })).toBeDefined()
+    expect(screen.getByRole('button', { name: '1 tugas latar belakang' })).toBeDefined()
     openList()
     expect(screen.getByText('explore the repo')).toBeDefined()
     expect(screen.queryByRole('button', { name: idCopy['row.expandAria'].replace('{label}', 'explore the repo') })).toBeNull()
@@ -161,12 +161,12 @@ describe('JobListAction rows', () => {
     ])} />)
     openList()
     fireEvent.click(screen.getByRole('button', { name: idCopy['section.settledCount'].replace('{count}', '3') }))
-    expect(screen.getByText('5秒')).toBeDefined()
-    expect(screen.getByText('12秒')).toBeDefined()
-    expect(screen.getByText('1小时3分')).toBeDefined()
-    expect(screen.getByText('1分12秒')).toBeDefined()
+    expect(screen.getByText('5 dtk')).toBeDefined()
+    expect(screen.getByText('12 dtk')).toBeDefined()
+    expect(screen.getByText('1 jam 3 mnt')).toBeDefined()
+    expect(screen.getByText('1 mnt 12 dtk')).toBeDefined()
     act(() => { vi.advanceTimersByTime(1_000) })
-    expect(screen.getByText('6秒')).toBeDefined()
+    expect(screen.getByText('6 dtk')).toBeDefined()
   })
 
   it('lists rows with kind, label, and detail-or-status', () => {
@@ -183,7 +183,7 @@ describe('JobListAction rows', () => {
     expect(items[0]?.textContent).toContain('pnpm run build')
     // A live row's second line is kind · duration; the status word only
     // appears through a detail (none while running).
-    expect(items[0]?.textContent).toMatch(/小时|分|秒/)
+    expect(items[0]?.textContent).toMatch(/jam|mnt|dtk/)
     expect(items[2]?.textContent).toContain('exit code: 3')
   })
 
@@ -245,7 +245,7 @@ describe('JobListAction rows', () => {
     ])} />)
     openList()
     fireEvent.click(screen.getByRole('button', { name: idCopy['section.settledCount'].replace('{count}', '3') }))
-    for (const word of ['已完成', '已取消', '已失败']) {
+    for (const word of ['selesai', 'dibatalkan', 'gagal']) {
       expect(within(screen.getByRole('list')).getByText(word)).toBeDefined()
     }
     expect([...screen.getByRole('list').querySelectorAll('li [data-state]')].map(node => node.getAttribute('data-state')))
@@ -289,7 +289,7 @@ describe('JobListAction observation', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(440)
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
     const { container } = render(<JobListAction {...props([outputJob()])} />)
-    const trigger = screen.getByRole('button', { name: '1 个后台任务运行中' })
+    const trigger = screen.getByRole('button', { name: '1 tugas latar belakang berjalan' })
     const anchor = vi.spyOn(trigger.parentElement!, 'getBoundingClientRect')
       .mockReturnValue(new DOMRect(344, 40, 180, 28))
     fireEvent.click(trigger)
@@ -315,7 +315,7 @@ describe('JobListAction observation', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(600)
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(120)
     render(<JobListAction {...props([outputJob()])} />)
-    const trigger = screen.getByRole('button', { name: '1 个后台任务运行中' })
+    const trigger = screen.getByRole('button', { name: '1 tugas latar belakang berjalan' })
     vi.spyOn(trigger.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(4, 540, 180, 28))
     fireEvent.click(trigger)
     const menu = screen.getByRole('list', { name: idCopy['list.aria'] })
@@ -328,7 +328,7 @@ describe('JobListAction observation', () => {
     const stop = vi.fn()
     const observe = vi.fn(() => stop)
     const { container, unmount } = render(<JobListAction {...props([outputJob()], observe)} />)
-    const trigger = screen.getByRole('button', { name: '1 个后台任务运行中' })
+    const trigger = screen.getByRole('button', { name: '1 tugas latar belakang berjalan' })
     trigger.focus()
     fireEvent.click(trigger)
     const list = screen.getByRole('list', { name: idCopy['list.aria'] })
@@ -371,7 +371,7 @@ describe('JobListAction observation', () => {
       outputJob({ id: 'bash-2' as JobView['id'], status: 'completed', finishedAt: 3 }),
     ]
     const { rerender } = render(<JobListAction {...props(settledPair)} />)
-    expect(screen.getByRole('button', { name: '2 个后台任务' })).toBeDefined()
+    expect(screen.getByRole('button', { name: '2 tugas latar belakang' })).toBeDefined()
     openList()
     const list = screen.getByRole('list', { name: idCopy['list.aria'] })
     fireEvent.keyDown(list, { key: 'a' })
@@ -426,7 +426,7 @@ describe('JobListAction observation', () => {
     openList()
     fireEvent.click(screen.getByRole('button', { name: idCopy['row.expandAria'].replace('{label}', 'pnpm run build') }))
     expect(screen.getByText(idCopy['output.gap'])).toBeDefined()
-    expect(screen.getByText('实时输出流中断：connection lost')).toBeDefined()
+    expect(screen.getByText('aliran output langsung terputus: connection lost')).toBeDefined()
   })
 
   it('bridges Tab between the trigger and the portaled list and closes on Escape', () => {

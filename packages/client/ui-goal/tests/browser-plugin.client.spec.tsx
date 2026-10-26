@@ -379,8 +379,8 @@ describe('GoalDock adapter', () => {
     const t = makeTranslate(idCopy, commonId)
     const props = { useProjection, useGoalActivation, ...actions, t } as unknown as Parameters<typeof GoalDock>[0]
     const rendered = render(<GoalDock {...props} />)
-    expect(rendered.getByText('已暂停的目标')).toBeTruthy()
-    expect(screen.getByRole('button', { name: '恢复目标' })).toBeTruthy()
+    expect(rendered.getByText('Tujuan nonaktif')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Lanjutkan tujuan' })).toBeTruthy()
     expect(rendered.queryByRole('button', { name: '暂停目标' })).toBeNull()
   })
 })

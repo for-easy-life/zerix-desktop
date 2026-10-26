@@ -42,9 +42,9 @@ function mount(overrides: Partial<FeedbackDialogState> = {}) {
 
 describe('FeedbackDialog', () => {
   it('owns the conversation-log disclosure and stability category in both supported locales', () => {
-    expect(id['dialog.hint']).toBe('填写详情以帮助我们改进体验，提交内容会包括当前对话的日志')
+    expect(id['dialog.hint']).toBe('Tambahkan detail untuk membantu kami meningkatkan kualitas. Pengiriman Anda akan menyertakan log percakapan saat ini.')
     expect(en['dialog.hint']).toBe('Add details to help us improve. Your submission will include the current conversation log.')
-    expect(id['category.service-stability']).toBe('稳定性和速度')
+    expect(id['category.service-stability']).toBe('Stabilitas dan kecepatan')
     expect(en['category.service-stability']).toBe('Stability and speed')
   })
 

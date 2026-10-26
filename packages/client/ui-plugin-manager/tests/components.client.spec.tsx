@@ -198,7 +198,7 @@ function renderTab(
     actions,
     set: (next: Partial<PluginManagerState>) => { act(() => { store.set({ ...store.getSnapshot(), ...next }) }) },
     setLanguage: (dict: typeof en) => {
-      locale.setLocale(dict === idCopy ? 'zh' : 'en')
+      locale.setLocale(dict === idCopy ? 'id' : 'en')
       currentT = translate(dict)
       rerender(contents())
     },
