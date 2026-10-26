@@ -9,9 +9,12 @@ import { join } from 'node:path'
  * @param platform - Target Desktop operating system.
  */
 export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win32'): void {
-  const name = platform === 'win32' ? 'dsh.cmd' : 'dsh'
-  const command = join(destination, 'bin', name)
+  const source = join(import.meta.dirname, '..', 'cli', platform === 'win32' ? 'zerix.cmd' : 'zerix')
+  const names = platform === 'win32' ? ['zerix.cmd', 'zrx.cmd'] : ['zerix', 'zrx']
   mkdirSync(join(destination, 'bin'), { recursive: true })
-  copyFileSync(join(import.meta.dirname, '..', 'cli', name), command)
-  if (platform === 'darwin') chmodSync(command, 0o755)
+  for (const name of names) {
+    const command = join(destination, 'bin', name)
+    copyFileSync(source, command)
+    if (platform === 'darwin') chmodSync(command, 0o755)
+  }
 }

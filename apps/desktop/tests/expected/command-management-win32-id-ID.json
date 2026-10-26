@@ -2,9 +2,9 @@
   "dialogs": [
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Tambahkan perintah Desktop ke terminal Anda.",
-      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd",
       "buttons": [
         "Pasang",
         "Batal"
@@ -14,9 +14,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop terpasang.",
-      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah dsh saat ini: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd\n\nPerintah zerix saat ini: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -27,9 +27,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop perlu diperbaiki.",
-      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -40,9 +40,9 @@
     },
     {
       "type": "warning",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Perintah Desktop terpasang.",
-      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah dsh saat ini: C:\\Program Files\\nodejs\\dsh.cmd\n\ndsh lain yang diprioritaskan. Hapus atau ubah urutan instalasi tersebut untuk memakai perintah Desktop secara bawaan. Anda juga dapat menjalankan perintah Desktop lewat path lengkapnya.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd\n\nPerintah zerix saat ini: C:\\Program Files\\nodejs\\zerix.cmd\n\nzerix lain yang diprioritaskan. Hapus atau ubah urutan instalasi tersebut untuk memakai perintah Desktop secara bawaan. Anda juga dapat menjalankan perintah Desktop lewat path lengkapnya.",
       "buttons": [
         "Tutup",
         "Perbaiki",
@@ -53,9 +53,9 @@
     },
     {
       "type": "info",
-      "title": "Kelola Perintah dsh",
+      "title": "Kelola Perintah zerix",
       "message": "Tambahkan perintah Desktop ke terminal Anda.",
-      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\dsh.cmd\n\nPerintah shell Anda tidak dapat diverifikasi. Alias atau instalasi dsh lain mungkin diprioritaskan.",
+      "detail": "Perintah Desktop: C:\\Users\\user\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\cli\\bin\\zerix.cmd\n\nPerintah shell Anda tidak dapat diverifikasi. Alias atau instalasi zerix lain mungkin diprioritaskan.",
       "buttons": [
         "Pasang",
         "Batal"
