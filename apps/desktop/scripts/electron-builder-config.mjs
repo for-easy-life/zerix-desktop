@@ -66,6 +66,10 @@ export function createElectronBuilderConfig(
   if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
   const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
   const packagesWindows = resolvedPlatform === 'win32'
+  const windowsTarget = env.DSH_DESKTOP_WINDOWS_TARGET ?? 'nsis'
+  if (!['nsis', 'msix', 'appx'].includes(windowsTarget)) {
+    throw new Error('desktop package: DSH_DESKTOP_WINDOWS_TARGET must be nsis, msix or appx')
+  }
   const policy = packagesMacOS && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
   const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
@@ -256,7 +260,8 @@ export function createElectronBuilderConfig(
         publisherName: windowsSigner === undefined ? undefined : resolveWindowsUpdatePublisher(env.DSH_DESKTOP_WINDOWS_CER_FILE),
         signingHashAlgorithms: ['sha256'],
       },
-      target: ['nsis'],
+      // electron-builder has no msix target; its appx target runs makeappx, which writes MSIX for a .msix path.
+      target: [windowsTarget === 'nsis' ? 'nsis' : 'appx'],
     },
     linux: {
       executableName: 'zerix',
@@ -273,6 +278,14 @@ export function createElectronBuilderConfig(
       allowToChangeInstallationDirectory: false,
       installerLanguages: ['en_US', 'zh_CN'],
       differentialPackage: true,
+    },
+    appx: {
+      applicationId: 'ZerixDesktop',
+      identityName: 'ZerixDesktop',
+      displayName: 'Zerix Desktop',
+      publisherDisplayName: 'For Easy Life',
+      languages: ['en-US', 'zh-CN'],
+      artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.${windowsTarget === 'msix' ? 'msix' : 'appx'}`,
     },
     detectUpdateChannel: false,
     publish: update === undefined ? null : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],

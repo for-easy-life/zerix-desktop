@@ -1,7 +1,8 @@
 import { tmpdir } from 'node:os'
 import { readFileSync } from 'node:fs'
 import { Arch, Platform } from 'electron-builder'
-import { Packager } from 'app-builder-lib'
+import { Packager, type Configuration } from 'app-builder-lib'
+import { validateConfiguration } from 'app-builder-lib/out/util/config/config.js'
 import { describe, expect, it, vi } from 'vitest'
 
 const { execute } = vi.hoisted(() => ({ execute: vi.fn(async () => undefined) }))
@@ -75,6 +76,57 @@ describe('installer preparation preserves application dependencies', () => {
       DSH_DESKTOP_UNSIGNED: '1',
     }, 'win32', 'x64')
     expect(config.artifactName).toBe('deepseek-harness-${version}-${os}-${arch}-unsigned.${ext}')
+  })
+
+  describe('Windows package format', () => {
+    const windowsEnvironment = {
+      DSH_DESKTOP_APP_ID: 'com.example.installer',
+      DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+      DSH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+      DSH_DESKTOP_TARGET_PLATFORM: 'win32',
+      DSH_DESKTOP_TARGET_ARCH: 'x64',
+      DSH_DESKTOP_UNSIGNED: '1',
+    }
+    const windowsConfig = async (target?: string) => {
+      const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
+      return createElectronBuilderConfig({
+        ...windowsEnvironment, ...(target === undefined ? {} : { DSH_DESKTOP_WINDOWS_TARGET: target }),
+      }, 'win32', 'x64')
+    }
+    const { debugLogger } = new Packager({ projectDir: tmpdir() })
+
+    it('builds the NSIS installer when no Windows target is selected', async () => {
+      const config = await windowsConfig()
+      expect(config.win.target).toEqual(['nsis'])
+      await validateConfiguration(config as Configuration, debugLogger)
+    })
+
+    it.each([['msix', 'msix'], ['appx', 'appx']] as const)('builds a %s Store package through the appx target', async (target, extension) => {
+      const config = await windowsConfig(target)
+      expect(config.win.target).toEqual(['appx'])
+      expect(config.appx).toEqual({
+        applicationId: 'ZerixDesktop',
+        identityName: 'ZerixDesktop',
+        displayName: 'Zerix Desktop',
+        publisherDisplayName: 'For Easy Life',
+        languages: ['en-US', 'zh-CN'],
+        artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
+      })
+      await validateConfiguration(config as Configuration, debugLogger)
+    })
+
+    it('rejects an unknown Windows target', async () => {
+      await expect(windowsConfig('msi')).rejects.toThrow('DSH_DESKTOP_WINDOWS_TARGET must be nsis, msix or appx')
+    })
+
+    it('selects a Store package only for win-x64 and only one format at a time', async () => {
+      const { parseDesktopPackageInvocation } = await import('../scripts/package-target.ts')
+      expect(parseDesktopPackageInvocation(['win-x64'], 'win32', 'x64').windowsTarget).toBeUndefined()
+      expect(parseDesktopPackageInvocation(['win-x64', '--msix', '--unsigned'], 'win32', 'x64').windowsTarget).toBe('msix')
+      expect(parseDesktopPackageInvocation(['win-x64', '--appx'], 'win32', 'x64').windowsTarget).toBe('appx')
+      expect(() => parseDesktopPackageInvocation(['win-x64', '--msix', '--appx'], 'win32', 'x64')).toThrow('--msix cannot use --appx')
+      expect(() => parseDesktopPackageInvocation(['mac-arm64', '--msix'], 'darwin', 'arm64')).toThrow('require the win-x64 target')
+    })
   })
 
   it('packages every preload entry point the shell loads', async () => {

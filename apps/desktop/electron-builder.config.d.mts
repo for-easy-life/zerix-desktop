@@ -46,6 +46,7 @@ export interface DesktopElectronBuilderConfig {
       readonly sign: ((configuration: { path: string, hash: string, isNest: boolean }) => Promise<void>) | undefined
       readonly signingHashAlgorithms: readonly string[]
     }
+    readonly target: readonly ['nsis' | 'appx']
   }
   readonly nsis: {
     readonly include: string
@@ -54,6 +55,15 @@ export interface DesktopElectronBuilderConfig {
     readonly allowElevation: false
     readonly allowToChangeInstallationDirectory: false
     readonly installerLanguages: readonly ['en_US', 'zh_CN']
+  }
+  /** Store package identity; `artifactName` ends in `.msix` when `DSH_DESKTOP_WINDOWS_TARGET` is `msix`. */
+  readonly appx: {
+    readonly applicationId: 'ZerixDesktop'
+    readonly identityName: 'ZerixDesktop'
+    readonly displayName: 'Zerix Desktop'
+    readonly publisherDisplayName: 'For Easy Life'
+    readonly languages: readonly ['en-US', 'zh-CN']
+    readonly artifactName: string
   }
   readonly beforeBuild: () => Promise<boolean>
   readonly beforePack: (context: BeforePackContext) => Promise<void>
