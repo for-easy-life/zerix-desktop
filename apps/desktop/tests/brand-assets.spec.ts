@@ -9,10 +9,12 @@ function pngSize(path: string): { width: number; height: number } {
 }
 
 describe('desktop brand assets', () => {
-  it('keeps every vector source flat and font-independent so rendering is deterministic', () => {
+  it('keeps every source self-contained and font-independent so rendering is deterministic', () => {
     for (const source of new Set([...BRAND_RASTERS.map(raster => raster.source), TRAY_ICON_PATHS.source])) {
       const svg = readFileSync(source, 'utf8')
-      for (const construct of ['<text', '<image', 'Gradient', '<filter', 'href=']) expect(svg, source).not.toContain(construct)
+      for (const construct of ['<text', 'Gradient', '<filter']) expect(svg, source).not.toContain(construct)
+      // The approved brand sheet ships raster artwork, embedded inline; external references stay forbidden.
+      for (const [, reference] of svg.matchAll(/href="([^"]*)"/gu)) expect(reference, source).toMatch(/^data:image\/png;base64,/u)
     }
   })
 

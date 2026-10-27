@@ -39,7 +39,7 @@ it('offers only the Foreasylife Account sign-in without BYOK', () => {
     vi.unstubAllEnvs()
   }
 })
-it.each([en, idCopy])('requires a user action after timeout', async (copy) => {
+it.each([en, zh])('requires a user action after timeout', async (copy) => {
   const props = mount({ id, phase: 'expired', errorCode: 'expired' }, copy)
   expect(props.start).not.toHaveBeenCalled()
   await expect(`${screen.getByRole('dialog').textContent}\n`).toMatchFileSnapshot(`./expected/login-timeout-${copy === en ? 'en' : 'zh'}.txt`)
