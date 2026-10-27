@@ -325,9 +325,9 @@ export class CommandUiRuntime extends Service implements CommandUiContract {
     const trimmed = line.trim()
     if (!trimmed.startsWith('/')) return undefined
     const ws = trimmed.search(/\s/)
-    const token = ws === -1 ? trimmed : trimmed.slice(0, ws)
-    const bare = ws === -1
-    const typedName = token.slice(1)
+    let token = ws === -1 ? trimmed : trimmed.slice(0, ws)
+    let bare = ws === -1
+    let typedName = token.slice(1)
     if (typedName === '') return undefined
     const refuseAttachments = (): never => {
       throw new Error(this.t('notice.attachmentsUnsupported', { command: typedName }))
@@ -340,7 +340,23 @@ export class CommandUiRuntime extends Service implements CommandUiContract {
       return 'handled'
     }
     await this.directory.ensureReady(session.sessionId, signal)
-    const desc = this.directory.resolve(session.sessionId, typedName)
+    let desc = this.directory.resolve(session.sessionId, typedName)
+    // A localized claim token may contain spaces; the typed token is the longest
+    // space-delimited prefix the directory resolves and what follows stays arguments.
+    if (desc === undefined && !bare) {
+      for (let end = trimmed.indexOf(' ', token.length + 1); ; end = trimmed.indexOf(' ', end + 1)) {
+        const candidate = end === -1 ? trimmed : trimmed.slice(0, end)
+        const resolved = this.directory.resolve(session.sessionId, candidate.slice(1))
+        if (resolved !== undefined) {
+          token = candidate
+          typedName = candidate.slice(1)
+          bare = end === -1
+          desc = resolved
+          break
+        }
+        if (end === -1) break
+      }
+    }
     if (desc === undefined) return undefined
     const name = desc.name
     const canonical = `/${name}${trimmed.slice(token.length)}`

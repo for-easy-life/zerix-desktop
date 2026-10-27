@@ -437,6 +437,9 @@ describe('candidates', () => {
           expect(source.matchSpace!(proj('s1'), `/${spelling}`)).toHaveProperty('claim.name', name)
           expect(await source.matchEnter!(proj('s1'), `/${spelling} text`, new AbortController().signal, { attachments: 0 }))
             .toHaveProperty('claim.token', `/${spelling} `)
+          // A multi-word spelling ('umpan balik') claims bare as well as argued.
+          expect(await source.matchEnter!(proj('s1'), `/${spelling}`, new AbortController().signal, { attachments: 0 }))
+            .toHaveProperty('claim.name', name)
         }
       }
     })
