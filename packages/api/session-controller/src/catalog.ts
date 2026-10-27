@@ -3,7 +3,7 @@
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { credentialRef } from '@deepseek-ai/dsh-credentials'
 import type {} from '@deepseek-ai/dsh-settings'
-import type { LlmModelInfo } from '@deepseek-ai/dsh-llm'
+import { ReasoningEffortId, type LlmModelInfo } from '@deepseek-ai/dsh-llm'
 import type { Context } from '@deepseek-ai/cordis'
 import type {
   ModelCatalog,
@@ -68,6 +68,35 @@ export async function buildModelCatalog(
     routableProviders: groups.map(group => group.id),
     groups,
     failures: catalog.flatMap(item => item.kind === 'failure' ? [item.failure] : []),
+  }
+}
+
+/**
+ * Repair a stored default whose provider is no longer registered (for example after the user
+ * removed it in Settings): save the first available model, preferring the Foreasylife Account.
+ * A default whose provider is still registered, or a catalog with no models, is left unchanged.
+ * @param ctx - Host LLM registry and default-model owner.
+ * @returns the default selection to use from now on.
+ */
+export async function healDefaultSelection(ctx: Context): Promise<ModelSelection> {
+  const current = ctx.agentDefaultModel.currentSelection()
+  // Repair is best effort: without a registry, or on any failure, the stored default stands.
+  if (ctx.get('llm') === undefined || ctx.llm.listProviders().some(provider => provider.id === current.provider)) return current
+  try {
+    const { groups } = await buildModelCatalog(ctx, current)
+    const group = groups.find(candidate => candidate.id === 'deepseek-account') ?? groups[0]
+    const model = group?.models[0]
+    if (group === undefined || model === undefined) return current
+    const next = {
+      provider: group.id,
+      model: model.id,
+      ...model.reasoning?.defaultEffort === undefined ? {} : { reasoningEffort: ReasoningEffortId(model.reasoning.defaultEffort) },
+    }
+    await ctx.agentDefaultModel.saveSelection(next)
+    return next
+  } catch (error) {
+    ctx.logger.warn(`session-controller: could not repair the default model ${current.provider}/${current.model}: ${String(error)}`)
+    return current
   }
 }
 
