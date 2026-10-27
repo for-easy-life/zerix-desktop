@@ -48,12 +48,17 @@ export interface Config {
   /** Upper bound for the entire local attempt, even if the server advertises a longer TTL. */
   attemptTimeoutMs?: number
 }
+/** The Foreasylife Account platform: sign-in pages, account APIs, and usage links. */
+export const PRODUCTION_PLATFORM_ORIGIN = 'https://platform.foreasy.life'
+/** The Foreasylife Account inference origin, the only model origin that receives the account token. */
+export const PRODUCTION_INFERENCE_ORIGIN = 'https://api.foreasy.life'
+
 /** Validated deployment choices. */
 export const Config = Schema.object({
-  platformOrigin: Schema.string().default('https://platform.deepseek.com'),
+  platformOrigin: Schema.string().default(PRODUCTION_PLATFORM_ORIGIN),
   desktopPlatform: Schema.union([Schema.const('darwin'), Schema.const('win32'), Schema.const(null)]).default(null),
   embeddedPageDist: Schema.string().default(''),
-  inferenceOrigin: Schema.string().default('https://api.deepseek.com'),
+  inferenceOrigin: Schema.string().default(PRODUCTION_INFERENCE_ORIGIN),
   allowLoopbackHttp: Schema.boolean().default(false),
   rewriteBrowserOrigin: Schema.boolean().default(false),
   requestHeaders: Schema.dict(Schema.string().role('secret')).default({}),
@@ -393,7 +398,7 @@ export class PlatformAccount extends DeepSeekAccount {
     // Development grants cannot authenticate production model or file requests.
     const issuer = new URL(result.data.issuer)
     if (result.data.token.startsWith('dsh_mock_')) return undefined
-    if (this.inferenceOrigin === 'https://api.deepseek.com') {
+    if (this.inferenceOrigin === PRODUCTION_INFERENCE_ORIGIN) {
       if (['localhost', '127.0.0.1', '[::1]'].includes(issuer.hostname)) return undefined
     } else if (issuer.origin !== this.origin) return undefined
     return result.data.token
