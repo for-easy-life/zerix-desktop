@@ -559,8 +559,8 @@ describe('desktop main startup', () => {
     expect(harness.dialog.showMessageBox).toHaveBeenLastCalledWith(expect.objectContaining({
       type: 'info', title: indonesian ? 'Tentang Zerix Desktop' : 'About Zerix Desktop', message: 'Zerix Desktop',
       detail: indonesian
-        ? 'Versi V1.0.0\n\nZerix Desktop oleh Zerix. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.'
-        : 'Version V1.0.0\n\nZerix Desktop by Zerix. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
+        ? 'Versi V1.0.0\n\nZerix Desktop oleh For Easy Life. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.'
+        : 'Version V1.0.0\n\nZerix Desktop by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
       buttons: ['OK'], cancelId: 0,
     }))
     // A dialog that cannot open is logged, not surfaced as an unhandled rejection.

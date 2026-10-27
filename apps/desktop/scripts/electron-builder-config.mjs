@@ -119,7 +119,7 @@ export function createElectronBuilderConfig(
     // the installer also recognizes the legacy executable (scripts/installer.nsh). Installed upgrades remain unqualified.
     productName: 'Zerix Desktop',
     // The Windows version resource and the macOS bundle show this line; it keeps the notice from the repository LICENSE.
-    copyright: 'Zerix Desktop by Zerix. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, Modifications Copyright (c) 2026 For Easy Life, licensed under the MIT License.',
+    copyright: 'Zerix Desktop by For Easy Life. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, Modifications Copyright (c) 2026 For Easy Life, licensed under the MIT License.',
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
     artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
     directories: { output: output.directory },
