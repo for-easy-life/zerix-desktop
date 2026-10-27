@@ -134,10 +134,6 @@
     # document.
     - id: llm-pi-ai
       name: '@deepseek-ai/dsh-llm-pi-ai'
-      config:
-        providers:
-          opencode:
-            apiKeyEnv: OPENCODE_API_KEY
 
     - id: session-persistence-jsonl
       name: '@deepseek-ai/dsh-session-persistence-jsonl'
