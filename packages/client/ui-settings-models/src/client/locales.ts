@@ -3,7 +3,7 @@
 /** English dictionary (the key-set source of truth). */
 export const en = {
   nav: 'Models',
-  deepSeekAccount: 'Zerix Account',
+  deepSeekAccount: 'Foreasylife Account',
   title: 'Models',
   intro: 'Enter your API keys to use models from the following providers.',
   edit: 'Edit',
@@ -144,7 +144,7 @@ export type ModelsKey = keyof typeof en
 /** Indonesian dictionary, checked complete against the English key set. */
 export const id = {
   nav: 'Model',
-  deepSeekAccount: 'Akun Zerix',
+  deepSeekAccount: 'Akun Foreasylife',
   title: 'Model',
   intro: 'Masukkan API key Anda untuk menggunakan model dari penyedia berikut.',
   edit: 'Ubah',

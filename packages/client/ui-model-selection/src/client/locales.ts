@@ -9,7 +9,7 @@
  */
 /** English dictionary (the key-set source of truth). */
 export const en = {
-  'provider.account': 'Zerix Account',
+  'provider.account': 'Foreasylife Account',
   'command.label': 'Model',
   'command.description': 'Select the model for this conversation',
   'option.loadError': 'Catalog failed to load: {message}',
@@ -39,7 +39,7 @@ export type ModelKey = keyof typeof en
 
 /** Indonesian dictionary, checked complete against the English key set. */
 export const id = {
-  'provider.account': 'Akun Zerix',
+  'provider.account': 'Akun Foreasylife',
   'command.label': 'Model',
   'command.description': 'Pilih model untuk percakapan ini',
   'option.loadError': 'Katalog gagal dimuat: {message}',

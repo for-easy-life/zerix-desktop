@@ -856,7 +856,7 @@ describe('ModelSelect search', () => {
     const directory = createSnapshotStore(state({
       current: { provider: 'zerix-account', model: 'beta' },
       groups: [
-        { id: 'zerix-account', name: 'Zerix Account', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+        { id: 'zerix-account', name: 'Foreasylife Account', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
         { id: 'other', name: 'Other', models: [
           { id: 'delta', name: 'Delta' }, { id: 'epsilon', name: 'Epsilon' }, { id: 'gamma', name: 'Gamma' },
         ] },
@@ -914,7 +914,7 @@ describe('ModelSelect search', () => {
       groups: [
         {
           id: 'zerix-account',
-          name: 'Zerix Account',
+          name: 'Foreasylife Account',
           models: [
             { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', description: 'Fast catalog description', reasoning },
             { id: 'model-2', name: 'Model 2' },
@@ -939,7 +939,7 @@ describe('ModelSelect search', () => {
     expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['Gemini Flash'])
     expect(screen.getByRole('searchbox')).toBe(search)
     expect(document.activeElement).toBe(search)
-    expect(screen.queryByRole('group', { name: 'Zerix Account' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Foreasylife Account' })).toBeNull()
     expect(trigger.textContent).toContain('DeepSeek-V4-Flash')
     fireEvent.change(search, { target: { value: 'zzzz' } })
     const status = screen.getByRole('status')
@@ -1009,7 +1009,7 @@ it('places account models before third-party models and hides byok official mode
 
 it.each([en, modelLocalesId])('localizes the account group while preserving external names', (copy) => {
   const groups = ['zerix-account', 'custom'].map(id => ({
-    id, name: id === 'zerix-account' ? 'Zerix Account' : 'My Gateway',
+    id, name: id === 'zerix-account' ? 'Foreasylife Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],
   }))
   render(<ModelSelect renderSlot={renderLabel} locked={false} available
@@ -1021,7 +1021,7 @@ it.each([en, modelLocalesId])('localizes the account group while preserving exte
 })
 
 it('restores the account model name after login without changing the saved route', () => {
-  const groups = [{ id: 'zerix-account', name: 'Zerix Account', models: [
+  const groups = [{ id: 'zerix-account', name: 'Foreasylife Account', models: [
     { id: 'deepseek-flash', name: 'DeepSeek Flash', reasoning },
   ] }]
   const selected = { provider: 'zerix-account', model: 'deepseek-flash', reasoningEffort: 'high' }

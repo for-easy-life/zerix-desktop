@@ -29,6 +29,17 @@ it.each([en, idCopy])('offers sign in or the existing API key editor', async (co
   expect(props.useApiKey).toHaveBeenCalledOnce()
   expect(props.start).not.toHaveBeenCalled()
 })
+it('offers only the Foreasylife Account sign-in without BYOK', () => {
+  vi.stubEnv('ZERIX_ENABLE_BYOK', 'false')
+  try {
+    mount(null)
+    expect(screen.getByRole('dialog').textContent).toContain(en.loginDescriptionAccountOnly)
+    expect(screen.queryByRole('button', { name: en.addApiKey })).toBeNull()
+    expect(screen.getByRole('button', { name: en.signIn })).toBeTruthy()
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})
 it.each([en, idCopy])('requires a user action after timeout', async (copy) => {
   const props = mount({ id, phase: 'expired', errorCode: 'expired' }, copy)
   expect(props.start).not.toHaveBeenCalled()

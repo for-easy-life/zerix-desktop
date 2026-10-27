@@ -2,6 +2,7 @@
 
 import type { DesktopShortcutInput, ShortcutConfigSnapshot, ShortcutSaveResult } from '@foreasylife/zerix-client-shortcuts/protocol'
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import { desktopByokEnabled } from './byok.ts'
 import { DESKTOP_IPC, SCHEME, type DshDesktopProductApi, type DesktopUpdatePresentation } from './ipc.ts'
 import { PLATFORM_IPC } from './platform-ipc.ts'
 import { markDocumentPlatform, syncWindowFullscreen } from './preload-platform.ts'
@@ -100,13 +101,7 @@ syncNativeTheme()
 contextBridge.exposeInMainWorld('dshDesktop', location.protocol === `${SCHEME}:` && location.hostname === 'app' && process.isMainFrame ? createProductApi() : { protocolVersion: 1 })
 
 if (location.protocol === `${SCHEME}:` && location.hostname === 'app') {
-  const byok = process.env.ZERIX_ENABLE_BYOK === '1'
-    || process.env.ZERIX_ENABLE_BYOK === 'true'
-    || process.env.ENABLE_BYOK === '1'
-    || process.env.ENABLE_BYOK === 'true'
-    || process.env.DSH_ENABLE_BYOK === '1'
-    || process.env.DSH_ENABLE_BYOK === 'true'
-  if (byok) {
+  if (desktopByokEnabled()) {
     contextBridge.exposeInMainWorld('__ZERIX_BYOK__', true)
   }
   contextBridge.exposeInMainWorld('__DSH_LOCALE__', {
