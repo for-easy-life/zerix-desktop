@@ -59,9 +59,10 @@ export interface DesktopElectronBuilderConfig {
   /** Store package identity; `artifactName` ends in `.msix` when `DSH_DESKTOP_WINDOWS_TARGET` is `msix`. */
   readonly appx: {
     readonly applicationId: 'ZerixDesktop'
-    readonly identityName: 'ZerixDesktop'
-    readonly displayName: 'Zerix Desktop'
-    readonly publisherDisplayName: 'For Easy Life'
+    readonly identityName: 'AlbasyirNET.Zerix'
+    readonly publisher: 'CN=D87BC788-0D61-4B94-89E0-E3F6DD765CA5'
+    readonly displayName: 'Zerix'
+    readonly publisherDisplayName: 'Albasyir NET'
     readonly languages: readonly ['en-US', 'zh-CN']
     readonly artifactName: string
   }
