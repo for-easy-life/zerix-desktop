@@ -15,8 +15,12 @@ try {
   if (!['inspect', 'install', 'remove'].includes(operation ?? '')) throw new CommandInstallationError('EINVAL', 'Invalid command-management operation.')
   if (operation !== 'inspect' && !/^[a-f0-9]{64}$/u.test(fingerprint)) throw new CommandInstallationError('EINVAL', 'Missing command confirmation.')
   if (process.platform === 'darwin') {
-    const options = { destination: '/usr/local/bin/dsh', launcher: join(resources, 'runtime', 'cli', 'bin', 'dsh'),
-      linkHelper: join(resources, 'runtime', 'cli', 'link-entry') }
+    const options = {
+      destination: '/usr/local/bin/zerix',
+      launcher: join(resources, 'runtime', 'cli', 'bin', 'zerix'),
+      linkHelper: join(resources, 'runtime', 'cli', 'link-entry'),
+      aliases: [{ destination: '/usr/local/bin/zrx', launcher: join(resources, 'runtime', 'cli', 'bin', 'zrx') }],
+    }
     const state = operation === 'inspect' ? await inspectFileCommand(options)
       : operation === 'install' ? await installFileCommand(options, fingerprint) : await removeFileCommand(options, fingerprint)
     process.stdout.write(JSON.stringify({ ok: true, state }) + '\n')

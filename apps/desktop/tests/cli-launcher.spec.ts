@@ -24,7 +24,7 @@ function fixture() {
   const resources = join(application, ...platform === 'darwin' ? ['Contents', 'Resources'] : ['resources'])
   const cli = join(resources, 'runtime', 'cli')
   prepareDesktopCli(cli, platform)
-  const electron = join(application, ...platform === 'darwin' ? ['Contents', 'MacOS', 'DeepSeek Harness'] : ['DeepSeek Harness.exe'])
+  const electron = join(application, ...platform === 'darwin' ? ['Contents', 'MacOS', 'Zerix Desktop'] : ['zerix.exe'])
   mkdirSync(dirname(electron), { recursive: true })
   if (platform === 'win32') copyFileSync(process.execPath, electron)
   else symlinkSync(process.execPath, electron)
@@ -39,7 +39,8 @@ function fixture() {
     'process.exitCode = 23',
     '',
   ].join('\n'))
-  const command = join(cli, 'bin', platform === 'win32' ? 'dsh.cmd' : 'dsh')
+  const command = join(cli, 'bin', platform === 'win32' ? 'zerix.cmd' : 'zerix')
+  const alias = join(cli, 'bin', platform === 'win32' ? 'zrx.cmd' : 'zrx')
   function start(args: string[], executable = command) {
     // cmd fixture inputs contain no metacharacters; POSIX cases exercise literal expansion characters separately.
     const child = platform === 'win32'
@@ -59,24 +60,26 @@ function fixture() {
     child.stderr.setEncoding('utf8').on('data', (text: string) => { stderr += text })
     return { child, closed, stdout: () => stdout, stderr: () => stderr }
   }
-  return { root, command, start }
+  return { root, command, alias, start }
 }
 
-it('preserves common arguments, cwd, environment, binary input, stderr and exit status', async () => {
+it('preserves common arguments, cwd, environment, binary input, stderr and exit status across zerix and zrx', async () => {
   const f = fixture()
   const args = ['plugin', '--profile', 'desktop', 'hello world', '中文 🚀', '']
-  const run = f.start(args)
-  const input = Buffer.from([0, 1, 10, 255])
-  run.child.stdin.end(input)
-  expect(await run.closed, run.stderr()).toBe(23)
-  expect(JSON.parse(run.stdout())).toEqual({ args, cwd: f.root, value: 'kept', nodeMode: '1', input: input.toString('hex') })
-  expect(run.stderr()).toBe('separate stderr\n')
+  for (const executable of [f.command, f.alias]) {
+    const run = f.start(args, executable)
+    const input = Buffer.from([0, 1, 10, 255])
+    run.child.stdin.end(input)
+    expect(await run.closed, run.stderr()).toBe(23)
+    expect(JSON.parse(run.stdout())).toEqual({ args, cwd: f.root, value: 'kept', nodeMode: '1', input: input.toString('hex') })
+    expect(run.stderr()).toBe('separate stderr\n')
+  }
 })
 
 it.skipIf(process.platform === 'win32')('resolves chained command symlinks without expanding argument contents', async () => {
   const f = fixture()
   const link = join(f.root, 'command-link')
-  const command = join(f.root, 'dsh')
+  const command = join(f.root, 'zerix')
   symlinkSync(relative(f.root, f.command), link)
   symlinkSync(link, command)
   const args = ['quote"inside', 'trailing\\', '%PATH%', '$HOME', '`literal`', '']

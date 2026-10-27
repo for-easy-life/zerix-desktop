@@ -213,7 +213,7 @@ export function deriveTrajectoryLayout(
   const pushMessage = (turn: number, laid: LaidCell) => {
     const groups = bucket(turn).groups
     const last = groups.at(-1)
-    if (last?.title === t('group.message')) {
+    if (last !== undefined && last.title === t('group.message')) {
       last.laid.push(laid)
       return
     }

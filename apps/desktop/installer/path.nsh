@@ -125,8 +125,14 @@ Function InstallerPreflight
     ${EndIf}
     StrCpy $INSTDIR $InstallerPath
     ReadRegStr $0 HKCU "${INSTALL_REGISTRY_KEY}" "InstallLocation"
+    ; A registered installation from before the product rename holds the legacy executable instead.
+    ${If} $0 == $INSTDIR
+        ${IfNot} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
+        ${AndIfNot} ${FileExists} "$INSTDIR\${DSH_LEGACY_EXECUTABLE_FILENAME}"
+            StrCpy $0 ""
+        ${EndIf}
+    ${EndIf}
     ${If} $0 != $INSTDIR
-    ${OrIfNot} ${FileExists} "$INSTDIR\${APP_EXECUTABLE_FILENAME}"
         FindFirst $0 $1 "$INSTDIR\*.*"
         ${DoWhile} $1 != ""
             ${If} $1 != "."

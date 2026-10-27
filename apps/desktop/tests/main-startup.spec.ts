@@ -546,6 +546,7 @@ describe('desktop main startup', () => {
     const [about, separator] = submenu
     expect({ menu: [{ label: about!.label, role: about!.role }, separator], options: { ...options, iconPath: '<app icon>' } })
       .toEqual(expected[`${platform}:${locale}`])
+    expect(JSON.stringify(options)).not.toContain('Zerix Chat')
     expect(options.iconPath).toBe(packaged ? join('desktop-test-resources', 'icon.png')
       : join('desktop-test-app', 'resources', 'icon-windows.png'))
     if (platform !== 'win32') { expect(about!.click).toBeUndefined(); return }
@@ -555,8 +556,11 @@ describe('desktop main startup', () => {
     await vi.advanceTimersByTimeAsync(0)
     const zh = locale === 'zh-CN'
     expect(harness.dialog.showMessageBox).toHaveBeenLastCalledWith(expect.objectContaining({
-      type: 'info', title: zh ? '关于 DeepSeek Harness' : 'About DeepSeek Harness', message: 'DeepSeek Harness',
-      detail: zh ? '版本 V1.0.0' : 'Version V1.0.0', buttons: [zh ? '确定' : 'OK'], cancelId: 0,
+      type: 'info', title: zh ? '关于 Zerix Desktop' : 'About Zerix Desktop', message: 'Zerix Desktop',
+      detail: zh
+        ? '版本 V1.0.0\n\nZerix Desktop 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。'
+        : 'Version V1.0.0\n\nZerix Desktop by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
+      buttons: [zh ? '确定' : 'OK'], cancelId: 0,
     }))
     // A dialog that cannot open is logged, not surfaced as an unhandled rejection.
     harness.dialog.showMessageBox.mockRejectedValueOnce(new Error('overlay unavailable'))
@@ -973,8 +977,9 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 DeepSeek Harness', 'separator', '检查更新…', '管理 dsh 命令…', 'separator', '退出',
+      '关于 Zerix Desktop', 'separator', '检查更新…', '管理 zerix 命令…', 'separator', '退出',
     ])
+    expect(JSON.stringify(harness.menu.buildFromTemplate.mock.lastCall![0])).not.toContain('Zerix Chat')
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
     expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
     harness.popup.mock.lastCall![0].callback!()
@@ -1032,6 +1037,23 @@ describe('desktop main startup', () => {
         .toMatchFileSnapshot(`./expected/application-menu-${locale}.json`)
       expect(harness.app.name).toBe('@deepseek-ai/dsh-desktop')
     } finally { harness.app.name = originalName }
+  })
+
+  it('names the native window after the Desktop product while keeping the session title', async () => {
+    await import('../src/main.ts')
+    await harness.preparing.promise
+    const window = harness.windows[0]!
+    for (const [documentTitle, nativeTitle] of [
+      ['DeepSeek Harness', 'Zerix Desktop'],
+      ['Plan — draft — DeepSeek Harness', 'Plan — draft — Zerix Desktop'],
+      ['Zerix Chat', 'Zerix Desktop'],
+      ['Plan — draft — Zerix Chat', 'Plan — draft — Zerix Desktop'],
+    ] as const) {
+      const event = { preventDefault: vi.fn() }
+      window.emit('page-title-updated', event, documentTitle)
+      expect(event.preventDefault).toHaveBeenCalledOnce()
+      expect(window.setTitle).toHaveBeenLastCalledWith(nativeTitle)
+    }
   })
 
   it.each(['http:', 'https:'] as const)('attaches %s Host socket credentials only to the owned application origin and window', async (protocol) => {

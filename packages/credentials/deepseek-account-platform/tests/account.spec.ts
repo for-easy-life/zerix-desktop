@@ -30,7 +30,7 @@ async function fixture(
   requestHeaders: Record<string, string> = {},
   rewriteBrowserOrigin = false,
   accountRequestHeaders: Record<string, string> = {},
-  inferenceOrigin = 'https://api.deepseek.com',
+  inferenceOrigin = 'https://api.foreasy.life',
   beforeAccount?: (ctx: Context, origin: string) => Promise<void>,
   embeddedPageDist = '',
   desktopPlatform: 'darwin' | 'win32' | null = null,
@@ -129,7 +129,7 @@ async function fixture(
     } else if (req.url?.endsWith('auth_init')) {
       init = body
       onInit()
-      value = { authorize_url: `${rewriteBrowserOrigin ? 'https://platform.deepseek.com' : origin}/dsh/authorize?authorize_id=test`, expires_in: 600, authorize_id: 'test', ...initOverride }
+      value = { authorize_url: `${rewriteBrowserOrigin ? 'https://platform.foreasy.life' : origin}/dsh/authorize?authorize_id=test`, expires_in: 600, authorize_id: 'test', ...initOverride }
     } else {
       count++
       exchanged.resolve(undefined)
@@ -267,7 +267,7 @@ it('stores a grant before redirecting, restores account presence, and signs out 
   await f.account.getProfile(clientMetadata())
   expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'dsh_mock_test',
     requestHeaders: {} })
-  expect(await f.account.resolveToken('https://api.deepseek.com')).toBeUndefined()
+  expect(await f.account.resolveToken('https://api.foreasy.life')).toBeUndefined()
   await f.account.signOut(clientMetadata())
   expect((await f.account.getState()).status).toBe('signed-out')
   expect(await f.account.getPlatformSession()).toBeNull()
@@ -298,10 +298,10 @@ it('does not persist a delayed exchange after cancellation or replace the next a
 it('allows real account credentials only on the exact official HTTPS origin', async () => {
   const f = await fixture()
   await f.ctx.credentials.modifyRecord(credentialKey('deepseek-account-platform', 'default'), () => Promise.resolve({
-    kind: 'grant', payload: { version: 1, issuer: 'https://platform.deepseek.com', token: 'test-account-token' },
+    kind: 'grant', payload: { version: 1, issuer: 'https://platform.foreasy.life', token: 'test-account-token' },
   }))
-  expect(await f.account.resolveToken('https://api.deepseek.com/v1')).toBe('test-account-token')
-  for (const url of ['http://api.deepseek.com', 'https://api.deepseek.com.evil.test', 'https://api.deepseek.com:8443', 'https://user@api.deepseek.com']) {
+  expect(await f.account.resolveToken('https://api.foreasy.life/v1')).toBe('test-account-token')
+  for (const url of ['http://api.foreasy.life', 'https://api.foreasy.life.evil.test', 'https://api.foreasy.life:8443', 'https://user@api.foreasy.life']) {
     expect(await f.account.resolveToken(url)).toBeUndefined()
   }
 })
@@ -310,13 +310,13 @@ it('restricts platform destinations to the configured origin and route', () => {
   expect(() => platformOrigin('http://localhost:8081', false)).toThrow()
   expect(platformOrigin('http://localhost:8081', true)).toBe('http://localhost:8081')
   expect(() => platformOrigin('http://example.com', true)).toThrow()
-  expect(() => browserUrl('https://evil.test/dsh/authorized', 'https://platform.deepseek.com', '/dsh/authorized')).toThrow()
-  expect(() => browserUrl('https://platform.deepseek.com/other', 'https://platform.deepseek.com', '/dsh/authorized')).toThrow()
+  expect(() => browserUrl('https://evil.test/dsh/authorized', 'https://platform.foreasy.life', '/dsh/authorized')).toThrow()
+  expect(() => browserUrl('https://platform.foreasy.life/other', 'https://platform.foreasy.life', '/dsh/authorized')).toThrow()
 })
 
 it('maps both returned browser pages to the development origin across the login flow', async () => {
   const f = await fixture(undefined, {}, true)
-  f.exchangeResponse({ authorized_url: 'https://platform.deepseek.com/dsh/authorized?result=a%2Fb&locale=zh_CN' })
+  f.exchangeResponse({ authorized_url: 'https://platform.foreasy.life/dsh/authorized?result=a%2Fb&locale=zh_CN' })
   await f.account.startSignIn(clientMetadata(), f.callbackOrigin, 'desktop')
   expect((await f.wait('waiting-browser')).attempt?.authorizeUrl).toBe(`${f.origin}/dsh/authorize?authorize_id=test`)
   const response = await fetch(f.callback(), { redirect: 'manual' })
@@ -425,7 +425,7 @@ it('publishes sign-out only after local grant removal and refuses token resoluti
   const observed: string[] = []
   f.ctx.on('deepseek-account/signed-out', () => { observed.push('signed-out') })
   const pending = f.account.signOut(clientMetadata())
-  expect(await f.account.resolveToken('https://api.deepseek.com')).toBeUndefined()
+  expect(await f.account.resolveToken('https://api.foreasy.life')).toBeUndefined()
   await pending
   expect(observed).toEqual(['signed-out'])
   expect((await f.account.getState()).status).toBe('signed-out')
@@ -446,7 +446,7 @@ it('discards account details when sign-out races the Platform response', async (
 it('does not send an account grant to a different configured Platform environment', async () => {
   const f = await fixture()
   await f.ctx.credentials.modifyRecord(credentialKey('deepseek-account-platform', 'default'), () => Promise.resolve({
-    kind: 'grant', payload: { version: 1, issuer: 'https://platform.deepseek.com', token: 'test-platform-grant' },
+    kind: 'grant', payload: { version: 1, issuer: 'https://platform.foreasy.life', token: 'test-platform-grant' },
   }))
   await expect(readDetails(f.account)).rejects.toThrow('account: protocol')
   expect(f.detailRequests).toEqual([])
@@ -714,7 +714,7 @@ it('preserves localhost and the browser-visible port in authorization initializa
 it('never exports an embedded Platform token to a different configured issuer', async () => {
   const f = await fixture()
   await f.ctx.credentials.modifyRecord(credentialKey('deepseek-account-platform', 'default'), () => Promise.resolve({
-    kind: 'grant', payload: { version: 1, token: 'fixture-secret', issuer: 'https://platform.deepseek.com' },
+    kind: 'grant', payload: { version: 1, token: 'fixture-secret', issuer: 'https://platform.foreasy.life' },
   }))
   await expect(f.account.getPlatformSession()).rejects.toThrow()
 })
@@ -827,7 +827,7 @@ it('sends a development grant only to its configured inference origin', async ()
   await fetch(f.callback(), { redirect: 'manual' })
   await f.wait('succeeded')
   expect(await f.account.resolveToken('http://inference.example.test:8094/api')).toBe('test-account-token')
-  for (const url of ['https://api.deepseek.com', 'http://inference.example.test:8095/api',
+  for (const url of ['https://api.foreasy.life', 'http://inference.example.test:8095/api',
     'https://inference.example.test:8094/api', 'http://user@inference.example.test:8094/api']) {
     expect(await f.account.resolveToken(url)).toBeUndefined()
   }
@@ -1088,14 +1088,14 @@ it.each([{ kind: 'api-key' as const, key: 'wrong-kind' }, { kind: 'grant' as con
     await expect(f.account.getState()).rejects.toThrow('account: storage')
     await expect(f.account.getProfile(clientMetadata())).rejects.toThrow('account: storage')
     await expect(f.account.getPlatformSession()).rejects.toThrow('account: storage')
-    await expect(f.account.resolveToken('https://api.deepseek.com')).rejects.toThrow('account: storage')
+    await expect(f.account.resolveToken('https://api.foreasy.life')).rejects.toThrow('account: storage')
     await expect(f.account.signOut(clientMetadata())).rejects.toThrow('account: storage')
   },
 )
 
 it('returns no credentials when signed out or disposed', async () => {
   const f = await fixture()
-  expect(await f.account.resolveToken('https://api.deepseek.com')).toBeUndefined()
+  expect(await f.account.resolveToken('https://api.foreasy.life')).toBeUndefined()
   expect(await f.account.getPlatformSession()).toBeNull()
   await f.account.cancelSignIn('missing' as import('@deepseek-ai/dsh-deepseek-account').SignInAttemptId)
   await f.dispose()
@@ -1119,7 +1119,7 @@ it('never sends a development issuer grant to official inference', async () => {
   await f.ctx.credentials.modifyRecord(credentialKey('deepseek-account-platform', 'default'), () => Promise.resolve({
     kind: 'grant', payload: { version: 1, token: 'real-token', issuer: f.origin },
   }))
-  expect(await f.account.resolveToken('https://api.deepseek.com')).toBeUndefined()
+  expect(await f.account.resolveToken('https://api.foreasy.life')).toBeUndefined()
 })
 
 it('merges account cookies when there are no base cookies', async () => {

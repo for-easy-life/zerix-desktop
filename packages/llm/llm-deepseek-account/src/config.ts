@@ -79,6 +79,12 @@ export function plainAccountOptions(config: Config): AccountOptions {
   return Object.fromEntries(Object.entries(config).map(([key, value]) => [key, isVolatile(value) ? value.get() : value]))
 }
 
+/**
+ * Messages root of the Foreasylife Account; its origin matches the account platform's inference
+ * origin. An explicit `baseURL` setting still wins, but `DEEPSEEK_BASE_URL` does not reach the account.
+ */
+export const ACCOUNT_BASE_URL = 'https://api.foreasy.life/anthropic'
+
 /** The listing endpoint: `/models` at the Messages origin, the only origin that receives the account token. */
 function listingEndpoint(baseURL: string): string {
   return new URL('/models', new URL(baseURL).origin).href
@@ -125,7 +131,7 @@ export function resolveAccountOptions(options: AccountOptions, environment?: Lau
   if (!Number.isSafeInteger(modelsMaxAgeMs) || modelsMaxAgeMs < 0) {
     throw new Error('llm-deepseek-account: modelsMaxAgeMs must be a non-negative safe integer')
   }
-  const protocol = resolveAdapterOptions(protocolOptions, environment)
+  const protocol = resolveAdapterOptions({ baseURL: ACCOUNT_BASE_URL, ...protocolOptions }, environment)
   return {
     protocol,
     catalog: { url: listingEndpoint(protocol.baseURL), timeoutMs: modelsTimeoutMs, maxAgeMs: modelsMaxAgeMs },

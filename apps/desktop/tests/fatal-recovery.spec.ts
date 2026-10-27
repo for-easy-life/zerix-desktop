@@ -69,6 +69,7 @@ it.each(['en', 'zh-CN'])('records the %s native recovery dialog', async (locale)
   const options = operations.show.mock.calls[0]![0]
   await expect([options.title, options.message, options.detail, ...options.buttons!].join('\n') + '\n')
     .toMatchFileSnapshot(`expected/fatal-dialog-${locale}.txt`)
+  expect([options.title, options.message, options.detail].join('\n')).not.toContain('Zerix Chat')
   choice.resolve({ response: 0, checkboxChecked: false })
   stopped.resolve(undefined)
   await pending

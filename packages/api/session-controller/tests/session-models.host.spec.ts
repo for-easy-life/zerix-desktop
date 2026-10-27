@@ -19,6 +19,7 @@ import type {
 import SessionStore from '@deepseek-ai/dsh-session'
 import type { SessionId } from '@deepseek-ai/dsh-session'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
+import type { ModelSelection } from '@deepseek-ai/dsh-agent'
 import { ApiSessionAgentController } from '../src/agent.ts'
 import { buildModelCatalog, hasProviderApiKey } from '../src/catalog.ts'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
@@ -782,6 +783,27 @@ describe('Web session model selection', () => {
     expect(currentSelection(ctx, sessionId)).toEqual({ provider: 'deleted-gateway', model: 'deleted-model' })
     expect(catalog.groups.flatMap(group => group.models.map(model => `${group.id}/${model.id}`)))
       .not.toContain('deleted-gateway/deleted-model')
+    await ctx.fiber.dispose()
+  })
+
+  it('repairs a default whose provider was removed when the catalog is read, and keeps a live one', async () => {
+    const { ctx } = await harness()
+    // What a Models-page removal leaves behind: the stored default names a route nothing serves.
+    let stored: ModelSelection = { provider: 'deleted-gateway', model: 'deleted-model' }
+    const remote = createSessionTestRemote(ctx, { defaultModelSelection: () => stored, cwd: '/tmp' })
+    const save = vi.spyOn(ctx.agentDefaultModel, 'saveSelection').mockImplementation((next) => {
+      stored = next
+      return Promise.resolve()
+    })
+    const catalog = expectValue(await remote.modelCatalog())
+    const first = catalog.groups[0]!
+    // Without a Foreasylife Account group the first available model takes over, and it is saved.
+    expect(catalog.default).toMatchObject({ provider: first.id, model: first.models[0]!.id })
+    expect(save).toHaveBeenCalledOnce()
+    expect(stored).toMatchObject({ provider: first.id, model: first.models[0]!.id })
+    // A default whose provider is still registered is left alone.
+    expect(expectValue(await remote.modelCatalog()).default).toEqual(stored)
+    expect(save).toHaveBeenCalledOnce()
     await ctx.fiber.dispose()
   })
 
