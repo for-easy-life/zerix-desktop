@@ -139,10 +139,6 @@
     # document.
     - id: llm-pi-ai
       name: '@foreasylife/zerix-llm-pi-ai'
-      config:
-        providers:
-          opencode:
-            apiKeyEnv: OPENCODE_API_KEY
 
     - id: session-persistence-jsonl
       name: '@foreasylife/zerix-session-persistence-jsonl'
