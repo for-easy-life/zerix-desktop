@@ -367,12 +367,8 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
   // step: whether the user already has a provider to talk to.
   const byok = isByokEnabled()
   const anyUsable = state.rows.some(providerUsable)
-  const configured = state.rows.filter(row =>
-    row.configured
-    && (byok
-      ? true
-      : (row.entry.provider !== 'deepseek-account' && row.entry.provider !== 'deepseek-official')),
-  )
+  // Without BYOK the Foreasylife Account is the only provider a user may see.
+  const configured = state.rows.filter(row => row.configured && (byok || row.entry.provider === 'deepseek-account'))
   const configurable = state.rows.filter(row => state.namespaces.has(row.entry.settingsNs))
   const addable: AddableRow[] = state.rows.flatMap((row) => {
     const namespace = state.namespaces.get(row.entry.settingsNs)

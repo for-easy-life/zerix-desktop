@@ -2430,6 +2430,9 @@ it('hides edit and add actions when BYOK is disabled via env flag', async () => 
     await mountSection()
     expect(screen.queryByRole('button', { name: en.add })).toBeNull()
     expect(screen.queryByRole('button', { name: en.edit })).toBeNull()
+    // Only Foreasylife Account rows survive the gate; configured BYOK providers stay hidden.
+    expect(screen.queryByText(OPENAI_TARGET.displayName)).toBeNull()
+    expect(screen.queryByText(DEEPSEEK_TARGET.displayName)).toBeNull()
   } finally {
     vi.unstubAllEnvs()
   }

@@ -824,7 +824,7 @@ describe('ModelSelect search', () => {
     const directory = createSnapshotStore(state({
       current: { provider: 'deepseek-official', model: 'beta' },
       groups: [
-        { id: 'deepseek-official', name: 'DeepSeek', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
+        { id: 'deepseek-account', name: 'Foreasylife Account', models: [{ id: 'alpha', name: 'Alpha' }, { id: 'beta', name: 'Beta' }] },
         { id: 'other', name: 'Other', models: [
           { id: 'delta', name: 'Delta' }, { id: 'epsilon', name: 'Epsilon' }, { id: 'gamma', name: 'Gamma' },
         ] },
@@ -877,10 +877,22 @@ describe('ModelSelect search', () => {
   })
 
   it('filters model names fuzzily, hides empty groups, clears on reopening, and selects a result', async () => {
-    const directory = createSnapshotStore(state({ groups: [
-      ...modelGroups(4),
-      { id: 'other', name: 'Other', models: [{ id: 'gemini', name: 'Gemini Flash' }] },
-    ] }))
+    const directory = createSnapshotStore(state({
+      current: { provider: 'deepseek-account', model: 'deepseek-v4-flash' },
+      groups: [
+        {
+          id: 'deepseek-account',
+          name: 'Foreasylife Account',
+          models: [
+            { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', description: 'Fast catalog description', reasoning },
+            { id: 'model-2', name: 'Model 2' },
+            { id: 'model-3', name: 'Model 3' },
+            { id: 'model-4', name: 'Model 4' },
+          ],
+        },
+        { id: 'other', name: 'Other', models: [{ id: 'gemini', name: 'Gemini Flash' }] },
+      ],
+    }))
     const select = vi.fn().mockResolvedValue({ ok: true, value: undefined })
     render(<ModelSelect renderSlot={renderLabel} locked={false} available directory={directory} load={vi.fn()} select={select} t={t} />)
     const trigger = screen.getByRole('button', { name: /选择模型/ })
@@ -895,7 +907,7 @@ describe('ModelSelect search', () => {
     expect(screen.getAllByRole('menuitemradio').map(row => row.textContent)).toEqual(['Gemini Flash'])
     expect(screen.getByRole('searchbox')).toBe(search)
     expect(document.activeElement).toBe(search)
-    expect(screen.queryByRole('group', { name: 'DeepSeek' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Foreasylife Account' })).toBeNull()
     expect(trigger.textContent).toContain('DeepSeek-V4-Flash')
     fireEvent.change(search, { target: { value: 'zzzz' } })
     const status = screen.getByRole('status')
@@ -965,7 +977,7 @@ it('places account and official models before third-party models', async () => {
 
 it.each([en, id])('localizes the account group while preserving external names', (copy) => {
   const groups = ['deepseek-account', 'custom'].map(id => ({
-    id, name: id === 'deepseek-account' ? 'Zerix Account' : 'My Gateway',
+    id, name: id === 'deepseek-account' ? 'Foreasylife Account' : 'My Gateway',
     models: [{ id: 'model', name: 'Model' }],
   }))
   render(<ModelSelect renderSlot={renderLabel} locked={false} available
@@ -977,7 +989,7 @@ it.each([en, id])('localizes the account group while preserving external names',
 })
 
 it('restores the account model name after login without changing the saved route', () => {
-  const groups = [{ id: 'deepseek-account', name: 'Zerix Account', models: [
+  const groups = [{ id: 'deepseek-account', name: 'Foreasylife Account', models: [
     { id: 'deepseek-flash', name: 'DeepSeek Flash', reasoning },
   ] }]
   const selected = { provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'high' }
