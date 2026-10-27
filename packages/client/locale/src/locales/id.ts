@@ -33,7 +33,7 @@ export const id = {
   'collapse': 'Ciutkan',
   'expand': 'Perluas',
   'back': 'Kembali',
-  'brand.localBuild': 'DSH Build Lokal',
+  'brand.localBuild': 'Zerix Build Lokal',
   'workspace.defaultName': 'Ruang kerja default',
   'unknown': 'Tidak diketahui',
   'none': 'Tidak ada',
