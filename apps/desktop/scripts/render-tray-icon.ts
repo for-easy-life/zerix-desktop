@@ -1,5 +1,5 @@
 /**
- * Render the Windows tray icon with an enlarged monogram from `resources/icon-windows.svg`.
+ * Render the Windows tray icon with an enlarged monogram from `resources/tray-windows.svg`.
  *
  * The tray shows the icon at 16 logical pixels, so Windows picks one of the
  * bundled bitmaps by display scale. Each size is rasterized from the vector
@@ -16,9 +16,12 @@ import sharp from 'sharp'
 /** Bitmap edge lengths bundled in the tray icon: 16 px at 100 % through 400 % display scale. */
 export const TRAY_ICON_SIZES = [16, 20, 24, 32, 40, 48, 64] as const
 
-/** Vector source and committed output of the tray icon. */
+/**
+ * Vector source and committed output of the tray icon. The approved application icons embed raster
+ * artwork, so the tray keeps its own vector tile whose `tray-glyph` group can be enlarged.
+ */
 export const TRAY_ICON_PATHS = {
-  source: fileURLToPath(new URL('../resources/icon-windows.svg', import.meta.url)),
+  source: fileURLToPath(new URL('../resources/tray-windows.svg', import.meta.url)),
   output: fileURLToPath(new URL('../resources/tray-windows.ico', import.meta.url)),
 } as const
 
