@@ -120,6 +120,10 @@
     - id: deepseek-account
       name: '@deepseek-ai/dsh-deepseek-account-platform'
       config:
+        # DSH_PLATFORM_ORIGIN / DSH_INFERENCE_ORIGIN point the account at another Platform (for example a
+        # development tunnel); unset, the plugin's defaults (platform.foreasy.life / api.foreasy.life) apply.
+        platformOrigin: !!js process.env.DSH_PLATFORM_ORIGIN
+        inferenceOrigin: !!js process.env.DSH_INFERENCE_ORIGIN
         desktopPlatform: !!js "ctx.get('profileContext')?.name === 'desktop' && ['darwin', 'win32'].includes(process.platform) ? process.platform : null"
 
     - id: credentials
@@ -527,3 +531,6 @@
 
     - id: llm-deepseek-account
       name: '@deepseek-ai/dsh-llm-deepseek-account'
+      config:
+        # Follows the account's DSH_INFERENCE_ORIGIN override; unset, the plugin's default applies.
+        baseURL: !!js "process.env.DSH_INFERENCE_ORIGIN === undefined ? undefined : `${process.env.DSH_INFERENCE_ORIGIN}/anthropic`"

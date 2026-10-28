@@ -131,7 +131,8 @@ export function resolveAccountOptions(options: AccountOptions, environment?: Lau
   if (!Number.isSafeInteger(modelsMaxAgeMs) || modelsMaxAgeMs < 0) {
     throw new Error('llm-deepseek-account: modelsMaxAgeMs must be a non-negative safe integer')
   }
-  const protocol = resolveAdapterOptions({ baseURL: ACCOUNT_BASE_URL, ...protocolOptions }, environment)
+  // Parsed configuration carries an unset baseURL as `undefined`, which a plain spread would let replace the default.
+  const protocol = resolveAdapterOptions({ ...protocolOptions, baseURL: protocolOptions.baseURL ?? ACCOUNT_BASE_URL }, environment)
   return {
     protocol,
     catalog: { url: listingEndpoint(protocol.baseURL), timeoutMs: modelsTimeoutMs, maxAgeMs: modelsMaxAgeMs },

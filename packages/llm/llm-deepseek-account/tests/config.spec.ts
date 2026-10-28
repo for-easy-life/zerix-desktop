@@ -8,6 +8,12 @@ it('derives the listing endpoint from the Messages origin and applies the cache 
   expect(resolveAccountOptions({ baseURL: 'http://127.0.0.1:9/anthropic' }).catalog.url).toBe('http://127.0.0.1:9/models')
 })
 
+it('keeps the account origin when parsed configuration leaves baseURL unset', () => {
+  const resolved = resolveAccountOptions(plainAccountOptions(Config({})))
+  expect(resolved.protocol.baseURL).toBe('https://api.foreasy.life/anthropic')
+  expect(resolved.catalog.url).toBe('https://api.foreasy.life/models')
+})
+
 it.each([
   [{ modelsTimeoutMs: 0 }, /modelsTimeoutMs must be a positive finite number/],
   [{ modelsTimeoutMs: MAX_TIMER_DELAY_MS + 1 }, /modelsTimeoutMs must be a positive finite number/],
