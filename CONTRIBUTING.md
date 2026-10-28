@@ -22,4 +22,4 @@ Zerix Desktop is designed to be deeply customizable. We do not believe that pack
 
 We have already seen exciting projects emerge from the community, and we hope to see the ecosystem continue to grow in its own directions.
 
-Into the unknown.
+For an easier life.
