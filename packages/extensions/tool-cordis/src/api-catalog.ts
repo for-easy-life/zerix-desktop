@@ -4705,7 +4705,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'AccountWallet',
-    declaration: 'export interface AccountWallet {\n    readonly currency: \'CNY\' | \'USD\';\n    readonly balance: string;\n}',
+    declaration: 'export interface AccountWallet {\n    readonly currency: \'CNY\' | \'USD\' | \'IDR\';\n    readonly balance: string;\n}',
   },
   {
     name: 'AdapterRegistrationHandle',
