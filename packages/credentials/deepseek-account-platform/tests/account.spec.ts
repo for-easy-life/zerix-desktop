@@ -519,6 +519,16 @@ it('accepts Platform exponent and full-precision balances that big.js parses', a
   })
 })
 
+it('accepts the rupiah wallet Zerix Platform reports', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.normalWallets([{ currency: 'IDR', balance: '0' }])
+  f.bonusWallets([])
+  expect(await readDetails(f.account)).toMatchObject({
+    balance: { status: 'ready', value: [{ currency: 'IDR', balance: '0' }], bonusWallets: [] },
+  })
+})
+
 it.each([
   ['1e+3', '1e+3'],
   ['1E-3', '1E-3'],

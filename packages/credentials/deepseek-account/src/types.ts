@@ -53,7 +53,7 @@ export interface AccountProfile {
 }
 /** Platform recharge or bonus wallet balance; decimal strings retain server precision. */
 export interface AccountWallet {
-  readonly currency: 'CNY' | 'USD'
+  readonly currency: 'CNY' | 'USD' | 'IDR'
   readonly balance: string
 }
 /** Duration-based Platform plan; access is a time window, not a spendable balance. */
