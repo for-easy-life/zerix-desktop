@@ -8,7 +8,7 @@ import { en, zh } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
-function mount(step: DesktopOnboardingState['progress']['step'] = 'welcome', balance: 'zero' | 'positive' | 'bonus' | 'failed' | 'loading' = 'positive', status: DesktopOnboardingState['status'] = 'ready', copy: typeof zh = zh, creditFunded = false) {
+function mount(step: DesktopOnboardingState['progress']['step'] = 'welcome', balance: 'zero' | 'positive' | 'bonus' | 'plan' | 'failed' | 'loading' = 'positive', status: DesktopOnboardingState['status'] = 'ready', copy: typeof zh = zh, creditFunded = false) {
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
   const track = vi.fn()
   const complete = vi.fn(async () => true)
@@ -36,7 +36,11 @@ function mount(step: DesktopOnboardingState['progress']['step'] = 'welcome', bal
         return saved
       }}
       account={{ view: { status: 'credential-stored', attempt: null, links: { usageUrl: 'https://example.com/usage', topUpUrl: 'https://example.com/top_up' } },
-        avatar: undefined, failed: false, details: balance === 'loading' ? {} : { balance: balance === 'failed' ? { status: 'failed' } : { status: 'ready', bonusWallets: balance === 'bonus' ? [{ currency: 'CNY', balance: '1' }] : [], value: [{ currency: 'CNY', balance: balance === 'zero' || balance === 'bonus' ? '0E-16' : '12.34' }] } } }}
+        avatar: undefined, failed: false, details: balance === 'loading' ? {} : {
+          balance: balance === 'failed' ? { status: 'failed' } : { status: 'ready', bonusWallets: balance === 'bonus' ? [{ currency: 'CNY', balance: '1' }] : [], value: [{ currency: 'CNY', balance: balance === 'positive' ? '12.34' : '0E-16' }] },
+          // A zero wallet with an active plan still funds the account.
+          subscription: { status: 'ready', value: balance === 'plan' ? { planName: 'Weekly', status: 'active', expiresAt: Date.UTC(2026, 10, 4) } : null },
+        } }}
       openPlatformPage={openPlatformPage} />
   }
   render(<App />)
@@ -65,7 +69,7 @@ it('covers the application without showing an unfinished step while durable sett
   expect(document.querySelector('[data-desktop-onboarding]')).toBeNull()
 })
 
-it.each(['zero', 'positive', 'bonus', 'failed', 'loading'] as const)('always offers recharge with %s balance and only confirms known unavailable credit', async (balance) => {
+it.each(['zero', 'positive', 'bonus', 'plan', 'failed', 'loading'] as const)('always offers recharge with %s funding and only confirms known unavailable credit', async (balance) => {
   const operations = mount('credit', balance)
   expect(screen.getByRole('button', { name: zh.onboardingTopUp })).toBeTruthy()
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh.onboardingLater })) })

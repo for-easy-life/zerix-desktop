@@ -191,7 +191,7 @@ async function fail(runtime: SlotTestRuntime, seq: number, code: string): Promis
 
 /** The account settings card's top-up link, which requests the shared page. */
 function settingsTopUp() {
-  return screen.getAllByRole('link', { name: en.topUp }).at(-1)!
+  return screen.getAllByRole('link', { name: en.subscribe }).at(-1)!
 }
 /** The account settings card's usage link, which requests the shared page. */
 function settingsUsage() {
@@ -208,7 +208,7 @@ describe('shared Platform page ownership', () => {
     // not paint a Modal the user could neither see nor click.
     await fail(b.runtime, 0, 'ACCOUNT_QUOTA')
     expect(screen.queryByRole('dialog', { name: en.quotaTitle })).toBeNull()
-    expect(screen.queryByRole('button', { name: en.quotaTopUp })).toBeNull()
+    expect(screen.queryByRole('button', { name: en.quotaSubscribe })).toBeNull()
     expect(screen.queryByRole('alert')).toBeNull()
     // Deferring the notice neither reloads the page nor tears it down.
     expect(b.platform.open).toHaveBeenCalledOnce()
@@ -221,7 +221,7 @@ describe('shared Platform page ownership', () => {
     expect(b.pages.getSnapshot()).toBeNull()
 
     // Top up then takes the shared page over, once.
-    await act(async () => { screen.getByRole('button', { name: en.quotaTopUp }).click() })
+    await act(async () => { screen.getByRole('button', { name: en.quotaSubscribe }).click() })
     expect(b.platform.open.mock.calls.map(([page]) => page)).toEqual(['usage', 'top-up'])
     expect(b.pages.getSnapshot()).toEqual({ page: 'top-up' })
   })
@@ -295,7 +295,7 @@ describe('shared Platform page ownership', () => {
     // Returning reveals the notice; Top up reopens the destination it names.
     await act(async () => { screen.getByRole('button', { name: en.backToHarness }).click() })
     expect(screen.getByRole('dialog', { name: en.quotaTitle })).toBeTruthy()
-    await act(async () => { screen.getByRole('button', { name: en.quotaTopUp }).click() })
+    await act(async () => { screen.getByRole('button', { name: en.quotaSubscribe }).click() })
     expect(b.platform.open.mock.calls.map(([page]) => page)).toEqual(['top-up', 'top-up'])
   })
 
@@ -325,7 +325,7 @@ describe('shared Platform page ownership', () => {
     const b = await bench()
     await fail(b.runtime, 0, 'ACCOUNT_QUOTA')
     expect(screen.getByRole('dialog', { name: en.quotaTitle })).toBeTruthy()
-    await act(async () => { screen.getByRole('button', { name: en.quotaTopUp }).click() })
+    await act(async () => { screen.getByRole('button', { name: en.quotaSubscribe }).click() })
     expect(b.platform.open).toHaveBeenCalledOnce()
     expect(screen.getByRole('button', { name: en.backToHarness })).toBeTruthy()
 
@@ -348,7 +348,7 @@ describe('shared Platform page ownership', () => {
   it('releases the hold with its entry, so a later failure publishes again', async () => {
     const b = await bench()
     await fail(b.runtime, 0, 'ACCOUNT_QUOTA')
-    await act(async () => { screen.getByRole('button', { name: en.quotaTopUp }).click() })
+    await act(async () => { screen.getByRole('button', { name: en.quotaSubscribe }).click() })
     expect(b.platform.open).toHaveBeenCalledOnce()
 
     // A claiming entry can disappear without dismissing: a higher-priority
@@ -364,7 +364,7 @@ describe('shared Platform page ownership', () => {
   it('resumes fresh notices after signing out releases the hold', async () => {
     const b = await bench()
     await fail(b.runtime, 0, 'ACCOUNT_QUOTA')
-    await act(async () => { screen.getByRole('button', { name: en.quotaTopUp }).click() })
+    await act(async () => { screen.getByRole('button', { name: en.quotaSubscribe }).click() })
     expect(b.platform.open).toHaveBeenCalledOnce()
 
     act(() => { b.account.set({ view: { ...storedView, status: 'signed-out' }, details: undefined, avatar: undefined, failed: false }) })

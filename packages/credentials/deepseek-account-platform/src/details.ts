@@ -1,4 +1,4 @@
-/** Platform Web profile and wallet queries projected for account UI consumers. */
+/** Platform Web profile, wallet and subscription queries projected for account UI consumers. */
 import { z } from 'zod'
 import type { AccountBonusNotification, AccountBonusOrderId, AccountDetails, AccountProfile, AccountUserId } from '@deepseek-ai/dsh-deepseek-account/types'
 import { AccountUnauthorizedError, PlatformAuthError, requestAccount, requestBonusNotified, requestUnnotifiedBonuses } from './protocol.ts'
@@ -15,6 +15,12 @@ const wallet = z.object({
   currency: z.enum(['CNY', 'USD']), balance: z.string().regex(decimal),
 })
 const summary = z.object({ normal_wallets: z.array(wallet), bonus_wallets: z.array(wallet) })
+// A null subscription means the account never held a plan; expires_at is an ISO 8601 instant.
+const subscription = z.object({
+  subscription: z.object({
+    plan_name: z.string().min(1), status: z.enum(['active', 'expired']), expires_at: z.iso.datetime({ offset: true }),
+  }).nullable(),
+})
 // Protocol responses are JSON-decoded; metadata keeps any JSON value without field validation.
 const bonusMetadata = z.custom<Exclude<AccountBonusNotification['campaign'], undefined>>().optional()
 const bonus = z.object({
@@ -43,7 +49,7 @@ function projectProfile(value: z.infer<typeof user>): AccountProfile {
   }
 }
 
-function accountPayload<T>(schema: z.ZodType<T>, value: unknown, field: 'profile' | 'balance' | 'bonus'): T {
+function accountPayload<T>(schema: z.ZodType<T>, value: unknown, field: 'profile' | 'balance' | 'subscription' | 'bonus'): T {
   const parsed = schema.safeParse(value)
   if (!parsed.success) {
     console.error(`[deepseek-account] ${field} schema rejected`, {
@@ -55,7 +61,7 @@ function accountPayload<T>(schema: z.ZodType<T>, value: unknown, field: 'profile
 }
 
 const queries: { [K in keyof AccountDetails]: {
-  path: '/auth-api/v0/users/current' | '/api/v0/users/get_user_summary'
+  path: '/auth-api/v0/users/current' | '/api/v0/users/get_user_summary' | '/api/v0/users/get_subscription'
   parse: (value: unknown) => AccountDetails[K]
 } } = {
   profile: { path: '/auth-api/v0/users/current', parse: value => ({
@@ -65,11 +71,16 @@ const queries: { [K in keyof AccountDetails]: {
     const parsed = accountPayload(summary, value, 'balance')
     return { status: 'ready', value: parsed.normal_wallets, bonusWallets: parsed.bonus_wallets }
   } },
+  subscription: { path: '/api/v0/users/get_subscription', parse: (value) => {
+    const plan = accountPayload(subscription, value, 'subscription').subscription
+    return { status: 'ready', value: plan === null ? null
+      : { planName: plan.plan_name, status: plan.status, expiresAt: Date.parse(plan.expires_at) } }
+  } },
 }
 
 /**
  * Read one Platform account field without waiting for the other query.
- * @param field - profile or recharge and bonus wallet balances.
+ * @param field - profile, recharge and bonus wallet balances, or subscription.
  * @param origin - configured origin matching the stored grant issuer.
  * @param token - stored authorization token; response tokens are discarded.
  * @param signal - request and credential lifetime.

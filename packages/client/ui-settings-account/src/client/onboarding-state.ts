@@ -1,7 +1,7 @@
 /** Resumable desktop onboarding and preference application over Host settings. */
 import type { TranscriptViewMode } from '@deepseek-ai/dsh-client-ui-chat/client'
 import { createSnapshotStore, shallowEqual } from '@deepseek-ai/dsh-client-store'
-import { hasOnboardingCredit } from './onboarding-balance.ts'
+import { isOnboardingFunded } from './onboarding-balance.ts'
 import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots'
 import type { SettingsDescribeFace, ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { OnboardingProgress, OnboardingSettings } from '../onboarding-settings.ts'
@@ -204,7 +204,7 @@ export class DesktopOnboardingController {
     const progress = this.draft ?? this.readProgress() ?? freshProgress()
     if (!signedIn) this.creditFunded = undefined
     else if (this.creditFunded === undefined && host.status === 'ready' && progress.step === 'credit') {
-      this.creditFunded = hasOnboardingCredit(snapshot.details?.balance)
+      this.creditFunded = isOnboardingFunded(snapshot.details)
     }
     if (signedIn && this.failedWrite?.next.completion === 'api-key') {
       this.failedWrite = undefined

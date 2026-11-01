@@ -18,6 +18,7 @@ function fixture() {
     getState: vi.fn<DeepSeekAccount['getState']>().mockResolvedValue(state),
     getProfile: vi.fn<DeepSeekAccount['getProfile']>().mockResolvedValue({ status: 'failed' }),
     getBalance: vi.fn<DeepSeekAccount['getBalance']>().mockResolvedValue(null),
+    getSubscription: vi.fn<DeepSeekAccount['getSubscription']>().mockResolvedValue(null),
     getUnnotifiedBonuses: vi.fn<DeepSeekAccount['getUnnotifiedBonuses']>().mockResolvedValue(null),
     ackBonusNotified: vi.fn<DeepSeekAccount['ackBonusNotified']>().mockResolvedValue(false),
     startSignIn: vi.fn<DeepSeekAccount['startSignIn']>().mockResolvedValue(state),
@@ -35,6 +36,9 @@ it('delegates account operations without coupling profile and balance queries', 
   expect(await controller.getProfile(client)).toEqual({ status: 'failed' })
   expect(provider.getBalance).not.toHaveBeenCalled()
   expect(await controller.getBalance(client)).toBeNull()
+  expect(provider.getSubscription).not.toHaveBeenCalled()
+  expect(await controller.getSubscription(client)).toBeNull()
+  expect(provider.getSubscription).toHaveBeenCalledExactlyOnceWith(client)
   expect(await controller.startSignIn(client, 'http://127.0.0.1:8080', 'desktop')).toBe(state)
   expect(provider.startSignIn).toHaveBeenCalledExactlyOnceWith(client, 'http://127.0.0.1:8080', 'desktop')
   const id = 'attempt' as SignInAttemptId

@@ -1,1 +1,1 @@
-Add creditsZerix Desktop charges credits based on the tokens used by models and tools. Add credits in advance to keep your tasks running without interruption. Your balance is only used while the agent is working on a task.Add creditsNextBackSkip
+Choose a planSubscribe to a time-based plan or add API credits so Zerix Desktop can run your tasks. Both are on the same page.SubscribeNextBackSkip

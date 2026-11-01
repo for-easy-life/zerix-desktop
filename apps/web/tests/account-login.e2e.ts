@@ -83,6 +83,7 @@ async function mockPlatform() {
       reply({ normal_wallets: [{ currency: 'CNY', balance: '1.00' }], bonus_wallets: [] })
       return
     }
+    if (url.pathname === '/api/v0/users/get_subscription') { reply({ subscription: null }); return }
     if (url.pathname === '/api/v0/users/get_unnotified_bonuses') { reply([]); return }
     res.writeHead(404).end()
   })

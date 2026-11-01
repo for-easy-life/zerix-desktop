@@ -10,7 +10,10 @@ export interface DesktopOnboardingState {
   status: 'loading' | 'ready' | 'saving' | 'error'
   visible: boolean
   progress: OnboardingProgress
-  /** Whether positive balance was already available at first credit-page entry; pending uses ordinary actions, never persisted. */
+  /**
+   * Whether positive balance or an active plan was already available at first credit-page entry;
+   * pending uses ordinary actions, never persisted.
+   */
   creditFunded: boolean
   error: 'settings' | null
 }

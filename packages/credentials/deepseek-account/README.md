@@ -54,6 +54,8 @@ The [credentials subsystem](../../../docs/subsystems/credentials.md) owns storag
 
 A ready AccountDetails.balance keeps recharge wallets in value and bonus wallets in bonusWallets; both arrays preserve decimal strings and currency. Query failure supplies neither amount.
 
+A ready AccountDetails.subscription holds the duration-based plan (planName, Platform-decided status `active` or `expired`, expiresAt in epoch milliseconds), or null when the account never held a plan. Query failure supplies no plan.
+
 <a id="model-experience"></a>
 ## Model Experience
 

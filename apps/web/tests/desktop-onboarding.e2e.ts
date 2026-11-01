@@ -65,6 +65,11 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
         response.end(JSON.stringify({ code: 0, data: { biz_code: 0, biz_data: null } }))
         return
       }
+      if (request.url === '/api/v0/users/get_subscription') {
+        response.setHeader('content-type', 'application/json')
+        response.end(JSON.stringify({ code: 0, data: { biz_code: 0, biz_data: { subscription: null } } }))
+        return
+      }
       if (request.url !== '/auth-api/v0/users/current' && request.url !== '/api/v0/users/get_user_summary') {
         response.writeHead(404).end()
         return
@@ -250,7 +255,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     }
     await page.evaluate(() => { delete document.documentElement.dataset.platform })
     await page.getByRole('button', { name: '开始设置', exact: true }).click()
-    await page.getByRole('heading', { name: '准备可用额度', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '选择套餐', exact: true }).waitFor()
     expect(await page.getByRole('button', { name: '下一步', exact: true })
       .evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)')
     await snapshot('credit')
@@ -269,19 +274,19 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     ])
     await balanceResponse.finished()
     acknowledgeReloadConnectionLoss(tripwire, warningsBefore)
-    await page.getByRole('heading', { name: '准备可用额度', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '选择套餐', exact: true }).waitFor()
     expect(await page.getByRole('button', { name: '开始设置', exact: true }).count()).toBe(0)
     await page.getByRole('button', { name: '下一步', exact: true }).click()
-    await page.getByRole('heading', { name: '暂时跳过充值？', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '暂时跳过订阅？', exact: true }).waitFor()
     expect(await page.locator('[data-desktop-onboarding]').evaluate(element => getComputedStyle(element).filter)).toBe('none')
     expect(await page.getByRole('dialog').evaluate(element => getComputedStyle(element.previousElementSibling!).backdropFilter)).toBe('none')
-    await page.getByRole('button', { name: '前往充值', exact: true }).click()
+    await page.getByRole('button', { name: '前往订阅', exact: true }).click()
     await page.getByRole('button', { name: '返回 Zerix Desktop', exact: true }).waitFor()
     expect((scaffold.ctx.settings.describe().find(row => row.ns === NS)?.value as { step: string }).step).toBe('credit')
     balanceFailure = true
     const readsBefore = balanceReads
     await page.getByRole('button', { name: '返回 Zerix Desktop', exact: true }).click()
-    await page.getByRole('heading', { name: '准备可用额度', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '选择套餐', exact: true }).waitFor()
     await expect.poll(() => balanceReads).toBeGreaterThan(readsBefore)
     await expect.poll(() => page.getByRole('button', { name: '下一步', exact: true }).isEnabled()).toBe(true)
     await page.getByRole('button', { name: '下一步', exact: true }).click()
@@ -420,7 +425,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
     await page.reload({ waitUntil: 'load' })
     await (await recheck).finished()
     await page.getByRole('button', { name: 'Get started', exact: true }).click()
-    await page.getByRole('heading', { name: 'Add credits', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Choose a plan', exact: true }).waitFor()
     expect(await page.getByRole('button', { name: 'Next', exact: true })
       .evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgb(72, 73, 76)')
     await snapshot('credit-en-dark')
@@ -445,7 +450,7 @@ describe.skipIf(MODE === 'record')('web e2e: App-only desktop onboarding', () =>
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
       if (!reopen) await page.getByRole('button', { name: '开始设置', exact: true }).click()
       await expect.poll(() => bonusReads).toBeGreaterThan(readsBefore)
-      await page.getByRole('heading', { name: '准备可用额度', exact: true }).waitFor()
+      await page.getByRole('heading', { name: '选择套餐', exact: true }).waitFor()
       expect(await page.getByText('已赠送您 5.00 元 DSH 体验赠金。', { exact: true }).count()).toBe(0)
       expect(bonusAcks).toBe(0)
       observations.push(`${reopen ? 'reopened' : 'initial'}.onboarding notice=false acks=${bonusAcks}`)

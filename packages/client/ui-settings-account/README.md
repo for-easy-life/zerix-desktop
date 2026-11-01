@@ -98,6 +98,8 @@ No model request prefix changes.
 <a id="known-limitations-and-deferred-work"></a>
 
 - Profile and recharge-wallet balances use the existing Platform Web endpoints through Host getProfile / getBalance. The page refreshes when opened and after login or reconnect, preserves server-masked contact data, and shows query failures independently without manufacturing a zero balance. Usage and top-up use Host-provided links derived from platformOrigin and the browser’s own login; the links never carry a DSH token.
+
+- A Plan row above the wallet rows shows the duration-based plan from Host getSubscription: the plan name with "Active until" or "Expired on" its end date, "No active plan", a loading state, or the Platform link when the read failed. The primary action reads Subscribe and opens the same `/top_up` page, which sells both plans and credits. An active plan or positive credit counts as funded for onboarding, and the `ACCOUNT_QUOTA` notice (insufficient balance or `subscription_inactive`) offers Subscribe.
 - Completed installations do not reapply defaults or overwrite later user preferences. Completion does not synchronize across devices or create a per-account history.
 - Onboarding follows the interface locale and theme, with four Figma illustration sets covering Chinese and English in light and dark appearance. Export canvases include the full illustration geometry; Finder artwork uses the same vertical fade in both themes.
 

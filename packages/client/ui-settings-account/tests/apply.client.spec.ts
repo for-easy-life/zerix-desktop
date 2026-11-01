@@ -297,6 +297,7 @@ it('coalesces refreshes, publishes independent failures, and rejects stale respo
   const concurrently = actions.refreshAccount()
   expect(c.mock.remote.account.getProfile).toHaveBeenCalledOnce()
   expect(c.mock.remote.account.getBalance).toHaveBeenCalledOnce()
+  expect(c.mock.remote.account.getSubscription).toHaveBeenCalledOnce()
   c.mock.streams.push('account/watch', view)
   await vi.waitFor(() => { expect(actions.hooks.account.getSnapshot().view).toEqual(view) })
   pending.resolve(ok(profile))

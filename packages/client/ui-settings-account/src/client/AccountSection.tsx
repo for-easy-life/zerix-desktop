@@ -20,7 +20,7 @@ export interface AccountSnapshot {
 
   /** Latest Host state, absent until the stream responds. */
   view: AccountView | undefined
-  /** Sanitized profile and balance query outcomes, absent while loading. */
+  /** Sanitized profile, balance and subscription query outcomes, absent while loading. */
   details: Partial<AccountDetails> | undefined
   /** Shared picture load; absent until a profile supplies a picture or after sign-out. */
   avatar: AccountAvatarSnapshot | undefined
@@ -62,7 +62,7 @@ export interface AccountSectionInjected {
     theme: HostObservable<ThemeSnapshot>
   }
   /**
-   * Retry a failed avatar and read the profile, balance, bonus wallets and unnotified bonus once. The Settings launcher
+   * Retry a failed avatar and read the profile, plan, balance, bonus wallets and unnotified bonus once. The Settings launcher
    * calls it on each entry, and a page opener on return from top-up.
    * @returns after the account queries settle; image loading completes independently.
    */
@@ -103,6 +103,7 @@ export function AccountSection({ t, useAccount, useTheme, start, cancel, openPla
   const bonusWallets = details?.balance?.status === 'ready'
     ? details.balance.bonusWallets.filter(wallet => new Big(wallet.balance).gt(0)) : []
   const showBonusRow = details?.balance?.status !== 'ready' || bonusWallets.length > 0
+  const subscription = details?.subscription?.status === 'ready' ? details.subscription.value : undefined
   const attempt = state?.attempt
   const active = attempt !== null && attempt !== undefined
     && ['initializing', 'waiting-browser', 'exchanging', 'committing'].includes(attempt.phase)
@@ -186,6 +187,23 @@ export function AccountSection({ t, useAccount, useTheme, start, cancel, openPla
       </div>}
       <div className={css.balanceCard}>
         <div className={css.row}>
+          <span>{t('plan')}</span>
+          {signedIn && subscription !== undefined
+            ? subscription === null
+              ? <span className={css.unavailable}>{t('planNone')}</span>
+              : <span className={css.plan}>
+                <span className={css.amount}>{subscription.planName}</span>
+                <span className={subscription.status === 'active' ? css.secondary : css.expired}>
+                  {t(subscription.status === 'active' ? 'planActive' : 'planExpired')
+                    .replace('{date}', () => formatPlanDate(subscription.expiresAt, t('dateLocale')))}
+                </span>
+              </span>
+            : !signedIn || details?.subscription === undefined
+              ? <span className={css.unavailable}>{t(!signedIn ? 'balanceSignedOut' : 'loading')}</span>
+              : platformLink(t('balanceUnavailable'), css.unavailableLink)}
+        </div>
+        <div className={css.divider} />
+        <div className={css.row}>
           <span>{t('balance')}</span>
           {signedIn && wallets !== undefined && wallets.length > 0
             ? <span className={css.amount}>{wallets.map(wallet => <span key={wallet.currency}>
@@ -217,10 +235,19 @@ export function AccountSection({ t, useAccount, useTheme, start, cancel, openPla
             {platformLink(t('usage'), css.linkButton)}
             <a className={`${css.linkButton} ${css.primary}`} href={state?.links.topUpUrl} aria-disabled={state === undefined}
               target="_blank" rel="noreferrer"
-              onClick={(event) => { if (openPlatformPage !== undefined && signedIn) { event.preventDefault(); showPage(openPlatformPage, 'top-up') } }}>{t('topUp')}</a>
+              onClick={(event) => { if (openPlatformPage !== undefined && signedIn) { event.preventDefault(); showPage(openPlatformPage, 'top-up') } }}>{t('subscribe')}</a>
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+/**
+ * @param expiresAt - plan end in epoch milliseconds.
+ * @param locale - BCP 47 tag matching the account copy language.
+ * @returns the calendar date in the viewer's time zone.
+ */
+function formatPlanDate(expiresAt: number, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(expiresAt)
 }

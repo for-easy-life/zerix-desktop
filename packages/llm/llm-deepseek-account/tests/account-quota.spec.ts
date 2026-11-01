@@ -54,6 +54,15 @@ it.each([
   await expect(finishOf(ctx, provider)).resolves.toMatchObject({ kind: 'error', failure: { code } })
 })
 
+it('reports an inactive Zerix subscription on the account route as ACCOUNT_QUOTA', async () => {
+  vi.stubEnv('DEEPSEEK_API_KEY', '')
+  const ctx = await routeFor('account-token', 'deepseek-account')
+  vi.spyOn(globalThis, 'fetch').mockImplementation(messagesOnly(() => new Response(JSON.stringify({
+    error: { type: 'invalid_request_error', code: 'subscription_inactive', message: 'No active plan' },
+  }), { status: 402 })))
+  await expect(finishOf(ctx, 'deepseek-account')).resolves.toMatchObject({ kind: 'error', failure: { code: 'ACCOUNT_QUOTA' } })
+})
+
 it('reports an in-band account balance stream error as ACCOUNT_QUOTA', async () => {
   vi.stubEnv('DEEPSEEK_API_KEY', 'fixture-api-key')
   const ctx = await routeFor('account-token', 'deepseek-account')

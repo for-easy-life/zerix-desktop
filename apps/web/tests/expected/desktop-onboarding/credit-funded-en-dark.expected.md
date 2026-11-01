@@ -1,7 +1,7 @@
-- region "Add credits":
-  - heading "Add credits" [level=1]
-  - paragraph: Zerix Desktop charges credits based on the tokens used by models and tools. Add credits in advance to keep your tasks running without interruption. Your balance is only used while the agent is working on a task.
+- region "Choose a plan":
+  - heading "Choose a plan" [level=1]
+  - paragraph: Subscribe to a time-based plan or add API credits so Zerix Desktop can run your tasks. Both are on the same page.
   - button "Continue"
-  - button "Add credits"
+  - button "View plans"
   - button "Back"
   - button "Skip"
