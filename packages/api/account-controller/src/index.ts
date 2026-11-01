@@ -36,6 +36,15 @@ export class AccountController extends TypertRemoteService {
     return this.ctx.deepseekAccount.getBalance(client)
   }
   /**
+   * Query the duration-based Platform subscription.
+   * @param client - identity of the requesting UI; the Host derives Platform request headers from it.
+   * @returns subscription outcome, or null when the account grant is absent or changed.
+   */
+  @Remote
+  getSubscription(client: AccountClientMetadata): Promise<AccountDetails['subscription'] | null> {
+    return this.ctx.deepseekAccount.getSubscription(client)
+  }
+  /**
    * Query the granted bonuses Platform has not yet recorded as displayed.
    * @param client - identity of the requesting UI; its language selects the server-authored message.
    * @returns bonuses with their account, or null when the account grant is absent or changed.

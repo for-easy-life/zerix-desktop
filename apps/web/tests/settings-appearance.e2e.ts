@@ -41,6 +41,9 @@ it('shares settings card materials and control sizes in both palettes', async ()
     vi.spyOn(account, 'getProfile').mockResolvedValue({
       status: 'ready', value: { id: null, name: 'Radius example', contact: 'r***@example.com', avatarUrl: null },
     }),
+    vi.spyOn(account, 'getSubscription').mockResolvedValue({
+      status: 'ready', value: { planName: '周套餐', status: 'active', expiresAt: Date.UTC(2026, 10, 4, 4) },
+    }),
     vi.spyOn(account, 'getBalance').mockResolvedValue({
       status: 'ready', value: [{ currency: 'CNY', balance: '128.50' }],
       bonusWallets: [{ currency: 'CNY', balance: '12.00' }],
@@ -68,8 +71,8 @@ it('shares settings card materials and control sizes in both palettes', async ()
     expect(selector.radius).toBe('12px')
     expect((await appearance(dialog)).radius).toBe('28px')
 
-    await dialog.getByRole('button', { name: '账号与余额', exact: true }).click()
-    const section = dialog.getByRole('region', { name: '账号与余额', exact: true })
+    await dialog.getByRole('button', { name: '账号', exact: true }).click()
+    const section = dialog.getByRole('region', { name: '账号', exact: true })
     await expect.poll(() => section.innerText()).toContain('¥128.50')
     const cards = section.locator(':scope > div')
     expect(await cards.count()).toBe(2)
@@ -80,11 +83,11 @@ it('shares settings card materials and control sizes in both palettes', async ()
     expect(material.fill).not.toBe('rgba(0, 0, 0, 0)')
     expect(balance).toMatchObject(material)
     const usage = await appearance(section.getByRole('link', { name: '查询用量', exact: true }))
-    const topUp = await appearance(section.getByRole('link', { name: '充值', exact: true }))
+    const topUp = await appearance(section.getByRole('link', { name: '订阅', exact: true }))
     expect(usage).toMatchObject({ radius: '12px', height: 36 })
     expect(topUp).toMatchObject({ radius: '12px', height: 36 })
     await compareOrRefreshGolden(join(EXPECTED, 'account.expected.md'),
-      await captureStableAria(page, 'section[aria-label="账号与余额"]', scaffold.workspaceCwd), webSnapshotMode())
+      await captureStableAria(page, 'section[aria-label="账号"]', scaffold.workspaceCwd), webSnapshotMode())
 
     await dialog.getByRole('button', { name: '内置插件', exact: true }).click()
     await dialog.getByRole('button', { name: /^全局/ }).click()

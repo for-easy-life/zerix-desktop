@@ -24,10 +24,10 @@ export class HarnessError extends Error {
 /** Canonical provider-neutral code for a model request rejected because its context window was exceeded. */
 export const CONTEXT_WINDOW_EXCEEDED_CODE = 'CONTEXT_WINDOW_EXCEEDED'
 
-/** Canonical provider-neutral code for an exhausted account quota or balance. */
+/** Canonical provider-neutral code for an exhausted account quota, balance, or subscription. */
 export const QUOTA_EXCEEDED_CODE = 'QUOTA'
 
-/** Account-token quota that can be replenished through the first-party billing page. */
+/** Account-token quota or plan that can be restored through the first-party billing page. */
 export const ACCOUNT_QUOTA_EXCEEDED_CODE = 'ACCOUNT_QUOTA'
 
 /**
@@ -92,7 +92,7 @@ export function isContextWindowExceededError(detail: string): boolean {
  * Recognize provider wording that identifies an exhausted account quota rather
  * than a transient request-rate limit.
  * @param detail - provider error code/type/message text joined into one string.
- * @returns true only for terminal quota, balance, credit, budget, or usage-limit wording.
+ * @returns true only for terminal quota, balance, credit, budget, usage-limit, or inactive-subscription wording.
  */
 export function isQuotaExceededError(detail: string): boolean {
   return /\binsufficient[\s_-]+(?:quota|balance|credits?)\b/i.test(detail)
@@ -100,6 +100,7 @@ export function isQuotaExceededError(detail: string): boolean {
     || /\bexceed(?:ed|s)?[\s_-]+(?:(?:your|the)[\s_-]+)?(?:current[\s_-]+)?quota\b/i.test(detail)
     || /\b(?:balance|credits?)[\s_-]+(?:exhausted|depleted)\b/i.test(detail)
     || /\bout[\s_-]+of[\s_-]+(?:credits?|budget)\b/i.test(detail)
+    || /\bsubscription[\s_-]+(?:inactive|expired|required)\b/i.test(detail)
 }
 
 /**

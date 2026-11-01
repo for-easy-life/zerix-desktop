@@ -2,7 +2,7 @@
 import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/client'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
-import { hasOnboardingCredit } from './onboarding-balance.ts'
+import { isOnboardingFunded, isOnboardingFundingKnown } from './onboarding-balance.ts'
 import { OnboardingSurface } from './OnboardingSurface.tsx'
 import type { DesktopOnboardingProps } from './onboarding-contract.ts'
 import { OnboardingWelcomeStep } from './OnboardingWelcomeStep.tsx'
@@ -93,8 +93,7 @@ export function DesktopOnboarding({
     releaseRecharge.current = openPlatformPage?.('top-up', () => { releaseRecharge.current = undefined })
   }
   const later = () => {
-    const balance = account.details?.balance
-    if (balance?.status === 'ready' && !hasOnboardingCredit(balance)) setDialog('credit')
+    if (isOnboardingFundingKnown(account.details) && !isOnboardingFunded(account.details)) setDialog('credit')
     else go('purpose')
   }
   const purposeNext = () => {

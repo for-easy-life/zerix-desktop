@@ -94,7 +94,7 @@ it.each([en, zh])('requests the shared top-up page for the claimed account notic
   expect(screen.getByRole('dialog', { name: copy.quotaTitle }).textContent).toContain(copy.quotaDescription)
   expect(keepOpen).not.toHaveBeenCalled()
   expect(spies.pages.getSnapshot()).toBeNull()
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: copy.quotaTopUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: copy.quotaSubscribe })) })
   // The notice must be retained before its page mounts: a later failure that
   // replaced the notice would otherwise remount this entry and drop the page.
   expect(keepOpen).toHaveBeenCalledOnce()
@@ -135,7 +135,7 @@ it.each([en, zh])('defers the balance Modal while any Platform page is showing',
   // document, so the notice must not paint a Modal the user cannot see or click.
   await act(async () => { spies.pages.open('usage', () => {}) })
   expect(screen.queryByRole('dialog')).toBeNull()
-  expect(screen.queryByRole('button', { name: copy.quotaTopUp })).toBeNull()
+  expect(screen.queryByRole('button', { name: copy.quotaSubscribe })).toBeNull()
   expect(dismiss).not.toHaveBeenCalled()
   // Returning from the page reveals the still-live notice.
   await act(async () => { spies.pages.close() })
@@ -201,7 +201,7 @@ it.each([en, zh])('takes the balance Modal down when the account signs out', (co
 it('releases the shared page and its hold when the account signs out mid-page', async () => {
   const spies = pageSpies()
   const { dismiss, releaseHold, setStatus } = mount({ pages: spies.pages })
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.quotaTopUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.quotaSubscribe })) })
   expect(spies.pages.getSnapshot()).toEqual({ page: 'top-up' })
   act(() => { setStatus('signed-out') })
   expect(dismiss).toHaveBeenCalledOnce()
@@ -212,7 +212,7 @@ it('releases the shared page and its hold when the account signs out mid-page', 
 it('releases the hold when a higher-priority entry unmounts this one', async () => {
   const spies = pageSpies()
   const { releaseHold, rendered } = mount({ pages: spies.pages })
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.quotaTopUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.quotaSubscribe })) })
   rendered.unmount()
   // An unmount the notice never asked for must not strand the hold, or later
   // failures would publish nothing.

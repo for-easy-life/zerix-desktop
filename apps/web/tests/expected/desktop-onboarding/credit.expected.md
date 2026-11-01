@@ -1,7 +1,7 @@
-- region "准备可用额度":
-  - heading "准备可用额度" [level=1]
-  - paragraph: Zerix Desktop 执行任务时，会根据模型与工具使用的 token 量扣除额度。请提前添加额度，避免任务在执行过程中被迫中断。你的余额只会在 Agent 实际执行任务时消耗。
-  - button "去充值"
+- region "选择套餐":
+  - heading "选择套餐" [level=1]
+  - paragraph: 订阅按时长计费的套餐或购买 API 额度后，Zerix Desktop 即可执行你的任务。两者都在同一页面完成。
+  - button "去订阅"
   - button "下一步"
   - button "上一步"
   - button "跳过"

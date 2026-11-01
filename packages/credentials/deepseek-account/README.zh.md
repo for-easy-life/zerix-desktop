@@ -54,6 +54,8 @@ getUnnotifiedBonuses 返回平台尚未记录为已展示的赠金及其所属�
 
 AccountDetails.balance 就绪时，value 保存充值钱包，bonusWallets 保存赠送钱包；两个数组均保留十进制金额字符串和币种。查询失败不提供金额。
 
+AccountDetails.subscription 就绪时保存按时长计费的套餐（planName、由 Platform 判定的 `active` 或 `expired` 状态、以纪元毫秒表示的 expiresAt）；账号从未持有套餐时为 null。查询失败不提供套餐。
+
 <a id="model-experience"></a>
 ## 模型体验
 

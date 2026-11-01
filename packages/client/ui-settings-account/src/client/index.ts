@@ -110,6 +110,11 @@ export function apply(ctx: Context): void {
         if (!result.ok) throw new Error('account balance failed')
         return result.value
       }),
+      read('subscription', async () => {
+        const result = await ctx.remote.account.getSubscription(client())
+        if (!result.ok) throw new Error('account subscription failed')
+        return result.value
+      }),
     ]).then(() => undefined)
     refreshing = request
     void request.finally(() => { if (refreshing === request) refreshing = undefined })

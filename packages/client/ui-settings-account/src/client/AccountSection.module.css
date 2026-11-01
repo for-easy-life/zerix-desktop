@@ -208,6 +208,17 @@
   white-space: pre;
 }
 
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.expired {
+  color: var(--dsw-alias-state-error-primary);
+}
+
 .accountInfo { display: inline-flex; align-items: center; gap: 2px; flex: none; color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 22px; text-decoration: none; }
 
 .bonusValue {

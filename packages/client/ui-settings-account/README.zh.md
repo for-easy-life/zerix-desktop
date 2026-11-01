@@ -98,6 +98,8 @@ Desktop preload 标记在账号凭证已存储后启用引导。进度属于本�
 <a id="known-limitations-and-deferred-work"></a>
 
 - 资料和充值钱包余额通过 Host getProfile / getBalance 复用已有 Platform Web 接口。页面在打开、登录及重连后刷新，原样显示服务端脱敏后的联系方式，并分别处理查询失败，不将失败显示为零余额。用量和充值使用 Host 按 platformOrigin 派生的链接，并沿用浏览器自身登录态，不携带 DSH token。
+
+- 钱包行上方的套餐行通过 Host getSubscription 显示按时长计费的套餐：套餐名称及“有效期至”或“已于…到期”的日期、“暂无有效套餐”、加载状态，或读取失败时的 Platform 链接。主要操作为“订阅”，打开同时出售套餐和额度的 `/top_up` 页面。有效套餐或正数额度均视为引导页已具备额度；`ACCOUNT_QUOTA` 提示（余额不足或 `subscription_inactive`）提供“订阅”操作。
 - 已完成引导的安装不会重新应用默认值或覆盖用户后续调整的偏好。完成状态不跨设备同步，也不创建逐账号历史。
 - 引导跟随界面语言和主题，使用中文、英文分别搭配浅色、深色外观的四套 Figma 插图。导出画布包含完整插图范围，Finder 插图在两种主题下使用一致的纵向渐变。
 

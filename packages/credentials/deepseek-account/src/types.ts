@@ -53,13 +53,24 @@ export interface AccountProfile {
 }
 /** Platform recharge or bonus wallet balance; decimal strings retain server precision. */
 export interface AccountWallet {
-  readonly currency: 'CNY' | 'USD'
+  readonly currency: 'CNY' | 'USD' | 'IDR'
   readonly balance: string
 }
-/** Independent query outcomes allow profile and balance failures to render separately. */
+/** Duration-based Platform plan; access is a time window, not a spendable balance. */
+export interface AccountSubscription {
+  /** Server-localized plan name ready for display, such as "Weekly". */
+  readonly planName: string
+  /** Platform's verdict; the client clock never turns an active plan into an expired one. */
+  readonly status: 'active' | 'expired'
+  /** Epoch milliseconds when access ends or ended. */
+  readonly expiresAt: number
+}
+/** Independent query outcomes allow profile, balance and subscription failures to render separately. */
 export interface AccountDetails {
   readonly profile: { readonly status: 'ready'; readonly value: AccountProfile } | { readonly status: 'failed' }
   readonly balance: { readonly status: 'ready'; readonly value: readonly AccountWallet[]; readonly bonusWallets: readonly AccountWallet[] } | { readonly status: 'failed' }
+  /** A ready null value means the account has never held a plan. */
+  readonly subscription: { readonly status: 'ready'; readonly value: AccountSubscription | null } | { readonly status: 'failed' }
 }
 
 /** Identity of one granted bonus order; stable across devices and sign-ins. */

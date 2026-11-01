@@ -66,6 +66,7 @@ async function fixture(
   let normalWallets: unknown = [{ currency: 'CNY', balance: '123.45', token_estimation: '0' },
     { currency: 'USD', balance: '6.78', token_estimation: '0' }]
   let bonusWallets: unknown = [{ currency: 'CNY', balance: '10.00' }]
+  let plan: unknown = { plan_name: 'Weekly', status: 'active', expires_at: '2026-11-04T00:00:00+07:00' }
   const detailsStarted = Promise.withResolvers<undefined>()
   const detailRequests: Array<{ path: string; authorization: string | undefined }> = []
   const receivedHeaders: Array<{
@@ -105,7 +106,8 @@ async function fixture(
       const value = req.url === '/auth-api/v0/users/current'
         ? { id: 'test-user', token: 'never-copy-response-token', ...contact,
           id_profile: { name: 'Test Account', picture: null } }
-        : { normal_wallets: normalWallets, bonus_wallets: bonusWallets }
+        : req.url === '/api/v0/users/get_subscription' ? { subscription: plan }
+          : { normal_wallets: normalWallets, bonus_wallets: bonusWallets }
       res.setHeader('content-type', 'application/json')
       res.end(JSON.stringify({ code: 0, data: {
         biz_code: (profileFailed && req.url === '/auth-api/v0/users/current')
@@ -189,6 +191,7 @@ async function fixture(
     initResponse: (value: Record<string, unknown>) => { initOverride = value },
     onInit: (callback: () => void) => { onInit = callback },
     bonusWallets: (value: unknown) => { bonusWallets = value },
+    plan: (value: unknown) => { plan = value },
     exchangeResponse: (value: Record<string, unknown>) => { exchangeOverride = value },
     fail: (value: number) => { businessCode = value },
     init: () => init, count: () => count, callback: (state = init.state) => `${init.redirect_uri}?code=test&state=${state}` }
@@ -412,6 +415,54 @@ it('queries Platform Web endpoints with the stored grant and projects only maske
   })
 })
 
+it('reads the duration-based plan from the subscription endpoint with the stored grant', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  expect(await f.account.getSubscription(clientMetadata())).toEqual({
+    status: 'ready', value: { planName: 'Weekly', status: 'active', expiresAt: Date.parse('2026-11-03T17:00:00Z') },
+  })
+  expect(f.detailRequests).toContainEqual({ path: '/api/v0/users/get_subscription', authorization: 'test-platform-grant' })
+})
+
+it('reports an account that never held a plan as a ready null subscription', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.plan(null)
+  expect(await f.account.getSubscription(clientMetadata())).toEqual({ status: 'ready', value: null })
+})
+
+it('keeps the Platform expired verdict and its end instant', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.plan({ plan_name: 'Daily', status: 'expired', expires_at: '2026-10-01T12:30:00Z' })
+  expect(await f.account.getSubscription(clientMetadata())).toEqual({
+    status: 'ready', value: { planName: 'Daily', status: 'expired', expiresAt: Date.parse('2026-10-01T12:30:00Z') },
+  })
+})
+
+it.each([
+  undefined,
+  { plan_name: '', status: 'active', expires_at: '2026-11-04T00:00:00Z' },
+  { plan_name: 'Weekly', status: 'paused', expires_at: '2026-11-04T00:00:00Z' },
+  { plan_name: 'Weekly', status: 'active', expires_at: '2026-11-04' },
+  { plan_name: 'Weekly', status: 'active', expires_at: 'next week' },
+  { plan_name: 'Weekly', status: 'active' },
+])('rejects the malformed subscription %j without reporting no plan', async (value) => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.plan(value)
+  expect(await f.account.getSubscription(clientMetadata())).toEqual({ status: 'failed' })
+  expect(await f.account.getProfile(clientMetadata())).toMatchObject({ status: 'ready' })
+})
+
+it('clears the rejected account grant after a subscription HTTP 401', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.detailStatus(401)
+  expect(await f.account.getSubscription(clientMetadata())).toBeNull()
+  expect(await f.account.getState()).toMatchObject({ status: 'signed-out', attempt: null })
+})
+
 it('retains profile data when balance fails instead of reporting a zero balance', async () => {
   const f = await fixture()
   await storeAccount(f)
@@ -465,6 +516,16 @@ it('accepts Platform exponent and full-precision balances that big.js parses', a
       value: [{ currency: 'CNY', balance: '0E-16' }],
       bonusWallets: [{ currency: 'CNY', balance: '5.0000000000000000' }],
     },
+  })
+})
+
+it('accepts the rupiah wallet Zerix Platform reports', async () => {
+  const f = await fixture()
+  await storeAccount(f)
+  f.normalWallets([{ currency: 'IDR', balance: '0' }])
+  f.bonusWallets([])
+  expect(await readDetails(f.account)).toMatchObject({
+    balance: { status: 'ready', value: [{ currency: 'IDR', balance: '0' }], bonusWallets: [] },
   })
 })
 

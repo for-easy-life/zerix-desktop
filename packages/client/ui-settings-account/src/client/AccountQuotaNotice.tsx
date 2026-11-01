@@ -1,4 +1,4 @@
-/** Account-owned take-over of the frame-wide quota notice for account balances. */
+/** Account-owned take-over of the frame-wide quota notice for an account without a plan or credit. */
 import { useEffect, useRef, useState } from 'react'
 import { Button, Modal, Toast, IconWarningOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { InjectFace, HostObservable, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
@@ -76,6 +76,6 @@ export function AccountQuotaNotice({ matched, openPlatformPage, useAccount, useP
         releaseHold.current = keepOpen()
         releasePage.current = openPlatformPage('top-up', () => { releasePage.current = undefined; dismiss() })
         setOpened(true)
-      }}>{t('quotaTopUp')}</Button>
+      }}>{t('quotaSubscribe')}</Button>
     </>} />
 }

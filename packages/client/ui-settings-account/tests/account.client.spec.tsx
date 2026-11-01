@@ -104,9 +104,10 @@ async function accountMenu(operations: AccountSectionInjected, snapshot: () => A
 it.each([en, zh])('renders account cards without inventing profile or balance data', async (copy) => {
   mount({ status: 'credential-stored', attempt: null }, copy)
   expect(screen.getByText(copy.signedIn)).toBeTruthy()
-  expect(screen.getAllByText(copy.loading)).toHaveLength(3)
+  // Profile, plan, recharge and bonus rows each report their own pending read.
+  expect(screen.getAllByText(copy.loading)).toHaveLength(4)
   expect(screen.getByRole('link', { name: copy.usage }).getAttribute('href')).toBe('http://localhost:8081/usage')
-  expect(screen.getByRole('link', { name: copy.topUp }).getAttribute('href')).toBe('http://localhost:8081/top_up')
+  expect(screen.getByRole('link', { name: copy.subscribe }).getAttribute('href')).toBe('http://localhost:8081/top_up')
   expect(screen.queryByRole('button', { name: copy.signOut })).toBeNull()
   expect(document.body.textContent).not.toContain('209.00')
   await expect(`${screen.getByRole('region').textContent}\n`).toMatchFileSnapshot(`./expected/account-${copy === en ? 'en' : 'zh'}.txt`)
@@ -297,7 +298,7 @@ it('keeps a return action available when the native document fails to load', asy
     open: vi.fn(async () => { throw new Error('load failed') }), setBounds: vi.fn(async () => {}), close: vi.fn(async () => {}),
   }
   mount({ status: 'credential-stored', attempt: null }, zh, undefined, platform)
-  await act(async () => { fireEvent.click(screen.getByRole('link', { name: zh.topUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: zh.subscribe })) })
   expect(platform.open).toHaveBeenCalledWith('top-up', { x: 0, y: 0, width: 0, height: 0 })
   expect(screen.getByText(zh.platformFailed)).toBeTruthy()
   const back = screen.getByRole('button', { name: zh.backToHarness })
@@ -315,7 +316,7 @@ it.each([en, zh])('retries the failed Platform destination and removes the error
     .mockReturnValueOnce(loaded.promise)
   const platform: PlatformBridge = { open, setBounds: vi.fn(async () => {}), close: vi.fn(async () => {}) }
   mount({ status: 'credential-stored', attempt: null }, copy, undefined, platform)
-  await act(async () => { fireEvent.click(screen.getByRole('link', { name: copy.topUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: copy.subscribe })) })
   await expect(`${screen.getByRole('dialog').textContent}\n`)
     .toMatchFileSnapshot(`./expected/platform-error-${copy === en ? 'en' : 'zh'}.txt`)
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: copy.platformRetry })) })
@@ -360,8 +361,8 @@ it('shows the profile while the balance is still loading', async () => {
     profile: { status: 'ready', value: { id: null, name: 'Ready User', contact: '138****0000' } },
   })
   expect(screen.getByText('Ready User')).toBeTruthy()
-  // Both the recharge and the bonus row report their own pending read.
-  expect(screen.getAllByText(en.loading)).toHaveLength(2)
+  // The plan, recharge and bonus rows report their own pending reads.
+  expect(screen.getAllByText(en.loading)).toHaveLength(3)
   expect(screen.queryByText(en.balanceUnavailable)).toBeNull()
   await expect(`${screen.getByRole('region').textContent}\n`).toMatchFileSnapshot('./expected/profile-before-balance.txt')
 })
@@ -372,7 +373,7 @@ it.each(['usage', 'top-up'] as const)('shows an accessible spinner until %s fini
   const loaded = Promise.withResolvers<undefined>()
   const platform: PlatformBridge = { open: () => loaded.promise, setBounds: async () => {}, close: async () => {} }
   mount({ status: 'credential-stored', attempt: null }, en, undefined, platform)
-  await act(async () => { fireEvent.click(screen.getByRole('link', { name: page === 'usage' ? en.usage : en.topUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: page === 'usage' ? en.usage : en.subscribe })) })
   const status = screen.getByRole('status', { name: en.loading })
   expect({ accessibleName: status.getAttribute('aria-label'), visibleText: status.textContent }).toMatchInlineSnapshot(`
     {
@@ -445,7 +446,7 @@ it.each([en, zh])('renders positive bonus wallets separately from recharge balan
   })
   expect(screen.getByText(copy.balance).parentElement!.textContent).toBe(`${copy.balance}¥209.00$20.07`)
   expect(screen.getByText(copy.bonusBalance).parentElement!.textContent).toBe(`${copy.bonusBalance}¥5.00<$0.01`)
-  expect(screen.getByRole('region').querySelectorAll(`.${css.divider}`)).toHaveLength(2)
+  expect(screen.getByRole('region').querySelectorAll(`.${css.divider}`)).toHaveLength(3)
   await expect(`${screen.getByRole('region').textContent}\n`)
     .toMatchFileSnapshot(`./expected/bonus-${copy === en ? 'en' : 'zh'}.txt`)
 })
@@ -456,8 +457,8 @@ it.each([[], [{ currency: 'CNY' as const, balance: '0.00' }, { currency: 'USD' a
       balance: { status: 'ready', value: [{ currency: 'CNY', balance: '0' }], bonusWallets },
     })
     expect(screen.queryByText(en.bonusBalance)).toBeNull()
-    // The divider above the bonus row goes with it.
-    expect(screen.getByRole('region').querySelectorAll(`.${css.divider}`)).toHaveLength(1)
+    // The divider above the bonus row goes with it; the plan and More dividers remain.
+    expect(screen.getByRole('region').querySelectorAll(`.${css.divider}`)).toHaveLength(2)
     expect(screen.getByText('¥0.00')).toBeTruthy()
     expect(screen.queryByText('¥-1.00')).toBeNull()
   },
@@ -536,7 +537,7 @@ it('shows unavailable details and keeps external Platform links usable in a brow
   const unavailable = screen.getAllByRole('link', { name: en.balanceUnavailable })
   expect(unavailable).toHaveLength(2)
   for (const link of unavailable) expect(link.getAttribute('href')).toBe('http://localhost:8081/usage')
-  for (const name of [en.usage, en.topUp, en.balanceUnavailable]) {
+  for (const name of [en.usage, en.subscribe, en.balanceUnavailable]) {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true })
     screen.getAllByRole('link', { name })[0]!.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(false)
@@ -649,7 +650,7 @@ it('reads the account again when the user returns from the top-up view, and not 
   const platform: PlatformBridge = { open: vi.fn(async () => {}), setBounds: vi.fn(async () => {}), close: vi.fn(async () => {}) }
   const operations = mount({ status: 'credential-stored', attempt: null }, en, undefined, platform)
   // Opening the view enters the top-up page; leaving it is the user coming back to Settings.
-  await act(async () => { fireEvent.click(screen.getByRole('link', { name: en.topUp })) })
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: en.subscribe })) })
   expect(platform.open).toHaveBeenCalledWith('top-up', expect.anything())
   expect(operations.refreshAccount).not.toHaveBeenCalled()
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.backToHarness })) })
