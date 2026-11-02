@@ -110,10 +110,42 @@ describe('installer preparation preserves application dependencies', () => {
         publisher: 'CN=D87BC788-0D61-4B94-89E0-E3F6DD765CA5',
         displayName: 'Zerix',
         publisherDisplayName: 'Albasyir NET',
+        backgroundColor: 'transparent',
         languages: ['en-US', 'zh-CN'],
         artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
       })
       await validateConfiguration(config as Configuration, debugLogger)
+    })
+
+    it('ships the python-docx template sources only in the NSIS installer', async () => {
+      const runtime = (config: Awaited<ReturnType<typeof windowsConfig>>) =>
+        config.extraResources.find((entry: { to?: string }) => entry.to === 'runtime')
+      expect(runtime(await windowsConfig()).filter).toBeUndefined()
+      expect(runtime(await windowsConfig('msix')).filter).toEqual(['**/*', '!**/site-packages/docx/templates/default-docx-template/**'])
+    })
+
+    it('builds release Store packages only from stable versions, without our Authenticode token or an update feed', async () => {
+      const { DSH_DESKTOP_UNSIGNED: _unsigned, ...release } = windowsEnvironment
+      const store = { ...release, DSH_DESKTOP_WINDOWS_TARGET: 'msix' }
+      let version = '1.2.3-rc.1'
+      vi.resetModules()
+      vi.doMock('../scripts/desktop-build-version.mjs', async original => ({
+        ...await original<typeof import('../scripts/desktop-build-version.mjs')>(),
+        resolveDesktopBuildVersion: () => version,
+      }))
+      try {
+        const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
+        expect(() => createElectronBuilderConfig(store, 'win32', 'x64')).toThrow('Store packages require a stable version')
+        version = '1.2.3'
+        const config = createElectronBuilderConfig(store, 'win32', 'x64')
+        expect(config.win.forceCodeSigning).toBe(false)
+        expect(config.win.signtoolOptions.sign).toBeUndefined()
+        expect(config.publish).toBeNull()
+        expect(config.appx.artifactName).toBe('deepseek-harness-${version}-${os}-${arch}.msix')
+      } finally {
+        vi.doUnmock('../scripts/desktop-build-version.mjs')
+        vi.resetModules()
+      }
     })
 
     it('rejects an unknown Windows target', async () => {

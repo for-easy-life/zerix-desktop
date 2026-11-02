@@ -355,7 +355,8 @@ async function main(): Promise<void> {
   const environment = target.platform === 'darwin' && invocation.unsigned
     ? localMacOSPackageEnvironment()
     : loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, {
-      unsigned: invocation.unsigned, prepareOnly: invocation.prepareOnly,
+      // Store packages never read the Authenticode signing secrets.
+      unsigned: invocation.unsigned || invocation.windowsTarget !== undefined, prepareOnly: invocation.prepareOnly,
     })
   const productVersion = packageVersion(join(APP_ROOT, 'package.json'), 'desktop package')
   // Release settings come from the selected configuration files, so the version this run publishes is an
@@ -450,12 +451,14 @@ export async function packageTarget(
   }
   const downloadEnv = macOSDownloadEnvironment(targetEnv, mac?.downloadProxy)
   const electronBuilderEnv = desktopElectronBuilderEnvironment(downloadEnv, invocation.unsigned)
+  // Store packages are signed by Microsoft, so they never reach the Authenticode token.
+  const codeSigned = !invocation.unsigned && invocation.windowsTarget === undefined
   for (const name of WINDOWS_SIGNING_ENV_NAMES) {
-    if (!invocation.unsigned && environment[name] !== undefined) electronBuilderEnv[name] = environment[name]
+    if (codeSigned && environment[name] !== undefined) electronBuilderEnv[name] = environment[name]
   }
   // Set after signing-variable removal, which drops every DSH_DESKTOP_WINDOWS_ name.
   if (invocation.windowsTarget !== undefined) electronBuilderEnv.DSH_DESKTOP_WINDOWS_TARGET = invocation.windowsTarget
-  const signPrimaryRuntime = target.platform === 'win32' && !invocation.unsigned && !invocation.prepareOnly
+  const signPrimaryRuntime = target.platform === 'win32' && codeSigned && !invocation.prepareOnly
   const signedStage = async (stage: string, operation: () => Promise<void>): Promise<void> => {
     if (!signPrimaryRuntime) return operation()
     if (run === undefined) throw new Error('desktop package: signed Windows packaging requires a supervised run')
@@ -532,7 +535,8 @@ export async function packageTarget(
   } else {
     await signedStage('artifacts', () => execute(desktopElectronBuilderArguments(target, invocation.directory), electronBuilderEnv))
     await execute(['exec', 'tsx', 'scripts/smoke-packaged-runtime.ts',
-      ...(invocation.unsigned ? ['--unsigned'] : []), ...(invocation.skipNotarization ? ['--skip-notarization'] : [])], targetEnv)
+      ...(invocation.unsigned ? ['--unsigned'] : []), ...(invocation.skipNotarization ? ['--skip-notarization'] : []),
+      ...(invocation.windowsTarget === undefined ? [] : ['--store'])], targetEnv)
   }
   // Store packages carry no update feed, so they never produce a release record for upload.
   if (!invocation.directory && !invocation.unsigned && !invocation.skipNotarization && invocation.windowsTarget === undefined) {
