@@ -274,6 +274,8 @@ vi.mock('../src/policy-test-auth.ts', () => ({ DesktopPolicyTestAuth: class {
   readonly request: typeof fetch = (input, init) => fetch(input, init)
 } }))
 
+// Zerix: keep the test process DSH_HOME and the mocked app untouched (see src/zerix-paths.ts).
+vi.mock('../src/zerix-paths-entry.ts', () => ({}))
 vi.mock('electron', () => ({
   app: harness.app,
   BrowserWindow: harness.FakeWindow,

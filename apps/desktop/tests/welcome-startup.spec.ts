@@ -46,6 +46,8 @@ vi.mock('../src/crash-report.ts', async importOriginal => ({
   writeCrashReport: vi.fn(async () => undefined),
   pruneCrashReports: vi.fn(async () => {}),
 }))
+// Zerix: keep the test process DSH_HOME and the mocked app untouched (see src/zerix-paths.ts).
+vi.mock('../src/zerix-paths-entry.ts', () => ({}))
 vi.mock('electron', () => ({
   clipboard: { writeText: state.copy },
   app: {
