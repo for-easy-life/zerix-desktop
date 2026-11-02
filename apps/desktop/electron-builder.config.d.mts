@@ -14,11 +14,12 @@ export interface DesktopElectronBuilderConfig {
     { readonly from: string, readonly to: 'dsh', readonly filter: readonly ['**/*'] },
     { readonly from: string, readonly to: 'dsh/node_modules', readonly filter: readonly ['**/*'] },
   ]
-  readonly extraMetadata: { readonly dshDesktopAppId: string }
+  readonly extraMetadata: { readonly description: string; readonly dshDesktopAppId: string }
   readonly asarUnpack: readonly string[]
   readonly copyright: string
   readonly extraResources: readonly [
-    { readonly from: string, readonly to: 'runtime' },
+    /** Store packages filter out runtime files MakeAppx rejects. */
+    { readonly from: string, readonly to: 'runtime', readonly filter?: readonly string[] },
     { readonly from: string, readonly to: 'icon.png' },
     ...{ readonly from: string, readonly to: 'tray.ico' }[],
     { readonly from: string, readonly to: 'licenses/LICENSE' },
@@ -63,6 +64,7 @@ export interface DesktopElectronBuilderConfig {
     readonly publisher: 'CN=D87BC788-0D61-4B94-89E0-E3F6DD765CA5'
     readonly displayName: 'Zerix'
     readonly publisherDisplayName: 'Albasyir NET'
+    readonly backgroundColor: 'transparent'
     readonly languages: readonly ['en-US', 'zh-CN']
     readonly artifactName: string
   }

@@ -98,7 +98,7 @@ describe('installer preparation preserves application dependencies', () => {
     it('builds the NSIS installer when no Windows target is selected', async () => {
       const config = await windowsConfig()
       expect(config.win.target).toEqual(['nsis'])
-      await validateConfiguration(config as Configuration, debugLogger)
+      await validateConfiguration(config as unknown as Configuration, debugLogger)
     })
 
     it.each([['msix', 'msix'], ['appx', 'appx']] as const)('builds a %s Store package through the appx target', async (target, extension) => {
@@ -114,12 +114,11 @@ describe('installer preparation preserves application dependencies', () => {
         languages: ['en-US', 'zh-CN'],
         artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
       })
-      await validateConfiguration(config as Configuration, debugLogger)
+      await validateConfiguration(config as unknown as Configuration, debugLogger)
     })
 
     it('ships the python-docx template sources only in the NSIS installer', async () => {
-      const runtime = (config: Awaited<ReturnType<typeof windowsConfig>>) =>
-        config.extraResources.find((entry: { to?: string }) => entry.to === 'runtime')
+      const runtime = (config: Awaited<ReturnType<typeof windowsConfig>>) => config.extraResources[0]
       expect(runtime(await windowsConfig()).filter).toBeUndefined()
       expect(runtime(await windowsConfig('msix')).filter).toEqual(['**/*', '!**/site-packages/docx/templates/default-docx-template/**'])
     })
