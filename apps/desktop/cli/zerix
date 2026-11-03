@@ -11,4 +11,10 @@ while [ -L "$launcher" ]; do
   esac
 done
 resources=$(CDPATH= cd -- "$(dirname -- "$launcher")/../../.." && pwd -P)
+# Share the Zerix Desktop home (src/zerix-paths.ts); a nonblank DSH_HOME still wins.
+case ${DSH_HOME-} in
+  *[![:space:]]*) ;;
+  *) DSH_HOME=$HOME/.zrx ;;
+esac
+export DSH_HOME
 ELECTRON_RUN_AS_NODE=1 exec "$resources/../MacOS/Zerix Desktop" --expose-internals "$resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js" "$@"

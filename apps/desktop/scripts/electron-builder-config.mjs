@@ -66,6 +66,14 @@ export function createElectronBuilderConfig(
   if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
   const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
   const packagesWindows = resolvedPlatform === 'win32'
+  const windowsTarget = env.DSH_DESKTOP_WINDOWS_TARGET ?? 'nsis'
+  if (!['nsis', 'msix', 'appx'].includes(windowsTarget)) {
+    throw new Error('desktop package: DSH_DESKTOP_WINDOWS_TARGET must be nsis, msix or appx')
+  }
+  // Microsoft signs Store packages for distribution and the Store delivers their updates, so they carry
+  // neither our Authenticode signature (its subject never matches the Partner Center publisher) nor an update feed.
+  const storePackage = packagesWindows && windowsTarget !== 'nsis'
+  const codeSigned = !unsigned && !storePackage
   const policy = packagesMacOS && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
   const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
@@ -77,7 +85,7 @@ export function createElectronBuilderConfig(
   let windowsCode = []
   const unpack = ['**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper', '**/@vscode/ripgrep-*/bin/rg',
     `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`]
-  const windowsSigner = packagesWindows && !unsigned
+  const windowsSigner = packagesWindows && codeSigned
     ? createWindowsTokenSigner({
         certificateFile: env.DSH_DESKTOP_WINDOWS_CER_FILE,
         signTool: env.DSH_DESKTOP_WINDOWS_SIGNTOOL,
@@ -96,18 +104,22 @@ export function createElectronBuilderConfig(
   if (windowsSigner !== undefined) {
     installWindowsNsisBootstrapSigner({ sign: windowsSigner })
   }
-  const update = unsigned ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
+  const update = unsigned || storePackage ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
   if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
   // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
   // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
   const productVersion = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')).version
   const buildVersion = resolveDesktopBuildVersion(env, productVersion)
   if (update?.channel === 'latest' && buildVersion.includes('-')) throw new Error('desktop package: latest requires a stable version')
+  // MSIX versions are four numeric parts, so a prerelease would collide with its stable release in the Store.
+  if (storePackage && !unsigned && buildVersion.includes('-')) throw new Error('desktop package: Store packages require a stable version')
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
     protocols: [{ name: 'Zerix Desktop', schemes: ['dsh'] }],
     extraMetadata: {
+      // The MSIX manifest and Windows app settings show this instead of the workspace package description.
+      description: 'Zerix Desktop by For Easy Life',
       dshDesktopAppId: appId,
       dshDesktopUpdateChannel: update?.channel ?? 'nightly',
       ...(policy === undefined ? {} : { dshMandatoryUpdatePolicy: policy }),
@@ -157,7 +169,9 @@ export function createElectronBuilderConfig(
     ],
     asarUnpack: unpack,
     extraResources: [
-      { from: buildPaths.runtime, to: 'runtime' },
+      { from: buildPaths.runtime, to: 'runtime',
+        // MakeAppx rejects OPC part names such as `_rels/.rels`; python-docx only reads the packed `templates/default.docx`.
+        ...(windowsTarget === 'nsis' ? {} : { filter: ['**/*', '!**/site-packages/docx/templates/default-docx-template/**'] }) },
       { from: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)), to: 'icon.png' },
       // Windows tray bitmaps; macOS keeps the Dock and ships no menu bar icon.
       ...(packagesWindows ? [{ from: fileURLToPath(new URL('../resources/tray-windows.ico', import.meta.url)), to: 'tray.ico' }] : []),
@@ -250,13 +264,14 @@ export function createElectronBuilderConfig(
     win: {
       executableName: 'zerix',
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
-      forceCodeSigning: !unsigned,
+      forceCodeSigning: codeSigned,
       signtoolOptions: {
         sign: windowsSigner,
         publisherName: windowsSigner === undefined ? undefined : resolveWindowsUpdatePublisher(env.DSH_DESKTOP_WINDOWS_CER_FILE),
         signingHashAlgorithms: ['sha256'],
       },
-      target: ['nsis'],
+      // electron-builder has no msix target; its appx target runs makeappx, which writes MSIX for a .msix path.
+      target: [windowsTarget === 'nsis' ? 'nsis' : 'appx'],
     },
     linux: {
       executableName: 'zerix',
@@ -273,6 +288,17 @@ export function createElectronBuilderConfig(
       allowToChangeInstallationDirectory: false,
       installerLanguages: ['en_US', 'zh_CN'],
       differentialPackage: true,
+    },
+    appx: {
+      applicationId: 'ZerixDesktop',
+      identityName: 'AlbasyirNET.Zerix',
+      publisher: 'CN=D87BC788-0D61-4B94-89E0-E3F6DD765CA5',
+      displayName: 'Zerix',
+      publisherDisplayName: 'Albasyir NET',
+      // Logos come from build/appx (pnpm run render:brand-assets); transparent keeps Start and taskbar icons unplated.
+      backgroundColor: 'transparent',
+      languages: ['en-US', 'zh-CN'],
+      artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.${windowsTarget === 'msix' ? 'msix' : 'appx'}`,
     },
     detectUpdateChannel: false,
     publish: update === undefined ? null : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],

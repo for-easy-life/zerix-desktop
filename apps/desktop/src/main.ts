@@ -1,3 +1,5 @@
+// Zerix: must stay the first evaluated import; it sets DSH_HOME and userData (zerix-paths.ts).
+import './zerix-paths-entry.ts'
 import type { ProductEventMap, ProductEvent } from '@deepseek-ai/dsh-client-product-analytics/types'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */

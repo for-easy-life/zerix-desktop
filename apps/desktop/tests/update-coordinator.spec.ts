@@ -1,4 +1,7 @@
 import { EventEmitter } from 'node:events'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AppUpdater } from 'electron-updater'
 import { DESKTOP_HOST_PROTOCOL_VERSION } from '../src/host-protocol.ts'
@@ -256,4 +259,28 @@ it('keeps a stable-version nightly installation on nightly and rejects prereleas
   expect(latest.updater.allowDowngrade).toBe(false)
   expect((await latest.coordinator.check()).phase).toBe('error')
   expect(latest.downloadUpdate).not.toHaveBeenCalled()
+})
+
+it('leaves Microsoft Store installs to Store updates even with a packaged update feed', async () => {
+  const { app } = await import('electron')
+  const resources = mkdtempSync(join(tmpdir(), 'dsh-store-update-'))
+  writeFileSync(join(resources, 'app-update.yml'), 'provider: generic\n')
+  const saved = { isPackaged: app.isPackaged, resourcesPath: process.resourcesPath, windowsStore: process.windowsStore }
+  Object.assign(app, { isPackaged: true })
+  Object.assign(process, { resourcesPath: resources })
+  try {
+    for (const windowsStore of [true, false]) {
+      Object.assign(process, { windowsStore })
+      const checkForUpdates = vi.fn(async () => ({ isUpdateAvailable: false, updateInfo: { version: '1.0.0' } }))
+      const updater = Object.assign(new EventEmitter(), { checkForUpdates }) as unknown as AppUpdater
+      const coordinator = new DesktopUpdateCoordinator(state => state, async () => true, updater, undefined, () => '1.0.0')
+      coordinators.push(coordinator)
+      const state = await coordinator.check()
+      expect(checkForUpdates).toHaveBeenCalledTimes(windowsStore ? 0 : 1)
+      if (windowsStore) expect(state.phase).toBe('error')
+    }
+  } finally {
+    Object.assign(app, { isPackaged: saved.isPackaged })
+    Object.assign(process, { resourcesPath: saved.resourcesPath, windowsStore: saved.windowsStore })
+  }
 })

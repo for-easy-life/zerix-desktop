@@ -199,6 +199,8 @@ interface DesktopPackageInvocation {
   readonly unsigned: boolean
   readonly skipNotarization: boolean
   readonly check: boolean
+  /** Store package format replacing the default NSIS installer; win-x64 only. */
+  readonly windowsTarget: 'msix' | 'appx' | undefined
   /** Build identifier to publish under, when this build does not publish the product version. */
   readonly requestedBuildVersion: string | undefined
 }
@@ -232,6 +234,8 @@ export function parseDesktopPackageInvocation(
       unsigned: { type: 'boolean', default: false },
       'skip-notarization': { type: 'boolean', default: false },
       check: { type: 'boolean', default: false },
+      msix: { type: 'boolean', default: false },
+      appx: { type: 'boolean', default: false },
       'build-version': { type: 'string' },
     },
   })
@@ -240,6 +244,10 @@ export function parseDesktopPackageInvocation(
   if (values.unsigned && values['prepare-only']) throw new Error('desktop package: --unsigned cannot use --prepare-only')
   if (values['skip-notarization'] && (name === 'win-x64' || values.unsigned || values['prepare-only'])) {
     throw new Error('desktop package: --skip-notarization requires a signed macOS build, without --prepare-only')
+  }
+  if (values.msix && values.appx) throw new Error('desktop package: --msix cannot use --appx')
+  if ((values.msix || values.appx) && name !== 'win-x64') {
+    throw new Error('desktop package: --msix and --appx require the win-x64 target')
   }
   const requestedBuildVersion = values['build-version']?.trim()
   if (values['build-version'] !== undefined && (requestedBuildVersion === undefined || requestedBuildVersion === '')) {
@@ -252,6 +260,7 @@ export function parseDesktopPackageInvocation(
     unsigned: values.unsigned,
     skipNotarization: values['skip-notarization'],
     check: values.check,
+    windowsTarget: values.msix ? 'msix' : values.appx ? 'appx' : undefined,
     requestedBuildVersion,
   }
 }
@@ -346,7 +355,8 @@ async function main(): Promise<void> {
   const environment = target.platform === 'darwin' && invocation.unsigned
     ? localMacOSPackageEnvironment()
     : loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, {
-      unsigned: invocation.unsigned, prepareOnly: invocation.prepareOnly,
+      // Store packages never read the Authenticode signing secrets.
+      unsigned: invocation.unsigned || invocation.windowsTarget !== undefined, prepareOnly: invocation.prepareOnly,
     })
   const productVersion = packageVersion(join(APP_ROOT, 'package.json'), 'desktop package')
   // Release settings come from the selected configuration files, so the version this run publishes is an
@@ -441,10 +451,14 @@ export async function packageTarget(
   }
   const downloadEnv = macOSDownloadEnvironment(targetEnv, mac?.downloadProxy)
   const electronBuilderEnv = desktopElectronBuilderEnvironment(downloadEnv, invocation.unsigned)
+  // Store packages are signed by Microsoft, so they never reach the Authenticode token.
+  const codeSigned = !invocation.unsigned && invocation.windowsTarget === undefined
   for (const name of WINDOWS_SIGNING_ENV_NAMES) {
-    if (!invocation.unsigned && environment[name] !== undefined) electronBuilderEnv[name] = environment[name]
+    if (codeSigned && environment[name] !== undefined) electronBuilderEnv[name] = environment[name]
   }
-  const signPrimaryRuntime = target.platform === 'win32' && !invocation.unsigned && !invocation.prepareOnly
+  // Set after signing-variable removal, which drops every DSH_DESKTOP_WINDOWS_ name.
+  if (invocation.windowsTarget !== undefined) electronBuilderEnv.DSH_DESKTOP_WINDOWS_TARGET = invocation.windowsTarget
+  const signPrimaryRuntime = target.platform === 'win32' && codeSigned && !invocation.prepareOnly
   const signedStage = async (stage: string, operation: () => Promise<void>): Promise<void> => {
     if (!signPrimaryRuntime) return operation()
     if (run === undefined) throw new Error('desktop package: signed Windows packaging requires a supervised run')
@@ -521,9 +535,11 @@ export async function packageTarget(
   } else {
     await signedStage('artifacts', () => execute(desktopElectronBuilderArguments(target, invocation.directory), electronBuilderEnv))
     await execute(['exec', 'tsx', 'scripts/smoke-packaged-runtime.ts',
-      ...(invocation.unsigned ? ['--unsigned'] : []), ...(invocation.skipNotarization ? ['--skip-notarization'] : [])], targetEnv)
+      ...(invocation.unsigned ? ['--unsigned'] : []), ...(invocation.skipNotarization ? ['--skip-notarization'] : []),
+      ...(invocation.windowsTarget === undefined ? [] : ['--store'])], targetEnv)
   }
-  if (!invocation.directory && !invocation.unsigned && !invocation.skipNotarization) {
+  // Store packages carry no update feed, so they never produce a release record for upload.
+  if (!invocation.directory && !invocation.unsigned && !invocation.skipNotarization && invocation.windowsTarget === undefined) {
     writeReleaseRecord(target, electronBuilderEnv, buildPaths.artifacts)
   }
   if (journal) recordPackagingEvent(journal, { type: 'artifacts', directory: artifactsRoot })
