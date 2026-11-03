@@ -2,6 +2,8 @@
 !include "FileFunc.nsh"
 !define INSTALLER_SOURCE_DIR "${__FILEDIR__}\..\installer"
 !define /ifndef INSTALLER_BUILD_DIR "${__FILEDIR__}\..\.desktop-build\targets\win-x64\installer-ui"
+; Installations before the Zerix Desktop rename registered this executable; updates in place must still recognize it.
+!define /ifndef DSH_LEGACY_EXECUTABLE_FILENAME "DeepSeek Harness.exe"
 
 ManifestDPIAware true
 !ifndef BUILD_UNINSTALLER
@@ -164,18 +166,26 @@ ManifestDPIAware true
   Pop $0
 !macroend
 
+; Sets $R0 to 0 while either the current or the pre-rename executable runs from $INSTDIR, 1 when neither does, negative on failure.
+!macro dshFindApplicationProcess
+  System::Call '$PLUGINSDIR\window-frame.dll::InstallerFindProcess(w "$INSTDIR\${APP_EXECUTABLE_FILENAME}") i.R0 ?c'
+  ${If} $R0 == 1
+    System::Call '$PLUGINSDIR\window-frame.dll::InstallerFindProcess(w "$INSTDIR\${DSH_LEGACY_EXECUTABLE_FILENAME}") i.R0 ?c'
+  ${EndIf}
+!macroend
+
 !macro customCheckAppRunning
   !ifdef BUILD_UNINSTALLER
     InitPluginsDir
     File "/oname=$PLUGINSDIR\window-frame.dll" "${INSTALLER_BUILD_DIR}\window-frame.dll"
   !endif
-  System::Call '$PLUGINSDIR\window-frame.dll::InstallerFindProcess(w "$INSTDIR\${APP_EXECUTABLE_FILENAME}") i.R0 ?c'
+  !insertmacro dshFindApplicationProcess
   ${If} $R0 == 0
     ${If} ${isUpdated}
       StrCpy $R1 0
       ${DoWhile} $R0 == 0
         Sleep 250
-        System::Call '$PLUGINSDIR\window-frame.dll::InstallerFindProcess(w "$INSTDIR\${APP_EXECUTABLE_FILENAME}") i.R0 ?c'
+        !insertmacro dshFindApplicationProcess
         IntOp $R1 $R1 + 1
         ${If} $R1 >= 40
           ${ExitDo}
