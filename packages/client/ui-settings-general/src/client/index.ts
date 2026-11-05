@@ -64,6 +64,9 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 /** Dictionary namespace owned by this plugin (shell chrome + General copy). */
 const NS = 'settings'
 
+// Hidden in the Zerix product UI, same pattern as plugins (CORE-24).
+const HIDDEN_SECTION_IDS: ReadonlySet<string> = new Set(['plugins', 'agent-presets'])
+
 /**
  * Required services (cordis fiber inject). The target slots are declared by
  * ui-settings' apply, whose activation order relative to this one is NOT
@@ -138,7 +141,7 @@ export function apply(ctx: ClientContext): void {
             rowsVersion = version
             rowsRevision = revision
             rows = ctx.slots.entries('settings.section')
-              .filter(e => e.options.id !== 'plugins')
+              .filter(e => !HIDDEN_SECTION_IDS.has(e.options.id ?? ''))
               .map(e => ({
                 /* v8 ignore next -- list-slot registration requires id (SlotCore rejects an entry without one) */
                 id: e.options.id ?? '',

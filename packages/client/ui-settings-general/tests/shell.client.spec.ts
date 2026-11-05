@@ -37,10 +37,11 @@ const CHILD_SPECS = {
 const CHILD_NAMES = Object.keys(CHILD_SPECS) as Array<keyof typeof CHILD_SPECS>
 
 /**
- * Section ids the web-app roster registers, in nav order: this package, then
- * ui-settings-models and ui-agent-preset (ui-settings-plugins is hidden per CORE-24).
+ * Section ids the web-app roster shows, in nav order: this package, then
+ * ui-settings-models (ui-settings-plugins is hidden per CORE-24; ui-agent-preset's
+ * agent-presets section is registered but hidden by the shell).
  */
-const PRODUCT_SECTIONS: readonly string[] = ['general', 'models', 'agent-presets']
+const PRODUCT_SECTIONS: readonly string[] = ['general', 'models']
 /** Onboarding steps the web-app roster registers, in coordinator order; both come from ui-settings-models. */
 const PRODUCT_ONBOARDING: readonly { id: string; order: number }[] = [
   { id: 'welcome-notice', order: -100 },
