@@ -70,12 +70,13 @@ describe('official browser-brand plugin', () => {
     for (const hole of HOLES) expect(after.slots.entries(hole)).toHaveLength(1)
   })
 
-  it('replaces the conversation hero artwork with the monogram at the host geometry', () => {
+  it('replaces the conversation hero artwork with the For Easy Life symbol at the host geometry', () => {
     const hero = render(<OfficialHeroMark size={34} className="host-mark" />)
-    const svg = hero.container.querySelector('svg')
-    expect(svg?.getAttribute('width')).toBe('34')
-    expect(svg?.getAttribute('class')).toBe('host-mark')
-    expect(svg?.getAttribute('aria-hidden')).toBe('true')
+    const img = hero.container.querySelector('img')
+    expect(img?.getAttribute('width')).toBe('34')
+    expect(img?.getAttribute('class')).toBe('host-mark')
+    expect(img?.getAttribute('aria-hidden')).toBe('true')
+    expect(img?.getAttribute('src')).toContain('for-easy-life-symbol')
   })
 
   it('renders the official name independently from both requested mark sizes', () => {
@@ -84,8 +85,8 @@ describe('official browser-brand plugin', () => {
     name.unmount()
 
     const mark = render(<OfficialBrandMark size={34} />)
-    expect(mark.container.querySelector('svg')?.getAttribute('width')).toBe('34')
+    expect(mark.container.querySelector('img')?.getAttribute('width')).toBe('34')
     mark.rerender(<OfficialBrandMark size={24} />)
-    expect(mark.container.querySelector('svg')?.getAttribute('width')).toBe('24')
+    expect(mark.container.querySelector('img')?.getAttribute('width')).toBe('24')
   })
 })
