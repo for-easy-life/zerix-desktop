@@ -467,7 +467,7 @@ async function main(): Promise<void> {
   const backend = new DesktopBackendController((onFailure) => {
     const hostInspectPort = developmentHostInspectPort(development)
     const host = new DesktopHostProcess(resources.node, resources.dsh, activeProject,
-      // Origins the user's environment already sets win over the build's.
+      // Origins the inherited environment already sets win over the build's.
       hostInspectPort, { ...buildOriginEnvironment(), ...hostEnvironment, DSH_CLIENT_VERSION: desktopClientVersion() }, onFailure,
       primaryRuntime,
       resources, (next) => { platformView.setSession(next) })

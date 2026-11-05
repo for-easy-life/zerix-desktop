@@ -2280,7 +2280,7 @@ describe('desktop main startup', () => {
     })
   })
 
-  it('keeps the Platform origins the user environment sets over the build origins', async () => {
+  it('keeps the Platform origins the inherited environment sets over the build origins', async () => {
     vi.stubEnv('DEFAULT_PLATFORM_ORIGIN', 'https://staging-platform-api.foreasy.life')
     vi.stubEnv('DEFAULT_INFERENCE_ORIGIN', 'https://staging-inference.foreasy.life')
     vi.stubEnv('DSH_PLATFORM_ORIGIN', 'https://platform.user.test')
@@ -2289,7 +2289,7 @@ describe('desktop main startup', () => {
     expect(host.environment).toMatchObject({ DSH_PLATFORM_ORIGIN: 'https://platform.user.test', DSH_INFERENCE_ORIGIN: 'https://inference.user.test' })
   })
 
-  it('adds no Platform origin to the Host environment when the build inlines none', async () => {
+  it('adds no Platform origin to the Host environment of an unbundled source run', async () => {
     for (const name of ['DEFAULT_PLATFORM_ORIGIN', 'DEFAULT_INFERENCE_ORIGIN', 'DSH_PLATFORM_ORIGIN', 'DSH_INFERENCE_ORIGIN']) vi.stubEnv(name, undefined)
     const host = await readyForUpdate()
     expect(host.environment).not.toHaveProperty('DSH_PLATFORM_ORIGIN')
