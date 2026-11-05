@@ -1,33 +1,26 @@
 import type { HeroBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
-
-// The monogram is cut out of its tile so both follow the host's text color in every theme.
-const TILE = 'M10 0H30A10 10 0 0 1 40 10V30A10 10 0 0 1 30 40H10A10 10 0 0 1 0 30V10A10 10 0 0 1 10 0Z'
-const MONOGRAM = 'M11.5 9H28.5V12.4L15.9 27.6H28.5V31H11.5V27.6L24.1 12.4H11.5Z'
+import forEasyLifeSymbol from './assets/for-easy-life-symbol.png'
 
 /**
- * Render the Zerix monogram with the presentation requested by its host surface.
+ * Render the For Easy Life symbol with the presentation requested by its host surface.
  * @param props - Host-supplied mark presentation.
- * @returns the Zerix tile mark.
+ * @returns the For Easy Life symbol image.
  */
 export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
-      <path d={TILE + MONOGRAM} fill="currentColor" fillRule="evenodd" />
-    </svg>
+    <img src={forEasyLifeSymbol} width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ objectFit: 'contain' }} />
   )
 }
 
 /**
- * Render the Zerix monogram in place of the blank-session hero artwork.
+ * Render the For Easy Life symbol in place of the blank-session hero artwork.
  * @param props - Host-supplied edge and geometry class.
- * @returns the Zerix tile mark.
+ * @returns the For Easy Life symbol image.
  */
 export function OfficialHeroMark({ size, className }: HeroBrandMarkOwnerProps) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
-      <path d={TILE + MONOGRAM} fill="currentColor" fillRule="evenodd" />
-    </svg>
+    <img className={className} src={forEasyLifeSymbol} width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ objectFit: 'contain' }} />
   )
 }
 
