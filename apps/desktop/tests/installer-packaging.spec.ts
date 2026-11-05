@@ -106,9 +106,9 @@ describe('installer preparation preserves application dependencies', () => {
       expect(config.win.target).toEqual(['appx'])
       expect(config.appx).toEqual({
         applicationId: 'ZerixDesktop',
-        identityName: 'ForEasyLife.ZerixDesktop',
+        identityName: 'ForEasyLife.Zerix',
         publisher: 'CN=AC03BB98-5489-43A8-9A01-6BC0047996CC',
-        displayName: 'Zerix Desktop',
+        displayName: 'Zerix',
         publisherDisplayName: 'For Easy Life',
         backgroundColor: 'transparent',
         languages: ['en-US', 'zh-CN'],

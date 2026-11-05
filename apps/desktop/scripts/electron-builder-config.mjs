@@ -291,9 +291,9 @@ export function createElectronBuilderConfig(
     },
     appx: {
       applicationId: 'ZerixDesktop',
-      identityName: 'ForEasyLife.ZerixDesktop',
+      identityName: 'ForEasyLife.Zerix',
       publisher: 'CN=AC03BB98-5489-43A8-9A01-6BC0047996CC',
-      displayName: 'Zerix Desktop',
+      displayName: 'Zerix',
       publisherDisplayName: 'For Easy Life',
       // Logos come from build/appx (pnpm run render:brand-assets); transparent keeps Start and taskbar icons unplated.
       backgroundColor: 'transparent',
