@@ -41,7 +41,14 @@ describe('dsh-base bundle', () => {
     })
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
-    expect(rows.find(row => row.id === 'web')?.config).toMatchObject({ fetchProvider: 'http' })
+    expect(rows.find(row => row.id === 'web')?.config).toEqual({
+      searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api',
+    })
+    const webApiBase = (rows.find(row => row.id === 'web-deepseek-api')?.config?.['baseURL'] as { __jsExpr?: string } | undefined)?.__jsExpr
+    if (webApiBase === undefined) throw new Error('web-deepseek-api must derive baseURL from a !!js expression')
+    expect(evaluate({ process: { env: {} } }, webApiBase)).toBe('https://api.foreasy.life/v1/tools')
+    expect(evaluate({ process: { env: { DSH_INFERENCE_ORIGIN: 'https://staging.test' } } }, webApiBase))
+      .toBe('https://staging.test/v1/tools')
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
     expect(manifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subagent-codex')

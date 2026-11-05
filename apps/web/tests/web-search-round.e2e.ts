@@ -142,7 +142,6 @@ describe('web e2e: opt-in Search API web search', () => {
       deepSeekWebApi: {
         baseURL: `${search.baseURL}/api/v1/tools`,
         apiKeyEnv: SEARCH_CREDENTIAL_REF,
-        select: true,
       },
       ...(MODE === 'record' ? {} : { replayFixture: FIXTURE, paceMs: 15 }),
     })

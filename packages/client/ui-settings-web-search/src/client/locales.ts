@@ -4,7 +4,7 @@ import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives'
 
 /** Locale keys the page renders. */
 export type WebSearchSettingsLocaleKey =
-  | 'title' | 'description' | 'useSearchApi' | 'useSearchApiHint' | 'searchGuide' | 'searchGuideUrl'
+  | 'title' | 'description'
   | 'apiKey' | 'apiKeyHint' | 'apiKeySet' | 'apiKeyUnset'
   | 'baseUrl' | 'baseUrlHint' | 'searchApiBaseUrl' | 'searchApiBaseUrlHint' | 'maxUses' | 'maxUsesHint' | 'count' | 'countHint'
   | 'overridden' | 'reset' | 'readOnly' | 'unavailable'
@@ -14,10 +14,6 @@ export type WebSearchSettingsLocaleKey =
 export const en: Record<WebSearchSettingsLocaleKey, string> = {
   title: 'Web search',
   description: 'Set up the Zerix search provider.',
-  useSearchApi: 'Use the new Web Search API',
-  useSearchApiHint: 'Off by default: search runs through Zerix Messages. For the new Web Search API\'s features and pricing, see the ',
-  searchGuide: 'Search & Fetch guide',
-  searchGuideUrl: 'https://api-docs.deepseek.com/guides/search',
   apiKey: 'API key',
   apiKeyHint: 'Stored outside the settings file. Leave blank to keep the current key.',
   apiKeySet: 'A key is configured.',
@@ -45,10 +41,6 @@ export const en: Record<WebSearchSettingsLocaleKey, string> = {
 export const zh: Record<WebSearchSettingsLocaleKey, string> = {
   title: '网页搜索',
   description: '设置 Zerix 的搜索提供方。',
-  useSearchApi: '启用新版 Web 搜索 API',
-  useSearchApiHint: '默认关闭，搜索通过 Zerix Messages 完成。新版 Web 搜索 API 功能与计费详见',
-  searchGuide: '网页搜索与抓取指南',
-  searchGuideUrl: 'https://api-docs.deepseek.com/zh-cn/guides/search',
   apiKey: 'API Key',
   apiKeyHint: '不写入设置文件。留空表示保持当前密钥。',
   apiKeySet: '已配置密钥。',

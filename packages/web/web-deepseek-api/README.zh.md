@@ -24,7 +24,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用此包
 
-将插件与 `dsh-web` 一起挂载，并选择它的提供者。内置配置挂载此插件，同时选择 Messages 搜索和本地 HTTP 抓取。在**插件 > 内置插件配置 > 网页搜索**中开启**启用新版 Web 搜索 API**并保存，会同时选择此包的两个提供者；关闭后恢复内置选择。保存的选择从下一次操作开始生效。
+将插件与 `dsh-web` 一起挂载，并选择它的提供者。内置配置选择此包的两个提供者，并将 `baseURL` 设为 Foreasylife 账号代理，未被 `DSH_INFERENCE_ORIGIN` 覆盖来源时为 `https://api.foreasy.life/v1/tools`；该代理校验账号 token，并使用自己的密钥调用 DeepSeek。网页搜索设置页不提供提供者开关；部署可通过 `web.searchProvider: deepseek-official` 和 `web.fetchProvider: http` 选择 Messages 搜索。保存的选择从下一次操作开始生效。
 
 ```yaml
 - name: '@deepseek-ai/dsh-web'

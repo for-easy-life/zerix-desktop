@@ -24,7 +24,7 @@ Search and fetch the web through the DeepSeek Search and Fetch APIs: one direct 
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the plugin alongside `dsh-web` and select its providers. Shipped profiles mount it while selecting Messages search and local HTTP fetch. Turning on **Use the new Web Search API** in **Plugins > Built-in plugin settings > Web search** and saving selects both providers of this package; turning it off restores the shipped selection. A saved selection applies to the next operation.
+Mount the plugin alongside `dsh-web` and select its providers. Shipped profiles select both providers of this package and set `baseURL` to the Foreasylife Account proxy, `https://api.foreasy.life/v1/tools` unless `DSH_INFERENCE_ORIGIN` overrides the origin; the proxy authenticates the account token and calls DeepSeek with its own key. The Web search settings page has no provider switch; a deployment selects Messages search through `web.searchProvider: deepseek-official` and `web.fetchProvider: http`. A saved selection applies to the next operation.
 
 ```yaml
 - name: '@deepseek-ai/dsh-web'
