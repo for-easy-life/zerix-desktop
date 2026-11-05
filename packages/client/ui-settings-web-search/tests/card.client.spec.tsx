@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** The web-search page as the Plugins page renders it: its API switch, key control, two fields, and their resets. */
+/** The web-search page as the Plugins page renders it: its key control, two fields, and their resets. */
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -8,7 +8,7 @@ import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
 import type { SettingsFieldState, SettingsFormShell } from '@deepseek-ai/dsh-client-ui-primitives'
 import { WebSearchCard, type WebSearchCardProps } from '../src/client/WebSearchCard.tsx'
 import type { WebSearchCardState } from '../src/client/web-search-card-controller.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 
@@ -73,7 +73,6 @@ describe('WebSearchCard', () => {
     const key = screen.getByLabelText(en.apiKey)
     expect(key).toHaveProperty('disabled', false)
     expect(screen.getByLabelText(en.baseUrl)).toHaveProperty('disabled', true)
-    expect(screen.getByRole('switch', { name: en.useSearchApi })).toHaveProperty('disabled', true)
 
     fireEvent.change(key, { target: { value: 'ds-secret' } })
 
@@ -120,41 +119,17 @@ describe('WebSearchCard', () => {
     expect(actions.edit).toHaveBeenCalledWith('baseURL', 'https://custom.test')
   })
 
-  it('defaults the feature off and stages enabling it', () => {
-    const actions = renderWebSearch()
-    const toggle = screen.getByRole('switch', { name: en.useSearchApi })
-    expect(toggle.getAttribute('aria-checked')).toBe('false')
+  it('renders no provider switch or guide link', () => {
+    renderWebSearch({ useSearchApi: true })
+    expect(screen.queryByRole('switch')).toBeNull()
+    expect(screen.queryByRole('link')).toBeNull()
+  })
+
+  it('shows the Messages fields when the deployment selects Messages search', () => {
+    renderWebSearch()
     expect(screen.getByLabelText(en.maxUses)).toBeTruthy()
     expect(screen.getByText(en.baseUrlHint)).toBeTruthy()
     expect(screen.queryByText(en.searchApiBaseUrlHint)).toBeNull()
-    expect(zh.useSearchApi).toBe('启用新版 Web 搜索 API')
-    fireEvent.click(toggle)
-    expect(actions.setSearchApi).toHaveBeenCalledWith(true)
-    expect(actions.save).not.toHaveBeenCalled()
-  })
-
-  it('links the switch hint to the localized search and fetch guide', () => {
-    renderWebSearch()
-    const guide = screen.getByRole('link', { name: en.searchGuide })
-    expect(guide).toHaveProperty('href', en.searchGuideUrl)
-    expect(guide.getAttribute('target')).toBe('_blank')
-    expect(guide.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(guide.parentElement?.textContent).toBe(`${en.useSearchApiHint}${en.searchGuide}`)
-    expect(`${zh.useSearchApiHint}${zh.searchGuide}`).toBe('默认关闭，搜索通过 Zerix Messages 完成。新版 Web 搜索 API 功能与计费详见网页搜索与抓取指南')
-    expect(zh.searchGuideUrl).toBe('https://api-docs.deepseek.com/zh-cn/guides/search')
-  })
-
-  it('omits the switch while the Host serves no Search and Fetch API section', () => {
-    renderWebSearch({ apiSwitchAvailable: false })
-    expect(screen.queryByRole('switch', { name: en.useSearchApi })).toBeNull()
-    expect(screen.queryByRole('link', { name: en.searchGuide })).toBeNull()
-    expect(screen.getByLabelText(en.maxUses)).toBeTruthy()
-  })
-
-  it.each([{ invalid: true }, { failed: true }, { saving: true }])('keeps invalid or unsaved failures visible while the switch is locked: %j', (state) => {
-    renderWebSearch(state)
-    expect(screen.getByRole('switch', { name: en.useSearchApi })).toHaveProperty('disabled', true)
-    expect(screen.getByLabelText(en.maxUses)).toBeTruthy()
   })
 
   it('explains the supported result count and blocks saving an invalid draft', () => {
@@ -175,9 +150,7 @@ describe('WebSearchCard', () => {
     fireEvent.change(screen.getByLabelText(en.searchApiBaseUrl), { target: { value: 'https://other.test' } })
     fireEvent.change(screen.getByLabelText(en.count), { target: { value: '30' } })
     fireEvent.click(screen.getByRole('button', { name: en.reset }))
-    fireEvent.click(screen.getByRole('switch', { name: en.useSearchApi }))
     expect(actions.edit.mock.calls).toEqual([['baseURL', 'https://other.test'], ['count', '30']])
     expect(actions.resetField.mock.calls).toEqual([['count']])
-    expect(actions.setSearchApi).toHaveBeenCalledWith(false)
   })
 })

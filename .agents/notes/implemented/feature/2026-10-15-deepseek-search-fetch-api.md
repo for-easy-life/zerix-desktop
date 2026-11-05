@@ -14,7 +14,7 @@ The [DeepSeek Search and Fetch guide](https://api-docs.deepseek.com/zh-cn/guides
 
 ### Protocol selection and deployment
 
-The APIs register as `deepseek-search-api` and `deepseek-fetch-api`; Messages search keeps `deepseek-official`. The setting **Use the new Web Search API** (**启用新版 Web 搜索 API**) on the Web search page writes `web.searchProvider` and `web.fetchProvider` together: on selects both APIs, and off restores Messages search with local HTTP fetch, the shipped selection. The switch defaults off and takes effect after saving, because the web service reads both selections for each operation. Messages remains the default until the Search API launch is announced, so existing users keep working search without configuration. Each operation resolves one settings snapshot, including its endpoint and credentials. Both APIs read one credential and one API base, because the guide serves them from one base and the switch selects them together.
+The APIs register as `deepseek-search-api` and `deepseek-fetch-api`; Messages search keeps `deepseek-official`. `web.searchProvider` and `web.fetchProvider` select them together; the shipped selection and its settings page are described under Default migration below. Each operation resolves one settings snapshot, including its endpoint and credentials. Both APIs read one credential and one API base, because the guide serves them from one base and one selection picks them together.
 
 The two protocols retain independent API bases. Messages keeps `https://api.deepseek.com/anthropic/v1` and appends `/messages`. Direct retrieval uses `web-deepseek-api.baseURL`, which defaults to the guide's public base `https://api.deepseek.com/v1/tools`, and appends `/search` or `/fetch`; the verified development base is `http://api-dev.deepseek.com:8031/api/v1/tools`. These prefixes are different and are never inferred from the hostname, so another deployment enters its complete base. The switch is already the explicit opt-in, so the documented public deployment serves as its default. A blank or unparseable base leaves both providers unavailable.
 
@@ -36,7 +36,7 @@ The HTTP provider retains its own public-address validation, connection pinning,
 
 ### Default migration
 
-Changing the default to the Search API is a separate change after the launch is announced. API keys and account tokens both reach the public routes; deployments behind a gateway without `/v1/tools` routes need an explicit `web.searchProvider: deepseek-official` before the default changes, and a stored Messages selection keeps Messages.
+Zerix ships the Search and Fetch APIs as the default selection ([CORE-53](https://zero-ops.atlassian.net/browse/CORE-53)). The Foreasylife Account releases its token only for its inference origin, so Messages search and the public `api.deepseek.com` routes cannot authenticate a signed-in Zerix user, and Zerix users have no API key. The base bundle therefore sets `web-deepseek-api.baseURL` to `<inference origin>/v1/tools`, `https://api.foreasy.life/v1/tools` unless `DSH_INFERENCE_ORIGIN` overrides it. That service proxies both APIs with its own DeepSeek key, authenticates the account token, and charges the user's plan credits. The Web search page no longer renders the switch, because turning it off would select Messages search, which a Zerix account cannot use. A deployment can still select Messages search through `web.searchProvider: deepseek-official` and `web.fetchProvider: http`, and a stored Messages selection keeps Messages. An API key configured on another route is sent to the same proxy base, which rejects it with HTTP 401; BYOK is hidden in Zerix.
 
 ### Supplementary Messages fix
 
@@ -46,7 +46,7 @@ The retained Messages path explicitly sends `thinking: { type: 'disabled' }` and
 
 **Keep Messages as the only search implementation.** It preserves auxiliary generation and response extraction even when callers need only sources. Direct Search removes that Harness model request while retaining Messages as an explicit mode.
 
-**Make the Search API the default now.** The launch is not announced, and some gateways expose only Messages; their users would lose working search.
+**Make the Search API the default now.** The launch is not announced, and some gateways expose only Messages; their users would lose working search. Zerix later adopted the APIs as its default once its own proxy served them; see Default migration.
 
 **Reuse the Messages address or infer a route prefix.** The protocols and deployed prefixes differ. Separate bases preserve existing configurations and avoid sending a valid request to the wrong route.
 

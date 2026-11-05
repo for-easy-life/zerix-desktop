@@ -14,7 +14,7 @@ Status: implemented
 
 ### 协议选择与部署
 
-两个 API 注册为 `deepseek-search-api` 和 `deepseek-fetch-api`；Messages 搜索保留 `deepseek-official`。网页搜索页上的设置 **Use the new Web Search API**（**启用新版 Web 搜索 API**）同时写入 `web.searchProvider` 和 `web.fetchProvider`：开启时选择两个 API，关闭时恢复内置选择，即 Messages 搜索与本地 HTTP 抓取。开关默认关闭，保存后生效，因为 Web 服务在每次操作时读取两项选择。在 Search API 正式发布公告之前，Messages 仍是默认值，已有用户无需配置即可继续使用搜索。每次操作解析一份设置快照，包含端点和凭据。两个 API 读取同一份凭据和同一个 API 基础地址，因为指南从同一基础地址提供它们，开关也同时选择它们。
+两个 API 注册为 `deepseek-search-api` 和 `deepseek-fetch-api`；Messages 搜索保留 `deepseek-official`。`web.searchProvider` 和 `web.fetchProvider` 同时选择它们；内置选择及其设置页见下文“默认值迁移”。每次操作解析一份设置快照，包含端点和凭据。两个 API 读取同一份凭据和同一个 API 基础地址，因为指南从同一基础地址提供它们，同一项选择也同时选中它们。
 
 两种协议分别保存 API 基础地址。Messages 保留 `https://api.deepseek.com/anthropic/v1`，追加 `/messages`。直接检索使用 `web-deepseek-api.baseURL`，默认值为指南中的公网地址 `https://api.deepseek.com/v1/tools`，追加 `/search` 或 `/fetch`；已验证的开发地址为 `http://api-dev.deepseek.com:8031/api/v1/tools`。两者前缀不同，程序不会根据主机名推断，其他部署需填写完整基础地址。开关本身已是显式启用，因此以文档中的公网部署作为默认值。基础地址为空白或无法解析时，两个提供方都不可用。
 
@@ -36,7 +36,7 @@ HTTP 提供方继续负责自身的公开地址校验、连接固定和资源限
 
 ### 默认值迁移
 
-将默认值改为 Search API 是发布公告之后的另一项变更。API 密钥和账号 token 都能访问公网路由；位于没有 `/v1/tools` 路由的网关之后的部署，需要在默认值变更前显式设置 `web.searchProvider: deepseek-official`，已保存的 Messages 选择仍使用 Messages。
+Zerix 将 Search 与 Fetch API 作为默认选择发布（[CORE-53](https://zero-ops.atlassian.net/browse/CORE-53)）。Foreasylife 账号只为其推理来源释放 token，因此 Messages 搜索和公网 `api.deepseek.com` 路由都无法为已登录的 Zerix 用户鉴权，而 Zerix 用户没有 API 密钥。因此 base bundle 将 `web-deepseek-api.baseURL` 设为 `<推理来源>/v1/tools`，未被 `DSH_INFERENCE_ORIGIN` 覆盖时为 `https://api.foreasy.life/v1/tools`。该服务使用自己的 DeepSeek 密钥代理两个 API，校验账号 token，并从用户套餐额度扣费。网页搜索页不再显示开关，因为关闭开关会选择 Zerix 账号无法使用的 Messages 搜索。部署仍可通过 `web.searchProvider: deepseek-official` 和 `web.fetchProvider: http` 选择 Messages 搜索，已保存的 Messages 选择仍使用 Messages。在其他路由上配置的 API 密钥会发送到同一个代理基础地址，并被其以 HTTP 401 拒绝；Zerix 中 BYOK 已隐藏。
 
 ### 附带的 Messages 修复
 
@@ -46,7 +46,7 @@ HTTP 提供方继续负责自身的公开地址校验、连接固定和资源限
 
 **仅保留 Messages 搜索实现。** 即使调用方只需要来源，这也保留了辅助生成和响应提取。直接 Search 去掉这次 Harness 模型请求，同时保留 Messages 供显式选择。
 
-**立即将 Search API 设为默认值。** 尚未发布公告，部分网关也只提供 Messages；这些用户会失去可用的搜索。
+**立即将 Search API 设为默认值。** 尚未发布公告，部分网关也只提供 Messages；这些用户会失去可用的搜索。Zerix 在自己的代理提供这两个 API 后将其设为默认值，见“默认值迁移”。
 
 **复用 Messages 地址或推断路由前缀。** 协议与部署前缀不同。分别保存基础地址可保留现有配置，避免把有效请求发往错误路由。
 

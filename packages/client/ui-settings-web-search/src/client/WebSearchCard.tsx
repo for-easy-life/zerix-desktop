@@ -1,16 +1,14 @@
 /**
- * The web-search settings page: the switch between Messages search and the
- * Search and Fetch APIs, the selected API's endpoint and per-search limit, and
- * the key — which
+ * The web-search settings page: the selected API's endpoint and per-search
+ * limit, and the key — which
  * is written through the credentials domain, never into the settings section,
  * so the literal never rides a response.
  */
 
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { SettingsForm, SettingsSecretField, SettingsValueField, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
+import { SettingsForm, SettingsSecretField, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import { formLabels } from './locales.ts'
-import styles from './WebSearchCard.module.css'
 import type { WebSearchCardFace } from './web-search-card-controller.ts'
 
 /** Props the renderer binds for the web-search page. */
@@ -33,19 +31,6 @@ export function WebSearchCard(props: WebSearchCardProps) {
   const limitField = searchApi ? 'count' : 'maxUses'
   return (
     <SettingsForm labels={formLabels(t)} state={state} onSave={props.save} onDiscard={props.discard}>
-      {state.apiSwitchAvailable && (
-        <div className={styles.feature}>
-          <label className={styles.toggleRow}>
-            <span>{t('useSearchApi')}</span>
-            <Switch checked={searchApi} label={t('useSearchApi')} disabled={disabled || state.apiSwitchBlocked}
-              onChange={(checked) => { props.setSearchApi(checked) }} />
-          </label>
-          <p className={styles.hint}>
-            {t('useSearchApiHint')}
-            <a className={styles.link} href={t('searchGuideUrl')} target="_blank" rel="noopener noreferrer">{t('searchGuide')}</a>
-          </p>
-        </div>
-      )}
       <SettingsSecretField
         id="plugin-config-web-search-key"
         label={t('apiKey')}

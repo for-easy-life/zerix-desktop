@@ -413,17 +413,14 @@ export interface LaunchOptions {
     apiKeyEnv: string
   }
   /**
-   * Patch the shipped DeepSeek Search and Fetch API row to a deterministic
-   * endpoint and credential reference, optionally selecting both providers as
-   * the settings switch does.
+   * Patch the shipped DeepSeek Search and Fetch API row, which the shipped
+   * selection uses, to a deterministic endpoint and credential reference.
    */
   deepSeekWebApi?: {
     /** Search and Fetch API base URL; the providers append `/search` or `/fetch`. */
     baseURL: string
     /** Credential reference resolved by both providers. */
     apiKeyEnv: string
-    /** Select `deepseek-search-api` and `deepseek-fetch-api` in place of the shipped selection. */
-    select?: boolean
   }
   /** Preset selection default and additional declarative definitions for this scenario. */
   agentPresets?: {
@@ -701,9 +698,6 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       }],
     ...options.deepSeekWebApi === undefined ? [] : [
       { id: 'web-deepseek-api', config: { apiKeyEnv: options.deepSeekWebApi.apiKeyEnv, baseURL: options.deepSeekWebApi.baseURL } },
-      ...options.deepSeekWebApi.select === true
-        ? [{ id: 'web', config: { searchProvider: 'deepseek-search-api', fetchProvider: 'deepseek-fetch-api' } }]
-        : [],
     ],
     { id: 'llm-deepseek', disabled: mode !== 'record' && !maskDeepSeekCredential },
   ]
