@@ -185,6 +185,19 @@ function developmentHostInspectPort(enabled: boolean): number | undefined {
 }
 
 /**
+ * Map the origins inlined by the Desktop build to the Host variables that select them.
+ * @returns `DSH_PLATFORM_ORIGIN` and `DSH_INFERENCE_ORIGIN` for each inlined origin; unbundled source runs carry none.
+ */
+function buildOriginEnvironment(): NodeJS.ProcessEnv {
+  const platform = process.env.DEFAULT_PLATFORM_ORIGIN
+  const inference = process.env.DEFAULT_INFERENCE_ORIGIN
+  return {
+    ...platform === undefined ? {} : { DSH_PLATFORM_ORIGIN: platform },
+    ...inference === undefined ? {} : { DSH_INFERENCE_ORIGIN: inference },
+  }
+}
+
+/**
  * Opaque chrome fallback matching the built-in sidebar palette (the resolved
  * `--dsw-static-neutral-bluish-900` / `-50` tokens). An approximation for
  * custom themes: Windows swaps in the renderer's measured palette over the
@@ -454,7 +467,8 @@ async function main(): Promise<void> {
   const backend = new DesktopBackendController((onFailure) => {
     const hostInspectPort = developmentHostInspectPort(development)
     const host = new DesktopHostProcess(resources.node, resources.dsh, activeProject,
-      hostInspectPort, { ...hostEnvironment, DSH_CLIENT_VERSION: desktopClientVersion() }, onFailure,
+      // Origins the user's environment already sets win over the build's.
+      hostInspectPort, { ...buildOriginEnvironment(), ...hostEnvironment, DSH_CLIENT_VERSION: desktopClientVersion() }, onFailure,
       primaryRuntime,
       resources, (next) => { platformView.setSession(next) })
     return {

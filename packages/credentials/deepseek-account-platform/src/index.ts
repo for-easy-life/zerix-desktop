@@ -52,7 +52,7 @@ export interface Config {
   attemptTimeoutMs?: number
 }
 /** The Foreasylife Account platform: sign-in pages, account APIs, and usage links. */
-export const PRODUCTION_PLATFORM_ORIGIN = 'https://platform.foreasy.life'
+export const PRODUCTION_PLATFORM_ORIGIN = 'https://api.foreasy.life'
 /** The Foreasylife Account inference origin, the only model origin that receives the account token. */
 export const PRODUCTION_INFERENCE_ORIGIN = 'https://api.foreasy.life'
 

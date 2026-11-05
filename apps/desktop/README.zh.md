@@ -245,6 +245,8 @@ Desktop 在 Host 启动后、打开工作区前检查模型 API Key 引用是否
 - [Windows 签名与 runner 运维](windows-signing/README.zh.md)：机器部署、已接受的隔离风险、签名凭据、Token 失败与缓存维护。
 - [Desktop 发布](publishing/README.zh.md)：上传凭据、发布标识、固定下载、更新清单和上传恢复。
 
+`DEFAULT_PLATFORM_ORIGIN` 和 `DEFAULT_INFERENCE_ORIGIN` 在构建时选择账号的 Platform 来源和推理来源。二者均默认为 `https://api.foreasy.life`；已设置的值（包括空值）必须是不含路径、末尾斜杠、查询、片段或凭证的 `https` 来源，否则构建失败。Desktop 将它们作为 `DSH_PLATFORM_ORIGIN` 和 `DSH_INFERENCE_ORIGIN` 传给 Host；若 Desktop 继承的环境已设置这两个变量，则以继承的值为准。
+
 <a id="windows-uninstall-rules"></a>
 
 <a id="windows-installer-interface"></a>

@@ -2269,6 +2269,33 @@ describe('desktop main startup', () => {
     expect(window.urls).toEqual(['dsh-app://app/'])
   })
 
+  it('passes the build origins to the Host as its Platform origins', async () => {
+    vi.stubEnv('DEFAULT_PLATFORM_ORIGIN', 'https://staging-platform-api.foreasy.life')
+    vi.stubEnv('DEFAULT_INFERENCE_ORIGIN', 'https://staging-inference.foreasy.life')
+    vi.stubEnv('DSH_PLATFORM_ORIGIN', undefined)
+    vi.stubEnv('DSH_INFERENCE_ORIGIN', undefined)
+    const host = await readyForUpdate()
+    expect(host.environment).toMatchObject({
+      DSH_PLATFORM_ORIGIN: 'https://staging-platform-api.foreasy.life', DSH_INFERENCE_ORIGIN: 'https://staging-inference.foreasy.life',
+    })
+  })
+
+  it('keeps the Platform origins the user environment sets over the build origins', async () => {
+    vi.stubEnv('DEFAULT_PLATFORM_ORIGIN', 'https://staging-platform-api.foreasy.life')
+    vi.stubEnv('DEFAULT_INFERENCE_ORIGIN', 'https://staging-inference.foreasy.life')
+    vi.stubEnv('DSH_PLATFORM_ORIGIN', 'https://platform.user.test')
+    vi.stubEnv('DSH_INFERENCE_ORIGIN', 'https://inference.user.test')
+    const host = await readyForUpdate()
+    expect(host.environment).toMatchObject({ DSH_PLATFORM_ORIGIN: 'https://platform.user.test', DSH_INFERENCE_ORIGIN: 'https://inference.user.test' })
+  })
+
+  it('adds no Platform origin to the Host environment when the build inlines none', async () => {
+    for (const name of ['DEFAULT_PLATFORM_ORIGIN', 'DEFAULT_INFERENCE_ORIGIN', 'DSH_PLATFORM_ORIGIN', 'DSH_INFERENCE_ORIGIN']) vi.stubEnv(name, undefined)
+    const host = await readyForUpdate()
+    expect(host.environment).not.toHaveProperty('DSH_PLATFORM_ORIGIN')
+    expect(host.environment).not.toHaveProperty('DSH_INFERENCE_ORIGIN')
+  })
+
   it('prepares an independent plugin profile for the unpackaged Host', async () => {
     harness.app.isPackaged = false
     vi.stubEnv('DSH_DESKTOP_DSH_DIR', undefined)

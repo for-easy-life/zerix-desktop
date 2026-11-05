@@ -245,6 +245,8 @@ Use the dedicated guides for build and release operations. Shared Windows runner
 - [Windows signing and runner operations](windows-signing/README.md): machine setup, accepted isolation risks, signing credentials, token failures and cache maintenance.
 - [Desktop publication](publishing/README.md): upload credentials, release identity, fixed downloads, update feeds and upload recovery.
 
+`DEFAULT_PLATFORM_ORIGIN` and `DEFAULT_INFERENCE_ORIGIN` select the account Platform and inference origins at build time. Each defaults to `https://api.foreasy.life`; a set value, including an empty one, must be an `https` origin without path, trailing slash, query, fragment or credentials, or the build fails. Desktop passes them to the Host as `DSH_PLATFORM_ORIGIN` and `DSH_INFERENCE_ORIGIN` unless the environment Desktop inherits already sets those variables.
+
 <a id="windows-uninstall-rules"></a>
 
 <a id="windows-installer-interface"></a>

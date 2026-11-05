@@ -29,8 +29,29 @@ const clientEnvironment = resolveClientBuildEnvironment(process.env.DSH_CLIENT_V
 const clientVersion = clientEnvironment.DSH_CLIENT_VERSION
 if (clientVersion === undefined) throw new Error('desktop build: the client environment carries no DSH_CLIENT_VERSION')
 
-/** Inline the one public build value the Node entry reads; every other variable stays a runtime lookup. */
-const clientVersionDefine = { 'process.env.DSH_CLIENT_VERSION': JSON.stringify(clientVersion) }
+/**
+ * Resolve the origin one build variable selects; unset selects production.
+ * @param name - Build variable carrying the origin.
+ * @returns the HTTPS origin the main entry inlines.
+ * @throws Error naming the variable and the violated rule, without echoing a value that may carry credentials.
+ */
+function buildOrigin(name: 'DEFAULT_PLATFORM_ORIGIN' | 'DEFAULT_INFERENCE_ORIGIN'): string {
+  const value = process.env[name]
+  if (value === undefined) return 'https://api.foreasy.life'
+  const url = URL.parse(value)
+  const rule = `desktop build: ${name} must be an https origin without path, e.g. https://api.foreasy.life`
+  if (url === null) throw new Error(`${rule}; it is not a URL`)
+  if (url.protocol !== 'https:') throw new Error(`${rule}; its scheme is ${url.protocol}`)
+  if (url.origin !== value) throw new Error(`${rule}; it differs from its origin ${url.origin}`)
+  return value
+}
+
+/** Inline the public build values the Node entry reads; every other variable stays a runtime lookup. */
+const mainDefine = {
+  'process.env.DSH_CLIENT_VERSION': JSON.stringify(clientVersion),
+  'process.env.DEFAULT_PLATFORM_ORIGIN': JSON.stringify(buildOrigin('DEFAULT_PLATFORM_ORIGIN')),
+  'process.env.DEFAULT_INFERENCE_ORIGIN': JSON.stringify(buildOrigin('DEFAULT_INFERENCE_ORIGIN')),
+}
 
 export default defineConfig([
   {
@@ -49,7 +70,7 @@ export default defineConfig([
   {
     entry: ['lib/types/main.js'],
     plugins: [packagedImportsPlugin(mainProcessImports)],
-    define: clientVersionDefine,
+    define: mainDefine,
     onSuccess: async () => {
       await build({
         configFile: false,
