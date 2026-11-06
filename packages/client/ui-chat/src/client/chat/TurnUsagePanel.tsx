@@ -35,7 +35,6 @@ export function TurnUsagePanel({ usage, t }: TurnUsagePanelProps) {
     ? null
     : formatCacheHitPercent(usage.cacheReadTokens, usage.totalTokens - usage.outputTokens, 1)
   const total = formatCompactCount(usage.totalTokens, t)
-  const routes = usage.routes?.map(route => `${route.provider}/${route.model}`).join(', ') ?? ''
 
   return (
     <span ref={rootRef} className={css.root}>
@@ -66,12 +65,6 @@ export function TurnUsagePanel({ usage, t }: TurnUsagePanelProps) {
           </div>
           <div className={dialogCss.titleRule} aria-hidden />
           <dl className={dialogCss.details} data-turn-usage-details>
-            {routes !== '' && (
-              <>
-                <dt>{t('message.turnUsage.model')}</dt>
-                <dd className={dialogCss.route}>{routes}</dd>
-              </>
-            )}
             {cacheHit !== null && (
               <>
                 <dt>{t('message.turnUsage.cacheHit')}</dt>
