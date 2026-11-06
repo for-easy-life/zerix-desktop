@@ -5,14 +5,14 @@ import z from '@deepseek-ai/schemastery'
 /** Settings namespace owned by the locale plugin. */
 export const LOCALE_SETTINGS_NAMESPACE = 'locale'
 
-/** Field carrying an explicit locale selection; absence delegates to the browser. */
+/** Field carrying an explicit locale selection; absence selects the product default locale. */
 export const LOCALE_PREFERENCE_FIELD = 'preference'
 
 /** Accepted BCP 47-style language ids. */
 export const LOCALE_ID_PATTERN = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/u
 
 /** Locale identifiers shipped by the browser client. */
-export const LOCALE_IDS = ['zh', 'en'] as const
+export const LOCALE_IDS = ['id', 'zh', 'en'] as const
 
 /** Locale identifier shipped by the browser client. */
 export type BuiltInLocaleId = typeof LOCALE_IDS[number]
@@ -22,7 +22,7 @@ export type LocaleId = string
 
 /** Durable locale section shared by the Host schema and the browser scope. */
 export interface LocaleSettings {
-  /** Explicit locale selection; absence delegates to the browser. */
+  /** Explicit locale selection; absence selects the product default locale. */
   preference?: LocaleId
 }
 

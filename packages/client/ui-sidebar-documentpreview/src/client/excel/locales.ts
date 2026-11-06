@@ -25,6 +25,18 @@ export const en = {
   retry: 'Retry',
 } satisfies Record<ExcelPreviewKey, string>
 
+/** Indonesian Excel preview copy. `language` is 'en' because the spreadsheet component ships no Indonesian bundle. */
+export const id = {
+  title: 'Spreadsheet', language: 'en', loading: 'Merender dokumen...',
+  invalid: 'Spreadsheet ini tidak dapat dibuka. Periksa format, isi, atau perlindungan kata sandinya.',
+  tooLarge: 'Buku kerja ini melebihi batas ukuran pratinjau.', timeout: 'Waktu habis saat membuka buku kerja ini. Coba file yang lebih kecil.',
+  encoding: 'Encoding teks ini tidak dapat dibaca. Simpan file sebagai UTF-8 atau UTF-16 dengan BOM lalu coba lagi.',
+  formulaWarning: 'Buku kerja ini berisi rumus. Hasil yang ditampilkan mungkin hilang atau tidak akurat.',
+  unsupportedNotice: 'Pratinjau ini tidak mendukung {features} dalam buku kerja ini. Buka di aplikasi sistem untuk pengalaman lengkap.',
+  charts: 'bagan', images: 'gambar', shapes: 'bentuk', conditionalFormatting: 'pemformatan bersyarat', featureSeparator: ', ',
+  retry: 'Coba lagi',
+} satisfies Record<ExcelPreviewKey, string>
+
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Excel preview status and third-party locale selection. */

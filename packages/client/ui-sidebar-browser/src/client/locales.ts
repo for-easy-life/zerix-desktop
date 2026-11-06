@@ -61,6 +61,36 @@ export const en = {
   'address.unknown': 'The page navigated; this carrier cannot read its new URL.',
 } satisfies Record<SidebarBrowserKey, string>
 
+/** Indonesian dictionary with the same keys. */
+export const id = {
+  'type.label': 'Browser',
+  'guide.title': 'Browser',
+  'guide.description': 'Jelajahi halaman web',
+  'shortcut.noSession': 'Buka sesi terlebih dahulu',
+  'address.placeholder': 'Masukkan alamat HTTP(S)',
+  'address.changed': 'URL berubah',
+  back: 'Kembali',
+  forward: 'Maju',
+  reload: 'Muat ulang',
+  go: 'Buka',
+  external: 'Buka di browser sistem',
+  'sandbox.disable': 'Nonaktifkan pembatasan sandbox',
+  'sandbox.enable': 'Pulihkan pembatasan sandbox',
+  'sandbox.warning': 'Pembatasan sandbox dinonaktifkan; halaman dapat menavigasi aplikasi tingkat atas dan menggunakan unduhan, dialog modal, dan penguncian input.',
+  start: 'Masukkan alamat HTTP(S) untuk mulai menjelajah',
+  loading: 'Membuka…',
+  'restore.previous': 'Dibuka sebelumnya',
+  'restore.action': 'Pulihkan halaman',
+  'error.empty': 'Masukkan alamat.',
+  'error.invalid': 'Alamat tidak valid atau terlalu panjang.',
+  'error.protocol': 'Hanya alamat HTTP dan HTTPS yang didukung; gunakan Pratinjau Dokumen untuk file lokal.',
+  'error.credentials': 'Alamat tidak boleh berisi nama pengguna atau kata sandi.',
+  'error.application-origin': 'Browser tertanam tidak dapat membuka aplikasi DSH itu sendiri.',
+  'load.failed': 'Halaman tidak dapat dimuat; muat ulang atau buka di browser sistem.',
+  'load.failed.detail': 'Gagal memuat halaman ({code}): {description}',
+  'address.unknown': 'Halaman berpindah; pembawa ini tidak dapat membaca URL barunya.',
+} satisfies Record<SidebarBrowserKey, string>
+
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Sidebar Browser labels, navigation controls, and failures. */

@@ -21,3 +21,11 @@ export const en = {
   'press.failed': 'The button failed: {message}',
   'press.stale': 'That button belonged to an earlier drawing; the band has refreshed',
 } satisfies Record<ModsBandKey, string>
+
+/** Indonesian dictionary checked against the Chinese key set. */
+export const id = {
+  band: 'Mod Claude Code',
+  pressing: 'Sedang memproses…',
+  'press.failed': 'Tombol gagal: {message}',
+  'press.stale': 'Tombol itu berasal dari tampilan sebelumnya; panel sudah dimuat ulang',
+} satisfies Record<ModsBandKey, string>

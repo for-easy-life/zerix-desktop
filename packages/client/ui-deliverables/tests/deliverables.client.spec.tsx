@@ -856,6 +856,8 @@ describe('plugin registration', () => {
     ctx.provide('remote.session', session as never)
     ctx.provide('configForms', { developerTools: { enabled: createSnapshotStore(true) }, get: () => stubConfigForm().scope } as never)
     await ctx.plugin({ inject: localeInject, apply: applyLocale }).await()
+    // Without a stored preference the client opens in Indonesian; this case asserts English copy.
+    ;(ctx.get('locale') as { setLocale(id: string): void }).setLocale('en')
 
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()

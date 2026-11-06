@@ -32,3 +32,16 @@ export const en = {
   'crumbs.aria': 'Folder navigation',
   'suggestions.aria': 'Trigger suggestions',
 } satisfies Record<MenuKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  'command': 'Perintah',
+  'skill': 'Skill',
+  'subagent': 'Subagen',
+  'loading': 'Memuat…',
+  'drill.aria': 'Telusuri folder',
+  'drill.hint': 'Telusuri folder',
+  'drill.key': 'Tab',
+  'crumbs.aria': 'Navigasi folder',
+  'suggestions.aria': 'Saran pemicu',
+} satisfies Record<MenuKey, string>

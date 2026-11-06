@@ -37,6 +37,33 @@ export const en: Record<WebSearchSettingsLocaleKey, string> = {
   invalidCount: 'Enter an integer from 1 to 50, or leave blank to use the default.',
 }
 
+/** Indonesian copy. */
+export const id: Record<WebSearchSettingsLocaleKey, string> = {
+  title: 'Pencarian web',
+  description: 'Atur penyedia pencarian Zerix.',
+  apiKey: 'API key',
+  apiKeyHint: 'Disimpan di luar file pengaturan. Kosongkan untuk mempertahankan key saat ini.',
+  apiKeySet: 'Key sudah dikonfigurasi.',
+  apiKeyUnset: 'Belum ada key yang dikonfigurasi; hanya percakapan yang menggunakan model Akun Foreasylife yang dapat mencari, melalui endpoint default.',
+  baseUrl: 'URL dasar Messages API',
+  baseUrlHint: 'Sertakan awalan API, misalnya https://api.deepseek.com/anthropic/v1. Penyedia menambahkan /messages. Kosongkan untuk memulihkan default.',
+  searchApiBaseUrl: 'URL dasar API Search / Fetch',
+  searchApiBaseUrlHint: 'Sertakan awalan API, misalnya https://api.deepseek.com/v1/tools. Penyedia menambahkan /search atau /fetch. Kosongkan untuk memulihkan default.',
+  maxUses: 'Maksimum pencarian per permintaan',
+  maxUsesHint: 'Berapa kali model pendukung boleh mencari dalam satu permintaan Messages. Hanya berlaku untuk Messages API.',
+  count: 'Hasil per pencarian',
+  countHint: 'Jumlah hasil yang dikembalikan per kueri: bilangan bulat dari 1 sampai 50, default 10. Ini mengatur jumlah hasil, bukan jumlah panggilan pencarian. web_search tidak menyimpan sumber melebihi batas hasilnya sendiri.',
+  overridden: 'Ditimpa',
+  reset: 'Setel ulang ke default',
+  readOnly: 'Deployment ini menyimpan pengaturan secara hanya-baca.',
+  unavailable: 'Plugin ini tidak dimuat, sehingga belum dapat dikonfigurasi saat ini.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  saveFailed: 'Deployment tidak menerima nilai ini; nilai dibiarkan agar Anda dapat memperbaikinya.',
+  invalidNumber: 'Masukkan angka, atau kosongkan untuk menggunakan default.',
+  invalidCount: 'Masukkan bilangan bulat dari 1 sampai 50, atau kosongkan untuk menggunakan default.',
+}
+
 /** Simplified Chinese copy. */
 export const zh: Record<WebSearchSettingsLocaleKey, string> = {
   title: '网页搜索',

@@ -17,6 +17,14 @@ export const en = {
   'footnotes': 'Footnotes',
 } satisfies Record<MarkdownPreviewKey, string>
 
+/** Indonesian labels, paired with the Chinese key set. */
+export const id = {
+  'viewer.label': 'Markdown',
+  'code.copy': 'Salin',
+  'code.copied': 'Disalin',
+  'footnotes': 'Catatan kaki',
+} satisfies Record<MarkdownPreviewKey, string>
+
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Markdown document renderer and its code/footnote controls. */

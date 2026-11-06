@@ -11,6 +11,7 @@ import type { QuotaNoticeOwnerProps } from '@deepseek-ai/dsh-client-ui-chat/clie
 import type { ThemeRuntime } from '@deepseek-ai/dsh-client-ui-theme/client'
 import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
 import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '../../locale/src/locale-settings.ts'
 import { Config as OnboardingConfig } from '../src/index.ts'
 import { ChatSettingsSchema as ChatConfig } from '../../ui-chat/src/chat-settings.ts'
 import { DeveloperToolsSettingsSchema as SettingsConfig } from '../../ui-settings/src/developer-tools-settings.ts'
@@ -56,7 +57,15 @@ function injectedOf(entry: { inject?: (() => object) | undefined }): object {
   const injected: object = entry.inject!()
   return injected
 }
-beforeEach(() => {
+beforeEach(({ mock }) => {
+  // Without a stored preference the client opens in Indonesian; these specs assert English copy and request locale.
+  mock.remote.settings.describe.mockResolvedValue(ok({
+    writable: true, hasDocument: true,
+    namespaces: [{
+      ns: LOCALE_SETTINGS_NAMESPACE, autoGenerate: true, schema: JSON.parse(JSON.stringify(LocaleSettingsSchema.toJSON())) as JsonValue,
+      value: { preference: 'en' }, applies: 'live' as const, secrets: [], revision: 0,
+    }],
+  }))
   vi.stubEnv('DSH_CLIENT_VERSION', '0.0.0-test')
   vi.stubGlobal('screen', { width: 1512, height: 982 })
   vi.stubGlobal('devicePixelRatio', 2)

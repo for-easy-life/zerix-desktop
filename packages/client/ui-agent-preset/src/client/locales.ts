@@ -1,6 +1,6 @@
 /** Locale bundles for the agent-preset hero chip, header label, and management section. */
 
-import { guideEn, guideZh, type PresetGuideKey } from './guide-locales.ts'
+import { guideEn, guideId, guideZh, type PresetGuideKey } from './guide-locales.ts'
 
 /** Locale keys these surfaces render. */
 export type AgentPresetSettingsKey =
@@ -76,6 +76,51 @@ export const en: Record<AgentPresetSettingsKey, string> = {
   createPluginChecking: 'Checking whether Creator mode is available',
   createPluginUnavailable: 'Temporarily unavailable. Reopen this menu to retry',
   createPluginMissing: 'Creator mode is not included in this configuration',
+
+}
+
+/** Indonesian copy. */
+export const id: Record<AgentPresetSettingsKey, string> = {
+  ...guideId,
+  builtInGroup: 'Bawaan', customGroup: 'Kustom',
+  sectionIntro: 'Pilih alat agen dan cara kerjanya. Gunakan mode Standar untuk tugas sehari-hari, atau mode Kreator untuk menambahkan kemampuan ke DSH.',
+
+  seatHint: 'Pilih preset agen untuk tugas baru Anda',
+  headerHint: 'Preset agen yang dipilih saat tugas ini dimulai',
+  nav: 'Preset agen',
+
+  setDefault: 'Jadikan default tugas baru',
+  view: 'Lihat konfigurasi',
+
+  presetStandardName: 'Mode Standar',
+  presetStandardDescription:
+    'Bekerja dengan kode, file, dan informasi. Cocok untuk sebagian besar tugas, dengan pencarian, pengeditan, perintah terminal, dan alat lain yang tersedia sesuai kebutuhan.',
+  presetPtcName: 'Mode PTC',
+  presetPtcDescription:
+    'Mencakup semua kemampuan mode Standar. Lebih cocok untuk tugas yang memanggil alat secara massal lalu menyaring, merapikan, menghapus duplikat, menghitung, atau merangkum hasilnya.',
+  presetMinimalName: 'Mode Minimal',
+  presetMinimalDescription:
+    'Agen menggunakan terminal dan pembacaan gambar, dengan pemadatan konteks. Berguna untuk menguji dan membandingkan kinerja dasarnya.',
+  presetCordisName: 'Mode Kreator',
+  presetCordisDescription:
+    'Sesuaikan DSH lewat percakapan. Minta agen menulis plugin yang menambahkan fitur atau UI, atau gabungkan alat dan prompt untuk membuat mode Anda sendiri.',
+
+  inUse: 'Default tugas baru',
+
+  noDescription: 'Tidak ada deskripsi.',
+  brokenBadge: 'Gagal memuat',
+
+  switchRefused: 'Tidak dapat beralih ke {name}: {reason}',
+  standardUnavailable: 'Mode Standar tidak tersedia. Pulihkan mode tersebut atau pilih mode lain yang tersedia.',
+
+  close: 'Tutup',
+
+  creatorDraft: 'Minta agen membantu saya membuat preset',
+  createPlugin: 'Minta agen membuat plugin',
+  createPluginDescription: 'Masuk ke mode Kreator dan buat plugin DSH Anda sendiri',
+  createPluginChecking: 'Memeriksa apakah mode Kreator tersedia',
+  createPluginUnavailable: 'Sementara tidak tersedia. Buka kembali menu ini untuk mencoba lagi',
+  createPluginMissing: 'Mode Kreator tidak disertakan dalam konfigurasi ini',
 
 }
 

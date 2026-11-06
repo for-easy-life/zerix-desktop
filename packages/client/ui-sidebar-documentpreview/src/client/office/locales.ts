@@ -38,3 +38,22 @@ export const en = {
   busy: 'Office preview is busy. Try again shortly.',
   changed: 'The file changed while being read. Reopen the preview.',
 } satisfies Record<OfficePreviewKey, string>
+
+/** Indonesian translations checked against the Chinese key set. */
+export const id = {
+  title: 'Dokumen Office',
+  loading: 'Merender dokumen...',
+  retry: 'Coba lagi',
+  viewMissingFonts: 'Font tidak ditemukan: {count}. Klik untuk melihat.',
+  missingFontsTitle: 'Font tidak ditemukan',
+  missingFontsDescription: 'Font ini tidak tersedia untuk pratinjau ini. Teks dan tata letak mungkin berbeda dari dokumen asli.',
+  missingFontsCount: 'Font: {count}',
+  closeDetails: 'Tutup detail font',
+  unavailable: 'Pratinjau Office tidak tersedia. Aktifkan layanan pratinjau dokumen di komputer yang menjalankan Zerix Desktop.',
+  invalid: 'File Office ini tidak dapat dipratinjau. File mungkin rusak, dilindungi kata sandi, atau memiliki ekstensi yang salah.',
+  tooLarge: 'File Office atau PDF hasil konversi melebihi batas ukuran pratinjau. Perkecil ukuran file atau sesuaikan konfigurasi pratinjau.',
+  failed: 'Konversi Office tidak menghasilkan PDF yang dapat digunakan. Periksa file lalu coba lagi.',
+  timeout: 'Waktu konversi Office habis. Coba lagi.',
+  busy: 'Pratinjau Office sedang sibuk. Coba lagi sebentar lagi.',
+  changed: 'File berubah saat dibaca. Buka kembali pratinjau.',
+} satisfies Record<OfficePreviewKey, string>

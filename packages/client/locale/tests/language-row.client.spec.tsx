@@ -16,7 +16,11 @@ const usePanelInfo: GlobalStandardProps['usePanelInfo'] = selector => selector({
 
 afterEach(cleanup)
 
-const OPTIONS = [{ id: 'zh', label: '中文' }, { id: 'en', label: 'English' }]
+const OPTIONS = [
+  { id: 'id', label: 'Bahasa Indonesia' },
+  { id: 'en', label: 'English' },
+  { id: 'zh', label: '中文' },
+]
 
 function emptySessions() {
   const store = createSnapshotStore<SessionListState>(
@@ -60,6 +64,14 @@ describe('LanguageRow', () => {
     expect(screen.getByText('Language')).toBeDefined()
     const trigger = screen.getByRole('button', { name: /English/ })
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('lists Bahasa Indonesia, English, and 中文 in that order with their own labels', () => {
+    mount('id')
+    const trigger = screen.getByRole('button', { name: /Bahasa Indonesia/ })
+    fireEvent.click(trigger)
+    expect(screen.getAllByRole('menuitem').map(item => item.textContent))
+      .toEqual(['Bahasa Indonesia', 'English', '中文'])
   })
 
   it('opens the menu, selects a locale, and closes', () => {

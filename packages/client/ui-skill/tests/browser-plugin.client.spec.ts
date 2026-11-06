@@ -161,6 +161,16 @@ describe('apply', () => {
           'row.inspect': 'Inspect',
           'menu.userOnly': 'user-only',
         },
+        id: {
+          'row.title': 'Skill',
+          'row.running': 'Memuat skill',
+          'row.preparing': 'Bersiap memuat skill',
+          'row.failed': 'Gagal memuat skill',
+          'row.stopped': 'Pemuatan skill dihentikan',
+          'row.instructions': 'Instruksi',
+          'row.inspect': 'Periksa',
+          'menu.userOnly': 'khusus pengguna',
+        },
       },
     }])
   })

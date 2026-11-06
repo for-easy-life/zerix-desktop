@@ -27,6 +27,24 @@ export const en: Record<ShellSettingsLocaleKey, string> = {
   invalidNumber: 'Enter a number, or leave blank to use the default.',
 }
 
+/** Indonesian copy. */
+export const id: Record<ShellSettingsLocaleKey, string> = {
+  title: 'Shell',
+  description: 'Batasi berapa lama setiap perintah boleh berjalan dan berapa banyak output yang boleh dihasilkan.',
+  timeoutMs: 'Batas waktu perintah (ms)',
+  timeoutMsHint: 'Berapa lama satu perintah boleh berjalan sebelum dihentikan.',
+  maxOutputBytes: 'Batas output per aliran (byte)',
+  maxOutputBytesHint: 'Output di atas batas ini dialihkan ke file sementara agar tidak hilang.',
+  overridden: 'Ditimpa',
+  reset: 'Setel ulang ke default',
+  readOnly: 'Deployment ini menyimpan pengaturan secara hanya-baca.',
+  unavailable: 'Plugin ini tidak dimuat, sehingga belum dapat dikonfigurasi saat ini.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  saveFailed: 'Deployment tidak menerima nilai ini; nilai dibiarkan agar Anda dapat memperbaikinya.',
+  invalidNumber: 'Masukkan angka, atau kosongkan untuk menggunakan default.',
+}
+
 /** Simplified Chinese copy. */
 export const zh: Record<ShellSettingsLocaleKey, string> = {
   title: '终端',

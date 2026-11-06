@@ -29,5 +29,19 @@ export const en: Record<keyof typeof zh, string> = {
   'dialog.commandFailed': 'Could not start the Session export.',
 }
 
+/** Indonesian Session export strings. */
+export const id: Record<keyof typeof zh, string> = {
+  'header.more': 'Tindakan lainnya',
+  'menu.download': 'Unduh log sesi',
+  'menu.feedback': 'Masukan',
+  'dialog.preparingTitle': 'Mengekspor Sesi',
+  'dialog.preparingDescription': 'Menyiapkan ZIP berisi Sesi ini, sub-Sesinya, dan lampiran.',
+  'dialog.successTitle': 'Pengunduhan Sesi dimulai',
+  'dialog.successDescription': 'Browser sedang mengunduh ZIP Sesi.',
+  'dialog.errorTitle': 'Ekspor Sesi gagal',
+  'dialog.close': 'Tutup',
+  'dialog.commandFailed': 'Tidak dapat memulai ekspor Sesi.',
+}
+
 /** Stable locale keys consumed by the shared modal. */
 export type SessionLogDownloadKey = keyof typeof zh

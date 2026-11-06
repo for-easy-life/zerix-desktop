@@ -1,4 +1,4 @@
-import { zoomEn, zoomZh } from '../zoom/locales.ts'
+import { zoomEn, zoomId, zoomZh } from '../zoom/locales.ts'
 
 /** Locale-owned image renderer labels and status text. */
 export const zh = {
@@ -21,6 +21,16 @@ export const en = {
   loading: 'Rendering document...',
   failed: 'This image could not be displayed.',
   unsupported: 'Image preview requires the complete file contents.',
+} satisfies Record<ImagePreviewKey, string>
+
+/** Indonesian dictionary with the same keys as the Chinese dictionary. */
+export const id = {
+  ...zoomId,
+  title: 'Gambar',
+  preview: 'Pratinjau gambar: {name}',
+  loading: 'Merender dokumen...',
+  failed: 'Gambar ini tidak dapat ditampilkan.',
+  unsupported: 'Pratinjau gambar memerlukan isi file yang lengkap.',
 } satisfies Record<ImagePreviewKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {

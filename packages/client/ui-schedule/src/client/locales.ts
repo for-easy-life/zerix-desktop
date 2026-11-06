@@ -2,7 +2,7 @@
  * `schedule.catalog` namespace dictionaries: the Session header catalog and the
  * Sidebar row mark with its hover-card task section.
  */
-import { frequencyEn, frequencyZh } from './frequency-locales.ts'
+import { frequencyEn, frequencyId, frequencyZh } from './frequency-locales.ts'
 
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'schedule.catalog'
@@ -47,6 +47,27 @@ export const en: Record<ScheduleCatalogKey, string> = {
   ...frequencyEn,
   'mark.aria': '{count} scheduled tasks',
   'hover.more': '{count} more',
+}
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id: Record<ScheduleCatalogKey, string> = {
+  'trigger.label': 'Pengingat',
+  'list.loading': 'Memuat pengingat…',
+  'list.error': 'Tidak dapat memuat pengingat.',
+  'list.retry': 'Coba lagi',
+  'delete.action': 'Hapus',
+  'delete.pending': 'Menghapus…',
+  'delete.label': 'Hapus pengingat: {title}',
+  'list.open': 'Buka detail pengingat: {title}',
+  'trigger.one': '{count} pengingat',
+  'trigger.other': '{count} pengingat',
+  'list.aria': 'Pengingat aktif',
+  'list.nextRun': 'Eksekusi berikutnya',
+  'frequency.once': 'Sekali',
+  'frequency.every': 'Setiap {value} {unit}',
+  ...frequencyId,
+  'mark.aria': '{count} tugas terjadwal',
+  'hover.more': '{count} lainnya',
 }
 
 /** Key domain of the Schedule catalog namespace. */

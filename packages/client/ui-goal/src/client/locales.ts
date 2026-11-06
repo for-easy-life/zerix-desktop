@@ -34,3 +34,19 @@ export const en = {
   'action.edit': 'Edit goal',
   'action.clear': 'Clear goal',
 } satisfies Record<GoalKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  'phase.active': 'Tujuan yang sedang berjalan',
+  'phase.active.disarmed': 'Tujuan nonaktif',
+  'phase.paused': 'Tujuan dijeda',
+  'phase.blocked': 'Tujuan terhambat',
+  'objective.aria': 'Sasaran tujuan',
+  'commandInput.aria': 'Input perintah',
+  'action.save': 'Simpan tujuan',
+  'action.cancel': 'Batalkan pengeditan',
+  'action.pause': 'Jeda tujuan',
+  'action.resume': 'Lanjutkan tujuan',
+  'action.edit': 'Edit tujuan',
+  'action.clear': 'Hapus tujuan',
+} satisfies Record<GoalKey, string>

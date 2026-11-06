@@ -99,6 +99,45 @@ export const zh: Record<SubagentSettingsLocaleKey, string> = {
   subagentModelSelectionOff: '关闭后，子智能体使用配置的默认模型或继承父 Agent 的模型；已选模型会保留。',
 }
 
+/** Indonesian copy, checked against the Chinese key set. */
+export const id: Record<SubagentSettingsLocaleKey, string> = {
+  overridden: 'Ditimpa',
+  reset: 'Pulihkan ke default',
+  readOnly: 'Deployment ini menyimpan pengaturan sebagai hanya-baca.',
+  unavailable: 'Plugin ini tidak dimuat, sehingga saat ini tidak dapat dikonfigurasi.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  saveFailed: 'Deployment tidak menerima nilai-nilai ini; nilai tetap dipertahankan agar Anda dapat memperbaikinya.',
+  subagentTitle: 'Subagen',
+  subagentDescription: 'Atur kedalaman rekursi, jumlah, dan model Subagen.',
+  subagentLimitsTitle: 'Batas',
+  subagentMaxDepth: 'Kedalaman rekursi maksimum',
+  subagentDepthHelpLabel: 'Tentang kedalaman rekursi maksimum',
+  subagentDepthHelp: 'Membatasi berapa tingkat Subagen yang dapat dibuat oleh Agen.',
+  subagentDepthZero: 'Nonaktifkan Subagen',
+  subagentDepthOne: 'Hanya Agen utama yang dapat membuat Subagen',
+  subagentDepthOverride: 'Jika suatu alat menentukan kedalaman rekursi maksimumnya sendiri, pengaturan tersebut diutamakan.',
+  subagentMaxActive: 'Batas paralelisme Subagen',
+  subagentCapacityHelpLabel: 'Tentang batas paralelisme Subagen',
+  subagentCapacityHelp: 'Total Subagen yang aktif di bawah Agen utama yang sama, di semua tingkat rekursi. Agen utama tidak dihitung. Permintaan mulai baru ditolak saat batas tercapai.',
+  subagentDepthInvalid: 'Masukkan bilangan bulat 0 atau lebih.',
+  subagentCapacityInvalid: 'Masukkan bilangan bulat 1 atau lebih.',
+  subagentModelSelectionTitle: 'Pemilihan model',
+  subagentModelSelectionToggle: 'Izinkan agen memilih model untuk Subagen',
+  subagentModelSelectionChoose: 'Jika diaktifkan, agen dapat memilih penyedia, model, dan tingkat penalaran untuk setiap Subagen dari model berizin di bawah. Hanya berlaku untuk sesi baru.',
+  subagentModelSelectionAllowed: 'Model yang boleh dipilih agen',
+  subagentModelSelectionLoading: 'Memuat model…',
+  subagentModelSelectionLoadFailed: 'Model tidak dapat dimuat.',
+  subagentModelSelectionRetry: 'Coba lagi',
+  subagentModelSelectionPartial: 'Beberapa penyedia model tidak dapat dimuat; pilihan tersimpan tetap dapat dihapus.',
+  subagentModelSelectionUnavailable: 'Saat ini tidak tersedia',
+  subagentModelSelectionUnavailableGroup: 'Tersimpan tetapi saat ini tidak tersedia',
+  subagentModelSelectionEmpty: 'Saat ini tidak ada penyedia model yang mengiklankan model.',
+  subagentModelSelectionRequired: 'Pilih setidaknya satu model sebelum menyimpan.',
+  subagentModelSelectionConflict: 'Pengaturan diubah di tempat lain. Buang draf Anda lalu coba lagi.',
+  subagentModelSelectionOff: 'Subagen menggunakan default yang dikonfigurasi atau mewarisi model agen induk. Pilihan model yang tersimpan tetap dipertahankan.',
+}
+
 /**
  * The form frame's copy, read from this page's dictionary.
  * @param t - the page's locale reader.

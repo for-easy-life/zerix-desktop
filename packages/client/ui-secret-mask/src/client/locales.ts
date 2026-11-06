@@ -26,3 +26,9 @@ export const en = {
   'secret.reveal': 'Show secret',
   'secret.hide': 'Hide secret',
 } satisfies Record<SecretMaskKey, string>
+
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'secret.reveal': 'Tampilkan rahasia',
+  'secret.hide': 'Sembunyikan rahasia',
+} satisfies Record<SecretMaskKey, string>

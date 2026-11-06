@@ -63,3 +63,32 @@ export const en = {
   'status.in_progress': 'In progress',
   'status.completed': 'Completed',
 } satisfies Record<TeamKey, string>
+
+/** Indonesian dictionary checked against the Chinese key set. */
+export const id = {
+  trigger: 'Tim Agen',
+  loading: 'Memuat Tim…',
+  unavailable: 'Tim tidak tersedia',
+  failure: 'Catatan Tim tersimpan tidak valid: {message}',
+  empty: 'Belum ada tugas bersama. Buat melalui percakapan.',
+  roster: 'Anggota',
+  tasks: 'Tugas bersama',
+  model: 'Model',
+  open: 'Buka percakapan anggota',
+  current: 'Chat saat ini',
+  owner: 'Pemilik',
+  unowned: 'Tanpa pemilik',
+  blockedBy: 'Terhalang oleh',
+  writeScopes: 'Cakupan penulisan',
+  ready: 'Siap',
+  blocked: 'Terhalang dependensi',
+  'task.expand': 'Tampilkan lebih banyak',
+  'task.collapse': 'Tampilkan lebih sedikit',
+  'memberStatus.running': 'Berjalan',
+  'memberStatus.inactive': 'Tidak aktif',
+  'memberStatus.provisioning': 'Menyiapkan',
+  'memberStatus.failed': 'Gagal',
+  'status.pending': 'Tertunda',
+  'status.in_progress': 'Sedang berjalan',
+  'status.completed': 'Selesai',
+} satisfies Record<TeamKey, string>

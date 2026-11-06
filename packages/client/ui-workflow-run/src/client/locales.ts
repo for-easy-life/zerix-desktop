@@ -47,5 +47,27 @@ export const en: Record<WorkflowRunKey, string> = {
   'status.interrupted': 'Interrupted',
 }
 
+/** Indonesian dictionary (same key set). */
+export const id: Record<WorkflowRunKey, string> = {
+  'run.title': '{name}',
+  'run.members.one': '{count} anggota',
+  'run.members.other': '{count} anggota',
+  'run.empty': 'Belum ada anggota yang dimulai',
+  'phase.unassigned': 'Tanpa fase',
+  'phase.empty': 'Nama fase kosong',
+  'statusCount.running': 'Berjalan {count}',
+  'statusCount.completed': 'Selesai {count}',
+  'statusCount.failed': 'Gagal {count}',
+  'statusCount.cancelled': 'Dibatalkan {count}',
+  'statusCount.interrupted': 'Terhenti {count}',
+  'member.empty': 'Nama anggota kosong',
+  'member.open': 'Buka {name}',
+  'status.running': 'Berjalan',
+  'status.completed': 'Selesai',
+  'status.failed': 'Gagal',
+  'status.cancelled': 'Dibatalkan',
+  'status.interrupted': 'Terhenti',
+}
+
 /** Union of this namespace's dictionary keys. */
 export type WorkflowRunKey = keyof typeof zh

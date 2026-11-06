@@ -2,9 +2,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { stubConfigForm, type StubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
+import type { LocaleBootstrap } from '../src/client/bootstrap.ts'
 import type { LocaleSettings, LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
-import { FALLBACK_LOCALE, LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-const make = (host?: StubConfigForm<LocaleSettings>): {
+import { DEFAULT_LOCALE, FALLBACK_LOCALE, LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
+/** Explicit Chinese preference: the baseline most specs assert their zh state on. */
+const ZH_BASELINE: LocaleBootstrap = { languages: [], preference: 'zh' }
+/** No stored preference: the product default (or the non-browser fallback) decides. */
+const NO_PREFERENCE: LocaleBootstrap = { languages: [], preference: null }
+
+const make = (host?: StubConfigForm<LocaleSettings>, bootstrap: LocaleBootstrap = ZH_BASELINE): {
   ctx: Context
   svc: LocaleRuntime
   events: LocaleSnapshot[]
@@ -12,7 +18,7 @@ const make = (host?: StubConfigForm<LocaleSettings>): {
   const ctx = new Context()
   const events: LocaleSnapshot[] = []
   ctx.on('locale/change', (snapshot) => { events.push(snapshot) })
-  return { ctx, svc: new LocaleRuntime(ctx, host?.scope), events }
+  return { ctx, svc: new LocaleRuntime(ctx, host?.scope, bootstrap), events }
 }
 
 /**
@@ -28,7 +34,7 @@ const stubLanguages = (...tags: string[]): void => {
 
 describe('LocaleRuntime', () => {
   beforeEach(() => {
-    // A Chinese browser is the baseline these specs assert their zh state on.
+    // A Chinese browser must not influence any resolution: the default ignores it.
     stubLanguages('zh-CN')
   })
 
@@ -158,16 +164,15 @@ describe('LocaleRuntime', () => {
   })
 
   it('persists an explicit pick of the provisional locale, so a shared DSH home agrees', () => {
-    // A browser naming no shipped language opens at FALLBACK_LOCALE with
-    // nothing stored. Choosing that same language in the menu must become
-    // durable, or a Chinese browser sharing the home still opens Chinese.
-    stubLanguages('fr-FR')
+    // With nothing stored the run opens on DEFAULT_LOCALE. Choosing that same
+    // language in the menu must become durable, or a browser sharing the home
+    // that later changes its default would open another language.
     const host = stubConfigForm<LocaleSettings>()
-    const { svc } = make(host)
-    expect(svc.getLocale().active).toBe('en')
+    const { svc } = make(host, NO_PREFERENCE)
+    expect(svc.getLocale().active).toBe('id')
     expect(host.set).not.toHaveBeenCalled()
-    svc.setLocale('en')
-    expect(host.set).toHaveBeenCalledWith('preference', 'en')
+    svc.setLocale('id')
+    expect(host.set).toHaveBeenCalledWith('preference', 'id')
   })
 
   it('setLocale without a host scope stays process-local', () => {
@@ -196,13 +201,14 @@ describe('LocaleRuntime', () => {
     expect(host.set).toHaveBeenCalledWith('preference', 'ja')
 
     dispose()
-    expect(svc.getLocale().active).toBe('zh')
-    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['zh', 'en'])
+    // The stored 'ja' no longer resolves, so the product default stands.
+    expect(svc.getLocale().active).toBe('id')
+    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['id', 'en', 'zh'])
     expect(svc.bind('ns')('hello')).toBe('Hello')
     const revision = svc.getLocale().revision
     dispose()
     expect(svc.getLocale().revision).toBe(revision)
-    expect(events.map(snapshot => snapshot.active)).toEqual(['ja', 'zh'])
+    expect(events.map(snapshot => snapshot.active)).toEqual(['ja', 'id'])
   })
 
   it('uses fallback copy until a language dictionary registers later', () => {
@@ -273,18 +279,18 @@ describe('LocaleRuntime', () => {
       .toThrow('locale fallback "fr" is not registered')
     expect(() => svc.addLanguage({ id: 'fr', label: 'Français', fallback: 'fr-CA' }))
       .toThrow('fallback cycle')
-    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['zh', 'en', 'fr-CA'])
+    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['id', 'en', 'zh', 'fr-CA'])
   })
 
   it('adopts a saved external locale when its definition registers later', () => {
     const host = stubConfigForm<LocaleSettings>()
     const { svc, events } = make(host)
     host.publish({ status: 'ready', value: { preference: 'ja' }, revision: 1, writable: true })
-    expect(svc.getLocale().active).toBe('zh')
+    expect(svc.getLocale().active).toBe('id')
 
     svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
     expect(svc.getLocale().active).toBe('ja')
-    expect(events.map(snapshot => snapshot.active)).toEqual(['ja'])
+    expect(events.map(snapshot => snapshot.active)).toEqual(['id', 'ja'])
     expect(host.set).not.toHaveBeenCalled()
   })
 
@@ -299,13 +305,13 @@ describe('LocaleRuntime', () => {
     expect(events).toHaveLength(1)
   })
 
-  it('an absent Host preference returns to the browser-derived locale', () => {
+  it('an absent Host preference returns to the product default locale', () => {
     const host = stubConfigForm<LocaleSettings>()
     const { svc } = make(host)
     host.publish({ status: 'ready', value: { preference: 'en' }, revision: 1, writable: true })
     expect(svc.getLocale().active).toBe('en')
     host.publish({ value: {}, revision: 2 })
-    expect(svc.getLocale().active).toBe('zh')
+    expect(svc.getLocale().active).toBe('id')
   })
 
   it('adopts a section already standing at construction and releases its subscription on dispose', async () => {
@@ -318,42 +324,38 @@ describe('LocaleRuntime', () => {
     expect(host.listenerCount()).toBe(0)
   })
 
-  it('opens provisionally in the browser language, matching regional variants on their primary subtag', () => {
-    stubLanguages('en-GB', 'zh-CN')
-    expect(make().svc.getLocale().active).toBe('en')
-    stubLanguages('zh-Hant-TW')
-    expect(make().svc.getLocale().active).toBe('zh')
-    // An unshipped language walks the list to the first one this app ships.
-    stubLanguages('fr-FR', 'en-US')
-    expect(make().svc.getLocale().active).toBe('en')
-    // Only `language` populated: an empty ordered list, and a host that
-    // exposes no `languages` property at all.
-    vi.stubGlobal('navigator', { languages: [], language: 'en-US' })
-    expect(make().svc.getLocale().active).toBe('en')
+  it('opens on the product default whatever languages the browser names', () => {
+    expect(DEFAULT_LOCALE).toBe('id')
+    for (const tags of [['en-GB', 'zh-CN'], ['zh-Hant-TW'], ['fr-FR', 'en-US'], ['id-ID'], ['fr-FR', 'de'], []]) {
+      stubLanguages(...tags)
+      expect(make(undefined, NO_PREFERENCE).svc.getLocale().active).toBe('id')
+    }
+    // A host exposing no `languages` property at all resolves the same way.
     vi.stubGlobal('navigator', { language: 'en-US' })
-    expect(make().svc.getLocale().active).toBe('en')
-    // No shipped language anywhere in the browser's preferences: en is the
-    // product default rather than an arbitrary near-match.
-    stubLanguages('fr-FR', 'de')
-    expect(make().svc.getLocale().active).toBe('en')
+    expect(make(undefined, NO_PREFERENCE).svc.getLocale().active).toBe('id')
   })
 
-  it('re-evaluates browser languages as external definitions register and unload', () => {
+  it.each(['id', 'en', 'zh'])('an explicit %s preference wins over the product default', (preference) => {
+    const { svc } = make(undefined, { languages: ['id-ID'], preference })
+    expect(svc.getLocale().active).toBe(preference)
+  })
+
+  it('keeps the product default as external definitions register and unload', () => {
     stubLanguages('pt-BR', 'zh-CN')
-    const { svc } = make()
-    expect(svc.getLocale().active).toBe('zh')
+    const { svc } = make(undefined, NO_PREFERENCE)
+    expect(svc.getLocale().active).toBe('id')
     const dispose = svc.addLanguage({ id: 'pt-BR', label: 'Português (Brasil)', fallback: 'en' })
-    expect(svc.getLocale().active).toBe('pt-BR')
+    expect(svc.getLocale().active).toBe('id')
     dispose()
-    expect(svc.getLocale().active).toBe('zh')
+    expect(svc.getLocale().active).toBe('id')
   })
 
   it('runs outside a browser (node boots): the default decides and the machine language does not', () => {
     vi.stubGlobal('window', undefined)
     // Node exposes its own global navigator; without a window it must not
     // reach the resolution at all.
-    stubLanguages('zh-CN')
-    const { svc } = make()
+    stubLanguages('id-ID')
+    const { svc } = make(undefined, NO_PREFERENCE)
     expect(svc.getLocale().active).toBe('en')
     svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
@@ -367,9 +369,8 @@ describe('LocaleRuntime', () => {
   })
 
   it('serves English as both the opening locale and the dictionary fallback', () => {
-    // One constant covers both jobs: the locale the UI opens in with no usable
-    // browser signal, and the dictionary backing a key the active locale
-    // misses. Safe to share only because the shipped zh/en dictionaries carry
+    // One constant covers both jobs: the locale non-browser runs open on, and the dictionary backing a key the active locale
+    // misses. Safe to share only because the shipped dictionaries carry
     // identical key sets (asserted below on a registered pair).
     expect(FALLBACK_LOCALE).toBe('en')
     vi.stubGlobal('window', undefined)
@@ -388,11 +389,12 @@ describe('LocaleRuntime', () => {
     expect(svc.bind('ns2')('onlyZh')).toBe('onlyZh')
   })
 
-  it('starts with exactly the two shipped locales and their fallback relation', () => {
+  it('starts with exactly the three shipped locales, Bahasa Indonesia first, and their fallback relation', () => {
     const { svc } = make()
     expect(svc.getLocale().locales).toEqual([
-      { id: 'zh', label: '中文', fallback: 'en' },
+      { id: 'id', label: 'Bahasa Indonesia', fallback: 'en' },
       { id: 'en', label: 'English' },
+      { id: 'zh', label: '中文', fallback: 'en' },
     ])
   })
 })

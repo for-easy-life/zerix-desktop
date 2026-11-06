@@ -77,5 +77,25 @@ export const en: Record<OpenInAppKey, string> = {
   'app.terminal': 'Terminal',
 }
 
+/** Indonesian dictionary, key-identical to the Chinese source of truth. */
+export const id: Record<OpenInAppKey, string> = {
+  'open.title': 'Buka di {app}',
+  'path.appDefault': '{app} (default)',
+  'path.appsError': 'Tidak dapat memuat aplikasi',
+  'shortcut.busy': 'Membuka ruang kerja',
+  'shortcut.unavailable': 'Ruang kerja saat ini atau aplikasi lokal tidak tersedia',
+  'open.tooltip': 'Buka secara lokal',
+  'path.open': 'Buka',
+  'path.more': 'Cara lain untuk membuka',
+  'path.reveal': 'Tampilkan lokasi file',
+  'path.openError': 'Tidak dapat membuka. Coba lagi.',
+  'path.revealError': 'Tidak dapat menampilkan lokasi file. Coba lagi.',
+  ...PRODUCT_NAMES,
+  'app.finder': 'Finder',
+  'app.explorer': 'File Explorer',
+  'app.filemanager': 'File',
+  'app.terminal': 'Terminal',
+}
+
 /** Key domain of the `open-in-app` namespace (zh is the source of truth). */
 export type OpenInAppKey = keyof typeof zh

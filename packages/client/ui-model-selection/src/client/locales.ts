@@ -64,3 +64,30 @@ export const en = {
   'empty.models': 'No models available.',
   'empty.efforts': 'This model provides no reasoning effort levels.',
 } satisfies Record<ModelKey, string>
+
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'provider.account': 'Akun Foreasylife',
+  'command.label': 'Model',
+  'command.description': 'Pilih model untuk percakapan ini',
+  'option.loadError': 'Katalog gagal dimuat: {message}',
+  'trigger.fallback': 'Pilih model',
+  'trigger.loading': 'Memuat model…',
+  'trigger.selectAria': 'Pilih model',
+  'trigger.aria': 'Pilih model, saat ini {model}',
+  'trigger.ariaEffort': 'Pilih model, saat ini {model}, tingkat penalaran {effort}',
+  'menu.aria': 'Model dan tingkat penalaran',
+  'menu.model': 'Model',
+  'menu.effort': 'Upaya',
+  'effort.providerDefault': 'Default',
+  'status.loading': 'Menyegarkan daftar model…',
+  'error.action': 'Operasi model gagal: {message}',
+  'error.sessionInUse': 'Sesi ini sudah digunakan, mungkin oleh instance Zerix Desktop lain yang sedang berjalan. Keluar dari instance Zerix Desktop lainnya lalu coba lagi.',
+  'action.reload': 'Muat ulang',
+  'warning.groupLoad': '{name} gagal dimuat: {message}',
+  'search.placeholder': 'Cari model…',
+  'search.clear': 'Hapus pencarian',
+  'search.empty': 'Tidak ada model yang cocok.',
+  'empty.models': 'Tidak ada model yang tersedia.',
+  'empty.efforts': 'Model ini tidak menyediakan tingkat penalaran.',
+} satisfies Record<ModelKey, string>

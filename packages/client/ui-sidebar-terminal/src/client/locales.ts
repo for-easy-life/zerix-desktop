@@ -42,3 +42,21 @@ export const en = {
   invalidOutput: 'The terminal screen could not be received. Reconnect to recover it.',
   terminalLimit: 'The terminal limit has been reached. Close unused terminals and try again. Exited terminals also count toward the limit.',
 } satisfies Record<keyof typeof zh, string>
+
+/** Indonesian terminal copy. */
+export const id = {
+  'shortcut.noSession': 'Pilih sesi terlebih dahulu',
+  recoveryFailed: 'Pemulihan terminal gagal: {message}', retryRecovery: 'Coba pulihkan terminal lagi',
+  shell: 'Pilih shell', shellLoading: 'Memuat shell…', shellEmpty: 'Tidak ada shell yang tersedia', description: 'Jalankan perintah di ruang kerja Sesi',
+  title: 'Terminal', new: 'Terminal baru', loading: 'Membaca lingkungan terminal…', creating: 'Memulai…',
+  connecting: 'Menghubungkan…', disconnected: 'Terputus.', reconnect: 'Hubungkan kembali',
+  readonly: 'Tampilan ini hanya-baca.', control: 'Ambil kendali',
+  closed: 'Terminal ditutup.', exited: 'Proses berhenti ({code})', failed: 'Kesalahan terminal: {message}',
+  rename: 'Nama terminal', unavailable: 'Tidak tersedia', retry: 'Coba lagi',
+  cleanupFailed: 'Terminal “{title}” tidak dapat dihentikan: {message}',
+  missingTerminal: 'Terminal ini sudah tidak ada. Buka terminal baru.',
+  inputFull: 'Buffer input penuh. Hubungkan kembali lalu coba lagi.',
+  attachmentEnded: 'Koneksi terminal berakhir. Hubungkan kembali untuk melanjutkan.',
+  invalidOutput: 'Layar terminal tidak dapat diterima. Hubungkan kembali untuk memulihkannya.',
+  terminalLimit: 'Batas terminal telah tercapai. Tutup terminal yang tidak digunakan lalu coba lagi. Terminal yang sudah berhenti juga dihitung dalam batas ini.',
+} satisfies Record<keyof typeof zh, string>

@@ -17,12 +17,12 @@ import { parseLocaleBootstrap, type LocaleBootstrap, type LocaleBridge } from '.
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import {
-  LOCALE_ID_PATTERN, LOCALE_IDS, LOCALE_PREFERENCE_FIELD, LOCALE_SETTINGS_NAMESPACE,
+  LOCALE_ID_PATTERN, LOCALE_PREFERENCE_FIELD, LOCALE_SETTINGS_NAMESPACE,
   type BuiltInLocaleId, type LocaleId, type LocaleSettings,
 } from '../locale-settings.ts'
-import { en, zh, type CommonKey } from '../locales/index.ts'
+import { en, id, zh, type CommonKey } from '../locales/index.ts'
 import {
-  en as settingsEn, zh as settingsZh, type SettingsLocaleKey,
+  en as settingsEn, id as settingsId, zh as settingsZh, type SettingsLocaleKey,
 } from '../locales/settings.ts'
 import type { LanguageRowInjected } from './LanguageRow.tsx'
 import { LanguageRow } from './LanguageRow.tsx'
@@ -98,15 +98,19 @@ declare module '@deepseek-ai/cordis' {
 }
 
 /**
- * English is both the locale the UI opens in when the browser names no registered
- * language (and for non-browser runs), and the dictionary consulted after the
- * active locale misses a key. One constant serves both because the shipped
- * `zh`/`en` dictionaries carry identical key sets, so neither direction can
- * leave a key unresolved; the residual case points at English rather than
- * zh because a browser naming no registered language is the reader least
- * likely to read Chinese.
+ * The dictionary consulted after the active locale misses a key, and the
+ * locale non-browser runs (no `window`) open on. Every shipped dictionary
+ * carries the same key set; the residual miss points at English because it is
+ * the widest-read registered language.
  */
 export const FALLBACK_LOCALE: BuiltInLocaleId = 'en'
+
+/**
+ * The locale a browser or desktop run opens on when no explicit
+ * `locale.preference` exists. The product is Indonesian-first, so operating
+ * system and browser languages do not select it; an explicit preference wins.
+ */
+export const DEFAULT_LOCALE: BuiltInLocaleId = 'id'
 
 /** Shared namespace for shell-level texts. */
 export const COMMON_NS = 'common'
@@ -114,13 +118,15 @@ export const COMMON_NS = 'common'
 /** Namespace owning this feature's settings-row copy. */
 export const SETTINGS_NS = 'settings.locale'
 
-/** The two locales and dictionaries shipped by this package. */
+/** The locales and dictionaries shipped by this package, in Language-menu order. */
 const BUILT_IN_LOCALE_METADATA = {
-  zh: { label: '中文', fallback: 'en' },
+  id: { label: 'Bahasa Indonesia', fallback: 'en' },
   en: { label: 'English' },
+  zh: { label: '中文', fallback: 'en' },
 } as const satisfies Record<BuiltInLocaleId, Omit<LocaleDefinition, 'id'>>
+const BUILT_IN_MENU_ORDER = ['id', 'en', 'zh'] as const satisfies readonly BuiltInLocaleId[]
 const BUILT_IN_LOCALES: readonly LocaleDefinition[] = Object.freeze(
-  LOCALE_IDS.map(id => Object.freeze({ id, ...BUILT_IN_LOCALE_METADATA[id] })),
+  BUILT_IN_MENU_ORDER.map(id => Object.freeze({ id, ...BUILT_IN_LOCALE_METADATA[id] })),
 )
 
 /** Case-insensitive key for BCP 47-style ids. */
@@ -171,7 +177,7 @@ export class LocaleRuntime {
   private listeners = new Set<() => void>()
   private readonly ctx: ClientContext
   private readonly host: ConfigForm<LocaleSettings> | undefined
-  /** Browser-derived locale standing wherever no explicit Host selection does. */
+  /** Product default locale standing wherever no explicit Host selection does. */
   private provisional: LocaleId
   /** Last explicit selection, including one awaiting an external registration. */
   private preference: LocaleId | undefined
@@ -181,14 +187,14 @@ export class LocaleRuntime {
    * listener is released through ctx.effect on dispose).
    * @param host - durable preference scope owned by the providing plugin;
    * absent compositions (standalone dictionary registries) stay process-local.
-   * @param bootstrap - native initialization; absent in ordinary browsers.
+   * @param bootstrap - native initialization supplying the stored preference; absent in ordinary browsers.
    */
-  constructor(ctx: ClientContext, host?: ConfigForm<LocaleSettings>, private readonly bootstrap?: LocaleBootstrap) {
+  constructor(ctx: ClientContext, host?: ConfigForm<LocaleSettings>, bootstrap?: LocaleBootstrap) {
     this.ctx = ctx
     this.host = host
     for (const locale of BUILT_IN_LOCALES) this.catalog.set(localeKey(locale.id), locale)
     const locales = this.localeList()
-    this.provisional = resolveInitialLocale(locales, bootstrap?.languages)
+    this.provisional = resolveInitialLocale()
     this.preference = bootstrap?.preference ?? undefined
     this.snapshot = Object.freeze({ active: this.resolveActive(), locales, revision: 0 })
     if (host !== undefined) {
@@ -244,7 +250,7 @@ export class LocaleRuntime {
    * Switch the active locale — the only user preference write entry.
    *
    * The durable write happens even when the id already matches the active
-   * locale, because the active value may be a provisional browser-derived or
+   * locale, because the active value may be a provisional default or
    * fallback resolution that nothing has stored yet. Picking the language
    * already on screen is still an explicit choice, and it must survive a
    * different browser sharing the same DSH home. Only the render notification
@@ -264,8 +270,7 @@ export class LocaleRuntime {
    * Add one selectable language to the shared catalog. Its fallback must
    * already be registered, and following fallback definitions must terminate
    * at English. Dictionaries may register before or after this definition.
-   * Registration rechecks an unresolved Host preference and the browser's
-   * ordered language list. The caller owns the returned disposer; removing an
+   * Registration rechecks an unresolved Host preference. The caller owns the returned disposer; removing an
    * active language falls back without clearing the stored id.
    * @param input - stable id, self-described label, and fallback language id.
    * @returns idempotent disposer removing this exact definition.
@@ -298,7 +303,7 @@ export class LocaleRuntime {
 
   /**
    * Adopt the scope's accepted durable selection without writing it back; an
-   * absent selection returns to the browser-derived locale.
+   * absent selection returns to the default locale.
    * @param host - the constructor-narrowed scope driving this adoption.
    */
   private adopt(host: ConfigForm<LocaleSettings>): void {
@@ -310,11 +315,11 @@ export class LocaleRuntime {
     this.publish(target, true)
   }
 
-  /** Recompute browser fallback and publish the current catalog. */
+  /** Recompute the provisional locale and publish the current catalog. */
   private publishCatalog(): void {
     this.fallbackChains.clear()
     const locales = this.localeList()
-    this.provisional = resolveInitialLocale(locales, this.bootstrap?.languages)
+    this.provisional = resolveInitialLocale()
     const active = this.resolveActive()
     this.publish(active, active !== this.snapshot.active, locales)
   }
@@ -513,41 +518,15 @@ export class LocaleRuntime {
 }
 
 /**
- * The browser's own language wins over {@link FALLBACK_LOCALE}; an explicit
- * Host preference may replace this provisional value after plugin activation.
+ * The locale standing without an explicit preference: {@link DEFAULT_LOCALE}
+ * in a browser or desktop run, {@link FALLBACK_LOCALE} otherwise. `window` is
+ * the browser test, not `navigator`: Node exposes a global `navigator`
+ * reporting the machine's own language, and non-browser runs must not depend
+ * on it. An explicit Host preference may replace this value after activation.
+ * @returns the provisional locale id.
  */
-function resolveInitialLocale(locales: readonly LocaleDefinition[], languages?: readonly string[]): LocaleId {
-  return detectBrowserLocale(locales, languages) ?? FALLBACK_LOCALE
-}
-
-/**
- * The first registered locale the browser asks for. Each browser tag first
- * matches a locale id exactly, then its primary subtag, so an exact regional
- * registration wins before a language-wide fallback.
- * `window` is the browser test, not `navigator`: Node exposes a global
- * `navigator` reporting the machine's own language, which must not decide the
- * locale for non-browser runs. `navigator.language` trails the ordered
- * `languages` list and covers hosts exposing only the single tag.
- * @param locales - definitions currently available to the browser.
- * @param languages - native system language order, when supplied by a shell.
- * @returns the first matching locale id, or undefined.
- */
-function detectBrowserLocale(locales: readonly LocaleDefinition[], languages?: readonly string[]): LocaleId | undefined {
-  if (languages === undefined) {
-    if (typeof window === 'undefined') return undefined
-    // Embedders and older WebViews may omit the DOM-typed `languages` property.
-    const browserLanguages = (navigator as { readonly languages?: readonly string[] }).languages
-    languages = [...(browserLanguages ?? []), navigator.language]
-  }
-  for (const tag of languages) {
-    const requested = localeKey(tag)
-    const exact = locales.find(locale => localeKey(locale.id) === requested)
-    if (exact !== undefined) return exact.id
-    const primary = requested.split('-')[0]
-    const match = locales.find(locale => localeKey(locale.id).split('-')[0] === primary)
-    if (match !== undefined) return match.id
-  }
-  return undefined
+function resolveInitialLocale(): LocaleId {
+  return typeof window === 'undefined' ? FALLBACK_LOCALE : DEFAULT_LOCALE
 }
 
 /** Required services: slot registration plus the settings transport. */
@@ -576,8 +555,8 @@ export async function apply(ctx: ClientContext): Promise<void> {
   }
   const host = ctx.configForms.get<LocaleSettings>(LOCALE_SETTINGS_NAMESPACE)
   const locale = new LocaleRuntime(ctx, host, bootstrap)
-  locale.register(COMMON_NS, { zh, en })
-  locale.register(SETTINGS_NS, { zh: settingsZh, en: settingsEn })
+  locale.register(COMMON_NS, { zh, en, id })
+  locale.register(SETTINGS_NS, { zh: settingsZh, en: settingsEn, id: settingsId })
   ctx.provide('locale', locale)
   if (bridge !== undefined) {
     ctx.on('locale/change', (snapshot) => { bridge.onChange(snapshot.active) })
@@ -600,7 +579,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   }
   ctx.effect(() => locale.subscribe(sync), 'locale: language row and document synchronization')
   // The served markup declares one language; the resolved locale may differ
-  // (browser detection, or a stored preference adopted after activation), so
+  // (the product default, or a stored preference adopted after activation), so
   // state it once at activation rather than waiting for the first change.
   sync()
   const injected = (actions: BoundActions<typeof store>): LanguageRowInjected => {

@@ -3,7 +3,7 @@
  * `<html lang>` tracks the active locale.
  *
  * The served markup declares one language, but the resolved locale may differ
- * (browser detection, or a stored Host preference adopted after activation),
+ * (the product default, or a stored Host preference adopted after activation),
  * and it changes again whenever the user switches. Assistive technology and
  * browser features read this attribute, so a stale value misreports the
  * document language rather than merely looking untidy.
@@ -67,15 +67,16 @@ describe('document language', () => {
   })
 
   it('states the resolved locale at activation, not the value the markup shipped', async () => {
-    // A Chinese browser resolves zh even though the markup said en.
+    // With no stored preference the product default applies even though the
+    // browser names zh and the markup said en.
     const { locale } = await bench()
-    expect(locale.getLocale().active).toBe('zh')
-    expect(langOf()).toBe('zh-CN')
+    expect(locale.getLocale().active).toBe('id')
+    expect(langOf()).toBe('id')
   })
 
   it('follows a locale switch in both directions with BCP 47 tags', async () => {
     const { locale } = await bench()
-    expect(langOf()).toBe('zh-CN')
+    expect(langOf()).toBe('id')
     locale.setLocale('en')
     // `en` needs no region; `zh` names its script variant, which bare `zh`
     // leaves ambiguous for pronunciation and font selection.
@@ -85,7 +86,7 @@ describe('document language', () => {
   })
 
   it('follows an explicit Host preference that overrides browser detection', async () => {
-    // Stored preference wins over the zh browser pinned above.
+    // Stored preference wins over the product default.
     const { locale } = await bench('en')
     await vi.waitFor(() => { expect(locale.getLocale().active).toBe('en') })
     await vi.waitFor(() => { expect(langOf()).toBe('en') })

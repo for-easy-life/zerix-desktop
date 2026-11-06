@@ -44,3 +44,24 @@ export const en = {
   'chip.on.title': 'Plan mode on — click to turn off (/plan off)',
   'chip.exitFailed': 'Failed to exit plan mode',
 } satisfies Record<PlanKey, string>
+
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'chip.label': 'Rencana',
+  'preview.title': 'Rencana',
+  'preview.document': 'Rencana · Markdown',
+  'preview.action': 'Buka',
+  'preview.open': 'Buka rencana di bilah samping',
+  'preview.full': 'Lihat rencana lengkap',
+  'preview.openNamed': 'Buka rencana: {title}',
+  'preview.loading': 'Memuat rencana…',
+  'preview.failed': 'Tidak dapat memuat rencana',
+  'preview.invalidAddress': 'Alamat rencana tidak valid',
+  'preview.historyUnavailable': 'Riwayat sesi tidak tersedia',
+  'preview.notFound': 'Rencana ini tidak ditemukan',
+  'preview.unavailable': 'Pratinjau rencana tidak tersedia',
+  'preview.expired': 'Pratinjau rencana sementara ini telah kedaluwarsa. Buka kembali dari kartu tinjauan yang tertunda.',
+  'chip.on.aria': 'Mode rencana aktif, tekan untuk menonaktifkan',
+  'chip.on.title': 'Mode rencana aktif — klik untuk menonaktifkan (/plan off)',
+  'chip.exitFailed': 'Gagal keluar dari mode rencana',
+} satisfies Record<PlanKey, string>

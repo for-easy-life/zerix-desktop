@@ -22,3 +22,12 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
     inspectorPanel: keyof typeof zh
   }
 }
+
+/** Indonesian labels checked against the bottom-panel dictionary. */
+export const id: Record<keyof typeof zh, string> = {
+  title: 'Inspektur NodeJS',
+  toggle: 'Tampilkan atau sembunyikan Inspektur NodeJS',
+  close: 'Ciutkan',
+  resize: 'Ubah tinggi panel Inspektur NodeJS',
+  frameTitle: 'Inspektur NodeJS',
+}

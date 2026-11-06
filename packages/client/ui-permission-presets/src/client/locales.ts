@@ -38,6 +38,22 @@ export const en = {
   'confirm.enable': 'Enable Full access',
 } satisfies Record<PermissionSettingsKey, string>
 
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'title': 'Izin',
+  'description': 'Pilih mode izin default untuk sesi baru',
+  'loading': 'Memuat',
+  'unavailable': 'Tidak tersedia',
+  'preset.readOnly': 'Hanya baca',
+  'preset.workspaceWrite': 'Tulis di ruang kerja',
+  'preset.fullAccess': 'Akses penuh',
+  'confirm.title': 'Aktifkan Akses penuh?',
+  'confirm.description': 'Akses penuh memungkinkan sesi baru mengurangi langkah konfirmasi dan melakukan lebih banyak tindakan secara langsung, termasuk operasi sensitif, perubahan file, atau perintah eksternal. Gunakan hanya jika Anda memercayai tugas selanjutnya.',
+  'confirm.acknowledge': 'Saya memahami risikonya dan ingin melanjutkan',
+  'confirm.cancel': 'Batal',
+  'confirm.enable': 'Aktifkan Akses penuh',
+} satisfies Record<PermissionSettingsKey, string>
+
 /** Simplified Chinese dictionary for the current-session popup gate. */
 export const accessZh = {
   'mode': '访问模式，当前：{name}',
@@ -81,4 +97,25 @@ export const accessEn = {
   'auto.confirm.description': 'Auto review runs without a sandbox. Before every native tool call and PTC inner call, the same model as the current agent reviews whether to allow it; you approve or reject each call it denies. This feature is experimental, can falsely allow or deny actions, and uses additional tokens.',
   'auto.confirm.acknowledge': 'I understand these risks and want to continue',
   'auto.confirm.enable': 'Enable Auto review',
+} satisfies Record<PermissionAccessKey, string>
+
+/** Indonesian dictionary for the current-session popup gate. */
+export const accessId = {
+  'mode': 'Mode akses, saat ini: {name}',
+  'close': 'Tutup',
+  'preset.readOnly': 'Hanya baca',
+  'preset.workspaceWrite': 'Tulis di ruang kerja',
+  'preset.fullAccess': 'Akses penuh',
+  'confirm.title': 'Aktifkan Akses penuh?',
+  'confirm.description': 'Akses penuh mengurangi langkah konfirmasi dan memungkinkan agen melakukan lebih banyak tindakan secara langsung, termasuk operasi sensitif, perubahan file, atau perintah eksternal. Gunakan hanya jika Anda memercayai tugas saat ini.',
+  'confirm.acknowledge': 'Saya memahami risikonya dan ingin melanjutkan',
+  'confirm.cancel': 'Batal',
+  'confirm.enable': 'Aktifkan Akses penuh',
+  'auto.label': 'Tinjauan otomatis',
+  'auto.badge': 'EXP',
+  'auto.description': 'Berjalan tanpa sandbox setelah tinjauan eksperimental oleh model yang sama untuk setiap panggilan alat bawaan dan panggilan dalam PTC.',
+  'auto.confirm.title': 'Aktifkan Tinjauan otomatis (eksperimental)?',
+  'auto.confirm.description': 'Tinjauan otomatis berjalan tanpa sandbox. Sebelum setiap panggilan alat bawaan dan panggilan dalam PTC, model yang sama dengan agen saat ini meninjau apakah panggilan itu diizinkan; Anda menyetujui atau menolak setiap panggilan yang ditolaknya. Fitur ini bersifat eksperimental, dapat keliru mengizinkan atau menolak tindakan, dan menggunakan token tambahan.',
+  'auto.confirm.acknowledge': 'Saya memahami risiko ini dan ingin melanjutkan',
+  'auto.confirm.enable': 'Aktifkan Tinjauan otomatis',
 } satisfies Record<PermissionAccessKey, string>

@@ -1,5 +1,5 @@
 /** Account settings copy, owned by the account feature. */
-import { onboardingCopy, onboardingEnglishCopy } from './locales/onboarding.ts'
+import { onboardingCopy, onboardingEnglishCopy, onboardingIndonesianCopy } from './locales/onboarding.ts'
 
 /** English account dictionary. */
 export const en = {
@@ -37,6 +37,43 @@ export const en = {
   quotaSubscribe: 'Subscribe',
   bonusNoticeTitle: 'Bonus credited',
 } as const
+
+/** Indonesian account dictionary. */
+export const id: Record<AccountKey, string> = {
+  modelSignInRequired: 'Model tidak tersedia. Silakan masuk lalu coba lagi.',
+  sessionExpired: 'Anda telah keluar dari akun. Silakan masuk kembali.',
+  ...onboardingIndonesianCopy,
+  close: 'Tutup', addApiKey: 'Tambah API Key', retry: 'Masuk lagi',
+  loginTitle: 'Mulai', loginDescription: 'Masuk ke akun Foreasylife Anda atau tambahkan API Key untuk memulai. Proyek dan file Anda disimpan secara lokal.',
+  loginDescriptionAccountOnly: 'Masuk ke akun Foreasylife Anda untuk memulai. Proyek dan file Anda disimpan secara lokal.',
+  browserTitle: 'Menunggu proses masuk', browserPrompt: 'Halaman tidak terbuka otomatis? ', copyLink: 'Salin tautan masuk', copiedLink: 'Tautan disalin', copyFailed: 'Gagal menyalin',
+  browserDescription: ', lalu buka di browser Anda untuk menyelesaikan proses masuk.',
+  timeoutTitle: 'Waktu masuk habis', timeoutDescription: 'Masuk lagi untuk melanjutkan.',
+  failureTitle: 'Tidak dapat masuk',
+  platformFailed: 'Tidak dapat menyelesaikan operasi. Coba lagi.', platformRetry: 'Coba lagi',
+  loading: 'Memuat…', backToHarness: 'Kembali ke Zerix Desktop',
+  settings: 'Pengaturan', contactUs: 'Masukan', menu: 'Menu akun',
+  nav: 'Akun', signedIn: 'Sudah masuk ke Zerix', signedOut: 'Belum masuk',
+  signIn: 'Masuk', signOut: 'Keluar',
+  signOutUnknownDescription: 'Tidak dapat memeriksa tugas yang sedang berjalan. Keluar dapat menghentikan tugas yang menggunakan akun ini. Keluar sekarang?',
+  signOutDescription: 'Keluar tidak akan menghapus data apa pun. Anda dapat masuk lagi ke akun ini.',
+  signOutRunningDescription: 'Ada tugas yang sedang berjalan. Keluar akan menghentikannya. Keluar sekarang?', cancel: 'Batal', open: 'Buka browser',
+  initializing: 'Memulai proses masuk…', waiting: 'Lanjutkan di browser Anda',
+  completing: 'Menyelesaikan proses masuk…', expired: 'Proses masuk kedaluwarsa. Coba lagi.',
+  failed: 'Tidak dapat menyelesaikan operasi. Coba lagi.',
+  noResponse: 'Terjadi kesalahan. Periksa koneksi jaringan Anda lalu coba lagi.',
+  settingsSignedOutTitle: 'Anda belum masuk ke Zerix Desktop',
+  settingsSignedOutDescription: 'Masuk ke Zerix Desktop untuk mendapatkan API Key khusus Anda',
+  signInDescription: 'Gunakan akun Foreasylife Anda untuk memulai.',
+  profileUnavailable: 'Detail akun belum tersedia.',
+  balance: 'Saldo isi ulang', bonusBalance: 'Saldo bonus', balanceUnavailable: 'Lihat di Platform', balanceSignedOut: 'Masuk untuk melihat',
+  accountInfo: 'Informasi akun lainnya', more: 'Lainnya', usage: 'Lihat penggunaan', subscribe: 'Berlangganan',
+  plan: 'Paket', planActive: 'Aktif hingga {date}', planExpired: 'Berakhir pada {date}', planNone: 'Tidak ada paket aktif', dateLocale: 'id-ID',
+  quotaTitle: 'Tidak ada paket aktif atau kredit',
+  quotaDescription: 'Zerix Desktop tidak dapat memulai tugas baru dengan akun ini tanpa paket aktif atau kredit. Ingin berlangganan? Anda juga dapat berlangganan nanti di Pengaturan → Akun.',
+  quotaSubscribe: 'Berlangganan',
+  bonusNoticeTitle: 'Bonus telah dikreditkan',
+}
 /** Account locale keys. */
 export type AccountKey = keyof typeof en
 /** Chinese account settings copy. */

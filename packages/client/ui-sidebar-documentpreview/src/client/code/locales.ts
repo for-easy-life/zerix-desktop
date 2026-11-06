@@ -21,3 +21,10 @@ export const en = {
   copy: 'Copy',
   copied: 'Copied',
 } satisfies Record<keyof typeof zh, string>
+
+/** Indonesian dictionary with the same keys. */
+export const id = {
+  title: 'Kode',
+  copy: 'Salin',
+  copied: 'Disalin',
+} satisfies Record<keyof typeof zh, string>

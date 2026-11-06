@@ -62,3 +62,24 @@ export const en = {
   'error.notDirectory': 'That is not a directory.',
   'error.unavailable': 'Read failed: {message}',
 } satisfies Record<SidebarFilesKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  'shortcut.noSession': 'Pilih sesi terlebih dahulu',
+  'type.label': 'File',
+  'guide.title': 'File ruang kerja',
+  'guide.description': 'Telusuri file di ruang kerja sesi ini',
+  loading: 'Membaca…',
+  empty: 'Direktori kosong',
+  truncated: 'Terlalu banyak entri, hanya sebagian yang ditampilkan.',
+  noWorkspace: 'Sesi ini tidak memiliki direktori ruang kerja.',
+  reload: 'Muat ulang',
+  autoRefresh: 'Segarkan otomatis',
+  'autoRefresh.enable': 'Aktifkan segarkan otomatis',
+  'autoRefresh.disable': 'Nonaktifkan segarkan otomatis',
+  'entry.other': 'Bukan file atau direktori, sehingga tidak dapat dibuka.',
+  'error.notFound': 'Direktori itu sudah tidak ada. Mungkin telah dipindahkan atau dihapus.',
+  'error.outsideWorkspace': 'Direktori itu berada di luar ruang kerja, sehingga bilah samping tidak akan membacanya.',
+  'error.notDirectory': 'Itu bukan direktori.',
+  'error.unavailable': 'Gagal membaca: {message}',
+} satisfies Record<SidebarFilesKey, string>

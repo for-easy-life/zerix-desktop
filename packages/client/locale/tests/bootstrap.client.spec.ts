@@ -21,14 +21,14 @@ describe('native locale initialization', () => {
     }
   })
 
-  it('uses native language order without persisting a provisional choice', async () => {
+  it('opens on the product default despite native languages, without persisting it', async () => {
     vi.stubGlobal('window', {})
     vi.stubGlobal('navigator', { languages: ['en-US'], language: 'en-US' })
     const ctx = new Context()
     const host = stubConfigForm<LocaleSettings>()
     try {
       const locale = new LocaleRuntime(ctx, host.scope, { languages: ['ja-JP', 'zh-Hant', 'en-US'], preference: null })
-      expect(locale.getSnapshot().active).toBe('zh')
+      expect(locale.getSnapshot().active).toBe('id')
       expect(host.set).not.toHaveBeenCalled()
       locale.setLocale('en')
       expect(host.set).toHaveBeenCalledExactlyOnceWith('preference', 'en')
@@ -52,14 +52,15 @@ describe('native locale initialization', () => {
   })
 
   it('keeps an external preference pending until its language registers', async () => {
+    vi.stubGlobal('window', {})
     const ctx = new Context()
     try {
       const locale = new LocaleRuntime(ctx, undefined, { languages: ['zh-CN'], preference: 'ja' })
-      expect(locale.getSnapshot().active).toBe('zh')
+      expect(locale.getSnapshot().active).toBe('id')
       const remove = locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
       expect(locale.getSnapshot().active).toBe('ja')
       remove()
-      expect(locale.getSnapshot().active).toBe('zh')
+      expect(locale.getSnapshot().active).toBe('id')
     } finally {
       await ctx.fiber.dispose()
     }

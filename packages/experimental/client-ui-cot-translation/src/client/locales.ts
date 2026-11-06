@@ -51,3 +51,21 @@ export const zh: Record<CotTranslationKey, string> = {
 export function formLabels(t: (key: CotTranslationKey) => string): SettingsFormLabels {
   return { unavailable: t('unavailable'), readOnly: t('readOnly'), saveFailed: t('saveFailed'), save: t('save'), saving: t('saving') }
 }
+
+/** Indonesian copy. */
+export const id: Record<CotTranslationKey, string> = {
+  provider: 'Layanan terjemahan', google: 'Google', bing: 'Bing',
+  deepseekAccount: 'DeepSeek Flash — Akun (berbayar)', deepseekOfficial: 'DeepSeek Flash — API resmi (berbayar)',
+  providerUnavailableOption: '{provider} — tidak tersedia',
+  providerUnavailable: 'Penyedia ini tidak tersedia. Atur akun DeepSeek atau penyedia API resmi Anda, atau pilih layanan yang tersedia.',
+  paidNotice: 'Setiap fragmen yang belum di-cache mengirim satu permintaan DeepSeek Flash berbayar secara terpisah melalui akun atau kredensial API resmi yang dipilih. Membuka kembali penalaran akan memakai hasil yang tersimpan; mengubah penyedia, bahasa, teks sumber, atau pengaturan permintaan dapat mengirim permintaan berbayar baru.',
+  anonymousNotice: 'Bing dan Google tidak memerlukan login terjemahan atau API key. Endpoint anonim mereka dapat menolak atau membatasi permintaan.', targetLanguage: 'Bahasa tujuan',
+  targetLanguageHint: 'auto mengikuti bahasa antarmuka; kode bahasa seperti zh, en, dan ja juga dapat digunakan.',
+  privacy: 'Penalaran yang diperluas dikirim ke layanan yang dipilih. Isinya mungkin memuat kode pribadi atau detail percakapan.',
+  translation: 'Lihat terjemahan', original: 'Lihat teks asli', retry: 'Coba lagi', failed: 'Terjemahan gagal. Menampilkan teks asli.',
+  translating: 'Menerjemahkan penalaran', invalidProvider: 'Pilih layanan terjemahan.', invalidLanguage: 'Masukkan auto atau kode bahasa, seperti zh, en, atau ja.',
+  overridden: 'Ditimpa', reset: 'Atur ulang ke default',
+  unavailable: 'Preferensi terjemahan tidak tersedia.', readOnly: 'Deployment ini menyimpan pengaturan hanya-baca.',
+  saveFailed: 'Deployment tidak menerima nilai ini; nilai dibiarkan agar Anda dapat memperbaikinya.', save: 'Simpan', saving: 'Menyimpan…',
+  copy: 'Salin', copied: 'Disalin', codeTitle: 'Blok kode', wrap: 'Bungkus baris', unwrap: 'Jangan bungkus baris', footnotes: 'Catatan kaki',
+}

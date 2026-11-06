@@ -1,4 +1,4 @@
-import { zoomEn, zoomZh } from '../zoom/locales.ts'
+import { zoomEn, zoomId, zoomZh } from '../zoom/locales.ts'
 
 /** Copy owned by the PDF renderer. */
 export const zh = {
@@ -29,6 +29,20 @@ export const en = {
   workerFailed: 'The PDF rendering process could not continue. Please retry.',
   unsupported: 'PDF preview requires the complete file contents.',
   retry: 'Retry',
+} satisfies Record<PdfLocaleKey, string>
+
+/** Indonesian PDF-renderer dictionary. */
+export const id = {
+  ...zoomId,
+  title: 'PDF',
+  pageImage: 'Halaman PDF {page}',
+  loading: 'Merender dokumen...',
+  rendering: 'Merender halaman…',
+  failed: 'Tidak dapat menampilkan PDF: {message}',
+  password: 'PDF ini memerlukan kata sandi; pratinjau yang dilindungi kata sandi tidak didukung.',
+  workerFailed: 'Proses perenderan PDF tidak dapat dilanjutkan. Silakan coba lagi.',
+  unsupported: 'Pratinjau PDF memerlukan isi file yang lengkap.',
+  retry: 'Coba lagi',
 } satisfies Record<PdfLocaleKey, string>
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {

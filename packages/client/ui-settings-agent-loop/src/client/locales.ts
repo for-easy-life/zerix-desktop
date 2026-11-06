@@ -24,6 +24,22 @@ export const en: Record<AgentLoopSettingsLocaleKey, string> = {
   invalidNumber: 'Enter a number, or leave blank to use the default.',
 }
 
+/** Indonesian copy. */
+export const id: Record<AgentLoopSettingsLocaleKey, string> = {
+  title: 'Loop agen',
+  description: 'Atur cara agen mengirim panggilan alat.',
+  maxParallel: 'Panggilan alat paralel',
+  maxParallelHint: 'Batas atas panggilan aman-paralel yang berjalan bersamaan dalam satu langkah.',
+  overridden: 'Ditimpa',
+  reset: 'Setel ulang ke default',
+  readOnly: 'Deployment ini menyimpan pengaturan secara hanya-baca.',
+  unavailable: 'Plugin ini tidak dimuat, sehingga belum dapat dikonfigurasi saat ini.',
+  save: 'Simpan',
+  saving: 'Menyimpan…',
+  saveFailed: 'Deployment tidak menerima nilai ini; nilai dibiarkan agar Anda dapat memperbaikinya.',
+  invalidNumber: 'Masukkan angka, atau kosongkan untuk menggunakan default.',
+}
+
 /** Simplified Chinese copy. */
 export const zh: Record<AgentLoopSettingsLocaleKey, string> = {
   title: 'Agent 循环',

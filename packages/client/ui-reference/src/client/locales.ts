@@ -58,3 +58,22 @@ export const en = {
   'time.months': '{n}mo',
   'time.years': '{n}y',
 } satisfies Record<ReferenceKey, string>
+
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'section.files': 'File & folder',
+  'section.subagents': 'Subagen',
+  'section.sessions': 'Sesi',
+  'candidate.noCwd': '(tanpa cwd)',
+  'crumb.root': 'Ruang kerja',
+  'fileOpen.title': 'Tidak dapat membuka file',
+  'fileOpen.failed': 'Tidak dapat membuka “{path}”. Coba lagi atau tutup pesan ini.',
+  'fileOpen.close': 'Tutup',
+  'fileOpen.retry': 'Coba lagi',
+  'time.now': 'baru saja',
+  'time.minutes': '{n} mnt',
+  'time.hours': '{n} j',
+  'time.days': '{n} h',
+  'time.months': '{n} bln',
+  'time.years': '{n} th',
+} satisfies Record<ReferenceKey, string>

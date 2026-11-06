@@ -20,3 +20,12 @@ export const en = {
   'toggle.collapse': 'Collapse sidebar',
   'panels.label': 'Global panels',
 } satisfies Record<SidebarKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  'session.new': 'Sesi baru',
+  'session.new.label': 'Sesi baru',
+  'toggle.open': 'Buka bilah samping',
+  'toggle.collapse': 'Ciutkan bilah samping',
+  'panels.label': 'Panel global',
+} satisfies Record<SidebarKey, string>

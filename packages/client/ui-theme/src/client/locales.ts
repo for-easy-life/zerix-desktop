@@ -60,3 +60,32 @@ export const en = {
   'fontFamily.placeholder': 'Default',
   'fontSize.more': 'More font settings',
 } satisfies Record<ThemeKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  'appearance.title': 'Tampilan',
+  'appearance.light': 'Terang',
+  'appearance.dark': 'Gelap',
+  'appearance.system': 'Ikuti sistem',
+  'fontSize.text.title': 'Ukuran font',
+  'fontSize.text.description': 'Hanya memengaruhi isi percakapan',
+  'fontSize.text.increase': 'Perbesar ukuran font',
+  'fontSize.text.decrease': 'Perkecil ukuran font',
+  'fontSize.code.title': 'Ukuran font kode',
+  'fontSize.code.description': 'Digunakan untuk blok kode, kode sebaris, dan output alat',
+  'fontSize.code.increase': 'Perbesar ukuran font kode',
+  'fontSize.code.decrease': 'Perkecil ukuran font kode',
+  'fontSize.terminal.title': 'Ukuran font terminal',
+  'fontSize.terminal.description': 'Digunakan untuk terminal di bilah samping',
+  'fontSize.terminal.increase': 'Perbesar ukuran font terminal',
+  'fontSize.terminal.decrease': 'Perkecil ukuran font terminal',
+  'fontSize.unit': 'px',
+  'fontFamily.text.title': 'Font teks',
+  'fontFamily.text.description': 'Digunakan untuk antarmuka dan teks percakapan. Pisahkan font dengan koma; kosongkan untuk default',
+  'fontFamily.code.title': 'Font kode',
+  'fontFamily.code.description': 'Digunakan untuk blok kode, kode sebaris, dan output alat. Pisahkan font dengan koma; kosongkan untuk default',
+  'fontFamily.terminal.title': 'Font terminal',
+  'fontFamily.terminal.description': 'Digunakan untuk terminal di bilah samping. Pisahkan font dengan koma; kosongkan untuk default',
+  'fontFamily.placeholder': 'Default',
+  'fontSize.more': 'Pengaturan font lainnya',
+} satisfies Record<ThemeKey, string>

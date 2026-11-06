@@ -8,3 +8,6 @@ export type LabelKey = keyof typeof zh
 
 /** English badge copy. */
 export const en: Record<LabelKey, string> = { 'badge.label': '1017' }
+
+/** Indonesian badge copy. */
+export const id: Record<LabelKey, string> = { 'badge.label': '1017' }

@@ -20,3 +20,12 @@ export const en = {
   reject: 'Reject',
   allowOnce: 'Allow once',
 } satisfies Record<ApprovalKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  waiting: 'Menunggu persetujuan',
+  'detail.aria': 'Detail persetujuan',
+  escalation: 'Alat {toolName} meminta eksekusi dengan hak istimewa',
+  reject: 'Tolak',
+  allowOnce: 'Izinkan sekali',
+} satisfies Record<ApprovalKey, string>

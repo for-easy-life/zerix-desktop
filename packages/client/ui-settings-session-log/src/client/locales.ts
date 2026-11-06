@@ -6,6 +6,14 @@ export const en = {
   failed: 'Could not save preference',
 }
 
+/** Indonesian preference copy. */
+export const id = {
+  title: 'Unggah Log Sesi saat menggunakan API model resmi',
+  description: 'Bantu kami meningkatkan model dan produk Zerix.',
+  saved: 'Preferensi disimpan',
+  failed: 'Tidak dapat menyimpan preferensi',
+}
+
 /** Chinese preference copy. */
 export const zh: Record<keyof typeof en, string> = {
   title: '在使用官方模型 API 时上传 Session Log',

@@ -18,5 +18,15 @@ export const zoomEn = {
   zoomValue: '{percent}%',
 } satisfies Record<keyof typeof zoomZh, string>
 
+/** Shared Indonesian zoom copy. */
+export const zoomId = {
+  zoomControls: 'Kontrol zoom',
+  zoomMenu: 'Pilih zoom',
+  zoomOut: 'Perkecil',
+  zoomIn: 'Perbesar',
+  zoomFitWidth: 'Sesuaikan lebar',
+  zoomValue: '{percent}%',
+} satisfies Record<keyof typeof zoomZh, string>
+
 /** Shared zoom dictionary keys. */
 export type ZoomLocaleKey = keyof typeof zoomZh

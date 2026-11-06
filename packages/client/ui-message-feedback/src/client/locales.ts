@@ -57,3 +57,27 @@ export const en = {
   'error.generic': 'Could not save feedback',
   'error.noteTooLarge': 'The description is too long; shorten it and submit again',
 } satisfies Record<MessageFeedbackKey, string>
+
+/** Indonesian dictionary, checked complete against the zh key set. */
+export const id = {
+  'action.like': 'Respons bagus',
+  'action.likeActive': 'Hapus penilaian',
+  'action.dislike': 'Respons buruk',
+  'action.dislikeActive': 'Hapus penilaian',
+  'dialog.title': 'Kirim masukan',
+  'dialog.categories': 'Kategori masukan',
+  'dialog.detail': 'Detail masukan',
+  'dialog.hint': 'Tambahkan detail untuk membantu kami berkembang. Kiriman Anda akan menyertakan log percakapan saat ini.',
+  'category.task-result': 'Hasil tugas',
+  'category.instruction-following': 'Pemahaman dan penerapan instruksi',
+  'category.product-interaction': 'Fitur dan interaksi produk',
+  'category.service-stability': 'Stabilitas dan kecepatan',
+  'category.resource-cost': 'Penggunaan sumber daya dan biaya',
+  'category.security-privacy-permission': 'Keamanan, privasi, dan izin',
+  'category.other': 'Lainnya',
+  'toast.recorded': 'Terima kasih atas masukan Anda',
+  'error.conflict': 'Masukan ini berubah di tempat lain; status terbaru ditampilkan',
+  'error.load': 'Tidak dapat memuat masukan',
+  'error.generic': 'Tidak dapat menyimpan masukan',
+  'error.noteTooLarge': 'Deskripsi terlalu panjang; persingkat lalu kirim lagi',
+} satisfies Record<MessageFeedbackKey, string>

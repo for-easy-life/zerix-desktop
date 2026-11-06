@@ -20,3 +20,12 @@ export const zh: Record<PluginsSettingsLocaleKey, string> = {
   tabs: '插件视图',
   empty: '本部署没有开放任何插件视图。',
 }
+
+/** Indonesian copy. */
+export const id: Record<PluginsSettingsLocaleKey, string> = {
+  nav: 'Plugin bawaan',
+  title: 'Plugin bawaan',
+  intro: 'Periksa plugin yang disertakan dalam deployment ini.',
+  tabs: 'Tampilan plugin',
+  empty: 'Deployment ini tidak menyediakan tampilan plugin.',
+}

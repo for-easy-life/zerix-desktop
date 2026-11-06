@@ -60,3 +60,29 @@ export const en = {
   'error.unavailable': 'Read failed: {message}',
   retry: 'Retry',
 } satisfies Record<SidebarDocumentPreviewKey, string>
+
+/** Indonesian dictionary, checked against the Chinese key set. */
+export const id = {
+  loading: 'Merender dokumen...',
+  loadMore: 'Muat lebih banyak',
+  changed: 'File telah berubah, menampilkan konten sebelumnya.',
+  reloadNow: 'Muat ulang',
+  reload: 'Baca ulang file',
+  autoRefresh: 'Segarkan otomatis',
+  'autoRefresh.enable': 'Aktifkan segarkan otomatis',
+  'autoRefresh.disable': 'Nonaktifkan segarkan otomatis',
+  'wrap.enable': 'Aktifkan pembungkusan baris',
+  'wrap.disable': 'Nonaktifkan pembungkusan baris',
+  'wrap.aria': 'Pembungkusan baris',
+  openWith: 'Buka dengan',
+  'viewer.text': 'Teks biasa',
+  resourceUnavailable: 'Layanan sumber daya file tidak tersedia.',
+  rendererUnavailable: 'Pratinjau {name} tidak tersedia.',
+  unsupportedFile: 'Pratinjau belum tersedia untuk jenis file ini.',
+  'error.notFound': 'File tidak ditemukan. File mungkin telah dipindahkan atau dihapus.',
+  'error.tooLarge': 'Halaman ini melebihi batas {limit} dan tidak dapat dibaca.',
+  'error.notText': 'Pratinjau belum tersedia untuk jenis file ini.',
+  'error.notRegularFile': 'Bukan file biasa, tidak ada yang dapat ditampilkan.',
+  'error.unavailable': 'Gagal membaca: {message}',
+  retry: 'Coba lagi',
+} satisfies Record<SidebarDocumentPreviewKey, string>
