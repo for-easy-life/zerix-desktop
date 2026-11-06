@@ -110,6 +110,8 @@ describe('installer preparation preserves application dependencies', () => {
         publisher: 'CN=AC03BB98-5489-43A8-9A01-6BC0047996CC',
         displayName: 'Zerix',
         publisherDisplayName: 'For Easy Life',
+        minVersion: '10.0.17763.0',
+        maxVersionTested: '10.0.26100.0',
         backgroundColor: 'transparent',
         languages: ['en-US', 'zh-CN'],
         artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
