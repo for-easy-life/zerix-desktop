@@ -295,6 +295,9 @@ export function createElectronBuilderConfig(
       publisher: 'CN=AC03BB98-5489-43A8-9A01-6BC0047996CC',
       displayName: 'Zerix',
       publisherDisplayName: 'For Easy Life',
+      // The Store rejects packages whose MinVersion is 10.0.17134.0 or older; electron-builder defaults to 10.0.14316.0.
+      minVersion: '10.0.17763.0',
+      maxVersionTested: '10.0.26100.0',
       // Logos come from build/appx (pnpm run render:brand-assets); transparent keeps Start and taskbar icons unplated.
       backgroundColor: 'transparent',
       languages: ['en-US', 'zh-CN'],

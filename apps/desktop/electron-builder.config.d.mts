@@ -64,6 +64,8 @@ export interface DesktopElectronBuilderConfig {
     readonly publisher: 'CN=AC03BB98-5489-43A8-9A01-6BC0047996CC'
     readonly displayName: 'Zerix'
     readonly publisherDisplayName: 'For Easy Life'
+    readonly minVersion: '10.0.17763.0'
+    readonly maxVersionTested: '10.0.26100.0'
     readonly backgroundColor: 'transparent'
     readonly languages: readonly ['en-US', 'zh-CN']
     readonly artifactName: string
