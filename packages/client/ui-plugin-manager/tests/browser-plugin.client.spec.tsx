@@ -25,6 +25,7 @@ async function bench() {
   onTestFinished(async () => { await ctx.fiber.dispose() })
   await ctx.plugin(SlotRegistry).await()
   const locale = new LocaleRuntime(ctx)
+  locale.setLocale('zh')
   ctx.provide('locale', locale)
   class LocaleHolder extends Service {
     constructor(serviceCtx: Context) {

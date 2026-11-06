@@ -98,6 +98,7 @@ async function bench(nodes: ToolResultNode[]) {
     openSession: vi.fn(),
   } as never)
   const locale = new LocaleRuntime(runtime.ctx)
+  locale.setLocale('zh')
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   await runtime.sessions.add({

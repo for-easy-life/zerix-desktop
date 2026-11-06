@@ -90,6 +90,7 @@ async function bench(nodes: ToolResultNode[]) {
     openSession: vi.fn(),
   } as never)
   const locale = new LocaleRuntime(runtime.ctx)
+  locale.setLocale('en')
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   await runtime.sessions.add({
@@ -309,6 +310,7 @@ describe('registrant declaration injection', () => {
       openSession: vi.fn(),
     } as never)
     const locale = new LocaleRuntime(runtime.ctx)
+    locale.setLocale('en')
     runtime.ctx.provide('locale', locale)
     runtime.slots.installLocale(locale)
     await runtime.root.declare(LAYOUT_CHILDREN, AppRoot)

@@ -101,6 +101,8 @@ async function bench() {
   }, (_props: { renderSlot?: unknown }) => null)
 
   const feature = await runtime.mount({ inject: [...inject], apply })
+  // Browser languages no longer select the locale; these cases assert Chinese copy.
+  locale.setLocale('zh')
   runtime.renderRoot()
   const entryOf = (key: 'main.conversation' | 'conversation.session' | 'conversation.session.header' | 'conversation.composer.bar') =>
     runtime.slots.entries(key)[0]!
