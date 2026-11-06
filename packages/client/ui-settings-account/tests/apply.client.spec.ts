@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** Account operations in the shipped client composition, in Desktop and in a plain browser. */
-import { afterEach, beforeEach, expect, vi } from 'vitest'
+import { afterEach, expect, vi } from 'vitest'
 import { ok } from '@deepseek-ai/dsh-remote-mock'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
@@ -57,7 +57,7 @@ function injectedOf(entry: { inject?: (() => object) | undefined }): object {
   const injected: object = entry.inject!()
   return injected
 }
-beforeEach(({ mock }) => {
+it.beforeEach(({ mock }) => {
   // Without a stored preference the client opens in Indonesian; these specs assert English copy and request locale.
   mock.remote.settings.describe.mockResolvedValue(ok({
     writable: true, hasDocument: true,
