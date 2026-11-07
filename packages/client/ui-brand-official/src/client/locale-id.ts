@@ -217,7 +217,6 @@ export const indonesianDictionaries: Readonly<Record<string, Readonly<Record<str
     'message.tokensPerSecond': '{tps} tok/s',
     'message.turnUsage.title': 'Penggunaan giliran',
     'message.turnUsage.consumed': 'Penggunaan {total}',
-    'message.turnUsage.model': 'Penyedia / model',
     'message.turnUsage.cacheHit': 'Cache terpakai',
     'message.turnUsage.input': 'Input tanpa cache',
     'message.turnUsage.cacheRead': 'Input dari cache',
