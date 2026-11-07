@@ -1,8 +1,10 @@
 /** Official Zerix occupants for the generic browser-brand slots. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import { indonesianDictionaries } from './locale-id.ts'
 import { OfficialBrandMark, OfficialBrandName, OfficialHeroMark } from './Brand.tsx'
 
 /** Required service: the UI slot registry. */
@@ -22,4 +24,14 @@ export function apply(ctx: ClientContext): void {
     }))
   ctx.slots.inject('conversation.hero.brand.mark', () =>
     ctx.slots.register({ name: 'conversation.hero.brand.mark' }, OfficialHeroMark))
+  // Dynamic injection keeps the exported `inject` at `['slots']`.
+  ctx.inject(['locale'], (scope) => {
+    scope.effect(
+      () => scope.locale.addLanguage({ id: 'id', label: 'Bahasa Indonesia', fallback: 'en' }),
+      'ui-brand-official: Bahasa Indonesia language',
+    )
+    for (const [ns, dict] of Object.entries(indonesianDictionaries)) {
+      scope.effect(() => scope.locale.register(ns, 'id', dict), `ui-brand-official: Indonesian ${ns}`)
+    }
+  })
 }
