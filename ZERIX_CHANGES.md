@@ -13,9 +13,9 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 ### Baris "Provider / model" di dialog Turn usage
 
 - **Yang di-hide:** baris `Provider / model` (contoh `deepseek-official/deepseek-v4-flash`) di dialog yang terbuka dari pill "Usage … tok" pada tiap balasan AI.
-- **Lokasi:** `packages/client/ui-chat/src/client/chat/TurnUsagePanel.tsx` tidak lagi me-render `usage.routes`. Locale key `message.turnUsage.model` (en/zh) dihapus.
-- **Yang tetap ada:** field `TurnTokenUsage.routes` tetap terisi di kontrak; baris lain (Cache hit, Uncached input, Cached input, Cache write, Output) tidak berubah.
-- **Cara mengembalikan:** render lagi `usage.routes` di `<dl data-turn-usage-details>` dan kembalikan locale key-nya; class `.route` di `stat-dialog.module.css` masih ada.
+- **Lokasi:** `packages/client/ui-chat/src/client/chat/TurnUsagePanel.tsx` tidak lagi me-render `usage.routes`.
+- **Yang tetap ada:** field `TurnTokenUsage.routes` tetap terisi di kontrak; locale key `message.turnUsage.model` (en/zh/id) dan class `.route` di `stat-dialog.module.css` dibiarkan; baris lain (Cache hit, Uncached input, Cached input, Cache write, Output) tidak berubah.
+- **Cara mengembalikan:** render lagi `usage.routes` di `<dl data-turn-usage-details>`.
 - **PR:** #82.
 
 ### Tombol 👍/👎 per balasan AI
