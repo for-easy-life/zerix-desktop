@@ -341,17 +341,210 @@ export const zh = {
   mandatoryNotification: '返回应用确认安装并重启。',
 } as const satisfies DesktopMessages
 
+/** Indonesian copy, selected once the main UI reports `id`. */
+export const id = {
+  cliCommandMenu: 'Kelola perintah zerix…',
+  cliCommandTitle: 'Kelola perintah zerix',
+  cliCommandLocation: 'Perintah Desktop: {path}',
+  cliCommandSelected: 'Perintah zerix saat ini: {path}',
+  cliCommandTarget: 'Target peluncur saat ini: {path}',
+  cliCommandShadowed:
+    'zerix lain memiliki prioritas lebih tinggi. Hapus atau ubah urutan instalasi tersebut agar perintah ' +
+    'Desktop digunakan secara default. Anda juga dapat menjalankan perintah Desktop melalui path ' +
+    'lengkapnya.',
+  cliCommandSelectionUnknown:
+    'Perintah shell Anda tidak dapat diverifikasi. Alias atau instalasi zerix lain mungkin memiliki ' +
+    'prioritas lebih tinggi.',
+  cliCommandInstalled: 'Perintah Desktop sudah terpasang.',
+  cliCommandNotInstalled: 'Tambahkan perintah Desktop ke terminal Anda.',
+  cliCommandBroken: 'Perintah Desktop perlu diperbaiki.',
+  cliCommandInstall: 'Pasang',
+  cliCommandRepair: 'Perbaiki',
+  cliCommandRemove: 'Hapus',
+  cliCommandClose: 'Tutup',
+  cliCommandSwitch: 'Lanjutkan dengan perintah Desktop?',
+  cliCommandPreserve: 'Perintah yang sudah ada akan dipertahankan. Instalasi lain dan file startup shell tidak akan diubah.',
+  cliCommandContinue: 'Lanjutkan',
+  cliCommandInstallApp: 'Pasang Desktop di folder Applications sebelum mengelola perintah zerix.',
+  cliCommandUpdating: 'Pembaruan sedang dipasang. Kelola perintah setelah pemasangan selesai.',
+  cliCommandNewTerminal: 'Buka terminal baru lalu jalankan zerix --version.',
+  cliCommandRemoved: 'Registrasi perintah Desktop telah dihapus.',
+  cliCommandPreviousRestored: 'Peluncur sebelumnya telah dipulihkan.',
+  cliCommandOtherKept: 'Instalasi perintah lain dibiarkan apa adanya.',
+  cliCommandBackupKept: 'Peluncur sebelumnya disimpan di: {path}',
+  cliCommandChanged:
+    'Perintah atau PATH berubah saat dialog ini terbuka. Buka kembali Kelola perintah zerix untuk ' +
+    'melihat kondisi terbaru.',
+  cliCommandOwnershipError: 'Registrasi atau cadangan perintah berubah. Tidak ada perintah lain yang dihapus.',
+  cliCommandFailed:
+    'Perintah tidak dapat diperbarui. Pastikan aplikasi sudah terpasang dan lokasi tujuan dapat ditulis, ' +
+    'lalu coba lagi.',
+  application: 'Aplikasi',
+  fileMenu: 'File',
+  closePage: 'Tutup halaman atau jendela',
+  aboutMenu: 'Tentang Zerix Desktop',
+  aboutProduct: 'Zerix Desktop',
+  aboutVersion: 'Versi V{version}',
+  aboutCredits: 'Zerix Desktop oleh For Easy Life. Dibangun di atas DeepSeek Harness oleh DeepSeek, berlisensi MIT License.',
+  hideApplication: 'Sembunyikan Zerix Desktop',
+  hideOtherApplications: 'Sembunyikan lainnya',
+  showAllApplications: 'Tampilkan semua',
+  quitApplication: 'Keluar dari Zerix Desktop',
+  openApplication: 'Buka Zerix Desktop',
+  quit: 'Keluar',
+  cancel: 'Batal',
+  quitTitle: 'Keluar dari Zerix Desktop?',
+  quitActiveTasks: 'Tugas yang sedang berjalan akan terhenti.',
+  quitScheduledTasks: 'Tugas terjadwal tidak akan berjalan saat aplikasi ditutup.',
+  quitActiveAndScheduledTasks:
+    'Tugas yang sedang berjalan akan terhenti, dan tugas terjadwal tidak akan berjalan saat aplikasi ' +
+    'ditutup.',
+  backgroundNoticeBody: 'Tugas yang sedang berjalan akan tetap berlanjut. Anda dapat membuka kembali jendela dari system tray.',
+  backgroundNoticeConfirm: 'Konfirmasi',
+  edit: 'Edit',
+  menuBar: 'Menu aplikasi',
+  delete: 'Hapus',
+  undo: 'Urungkan',
+  redo: 'Ulangi',
+  cut: 'Potong',
+  copy: 'Salin',
+  paste: 'Tempel',
+  selectAll: 'Pilih Semua',
+  startupFailed: 'Zerix Desktop tidak tersedia',
+  fatalSummary: 'Aplikasi tidak dapat dimulai atau berhenti secara tak terduga.',
+  startupAddressInUse:
+    'Instans DSH lain (seperti dsh web atau aplikasi desktop) sedang berjalan. Keduanya tidak dapat ' +
+    'dimulai bersamaan. Keluar dari instans DSH lain yang sedang berjalan, lalu mulai ulang.',
+  diagnosticTruncated: '… Detail galat dipersingkat.',
+  reportWrittenTo: 'Laporan diagnostik: {path}',
+  startupReinstallAdvice:
+    'Jika file aplikasi hilang atau rusak, tutup aplikasi lalu pasang ulang. Tugas Anda disimpan secara ' +
+    'terpisah.',
+  exitApplication: 'Keluar',
+  restartApplication: 'Mulai ulang',
+  recoveryOperationFailed: 'Operasi pemulihan gagal',
+  disableThirdPartyPlugins: 'Nonaktifkan plugin pihak ketiga, cadangkan patch profil, lalu mulai ulang',
+  welcomeTitle: 'Zerix Desktop',
+  welcomeBrand: 'Zerix',
+  welcomeTaglineBefore: 'Selamat datang di ',
+  welcomeTaglineBrand: 'Zerix Desktop',
+  welcomeTaglineAfter: '',
+  welcomeDescription: 'Bangun potensi. Jelajahi kecerdasan.',
+  welcomeAuthStarting: 'Membuka halaman masuk…',
+  welcomeAuthWaiting: 'Browser tidak terbuka otomatis?',
+  welcomeAuthWaitingDescription: 'Salin tautan masuk lalu buka di browser Anda untuk masuk.',
+  welcomeAuthExchanging: 'Menyelesaikan proses masuk…',
+  welcomeAuthExpired: 'Waktu masuk habis',
+  welcomeAuthExpiredDescription: 'Masuk kembali untuk melanjutkan',
+  welcomeAuthFailed: 'Proses masuk tidak dapat diselesaikan. Silakan coba lagi.',
+  welcomeAuthCopyLink: 'Salin tautan masuk',
+  welcomeAuthCopied: 'Disalin',
+  welcomeAuthCopyFailed: 'Gagal menyalin. Coba lagi.',
+  welcomeAuthCancel: 'Batal',
+  welcomeAuthRetry: 'Masuk lagi',
+  welcomeSignIn: 'Masuk',
+  welcomeApiKey: 'Tambah API Key',
+  welcomeKeyTitle: 'Tambahkan API key untuk memulai',
+  welcomeKeyDescription: 'Konfigurasikan model resmi Zerix untuk mulai menggunakan Zerix Desktop',
+  welcomeKeyPlaceholder: 'Masukkan API key',
+  welcomeKeySave: 'Simpan dan lanjutkan',
+  welcomeKeyLater: 'Atur nanti',
+  welcomeKeyBack: 'Kembali ke halaman masuk',
+  welcomeSessionExpired: 'Anda telah keluar dari akun. Silakan masuk kembali.',
+  welcomeKeyBlank: 'Masukkan API key.',
+  welcomeKeyInvalid: 'Masukkan API key saja, tanpa tanda kutip, spasi, atau penetapan variabel lingkungan.',
+  welcomeKeyFailed: 'API key tidak dapat disimpan. Silakan coba lagi.',
+  welcomeContinueFailed: 'Ruang kerja tidak dapat dibuka. Silakan coba lagi.',
+  checkUpdatesMenu: 'Periksa pembaruan…',
+  reloadPageMenu: 'Muat ulang halaman',
+  restartAppHostMenu: 'Mulai ulang aplikasi dan Host',
+  updateCheckFailedTitle: 'Pemeriksaan pembaruan gagal',
+  updateCheckFailed: 'Tidak dapat memeriksa pembaruan. Silakan coba lagi nanti.',
+  updateDownloadFailed: 'Tidak dapat mengunduh pembaruan. Silakan coba lagi.',
+  updateInstallFailed: 'Tidak dapat memasang pembaruan. Silakan coba lagi nanti.',
+  updateCheckNetworkFailed: 'Tidak dapat memeriksa pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  updateDownloadNetworkFailed: 'Tidak dapat mengunduh pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  updateInstallNetworkFailed: 'Tidak dapat memasang pembaruan. Periksa koneksi Anda lalu coba lagi.',
+  unknownError: 'Galat tidak diketahui',
+  updateCheckTitle: 'Periksa pembaruan',
+  updateCurrentDetail: 'Versi saat ini: {version}',
+  updateCurrent: 'Aplikasi sudah yang terbaru!',
+  updateChecking: 'Memeriksa pembaruan…',
+  updateDownload: 'Unduh pembaruan',
+  updateDownloadedTitle: 'Versi {version} siap dipasang',
+  updateDownloadedDetail: 'Aplikasi akan ditutup selama pembaruan dan terbuka kembali secara otomatis setelah selesai.',
+  updateDownloadedDetailWindows:
+    'Aplikasi akan ditutup sementara selama pembaruan dan terbuka kembali secara otomatis setelah ' +
+    'selesai.\n\nPembaruan mungkin memerlukan waktu. Harap tunggu dan jangan membuka aplikasi lagi selama ' +
+    'pemasangan.',
+  updateClose: 'Tutup',
+  updateAcknowledge: 'OK',
+  updateLater: 'Perbarui nanti',
+  updateDownloading: 'Mengunduh {percent}%…',
+  updateVerifying: 'Memverifikasi file pembaruan…',
+  updateInstalling: 'Bersiap untuk memulai ulang…',
+  updateRetry: 'Coba perbarui lagi',
+  updateActiveTasks: 'Tugas masih berjalan',
+  updateActiveTasksDetail: 'Memperbarui akan menghentikan tugas yang sedang berjalan dan memulai ulang aplikasi. Lanjutkan?',
+  updateStopTasks: 'Hentikan tugas dan perbarui',
+  updateTasksChanged: 'Tugas baru telah dimulai. Konfirmasi lagi untuk menghentikan tugas dan memperbarui.',
+  updateTasksUnavailable: 'Status tugas tidak tersedia. Coba perbarui lagi saat ruang kerja sudah siap.',
+  updateStopFailed: 'Tugas tidak dapat dihentikan dengan aman. Pembaruan belum dipasang. Silakan coba lagi nanti.',
+  updateTechnicalDetails: 'Lihat detail teknis',
+  updateTitle: 'Pembaruan Zerix Desktop',
+  updateAvailable: 'Versi baru tersedia: {version}',
+  updateDetail: 'Setelah unduhan selesai, Anda dapat memasang pembaruan dan memulai ulang aplikasi.',
+  installAndRestart: 'Pasang dan mulai ulang',
+  later: 'Nanti',
+  updateFailedTitle: 'Pembaruan gagal',
+  mandatoryTitle: 'Perbarui untuk melanjutkan',
+  mandatoryDetail:
+    'Versi ini tidak lagi didukung. Perbarui untuk melanjutkan. Tugas yang sedang berjalan akan tetap ' +
+    'berlanjut sampai Anda mengonfirmasi pemasangan dan mulai ulang.',
+  mandatoryUnavailable: 'Tidak dapat memeriksa persyaratan pembaruan. Silakan coba lagi nanti.',
+  policyLoginTitle: 'Masuk ke lingkungan pengujian',
+  policyLoginRequired:
+    'Masuk dengan Feishu untuk memeriksa persyaratan pembaruan build uji ini. Proses masuk tidak akan ' +
+    'mengunduh atau memasang pembaruan.',
+  policyLogin: 'Masuk dengan Feishu',
+  policyLoginFailed: 'Proses masuk Feishu tidak selesai. Silakan coba lagi.',
+  policyLoginLoading: 'Memuat halaman masuk…',
+  mandatoryNoRelease: 'Tidak ditemukan pembaruan yang kompatibel. Periksa lagi atau hubungi dukungan.',
+  mandatoryRefresh: 'Periksa lagi',
+  mandatoryPage: 'Unduh dari situs web resmi',
+  mandatoryCopy: 'Salin tautan unduhan',
+  mandatoryPageFailed: 'Halaman unduhan resmi tidak dapat dibuka. Salin tautan lalu buka di browser Anda.',
+  mandatoryActionFailed: 'Tindakan gagal. Silakan coba lagi. Anda dapat menggunakan aplikasi lagi setelah pembaruan selesai.',
+  mandatoryReady: 'Pembaruan siap',
+  mandatoryVersion: 'Versi baru: {version}',
+  mandatoryReadyDetail: 'Aplikasi akan ditutup selama pembaruan dan terbuka kembali secara otomatis setelah selesai.',
+  mandatoryDeferred: 'Tugas yang sedang berjalan akan tetap berlanjut. Selesaikan pembaruan sebelum menggunakan aplikasi lagi.',
+  mandatoryContinue: 'Lanjutkan pembaruan',
+  mandatoryInspecting: 'Memeriksa tugas…',
+  mandatoryStopping: 'Menghentikan tugas…',
+  mandatoryRestarting: 'Aplikasi akan segera dimulai ulang. Harap tunggu.',
+  mandatoryDownloadFailed: 'File pembaruan tidak dapat diunduh atau disiapkan. Silakan coba lagi.',
+  mandatoryInstallFailed: 'Pembaruan belum dipasang. Periksa tugas lagi lalu coba kembali.',
+  mandatoryOpenHelp: 'Halaman tidak terbuka?',
+  mandatoryReopen: 'Buka kembali halaman unduhan resmi',
+  mandatoryCopied: 'Tautan disalin',
+  mandatoryCopyFailed: 'Tautan tidak dapat disalin. Pilih dan salin tautan di bawah.',
+  mandatoryAddress: 'Tautan unduhan',
+  mandatoryNotification: 'Kembali ke aplikasi untuk mengonfirmasi pemasangan dan mulai ulang.',
+} as const satisfies DesktopMessages
+
 /** Locale payload exposed to the Desktop-owned renderer. */
 export interface DesktopLocale {
-  readonly id: 'en' | 'zh-CN'
+  readonly id: 'en' | 'zh-CN' | 'id'
   readonly messages: DesktopMessages
 }
 
 /** Resolve Electron's locale to one shipped Desktop dictionary. */
 export function resolveDesktopLocale(locale: string): DesktopLocale {
-  return locale.toLowerCase().startsWith('zh')
-    ? { id: 'zh-CN', messages: zh }
-    : { id: 'en', messages: en }
+  const tag = locale.toLowerCase()
+  if (tag.startsWith('zh')) return { id: 'zh-CN', messages: zh }
+  if (tag.startsWith('id')) return { id: 'id', messages: id }
+  return { id: 'en', messages: en }
 }
 
 /**
@@ -362,7 +555,7 @@ export function resolveDesktopLocale(locale: string): DesktopLocale {
  */
 export function resolveDesktopStartupLocale(preference: string | null, languages: readonly string[]): DesktopLocale {
   const selected = preference?.toLowerCase()
-  if (selected === 'zh' || selected === 'en') return resolveDesktopLocale(selected)
+  if (selected === 'zh' || selected === 'en' || selected === 'id') return resolveDesktopLocale(selected)
   for (const language of languages) {
     const primary = language.toLowerCase().split('-')[0]
     if (primary === 'zh' || primary === 'en') return resolveDesktopLocale(primary)

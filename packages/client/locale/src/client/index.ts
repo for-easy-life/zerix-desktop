@@ -517,6 +517,8 @@ export class LocaleRuntime {
  * Host preference may replace this provisional value after plugin activation.
  */
 function resolveInitialLocale(locales: readonly LocaleDefinition[], languages?: readonly string[]): LocaleId {
+  // Zerix: Indonesian-first when the Indonesian pack is installed.
+  if (typeof window !== 'undefined' && locales.some(locale => localeKey(locale.id) === 'id')) return 'id'
   return detectBrowserLocale(locales, languages) ?? FALLBACK_LOCALE
 }
 
