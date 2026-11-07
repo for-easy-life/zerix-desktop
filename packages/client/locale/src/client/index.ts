@@ -517,6 +517,8 @@ export class LocaleRuntime {
  * Host preference may replace this provisional value after plugin activation.
  */
 function resolveInitialLocale(locales: readonly LocaleDefinition[], languages?: readonly string[]): LocaleId {
+  // Zerix: Indonesian-first when the Indonesian pack is installed.
+  if (typeof window !== 'undefined' && locales.some(locale => localeKey(locale.id) === 'id')) return 'id'
   return detectBrowserLocale(locales, languages) ?? FALLBACK_LOCALE
 }
 
@@ -592,9 +594,15 @@ export async function apply(ctx: ClientContext): Promise<void> {
   const sync = (): void => {
     const snapshot = locale.getSnapshot()
     syncDocumentLanguage(snapshot)
+    // Zerix: with the Indonesian pack installed, the picker lists Bahasa Indonesia, English, 中文, then the rest.
+    const rank = (id: string): number => ['id', 'en', 'zh'].indexOf(localeKey(id))
+    const hasId = snapshot.locales.some(l => localeKey(l.id) === 'id')
+    const ordered = hasId
+      ? [...snapshot.locales].sort((a, b) => (rank(a.id) + 1 || 99) - (rank(b.id) + 1 || 99))
+      : snapshot.locales
     bound?.sync(
       snapshot.active,
-      snapshot.locales.map(l => ({ id: l.id, label: l.label })),
+      ordered.map(l => ({ id: l.id, label: l.label })),
       snapshot.revision,
     )
   }
