@@ -122,6 +122,17 @@ describe('ui-settings-general apply', () => {
     }
   }, COLD_BOOT_TIMEOUT_MS)
 
+  it('seats the keep-awake row before developer tools only when the desktop carrier offers it', async ({ mock, start }) => {
+    const keepAwake = { enabled: vi.fn().mockResolvedValue(false), setEnabled: vi.fn() }
+    const holder = globalThis as typeof globalThis & { dshDesktop?: unknown }
+    holder.dshDesktop = { protocolVersion: 1, keepAwake }
+    onTestFinished(() => { delete holder.dshDesktop })
+    const { c } = await client(mock, start)
+    const rows = c.ctx.slots.entries('settings.general.item').filter(row => row.locale === NS)
+    expect(rows.map(row => row.options.id)).toEqual(['keep-awake', 'developer-tools', 'current-version'])
+    expect((rows[0]!.inject as unknown as () => { bridge: unknown })().bridge).toBe(keepAwake)
+  }, COLD_BOOT_TIMEOUT_MS)
+
   it('registers the zh/en settings dictionaries and frees the seats when its row unloads', async ({ mock, start }) => {
     const { c, settings } = await client(mock, start)
     const english = localeView('en', 1)

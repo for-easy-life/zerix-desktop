@@ -9,6 +9,7 @@ import { CloseLabel, HeaderContent, TriggerContent } from '../src/client/chrome.
 import type { TriggerContentProps } from '../src/client/chrome.tsx'
 import { SettingsDocumentAction } from '../src/client/SettingsDocumentAction.tsx'
 import { DeveloperToolsRow } from '../src/client/DeveloperToolsRow.tsx'
+import { KeepAwakeRow } from '../src/client/KeepAwakeRow.tsx'
 import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
 import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
 import { SettingsDocumentStore } from '../src/client/settings-document-store.ts'
@@ -165,6 +166,65 @@ it('reports a failed developer-tool write and allows retry', async () => {
   fireEvent.click(toggle)
   await waitFor(() => { expect(toggle.getAttribute('aria-checked')).toBe('true') })
   expect(screen.queryByRole('alert')).toBeNull()
+})
+
+describe('KeepAwakeRow', () => {
+  const mount = (bridge: { enabled: () => Promise<boolean>; setEnabled: (enabled: boolean) => Promise<boolean> }) =>
+    render(<KeepAwakeRow {...kit} t={t} bridge={bridge} />)
+
+  it('loads the stored value, shows the battery warning while on, and hides it when off', async () => {
+    const bridge = { enabled: vi.fn().mockResolvedValue(false), setEnabled: vi.fn(async (next: boolean) => next) }
+    mount(bridge)
+    const toggle = screen.getByRole('switch', { name: 'Keep computer awake' })
+    expect(toggle.hasAttribute('disabled')).toBe(true)
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    expect(screen.queryByRole('note')).toBeNull()
+    fireEvent.click(toggle)
+    expect((await screen.findByRole('note')).textContent).toBe(en['keepAwake.warning'])
+    expect(bridge.setEnabled).toHaveBeenLastCalledWith(true)
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    fireEvent.click(toggle)
+    await waitFor(() => { expect(screen.queryByRole('note')).toBeNull() })
+    expect(toggle.getAttribute('aria-checked')).toBe('false')
+  })
+
+  it('starts on when the carrier reports it enabled', async () => {
+    mount({ enabled: async () => true, setEnabled: async next => next })
+    expect((await screen.findByRole('note')).textContent).toBe(en['keepAwake.warning'])
+    expect(screen.getByRole('switch').getAttribute('aria-checked')).toBe('true')
+  })
+
+  it('uses the carrier result as truth and keeps the previous state with an alert on failure', async () => {
+    const setEnabled = vi.fn().mockRejectedValueOnce(new Error('disk full')).mockResolvedValueOnce(false)
+    mount({ enabled: async () => false, setEnabled })
+    const toggle = screen.getByRole('switch')
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    fireEvent.click(toggle)
+    expect((await screen.findByRole('alert')).textContent).toBe(en['keepAwake.error'])
+    expect(toggle.getAttribute('aria-checked')).toBe('false')
+    expect(screen.queryByRole('note')).toBeNull()
+    fireEvent.click(toggle)
+    await waitFor(() => { expect(screen.queryByRole('alert')).toBeNull() })
+    expect(toggle.getAttribute('aria-checked')).toBe('false')
+  })
+
+  it('shows the error but leaves the switch usable when the initial read fails', async () => {
+    mount({ enabled: () => Promise.reject(new Error('ipc')), setEnabled: async next => next })
+    expect((await screen.findByRole('alert')).textContent).toBe(en['keepAwake.error'])
+    const toggle = screen.getByRole('switch')
+    expect(toggle.hasAttribute('disabled')).toBe(false)
+    fireEvent.click(toggle)
+    await waitFor(() => { expect(toggle.getAttribute('aria-checked')).toBe('true') })
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('ignores a read that resolves after unmount', async () => {
+    let resolve!: (value: boolean) => void
+    const view = mount({ enabled: () => new Promise<boolean>((r) => { resolve = r }), setEnabled: async next => next })
+    view.unmount()
+    resolve(true)
+    await Promise.resolve()
+  })
 })
 
 describe('current version', () => {

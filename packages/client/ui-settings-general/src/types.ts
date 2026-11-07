@@ -33,3 +33,10 @@ export interface DesktopUpdateView {
   readonly failed: boolean
   readonly opening: boolean
 }
+
+/** Optional carrier preference that stops the computer from idle-sleeping while Desktop runs. */
+export interface DesktopKeepAwakeBridge {
+  enabled(): Promise<boolean>
+  /** @returns the state the carrier applied, which may differ from the request. */
+  setEnabled(enabled: boolean): Promise<boolean>
+}
