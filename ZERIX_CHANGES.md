@@ -1,0 +1,90 @@
+# Perubahan Zerix Desktop dari Upstream DeepSeek Harness
+
+Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Desktop dibanding upstream DeepSeek Harness. Tujuannya: siapa pun yang sync upstream, debug, atau mau mengembalikan fitur tahu persis apa yang sengaja dimatikan, di mana, dan kenapa.
+
+## Aturan
+
+- Setiap PR yang menyembunyikan atau mengubah perilaku/tampilan upstream **wajib** menambah atau memperbarui entri di dokumen ini dalam PR yang sama.
+- Hide dilakukan di sisi consumer (berhenti me-render slot, memfilter id, atau komponen `return null`). Registrasi plugin, kontrak slot, data, dan ekspor upstream dibiarkan, supaya fitur bisa dikembalikan dengan satu perubahan kecil dan diff terhadap upstream tetap minim.
+- Format entri: apa yang disembunyikan/diubah, lokasi kode, apa yang tetap ada, cara mengembalikan, dan PR.
+
+## Fitur yang disembunyikan
+
+### Baris "Provider / model" di dialog Turn usage
+
+- **Yang di-hide:** baris `Provider / model` (contoh `deepseek-official/deepseek-v4-flash`) di dialog yang terbuka dari pill "Usage … tok" pada tiap balasan AI.
+- **Lokasi:** `packages/client/ui-chat/src/client/chat/TurnUsagePanel.tsx` tidak lagi me-render `usage.routes`.
+- **Yang tetap ada:** field `TurnTokenUsage.routes` tetap terisi di kontrak; locale key `message.turnUsage.model` (en/zh/id) dan class `.route` di `stat-dialog.module.css` dibiarkan; baris lain (Cache hit, Uncached input, Cached input, Cache write, Output) tidak berubah.
+- **Cara mengembalikan:** render lagi `usage.routes` di `<dl data-turn-usage-details>`.
+- **PR:** #82.
+
+### Tombol 👍/👎 per balasan AI
+
+- **Yang di-hide:** aksi rating per pesan asisten.
+- **Lokasi:** `packages/client/ui-chat/src/client/chat/TurnTailNodeView.tsx` tidak me-render slot `conversation.chat.assistant-actions` (satu-satunya occupant: `ui-message-feedback`).
+- **Yang tetap ada:** plugin `ui-message-feedback`, dialognya, dan slash command `/feedback`.
+- **Cara mengembalikan:** render lagi slot `conversation.chat.assistant-actions` di `TurnTailNodeView`.
+- **PR:** #79.
+
+### Badge "Preview" di hero sesi baru
+
+- **Yang di-hide:** chip "Preview" di hero.
+- **Lokasi:** `packages/client/ui-conversation/src/client/skeleton/EmptyHero.tsx`; rule CSS `.previewBadge` dan locale key `hero.preview` ikut dihapus.
+- **Cara mengembalikan:** tambahkan lagi badge, CSS, dan locale key dari upstream.
+- **PR:** #79.
+
+### Dropdown agent preset ("Standard mode") di composer sesi baru
+
+- **Yang di-hide:** pemilih preset di sebelah "Default workspace".
+- **Lokasi:** `packages/client/ui-conversation/src/client/skeleton/ConversationContent.tsx` tidak me-render slot `conversation.hero.agentPreset`.
+- **Yang tetap ada:** plugin `ui-agent-preset` dan kontrak slot; sesi baru memakai preset default; label preset di header sesi tetap tampil.
+- **Cara mengembalikan:** render lagi `renderSlot('conversation.hero.agentPreset')`.
+- **PR:** #79.
+
+### Section Settings "Agent presets" dan "Built-in plugins"
+
+- **Yang di-hide:** entri nav `agent-presets` dan `plugins` di Settings.
+- **Lokasi:** `HIDDEN_SECTION_IDS` di `packages/client/ui-settings-general/src/client/index.ts`.
+- **Yang tetap ada:** kedua section tetap ter-register di plugin pemiliknya.
+- **Cara mengembalikan:** hapus id dari `HIDDEN_SECTION_IDS`.
+- **PR:** #58 (`plugins`), #79 (`agent-presets`).
+
+### Panel sidebar "Plugins"
+
+- **Yang di-hide:** panel Plugins di bawah "New Session".
+- **Lokasi:** filter `options.id !== 'plugins'` di `packages/client/ui-sidebar/src/client/index.ts`.
+- **Cara mengembalikan:** hapus filter tersebut.
+- **PR:** #58.
+
+### Tombol "Open configuration file" di header Settings
+
+- **Yang di-hide:** aksi buka file konfigurasi di sebelah tombol tutup Settings.
+- **Lokasi:** `packages/client/ui-settings-general/src/client/SettingsDocumentAction.tsx` mengembalikan `null`.
+- **Cara mengembalikan:** kembalikan isi komponen dari upstream.
+- **PR:** #58.
+
+### Tombol "More" (view options) di Workspaces
+
+- **Yang di-hide:** menu opsi tampilan di atas header Workspaces.
+- **Lokasi:** `ViewOptionsMenu` di `packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx` mengembalikan `null`.
+- **Cara mengembalikan:** kembalikan isi komponen dari upstream.
+- **PR:** #58.
+
+### Provider BYOK `deepseek-official` dan aksi kelola provider di Settings > Models
+
+- **Yang di-hide:** provider BYOK `deepseek-official` di Settings > Models dan di dropdown pemilihan model chat; tombol Edit/Delete di baris provider; blok "Add model provider".
+- **Lokasi:** `packages/client/ui-settings-models/src/client/` dan `packages/client/ui-model-selection/src/client/ModelSelect.tsx` (filter `group.id !== 'deepseek-official'`).
+- **Yang tetap ada:** Zerix Account (diurutkan pertama) dan custom host.
+- **Cara mengembalikan:** hapus filter `deepseek-official` dan kembalikan tombol/blok dari upstream.
+- **PR:** #58.
+
+## Perubahan lain dari upstream
+
+Ringkasan per PR. Detail ada di PR masing-masing.
+
+- **Brand dan identitas:** produk dan shell berganti nama jadi Zerix Desktop (#16, #46, #64); teks DeepSeek yang terlihat user diganti Zerix (#59, #66, #67); paket library di-scope-rename ke `@foreasylife/zerix-*` (#48); paket provider memakai identitas Zerix (#51); profile, manifest, dan application identifier diganti (#53); URL scheme `zerix`, `zerix-app`, `zerix-resource` menggantikan scheme `dsh` (#56); nama executable `zerix` dengan alias `zrx` (#60, #62); slogan hero jadi "For an Easier Life" (#70); logo sidebar dan sesi kosong memakai simbol For Easy Life (#78).
+- **Bahasa:** bahasa produk hanya English (default) dan Bahasa Indonesia; Chinese di runtime dihapus (#55); lapisan dokumen Chinese dihapus dari repo (#54).
+- **Akun, model, dan layanan:** Foreasylife Account diarahkan ke `foreasy.life` secara default (#68); plan Zerix ditampilkan dan paket/kredit dijual lewat Subscribe (#71); provider opencode diaktifkan untuk inference BYOK (#61); origin Platform dan inference dipilih saat build (#76); web search lewat proxy akun secara default (#77).
+- **Feedback:** menu More → Feedback membuka form Jira Zerix apa adanya, tanpa prefill uid/versi/device; sebelumnya membuka form Feishu DeepSeek (#79).
+- **Distribusi:** target packaging MSIX (#65); paket Store memakai akun Partner Center For Easy Life (#74); target minimum Windows 10 1809 untuk MSIX (#80); rilis 0.3.0-rc.1, 0.3.0-rc.2, 0.3.0 (#73, #75).
+- **Repo dan legal:** semua workflow GitHub Actions dihapus (#12); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).
