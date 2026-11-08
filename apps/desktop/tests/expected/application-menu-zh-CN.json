@@ -7,7 +7,7 @@
   },
   {
     "role": "hide",
-    "label": "隐藏 Zerix Desktop"
+    "label": "隐藏 Zerix"
   },
   {
     "role": "hideOthers",
@@ -19,6 +19,6 @@
   },
   {
     "role": "quit",
-    "label": "退出 Zerix Desktop"
+    "label": "退出 Zerix"
   }
 ]

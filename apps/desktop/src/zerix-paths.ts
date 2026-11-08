@@ -1,5 +1,5 @@
 /**
- * Zerix Desktop data locations, kept apart from an upstream DeepSeek Harness installation.
+ * Zerix data locations, kept apart from an upstream DeepSeek Harness installation.
  *
  * Upstream resolves its home from `$DSH_HOME`, falling back to `~/.dsh`, and Electron names
  * userData after the package (`@deepseek-ai/dsh-desktop`). Zerix sets both before anything reads
