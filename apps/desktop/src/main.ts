@@ -34,7 +34,6 @@ import { installMicrophonePermissions } from './microphone-permissions.ts'
 import { DesktopBackendController } from './backend-controller.ts'
 import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopUpdateState } from './ipc.ts'
 import { readDeviceInfo } from './device-info.ts'
-import { DesktopKeepAwake, loadWindowsExecutionStateBlocker, type DesktopPowerBlocker } from './keep-awake.ts'
 import { desktopUpdateReadyConfirmation, formatDesktopMessage, resolveDesktopLocale, resolveDesktopStartupLocale } from './locale.ts'
 import { claimDesktopSingleInstance } from './single-instance.ts'
 import { desktopUpdateChannel } from './update-channel.ts'
@@ -67,6 +66,7 @@ import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 import { desktopWindowTitle } from './window-title.ts'
+import { DesktopKeepAwake, loadWindowsExecutionStateBlocker, type DesktopPowerBlocker } from './keep-awake.ts'
 
 let focusPrimaryWindow = (): void => {}
 let stopForRecovery = async (): Promise<void> => {}
@@ -711,6 +711,7 @@ async function main(): Promise<void> {
   const shortcuts = installDesktopShortcuts(() => mainWindow, app.getPath('userData'),
     process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'windows' : 'linux', () => { refreshApplicationMenu() }, window => updateOverlays.input(window))
   app.on('will-quit', () => { shortcuts.dispose() })
+  // Zerix: keep-awake (one block; keep it contiguous for clean upstream syncs).
   let keepAwakeBlocker: DesktopPowerBlocker = powerSaveBlocker
   if (process.platform === 'win32') {
     try {
@@ -723,6 +724,15 @@ async function main(): Promise<void> {
     path: join(app.getPath('userData'), 'desktop', 'keep-awake.json'), blocker: keepAwakeBlocker,
   })
   app.on('will-quit', () => { keepAwake.dispose() })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeGet, (event) => {
+    assertProductSender(event)
+    return keepAwake.enabled()
+  })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeSet, (event, enabled: unknown) => {
+    assertProductSender(event)
+    if (typeof enabled !== 'boolean') throw new TypeError('dsh desktop: keep-awake requires a boolean')
+    return keepAwake.set(enabled)
+  })
 
   ipcMain.handle(DESKTOP_IPC.boot, async (event) => {
     assertDesktopSender(event, ['app'])
@@ -809,15 +819,6 @@ async function main(): Promise<void> {
   ipcMain.handle(DESKTOP_IPC.updatesStatus, (event) => {
     assertProductSender(event)
     return presentDesktopUpdate(updates.state)
-  })
-  ipcMain.handle(DESKTOP_IPC.keepAwakeGet, (event) => {
-    assertProductSender(event)
-    return keepAwake.enabled()
-  })
-  ipcMain.handle(DESKTOP_IPC.keepAwakeSet, (event, enabled: unknown) => {
-    assertProductSender(event)
-    if (typeof enabled !== 'boolean') throw new TypeError('dsh desktop: keep-awake requires a boolean')
-    return keepAwake.set(enabled)
   })
   ipcMain.handle(DESKTOP_IPC.deviceInfo, (event) => {
     assertProductSender(event)

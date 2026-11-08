@@ -6,6 +6,13 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 - Setiap PR yang menyembunyikan, mengubah, atau **menambah fitur baru** **wajib** menambah atau memperbarui entri di dokumen ini dalam PR yang sama.
 - Untuk fitur baru, pisahkan **file baru milik Zerix** (aman, tidak bentrok dengan upstream) dari **file upstream yang disentuh** (titik rawan konflik saat merge tag DSH), dan jelaskan apa yang ditambahkan di tiap file upstream itu.
+- **Tambahan Zerix selalu di paling bawah.** Di file upstream, kode Zerix ditaruh di paling bawah blok yang relevan atau sebagai satu blok utuh, jangan diselipkan di tengah kode upstream:
+  - key baru di akhir objek (kamus locale, `DESKTOP_IPC`, dll.);
+  - registrasi baru di akhir `apply()`;
+  - import baru di baris tersendiri di akhir daftar import;
+  - logika di satu blok yang diberi komentar `// Zerix: ...`.
+
+  Baris upstream jangan diubah kalau bisa ditambah di bawahnya. UI tambahan Zerix juga tampil di paling bawah (misalnya `order` lebih besar dari semua row upstream). Saat sync tag DSH, posisi ini **dipertahankan**: upstream masuk di atas, tambahan Zerix tetap di paling bawah. Dengan begitu konflik merge cuma muncul di ujung blok dan gampang diselesaikan.
 - Hide dilakukan di sisi consumer (berhenti me-render slot, memfilter id, atau komponen `return null`). Registrasi plugin, kontrak slot, data, dan ekspor upstream dibiarkan, supaya fitur bisa dikembalikan dengan satu perubahan kecil dan diff terhadap upstream tetap minim.
 - Format entri: apa yang disembunyikan/diubah, lokasi kode, apa yang tetap ada, cara mengembalikan, dan PR.
 
@@ -83,16 +90,16 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
 
-- **Yang ditambah:** toggle di Settings → General (paling atas), default mati. Kalau ON, OS ditahan supaya tidak idle-sleep selama Zerix terbuka; layar tetap boleh mati; setting power plan OS tidak diubah. Di Windows lewat `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)` via `koffi` (request kategori `SYSTEM`), karena `powerSaveBlocker` `prevent-app-suspension` di Windows hanya jadi request `EXECUTION` yang tidak menahan sleep di laptop Modern Standby; kalau `koffi` gagal di-load, fallback ke `powerSaveBlocker`. macOS/Linux tetap Electron `powerSaveBlocker` `prevent-app-suspension`. Ada warning saat ON (baterai lebih boros, tutup lid tetap sleep, di Windows saat pakai baterai tetap bisa sleep). Status disimpan di `<userData>/desktop/keep-awake.json` dan dilepas saat app keluar. Hanya muncul di app desktop, tidak di web.
+- **Yang ditambah:** toggle di Settings → General (paling bawah, `order: 1000`), default mati. Kalau ON, OS ditahan supaya tidak idle-sleep selama Zerix terbuka; layar tetap boleh mati; setting power plan OS tidak diubah. Di Windows lewat `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)` via `koffi` (request kategori `SYSTEM`), karena `powerSaveBlocker` `prevent-app-suspension` di Windows hanya jadi request `EXECUTION` yang tidak menahan sleep di laptop Modern Standby; kalau `koffi` gagal di-load, fallback ke `powerSaveBlocker`. macOS/Linux tetap Electron `powerSaveBlocker` `prevent-app-suspension`. Ada warning saat ON (baterai lebih boros, tutup lid tetap sleep, di Windows saat pakai baterai tetap bisa sleep). Status disimpan di `<userData>/desktop/keep-awake.json` dan dilepas saat app keluar. Hanya muncul di app desktop, tidak di web.
 - **File baru milik Zerix:** `apps/desktop/src/keep-awake.ts`, `apps/desktop/tests/keep-awake.spec.ts`, `packages/client/ui-settings-general/src/client/KeepAwakeRow.tsx`, `KeepAwakeRow.module.css`.
 - **File upstream yang disentuh (cek saat merge tag DSH):**
-  - `apps/desktop/src/ipc.ts`: channel `keepAwakeGet`/`keepAwakeSet` di `DESKTOP_IPC` dan field `keepAwake` di `DshDesktopProductApi`.
-  - `apps/desktop/src/preload-app.ts`: objek `keepAwake` di `createProductApi()`.
-  - `apps/desktop/src/main.ts`: import `powerSaveBlocker` + `DesktopKeepAwake` + `loadWindowsExecutionStateBlocker`, pemilihan blocker per platform, konstruksi service + `will-quit` dispose, dua `ipcMain.handle`.
+  - `apps/desktop/src/ipc.ts`: channel `keepAwakeGet`/`keepAwakeSet` di akhir `DESKTOP_IPC`, field `keepAwake` di akhir `DshDesktopProductApi`.
+  - `apps/desktop/src/preload-app.ts`: objek `keepAwake` di akhir `createProductApi()`.
+  - `apps/desktop/src/main.ts`: import `powerSaveBlocker` + `DesktopKeepAwake` + `loadWindowsExecutionStateBlocker`; satu blok `// Zerix: keep-awake` berisi pemilihan blocker per platform, konstruksi service + `will-quit` dispose, dan dua `ipcMain.handle`.
   - `apps/desktop/package.json` + `pnpm-lock.yaml`: `koffi` 3.1.1 pindah dari `devDependencies` ke `dependencies` (supaya ikut ke paket rilis dan lolos cek packaged-imports bundle main). File `.node`-nya sudah tercakup pola `asarUnpack` yang ada.
-  - `packages/client/ui-settings-general/src/client/index.ts`: registrasi row `keep-awake` (order 10) di awal `apply()`; deklarasi `carrier` dipindah ke atas dan tipenya ditambah `keepAwake`.
+  - `packages/client/ui-settings-general/src/client/index.ts`: import di akhir daftar import, dan blok `// Zerix: keep-awake row` di akhir `apply()` dengan carrier sendiri (`keepAwakeCarrier`). Baris upstream nggak diubah.
   - `packages/client/ui-settings-general/src/types.ts`: interface `DesktopKeepAwakeBridge`.
-  - `packages/client/ui-settings-general/src/client/locales.ts`: key `keepAwake.*` (en, zh).
+  - `packages/client/ui-settings-general/src/client/locales.ts`: key `keepAwake.*` di akhir objek `en` dan `zh`.
   - Test: `apps/desktop/tests/update-presentation.spec.ts`, `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `components.client.spec.tsx`.
 - **Milik Zerix (bukan upstream):** `packages/client/ui-brand-official/src/client/locale-id.ts` berisi key `keepAwake.*` versi Indonesia.
 - **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh.

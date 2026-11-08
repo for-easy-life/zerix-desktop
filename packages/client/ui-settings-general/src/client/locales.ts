@@ -31,10 +31,6 @@ export const zh = {
   'developerTools.title': '显示代码工作视图',
   'developerTools.error': '保存失败，请重试',
   'developerTools.description': '开启后，显示轨迹、本轮代码差异，可选择完整的 Agent 预设切换',
-  'keepAwake.title': '保持电脑唤醒',
-  'keepAwake.description': 'Zerix 打开期间阻止电脑自动睡眠，正在运行的任务不会中断。',
-  'keepAwake.warning': 'Zerix 打开期间电脑不会自动睡眠，笔记本电池消耗会更快。合上笔记本盖子仍会进入睡眠。在 Windows 上使用电池供电时，电脑仍可能进入睡眠。',
-  'keepAwake.error': '无法更改此设置，请重试。',
   'connection.error': '连接异常，刷新重试',
   'connection.connecting': '重新连接中',
   'connection.connected': '连接成功',
@@ -47,6 +43,10 @@ export const zh = {
   'hostRelease.unknown': '未解析',
   'hostRelease.reload': '刷新以加载新版本',
   'hostRelease.later': '暂不刷新',
+  'keepAwake.title': '保持电脑唤醒',
+  'keepAwake.description': 'Zerix 打开期间阻止电脑自动睡眠，正在运行的任务不会中断。',
+  'keepAwake.warning': 'Zerix 打开期间电脑不会自动睡眠，笔记本电池消耗会更快。合上笔记本盖子仍会进入睡眠。在 Windows 上使用电池供电时，电脑仍可能进入睡眠。',
+  'keepAwake.error': '无法更改此设置，请重试。',
 } satisfies Record<string, string>
 
 /** The settings namespace key union. */
@@ -83,10 +83,6 @@ export const en = {
   'developerTools.title': 'Show coding view',
   'developerTools.error': 'Could not save. Please try again.',
   'developerTools.description': 'Shows trajectory, code diffs, and all Agent presets',
-  'keepAwake.title': 'Keep computer awake',
-  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
-  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the computer can still sleep while running on battery.",
-  'keepAwake.error': 'Could not change this setting. Please try again.',
   'connection.error': 'Disconnected',
   'connection.connecting': 'Reconnecting',
   'connection.connected': 'Connected',
@@ -99,4 +95,8 @@ export const en = {
   'hostRelease.unknown': 'Unknown',
   'hostRelease.reload': 'Reload to load the new version',
   'hostRelease.later': 'Not now',
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the computer can still sleep while running on battery.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
 } satisfies Record<SettingsKey, string>
