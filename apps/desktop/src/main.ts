@@ -34,7 +34,7 @@ import { installMicrophonePermissions } from './microphone-permissions.ts'
 import { DesktopBackendController } from './backend-controller.ts'
 import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopUpdateState } from './ipc.ts'
 import { readDeviceInfo } from './device-info.ts'
-import { DesktopKeepAwake } from './keep-awake.ts'
+import { DesktopKeepAwake, loadWindowsExecutionStateBlocker, type DesktopPowerBlocker } from './keep-awake.ts'
 import { desktopUpdateReadyConfirmation, formatDesktopMessage, resolveDesktopLocale, resolveDesktopStartupLocale } from './locale.ts'
 import { claimDesktopSingleInstance } from './single-instance.ts'
 import { desktopUpdateChannel } from './update-channel.ts'
@@ -711,8 +711,16 @@ async function main(): Promise<void> {
   const shortcuts = installDesktopShortcuts(() => mainWindow, app.getPath('userData'),
     process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'windows' : 'linux', () => { refreshApplicationMenu() }, window => updateOverlays.input(window))
   app.on('will-quit', () => { shortcuts.dispose() })
+  let keepAwakeBlocker: DesktopPowerBlocker = powerSaveBlocker
+  if (process.platform === 'win32') {
+    try {
+      keepAwakeBlocker = await loadWindowsExecutionStateBlocker()
+    } catch (error) {
+      console.warn('dsh desktop: SetThreadExecutionState unavailable; falling back to powerSaveBlocker', error)
+    }
+  }
   const keepAwake = new DesktopKeepAwake({
-    path: join(app.getPath('userData'), 'desktop', 'keep-awake.json'), blocker: powerSaveBlocker,
+    path: join(app.getPath('userData'), 'desktop', 'keep-awake.json'), blocker: keepAwakeBlocker,
   })
   app.on('will-quit', () => { keepAwake.dispose() })
 

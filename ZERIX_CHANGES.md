@@ -83,12 +83,13 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
 
-- **Yang ditambah:** toggle di Settings → General (paling atas), default mati. Kalau ON, Electron `powerSaveBlocker` mode `prevent-app-suspension` menahan OS supaya tidak idle-sleep selama Zerix terbuka; layar tetap boleh mati. Ada warning saat ON (baterai lebih boros, tutup lid tetap sleep). Status disimpan di `<userData>/desktop/keep-awake.json` dan dilepas saat app keluar. Hanya muncul di app desktop, tidak di web.
+- **Yang ditambah:** toggle di Settings → General (paling atas), default mati. Kalau ON, OS ditahan supaya tidak idle-sleep selama Zerix terbuka; layar tetap boleh mati; setting power plan OS tidak diubah. Di Windows lewat `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)` via `koffi` (request kategori `SYSTEM`), karena `powerSaveBlocker` `prevent-app-suspension` di Windows hanya jadi request `EXECUTION` yang tidak menahan sleep di laptop Modern Standby; kalau `koffi` gagal di-load, fallback ke `powerSaveBlocker`. macOS/Linux tetap Electron `powerSaveBlocker` `prevent-app-suspension`. Ada warning saat ON (baterai lebih boros, tutup lid tetap sleep, di Windows saat pakai baterai tetap bisa sleep). Status disimpan di `<userData>/desktop/keep-awake.json` dan dilepas saat app keluar. Hanya muncul di app desktop, tidak di web.
 - **File baru milik Zerix:** `apps/desktop/src/keep-awake.ts`, `apps/desktop/tests/keep-awake.spec.ts`, `packages/client/ui-settings-general/src/client/KeepAwakeRow.tsx`, `KeepAwakeRow.module.css`.
 - **File upstream yang disentuh (cek saat merge tag DSH):**
   - `apps/desktop/src/ipc.ts`: channel `keepAwakeGet`/`keepAwakeSet` di `DESKTOP_IPC` dan field `keepAwake` di `DshDesktopProductApi`.
   - `apps/desktop/src/preload-app.ts`: objek `keepAwake` di `createProductApi()`.
-  - `apps/desktop/src/main.ts`: import `powerSaveBlocker` + `DesktopKeepAwake`, konstruksi service + `will-quit` dispose, dua `ipcMain.handle`.
+  - `apps/desktop/src/main.ts`: import `powerSaveBlocker` + `DesktopKeepAwake` + `loadWindowsExecutionStateBlocker`, pemilihan blocker per platform, konstruksi service + `will-quit` dispose, dua `ipcMain.handle`.
+  - `apps/desktop/package.json` + `pnpm-lock.yaml`: `koffi` 3.1.1 pindah dari `devDependencies` ke `dependencies` (supaya ikut ke paket rilis dan lolos cek packaged-imports bundle main). File `.node`-nya sudah tercakup pola `asarUnpack` yang ada.
   - `packages/client/ui-settings-general/src/client/index.ts`: registrasi row `keep-awake` (order 10) di awal `apply()`; deklarasi `carrier` dipindah ke atas dan tipenya ditambah `keepAwake`.
   - `packages/client/ui-settings-general/src/types.ts`: interface `DesktopKeepAwakeBridge`.
   - `packages/client/ui-settings-general/src/client/locales.ts`: key `keepAwake.*` (en, zh).

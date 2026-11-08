@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { DesktopKeepAwake } from '../src/keep-awake.ts'
+import { DesktopKeepAwake, windowsExecutionStateBlocker } from '../src/keep-awake.ts'
 
 let dir: string
 let path: string
@@ -113,4 +113,36 @@ it('releases the blocker on dispose and ignores later changes', () => {
   expect(blocker.start).toHaveBeenCalledOnce()
   keepAwake.dispose()
   expect(blocker.stop).toHaveBeenCalledOnce()
+})
+
+function throwingBlocker() {
+  return { start: vi.fn((_type: 'prevent-app-suspension'): number => { throw new Error('no blocker') }), stop: vi.fn((_id: number) => {}) }
+}
+
+it('sets and clears the Windows execution state with unsigned flags', () => {
+  const native = vi.fn((_flags: number) => 0x80000000)
+  const blocker = windowsExecutionStateBlocker(native)
+  expect(blocker.start('prevent-app-suspension')).toBe(1)
+  expect(native).toHaveBeenLastCalledWith(0x80000001)
+  blocker.stop(1)
+  expect(native).toHaveBeenLastCalledWith(0x80000000)
+})
+
+it('throws from the Windows blocker when SetThreadExecutionState fails', () => {
+  expect(() => windowsExecutionStateBlocker(() => 0).start('prevent-app-suspension')).toThrow(/SetThreadExecutionState/)
+})
+
+it('rethrows a failing blocker start and stays disabled without writing the file', () => {
+  const keepAwake = new DesktopKeepAwake({ path, blocker: throwingBlocker() })
+  expect(() => keepAwake.set(true)).toThrow('no blocker')
+  expect(keepAwake.enabled()).toBe(false)
+  expect(existsSync(path)).toBe(false)
+})
+
+it('stays disabled with a warning when the blocker fails at startup', () => {
+  mkdirSync(join(dir, 'desktop'))
+  writeFileSync(path, '{"enabled":true}')
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  expect(new DesktopKeepAwake({ path, blocker: throwingBlocker() }).enabled()).toBe(false)
+  expect(warn).toHaveBeenCalledOnce()
 })

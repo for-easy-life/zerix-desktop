@@ -9,6 +9,44 @@ export interface DesktopPowerBlocker {
   stop(id: number): void
 }
 
+/** Windows `ES_CONTINUOUS`: the execution state persists until it is changed again. */
+const ES_CONTINUOUS = 0x80000000
+/** Windows `ES_SYSTEM_REQUIRED`: registers a SYSTEM power request; the display may still turn off. */
+const ES_SYSTEM_REQUIRED = 0x00000001
+
+/**
+ * Blocker backed by Windows `SetThreadExecutionState`, which prevents idle sleep on Modern Standby
+ * where Electron's `prevent-app-suspension` does not.
+ * The state belongs to the calling thread, so `start` and `stop` must run on the Electron main thread;
+ * Windows clears it when the process exits.
+ * @param setThreadExecutionState - Bound native function taking `esFlags` and returning the previous state, or 0 on failure.
+ * @returns a blocker whose `start` throws when the native call fails.
+ */
+export function windowsExecutionStateBlocker(setThreadExecutionState: (flags: number) => number): DesktopPowerBlocker {
+  return {
+    start() {
+      if (setThreadExecutionState((ES_CONTINUOUS | ES_SYSTEM_REQUIRED) >>> 0) === 0) {
+        throw new Error('desktop keep-awake: SetThreadExecutionState failed')
+      }
+      return 1
+    },
+    stop() {
+      setThreadExecutionState(ES_CONTINUOUS >>> 0)
+    },
+  }
+}
+
+/**
+ * Bind `SetThreadExecutionState` from `kernel32.dll` through koffi.
+ * @returns the Windows execution-state blocker.
+ */
+export async function loadWindowsExecutionStateBlocker(): Promise<DesktopPowerBlocker> {
+  const { default: koffi } = await import('koffi')
+  const kernel = koffi.load('kernel32.dll')
+  const setThreadExecutionState = kernel.func('uint32_t __stdcall SetThreadExecutionState(uint32_t esFlags)') as (flags: number) => number
+  return windowsExecutionStateBlocker(setThreadExecutionState)
+}
+
 /** Preference file location and the blocker implementation. */
 export interface DesktopKeepAwakeOptions {
   /** JSON file under Electron userData; never a Renderer-supplied path. */
@@ -27,7 +65,12 @@ export class DesktopKeepAwake {
    * @param options - Preference path and blocker.
    */
   constructor(private readonly options: DesktopKeepAwakeOptions) {
-    if (this.read()) this.start()
+    if (!this.read()) return
+    try {
+      this.start()
+    } catch (error) {
+      console.warn('dsh desktop: keep-awake blocker failed to start; keeping the computer free to sleep', error)
+    }
   }
 
   /** @returns whether the system is currently kept awake. */
@@ -37,11 +80,11 @@ export class DesktopKeepAwake {
    * Apply and persist the preference. A failed write restores the previous state.
    * @param enabled - Requested state.
    * @returns the applied state; after `dispose()` the unchanged current state.
-   * @throws when the preference file cannot be written.
+   * @throws when the blocker cannot start or the preference file cannot be written.
    */
   set(enabled: boolean): boolean {
     if (this.disposed || enabled === this.enabled()) return this.enabled()
-    if (enabled) this.start()
+    if (enabled) this.start() // A throwing blocker leaves the state disabled and the file unwritten.
     else this.stop()
     try {
       mkdirSync(dirname(this.options.path), { recursive: true, mode: 0o700 })
