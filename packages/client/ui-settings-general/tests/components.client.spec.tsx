@@ -10,6 +10,7 @@ import type { TriggerContentProps } from '../src/client/chrome.tsx'
 import { SettingsDocumentAction } from '../src/client/SettingsDocumentAction.tsx'
 import { DeveloperToolsRow } from '../src/client/DeveloperToolsRow.tsx'
 import { KeepAwakeRow } from '../src/client/KeepAwakeRow.tsx'
+import { AdvancedSection } from '../src/client/AdvancedSection.tsx'
 import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
 import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
 import { SettingsDocumentStore } from '../src/client/settings-document-store.ts'
@@ -224,6 +225,18 @@ describe('KeepAwakeRow', () => {
     view.unmount()
     resolve(true)
     await Promise.resolve()
+  })
+})
+
+describe('AdvancedSection', () => {
+  it('renders the keep-awake switch and its warning', async () => {
+    const bridge = { enabled: vi.fn().mockResolvedValue(false), setEnabled: vi.fn(async (next: boolean) => next) }
+    render(<AdvancedSection {...kit} t={t} bridge={bridge} close={() => {}} />)
+    const toggle = screen.getByRole('switch', { name: 'Keep computer awake' })
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    expect(screen.queryByRole('note')).toBeNull()
+    fireEvent.click(toggle)
+    expect((await screen.findByRole('note')).textContent).toBe(en['keepAwake.warning'])
   })
 })
 

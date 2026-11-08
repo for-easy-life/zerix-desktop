@@ -1,0 +1,11 @@
+/* The row owns its chrome and separator; the column strips the trailing separator. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.section > :last-child {
+  border-bottom: none;
+}

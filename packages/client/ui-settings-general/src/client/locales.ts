@@ -47,6 +47,7 @@ export const zh = {
   'keepAwake.description': 'Zerix 打开期间阻止电脑自动睡眠，正在运行的任务不会中断。',
   'keepAwake.warning': 'Zerix 打开期间电脑不会自动睡眠，笔记本电池消耗会更快。合上笔记本盖子仍会进入睡眠。在 Windows 上使用电池供电时，电脑仍可能进入睡眠。',
   'keepAwake.error': '无法更改此设置，请重试。',
+  'advanced.nav': '高级',
 } satisfies Record<string, string>
 
 /** The settings namespace key union. */
@@ -99,4 +100,5 @@ export const en = {
   'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
   'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the computer can still sleep while running on battery.",
   'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
 } satisfies Record<SettingsKey, string>

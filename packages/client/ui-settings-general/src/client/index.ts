@@ -42,7 +42,7 @@ import type { SettingsDocumentActionInjected } from './SettingsDocumentAction.ts
 import { SettingsDocumentStore } from './settings-document-store.ts'
 import { HostReleasePrompt, type HostReleasePromptInjected } from './HostReleasePrompt.tsx'
 import { en, zh, type SettingsKey } from './locales.ts'
-import { KeepAwakeRow } from './KeepAwakeRow.tsx'
+import { AdvancedSection } from './AdvancedSection.tsx'
 import type { DesktopKeepAwakeBridge } from '../types.ts'
 
 export type {
@@ -255,15 +255,15 @@ export function apply(ctx: ClientContext): void {
   ctx.slots.inject('shell.overlay', () => ctx.slots.register({
     name: 'shell.overlay', id: 'host-release-change', locale: NS, inject: releasePromptInjected,
   }, HostReleasePrompt))
-  // Zerix: keep-awake row (desktop only). Keep this block at the end of apply() for clean upstream syncs.
+  // Zerix: Advanced section holding the keep-awake toggle (desktop only). Keep this block at the end of apply() for clean upstream syncs.
   const keepAwakeCarrier = (globalThis as typeof globalThis & {
     dshDesktop?: { protocolVersion: number; keepAwake?: DesktopKeepAwakeBridge }
   }).dshDesktop
   const keepAwake = keepAwakeCarrier?.protocolVersion === 1 ? keepAwakeCarrier.keepAwake : undefined
   if (keepAwake !== undefined) {
-    ctx.slots.inject('settings.general.item', () => ctx.slots.register({
-      name: 'settings.general.item', id: 'keep-awake', order: 1000, locale: NS,
+    ctx.slots.inject('settings.section', () => ctx.slots.register({
+      name: 'settings.section', id: 'advanced', order: 1000, label: () => t('advanced.nav'), locale: NS,
       inject: () => ({ bridge: keepAwake }),
-    }, KeepAwakeRow))
+    }, AdvancedSection))
   }
 }

@@ -1,7 +1,7 @@
-/** General Settings control for keeping the computer awake while the desktop shell runs. */
+/** Settings control for keeping the computer awake while the desktop shell runs. */
 import { useEffect, useState } from 'react'
 import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
 import type { DesktopKeepAwakeBridge } from '../types.ts'
 import css from './KeepAwakeRow.module.css'
 
@@ -13,10 +13,10 @@ export interface KeepAwakeRowInjected {
 /**
  * Render the keep-awake toggle; the value returned by the carrier is the displayed state.
  * @param props - desktop carrier and localized copy.
- * @returns the General Settings row.
+ * @returns the settings row.
  */
 export function KeepAwakeRow({ bridge, t }:
-  PropsRuntime<'settings.general.item'> & PropsLocale<'settings'> & InjectFace<KeepAwakeRowInjected>) {
+  PropsLocale<'settings'> & InjectFace<KeepAwakeRowInjected>) {
   const [enabled, setEnabled] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [busy, setBusy] = useState(false)

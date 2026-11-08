@@ -122,15 +122,25 @@ describe('ui-settings-general apply', () => {
     }
   }, COLD_BOOT_TIMEOUT_MS)
 
-  it('seats the keep-awake row after current version only when the desktop carrier offers it', async ({ mock, start }) => {
+  it('seats the Advanced section with keep-awake only when the desktop carrier offers it', async ({ mock, start }) => {
     const keepAwake = { enabled: vi.fn().mockResolvedValue(false), setEnabled: vi.fn() }
     const holder = globalThis as typeof globalThis & { dshDesktop?: unknown }
     holder.dshDesktop = { protocolVersion: 1, keepAwake }
     onTestFinished(() => { delete holder.dshDesktop })
-    const { c } = await client(mock, start)
+    const { c, settings } = await client(mock, start)
     const rows = c.ctx.slots.entries('settings.general.item').filter(row => row.locale === NS)
-    expect(rows.map(row => row.options.id)).toEqual(['developer-tools', 'current-version', 'keep-awake'])
-    expect((rows[2]!.inject as unknown as () => { bridge: unknown })().bridge).toBe(keepAwake)
+    expect(rows.map(row => row.options.id)).toEqual(['developer-tools', 'current-version'])
+    const advanced = ownEntries(c, 'settings.section').find(entry => entry.options.id === 'advanced')!
+    expect(advanced.options.order).toBe(1000)
+    settings.mutate.mockResolvedValueOnce(ok(localeView('en', 1)))
+    c.ctx.locale.setLocale('en')
+    expect(resolveSlotLabel(advanced.options.label)).toBe('Advanced')
+    expect((advanced.inject as unknown as () => { bridge: unknown })().bridge).toBe(keepAwake)
+  }, COLD_BOOT_TIMEOUT_MS)
+
+  it('has no Advanced section without the desktop carrier', async ({ mock, start }) => {
+    const { c } = await client(mock, start)
+    expect(ownEntries(c, 'settings.section').some(entry => entry.options.id === 'advanced')).toBe(false)
   }, COLD_BOOT_TIMEOUT_MS)
 
   it('registers the zh/en settings dictionaries and frees the seats when its row unloads', async ({ mock, start }) => {
