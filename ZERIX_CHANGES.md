@@ -96,6 +96,14 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Cara mengembalikan:** ganti lagi path ke `.dsh/skills`.
 - **PR:** CORE-60.
 
+### Nama model Foreasylife Account: "Zerix Basic" dan "Zerix Pro"
+
+- **Yang diubah:** row `llm-deepseek-account` di `packages/bundle/base/cordis.patch.yml` memberi `modelOverrides` nama `deepseek-flash` → "Zerix Basic" dan `deepseek-v4-pro` → "Zerix Pro". Sebelumnya, kalau `GET /models` gagal (misalnya error sesaat saat aplikasi pertama dibuka), desktop memakai katalog bawaan upstream dengan nama "DeepSeek-V4.1-Flash" dan "DeepSeek-V4-Pro" selama 10 menit (`modelsMaxAgeMs`).
+- **Yang tetap ada:** id model, katalog bawaan di `packages/llm/llm-deepseek/src/models.ts`, dan provider BYOK `deepseek-official` (nama upstream tetap).
+- **Efek samping:** override juga menang atas nama dari listing server, jadi mengganti nama di Admin > Models web-service baru terlihat di desktop setelah override ini diubah dan build baru dirilis. Model yang dimatikan di backend (`deepseek-v4-pro`) tetap tampil di fallback, karena override tidak bisa menyembunyikan model.
+- **Cara mengembalikan:** hapus `modelOverrides` dari row tersebut.
+- **PR:** CORE-60.
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.

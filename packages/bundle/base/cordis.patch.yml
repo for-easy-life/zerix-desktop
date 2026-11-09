@@ -539,3 +539,10 @@
       config:
         # Follows the account's DSH_INFERENCE_ORIGIN override; unset, the plugin's default applies.
         baseURL: !!js "process.env.DSH_INFERENCE_ORIGIN === undefined ? undefined : `${process.env.DSH_INFERENCE_ORIGIN}/anthropic`"
+        # Zerix: show the Zerix plan names even when the /models listing fails and the built-in
+        # catalog stands in. Overrides also win over listed names (ZERIX_CHANGES.md).
+        modelOverrides:
+          deepseek-flash:
+            name: Zerix Basic
+          deepseek-v4-pro:
+            name: Zerix Pro
