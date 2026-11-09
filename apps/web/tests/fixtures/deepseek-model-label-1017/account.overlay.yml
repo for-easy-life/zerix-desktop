@@ -1,6 +1,9 @@
 # The replay catalog supplies the account route without account authentication or network I/O.
 - id: llm-deepseek-account
   disabled: true
+# Zerix ships the badge disabled; this test still covers the upstream plugin.
+- id: ui-deepseek-model-label-1017
+  disabled: false
 - id: agent-default-model
   config:
     provider: deepseek-official

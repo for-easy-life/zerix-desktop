@@ -18,6 +18,14 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Cara mengembalikan:** render lagi `usage.routes` di `<dl data-turn-usage-details>`.
 - **PR:** #82.
 
+### Badge "1017" di samping DeepSeek-V4.1-Flash
+
+- **Yang di-hide:** badge rilis sementara upstream `1017` di pemilih model composer (tombol, baris model saat ini, dan opsi model).
+- **Lokasi:** row `ui-deepseek-model-label-1017` di `packages/bundle/web-app/cordis.patch.yml` diberi `disabled: true`.
+- **Yang tetap ada:** paket `@deepseek-ai/dsh-client-ui-deepseek-model-label-1017` dan registrasinya di bundle; e2e `apps/web/tests/deepseek-model-label-1017.e2e.ts` menyalakan lagi row itu lewat overlay supaya plugin tetap teruji.
+- **Cara mengembalikan:** hapus `disabled: true` dari row tersebut.
+- **PR:** CORE-60.
+
 ### Tombol 👍/👎 per balasan AI
 
 - **Yang di-hide:** aksi rating per pesan asisten.
@@ -77,6 +85,16 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Yang tetap ada:** Zerix Account (diurutkan pertama) dan custom host.
 - **Cara mengembalikan:** hapus filter `deepseek-official` dan kembalikan tombol/blok dari upstream.
 - **PR:** #58.
+
+## Perilaku yang diubah
+
+### Skill proyek dibaca dari `.zrx/skills`, bukan `.dsh/skills`
+
+- **Yang diubah:** root skill per proyek (source `project-dsh`, rank 100) sekarang `<projectRoot>/.zrx/skills`. Sebelumnya `<projectRoot>/.dsh/skills`, folder yang sama dengan yang dibaca DeepSeek Harness, sehingga skill DeepSeek Harness di sebuah proyek ikut termuat di Zerix.
+- **Lokasi:** `packages/skill/skill-filesystem/src/index.ts`.
+- **Yang tetap ada:** id source `project-dsh`, rank, dan root lain (`<projectRoot>/.agents/skills`, `~/.zrx/skills`, `~/.agents/skills`). `.agents/skills` memang sengaja dipakai bersama antar-tool agent.
+- **Cara mengembalikan:** ganti lagi path ke `.dsh/skills`.
+- **PR:** CORE-60.
 
 ## Perubahan lain dari upstream
 
