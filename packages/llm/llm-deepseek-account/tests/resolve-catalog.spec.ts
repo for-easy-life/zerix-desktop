@@ -16,10 +16,13 @@ const PRO = {
   api_capabilities: { anthropic_messages: { system_prompt_update: 'leading-only' } },
 }
 const requires = (version: unknown) => ({ client_requirements: { 'deepseek-harness': { min_version: version } } })
-const resolve = (rows: object[] | undefined, overrides: Record<string, ModelOverride> = {}) => resolveAccountCatalog({
+const resolve = (
+  rows: object[] | undefined, overrides: Record<string, ModelOverride> = {}, fallbackModels?: string[],
+) => resolveAccountCatalog({
   listing: rows === undefined ? undefined : parseModelListing({ data: rows }).entries,
   supported: resolveAdapterOptions({}).models,
   overrides,
+  ...fallbackModels === undefined ? {} : { fallbackModels },
   routeMaxTokens: 256_000,
   clientVersion: '0.2.0-rc.1',
 })
@@ -32,6 +35,18 @@ describe('without a listing', () => {
     ])
     expect(catalog.resolution).toEqual(catalog.offered)
     expect(catalog.refusals.size).toBe(0)
+  })
+
+  it('offers only the fallbackModels it names while every supported model stays resolvable', () => {
+    const catalog = resolve(undefined, {}, ['deepseek-flash', 'retired'])
+    expect(catalog.offered.map(model => model.id)).toEqual(['deepseek-flash'])
+    expect(catalog.resolution.map(model => model.id)).toEqual(['deepseek-flash', 'deepseek-v4-pro'])
+    expect(catalog.overrideErrors).toEqual(['fallbackModels names "retired", which the built-in catalog does not describe'])
+    expect(resolve(undefined, {}, []).offered.map(model => model.id)).toEqual(['deepseek-flash', 'deepseek-v4-pro'])
+  })
+
+  it('ignores fallbackModels once a listing loads', () => {
+    expect(resolve([FLASH, PRO], {}, ['deepseek-flash']).offered.map(model => model.id)).toEqual(['deepseek-flash', 'deepseek-v4-pro'])
   })
 
   it('applies overrides and does not judge override ids it cannot see', () => {

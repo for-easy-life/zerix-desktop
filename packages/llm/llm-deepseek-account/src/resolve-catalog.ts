@@ -19,6 +19,8 @@ export interface AccountCatalogInput {
   readonly supported: readonly DeepSeekCatalogModel[]
   /** Overrides by model id, holding only the fields each one declares. */
   readonly overrides: Readonly<Record<string, ModelOverride>>
+  /** Supported model ids offered before a listing succeeds; absent or empty offers every supported model. */
+  readonly fallbackModels?: readonly string[]
   /** Route output cap that a listed output capability bounds. */
   readonly routeMaxTokens: number
   /** This build's semantic version. */
@@ -35,7 +37,7 @@ export interface AccountCatalog {
   readonly refusals: ReadonlyMap<string, CatalogRefusal>
   /** Listing entries hidden because their declarations are unreadable or unusable. */
   readonly problems: readonly string[]
-  /** Configuration diagnostics for `modelOverrides`. */
+  /** Configuration diagnostics for `modelOverrides` and `fallbackModels`. */
   readonly overrideErrors: readonly string[]
 }
 
@@ -106,7 +108,13 @@ export function resolveAccountCatalog(input: AccountCatalogInput): AccountCatalo
   }
   if (input.listing === undefined) {
     const resolution = resolveAdapterOptions({ models: input.supported.map(withOverride) }).models
-    return { offered: resolution, resolution, refusals: new Map(), problems, overrideErrors }
+    const fallback = input.fallbackModels ?? []
+    for (const id of fallback) {
+      if (!supported.has(id)) overrideErrors.push(`fallbackModels names "${id}", which the built-in catalog does not describe`)
+    }
+    // Models left out stay in `resolution`, so a stored selection still reaches the service and its answer.
+    const offered = fallback.length === 0 ? resolution : resolution.filter(model => fallback.includes(model.id))
+    return { offered, resolution, refusals: new Map(), problems, overrideErrors }
   }
   const offered: DeepSeekCatalogModel[] = []
   const refusals = new Map<string, CatalogRefusal>()

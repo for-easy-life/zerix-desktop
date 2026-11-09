@@ -96,12 +96,15 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Cara mengembalikan:** ganti lagi path ke `.dsh/skills`.
 - **PR:** CORE-60.
 
-### Nama model Foreasylife Account: "Zerix Basic" dan "Zerix Pro"
+### Model Foreasylife Account: nama Zerix dan fallback hanya Zerix Basic
 
-- **Yang diubah:** row `llm-deepseek-account` di `packages/bundle/base/cordis.patch.yml` memberi `modelOverrides` nama `deepseek-flash` → "Zerix Basic" dan `deepseek-v4-pro` → "Zerix Pro". Sebelumnya, kalau `GET /models` gagal (misalnya error sesaat saat aplikasi pertama dibuka), desktop memakai katalog bawaan upstream dengan nama "DeepSeek-V4.1-Flash" dan "DeepSeek-V4-Pro" selama 10 menit (`modelsMaxAgeMs`).
-- **Yang tetap ada:** id model, katalog bawaan di `packages/llm/llm-deepseek/src/models.ts`, dan provider BYOK `deepseek-official` (nama upstream tetap).
-- **Efek samping:** override juga menang atas nama dari listing server, jadi mengganti nama di Admin > Models web-service baru terlihat di desktop setelah override ini diubah dan build baru dirilis. Model yang dimatikan di backend (`deepseek-v4-pro`) tetap tampil di fallback, karena override tidak bisa menyembunyikan model.
-- **Cara mengembalikan:** hapus `modelOverrides` dari row tersebut.
+- **Yang diubah:**
+  - Row `llm-deepseek-account` di `packages/bundle/base/cordis.patch.yml` memberi `modelOverrides` nama `deepseek-flash` → "Zerix Basic" dan `deepseek-v4-pro` → "Zerix Pro". Sebelumnya, kalau `GET /models` gagal (misalnya error sesaat saat aplikasi pertama dibuka), desktop memakai katalog bawaan upstream dengan nama "DeepSeek-V4.1-Flash" dan "DeepSeek-V4-Pro" selama 10 menit (`modelsMaxAgeMs`).
+  - Row yang sama memberi `fallbackModels: [deepseek-flash]`, jadi selama listing belum termuat picker hanya menawarkan Zerix Basic. Zerix Pro dimatikan di server, dan listing server juga tidak menyertakan model yang dimatikan di Admin > Models.
+  - `fallbackModels` adalah opsi baru di `packages/llm/llm-deepseek-account` (`src/config.ts`, `src/resolve-catalog.ts`, `src/index.ts`, README en/zh). Upstream tidak punya opsi ini; tanpa opsi itu, katalog fallback selalu berisi semua model bawaan.
+- **Yang tetap ada:** id model, katalog bawaan di `packages/llm/llm-deepseek/src/models.ts`, dan provider BYOK `deepseek-official` (nama upstream tetap). Model yang tidak ada di `fallbackModels` tetap bisa di-resolve, jadi pilihan tersimpan (misalnya Zerix Pro) tetap dikirim ke server dan mendapat pesan error dari server.
+- **Efek samping:** override nama juga menang atas nama dari listing server, jadi mengganti nama di Admin > Models baru terlihat di desktop setelah override ini diubah dan build baru dirilis. Kalau Zerix Pro diaktifkan lagi, Pro muncul lewat listing server, tetapi tidak muncul di fallback sampai `fallbackModels` diubah.
+- **Cara mengembalikan:** hapus `modelOverrides` dan `fallbackModels` dari row tersebut. Untuk menghapus opsinya sekalian, kembalikan ketiga file `llm-deepseek-account` dari upstream.
 - **PR:** CORE-60.
 
 ## Perubahan lain dari upstream

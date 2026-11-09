@@ -546,3 +546,6 @@
             name: Zerix Basic
           deepseek-v4-pro:
             name: Zerix Pro
+        # Zerix: while no listing has loaded, offer only Basic; Pro is off server-side, and the
+        # listing (which leaves out models turned off in Admin > Models) decides once it loads.
+        fallbackModels: [deepseek-flash]
