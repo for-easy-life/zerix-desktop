@@ -26,6 +26,8 @@ export interface Config extends Omit<ProtocolConfig, 'models'> {
   modelsMaxAgeMs: Volatile<number>
   /** Field overrides by model id, layered over the account listing and the built-in catalog. */
   modelOverrides: Volatile<Record<string, ModelOverride>>
+  /** Built-in model ids offered while no listing has loaded; empty offers the whole built-in catalog. */
+  fallbackModels: Volatile<string[]>
 }
 
 const { models: _protocolCatalog, ...protocolFields } = deepSeekConfigFields
@@ -41,6 +43,7 @@ export const Config = z.object({
   modelsTimeoutMs: z.number().min(Number.MIN_VALUE).max(MAX_TIMER_DELAY_MS).default(DEFAULT_MODELS_TIMEOUT_MS).volatile(),
   modelsMaxAgeMs: z.number().step(1).min(0).max(Number.MAX_SAFE_INTEGER).default(DEFAULT_MODELS_MAX_AGE_MS).volatile(),
   modelOverrides: z.dict(modelOverride).default({}).volatile(),
+  fallbackModels: z.array(z.string()).default([]).volatile(),
 })
 
 /** Plain account options accepted by {@link resolveAccountOptions}. */
@@ -48,6 +51,7 @@ export type AccountOptions = Omit<ProtocolOptions, 'models'> & {
   modelsTimeoutMs?: number
   modelsMaxAgeMs?: number
   modelOverrides?: Record<string, ModelOverride>
+  fallbackModels?: string[]
 }
 
 /** Model-listing endpoint and cache timing of one configuration generation. */
@@ -68,6 +72,8 @@ export interface ResolvedAccountOptions {
   readonly catalog: CatalogSettings
   /** Overrides by model id, holding only the fields each one declares. */
   readonly modelOverrides: Readonly<Record<string, ModelOverride>>
+  /** Built-in model ids offered while no listing has loaded; empty offers them all. */
+  readonly fallbackModels: readonly string[]
 }
 
 /**
@@ -123,7 +129,7 @@ export function resolveAccountOptions(options: AccountOptions, environment?: Lau
   }
   const {
     modelsTimeoutMs = DEFAULT_MODELS_TIMEOUT_MS, modelsMaxAgeMs = DEFAULT_MODELS_MAX_AGE_MS,
-    modelOverrides = {}, ...protocolOptions
+    modelOverrides = {}, fallbackModels = [], ...protocolOptions
   } = options
   if (!Number.isFinite(modelsTimeoutMs) || modelsTimeoutMs <= 0 || modelsTimeoutMs > MAX_TIMER_DELAY_MS) {
     throw new Error(`llm-deepseek-account: modelsTimeoutMs must be a positive finite number no greater than ${MAX_TIMER_DELAY_MS}`)
@@ -131,11 +137,15 @@ export function resolveAccountOptions(options: AccountOptions, environment?: Lau
   if (!Number.isSafeInteger(modelsMaxAgeMs) || modelsMaxAgeMs < 0) {
     throw new Error('llm-deepseek-account: modelsMaxAgeMs must be a non-negative safe integer')
   }
+  if (!Array.isArray(fallbackModels) || fallbackModels.some(id => typeof id !== 'string' || id.length === 0)) {
+    throw new Error('llm-deepseek-account: fallbackModels must list non-empty model ids')
+  }
   // Parsed configuration carries an unset baseURL as `undefined`, which a plain spread would let replace the default.
   const protocol = resolveAdapterOptions({ ...protocolOptions, baseURL: protocolOptions.baseURL ?? ACCOUNT_BASE_URL }, environment)
   return {
     protocol,
     catalog: { url: listingEndpoint(protocol.baseURL), timeoutMs: modelsTimeoutMs, maxAgeMs: modelsMaxAgeMs },
     modelOverrides: Object.fromEntries(Object.entries(modelOverrides).map(([id, override]) => [id, resolveOverride(id, override)])),
+    fallbackModels: [...fallbackModels],
   }
 }
