@@ -15,6 +15,7 @@ import {
   ipcMain,
   Menu,
   powerMonitor,
+  powerSaveBlocker,
   nativeImage,
   nativeTheme,
   net,
@@ -65,6 +66,7 @@ import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 import { desktopWindowTitle } from './window-title.ts'
+import { DesktopKeepAwake, loadWindowsExecutionStateBlocker, type DesktopPowerBlocker } from './keep-awake.ts'
 
 let focusPrimaryWindow = (): void => {}
 let stopForRecovery = async (): Promise<void> => {}
@@ -709,6 +711,28 @@ async function main(): Promise<void> {
   const shortcuts = installDesktopShortcuts(() => mainWindow, app.getPath('userData'),
     process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'windows' : 'linux', () => { refreshApplicationMenu() }, window => updateOverlays.input(window))
   app.on('will-quit', () => { shortcuts.dispose() })
+  // Zerix: keep-awake (one block; keep it contiguous for clean upstream syncs).
+  let keepAwakeBlocker: DesktopPowerBlocker = powerSaveBlocker
+  if (process.platform === 'win32') {
+    try {
+      keepAwakeBlocker = await loadWindowsExecutionStateBlocker()
+    } catch (error) {
+      console.warn('dsh desktop: SetThreadExecutionState unavailable; falling back to powerSaveBlocker', error)
+    }
+  }
+  const keepAwake = new DesktopKeepAwake({
+    path: join(app.getPath('userData'), 'desktop', 'keep-awake.json'), blocker: keepAwakeBlocker,
+  })
+  app.on('will-quit', () => { keepAwake.dispose() })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeGet, (event) => {
+    assertProductSender(event)
+    return keepAwake.enabled()
+  })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeSet, (event, enabled: unknown) => {
+    assertProductSender(event)
+    if (typeof enabled !== 'boolean') throw new TypeError('dsh desktop: keep-awake requires a boolean')
+    return keepAwake.set(enabled)
+  })
 
   ipcMain.handle(DESKTOP_IPC.boot, async (event) => {
     assertDesktopSender(event, ['app'])

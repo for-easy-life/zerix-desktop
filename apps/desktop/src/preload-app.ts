@@ -56,6 +56,10 @@ function createProductApi(): DshDesktopProductApi {
         return () => { ipcRenderer.off(DESKTOP_IPC.updatesPresentation, handle) }
       },
     },
+    keepAwake: {
+      enabled: () => ipcRenderer.invoke(DESKTOP_IPC.keepAwakeGet) as Promise<boolean>,
+      setEnabled: enabled => ipcRenderer.invoke(DESKTOP_IPC.keepAwakeSet, enabled) as Promise<boolean>,
+    },
   }
 }
 

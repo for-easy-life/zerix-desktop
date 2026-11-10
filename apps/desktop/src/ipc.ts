@@ -31,6 +31,8 @@ export const DESKTOP_IPC = {
   windowFullscreen: 'dsh-desktop:window-fullscreen',
   windowsAppearance: 'dsh-desktop:windows-appearance',
   windowsMenu: 'dsh-desktop:windows-menu',
+  keepAwakeGet: 'dsh-desktop:keep-awake-get',
+  keepAwakeSet: 'dsh-desktop:keep-awake-set',
 } as const
 
 /** Desktop release update state rendered by desktop-owned UI. */
@@ -83,6 +85,16 @@ export interface DshDesktopProductApi {
     status(): Promise<DesktopUpdatePresentation>
     open(): Promise<void>
     subscribe(listener: (state: DesktopUpdatePresentation) => void): () => void
+  }
+  /** Device-local preference that stops the computer from idle-sleeping while Desktop runs. */
+  readonly keepAwake: {
+    /** @returns whether the computer is currently kept awake. */
+    enabled(): Promise<boolean>
+    /**
+     * @param enabled - Requested state.
+     * @returns the state Desktop applied; rejects when it could not be saved.
+     */
+    setEnabled(enabled: boolean): Promise<boolean>
   }
 }
 
