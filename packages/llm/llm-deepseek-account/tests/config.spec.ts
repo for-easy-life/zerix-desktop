@@ -24,6 +24,8 @@ it.each([
   [{ modelOverrides: { 'deepseek-flash': { id: 'other' } } }, /modelOverrides\.deepseek-flash sets "id"/],
   [{ modelOverrides: { 'deepseek-flash': { contextWindow: 0 } } }, /modelOverrides\.deepseek-flash is invalid: .*contextWindow must be a positive integer/],
   [{ modelOverrides: { 'deepseek-flash': { inputModalities: ['text'], imageMaxBytes: 1 } } }, /modelOverrides\.deepseek-flash is invalid: .*cannot declare image request limits/],
+  [{ fallbackModels: 'deepseek-flash' }, /fallbackModels must list non-empty model ids/],
+  [{ fallbackModels: [''] }, /fallbackModels must list non-empty model ids/],
 ])('rejects %j', (options, message) => {
   expect(() => { Reflect.apply(resolveAccountOptions, undefined, [options]) }).toThrow(message)
 })
@@ -32,6 +34,11 @@ it('keeps the fields an override declares and drops inherited empty lists', () =
   expect(resolveAccountOptions({ modelOverrides: {
     'deepseek-flash': { contextWindow: 524_288, imagePixelBudget: 'low', inputModalities: [] },
   } }).modelOverrides).toEqual({ 'deepseek-flash': { contextWindow: 524_288, imagePixelBudget: 'low' } })
+})
+
+it('offers the whole built-in catalog unless fallbackModels names some of it', () => {
+  expect(resolveAccountOptions({}).fallbackModels).toEqual([])
+  expect(resolveAccountOptions(plainAccountOptions(Config({ fallbackModels: ['deepseek-flash'] }))).fallbackModels).toEqual(['deepseek-flash'])
 })
 
 it('reads the current value behind every Config reference', () => {

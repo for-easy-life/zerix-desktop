@@ -116,10 +116,10 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Zerix Desktop', schemes: ['dsh'] }],
+    protocols: [{ name: 'Zerix', schemes: ['dsh'] }],
     extraMetadata: {
       // The MSIX manifest and Windows app settings show this instead of the workspace package description.
-      description: 'Zerix Desktop by For Easy Life',
+      description: 'Zerix by For Easy Life',
       dshDesktopAppId: appId,
       dshDesktopUpdateChannel: update?.channel ?? 'nightly',
       ...(policy === undefined ? {} : { dshMandatoryUpdatePolicy: policy }),
@@ -129,9 +129,9 @@ export function createElectronBuilderConfig(
     // The display identity names the bundle, executable, shortcuts and installer. appId, the package name behind
     // userData, the updater cache and the artifact prefix stay fixed so updates keep targeting existing installations;
     // the installer also recognizes the legacy executable (scripts/installer.nsh). Installed upgrades remain unqualified.
-    productName: 'Zerix Desktop',
+    productName: 'Zerix',
     // The Windows version resource and the macOS bundle show this line; it keeps the notice from the repository LICENSE.
-    copyright: 'Zerix Desktop by For Easy Life. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, Modifications Copyright (c) 2026 For Easy Life, licensed under the MIT License.',
+    copyright: 'Zerix by For Easy Life. Built on DeepSeek Harness, Copyright (c) 2026 DeepSeek, Modifications Copyright (c) 2026 For Easy Life, licensed under the MIT License.',
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
     artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
     directories: { output: output.directory },
@@ -185,7 +185,7 @@ export function createElectronBuilderConfig(
       // macOS matches the application locale against this bundle, not Electron Framework resources.
       extendInfo: {
         CFBundleLocalizations: ['en', 'zh_CN'],
-        NSMicrophoneUsageDescription: 'Zerix Desktop uses your microphone to transcribe speech into message drafts.',
+        NSMicrophoneUsageDescription: 'Zerix uses your microphone to transcribe speech into message drafts.',
       },
       // Ad-hoc signing keeps the modified Electron executable runnable without a Developer ID.
       identity: unsigned ? '-' : macOSSigning?.signingIdentity,
