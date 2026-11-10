@@ -336,6 +336,10 @@
     - id: ui-brand-official
       name: '@deepseek-ai/dsh-client-ui-brand-official'
 
+    # Zerix: user-managed MCP server connections (Settings → MCP).
+    - id: ui-mcp-connections
+      name: '@deepseek-ai/dsh-client-ui-mcp-connections'
+
     - id: ui-attachment
       name: '@deepseek-ai/dsh-client-ui-attachment'
 

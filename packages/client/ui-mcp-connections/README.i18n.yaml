@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/client/ui-mcp-connections/README.md
+/:
+  en: 6dfdb6e98a593ee0
+  zh: 643cd69482965d99
+/deepseek-ai-dsh-client-ui-mcp-connections:
+  en: 1520ccdd3a29ba7a
+  zh: 54ac29ea1c1b7573
+/deepseek-ai-dsh-client-ui-mcp-connections/summary:
+  en: f2a2b321e6a17ceb
+  zh: 9179f88b933cd73f
+/deepseek-ai-dsh-client-ui-mcp-connections/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-client-ui-mcp-connections/use-this-package:
+  en: bd97bff116fa4b7b
+  zh: 0bda45df01a4a0a4
+/deepseek-ai-dsh-client-ui-mcp-connections/use-this-package/adding-and-editing-servers:
+  en: 959e3d24dca812f0
+  zh: 4808d001cecaa253
+/deepseek-ai-dsh-client-ui-mcp-connections/use-this-package/importing-json:
+  en: 63008d404bf82ec9
+  zh: 0e44bb24300a1134
+/deepseek-ai-dsh-client-ui-mcp-connections/understand-the-implementation:
+  en: eee6b481d97fdab7
+  zh: 8bea32bcf989406a
+/deepseek-ai-dsh-client-ui-mcp-connections/further-exploration:
+  en: 39fb57798c1d7798
+  zh: 91513ec81b12d13a
+/deepseek-ai-dsh-client-ui-mcp-connections/model-experience:
+  en: 586d4ad08e39e7cc
+  zh: 2660ce720b683986
+/deepseek-ai-dsh-client-ui-mcp-connections/model-experience/kv-cache-effect:
+  en: b43c5a73f3ddcf22
+  zh: 2456a96cb1e3a369
+/deepseek-ai-dsh-client-ui-mcp-connections/known-limitations-and-deferred-work:
+  en: 69fba39ff0a7fb98
+  zh: 24faee9ebebc517d
+/deepseek-ai-dsh-client-ui-mcp-connections/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
