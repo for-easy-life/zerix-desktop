@@ -41,18 +41,38 @@ const expectationOutput = readdirSync(new URL('./expected', import.meta.url), { 
 /** Every upgrade guide that describes the product rename, whichever release directory holds it. */
 const renameGuides = readdirSync(new URL('../../../docs/upgrade-guide', import.meta.url), { recursive: true })
   .map(entry => String(entry).replaceAll('\\', '/'))
-  .filter(entry => /desktop-product-rename\/guide(?:\.zh)?\.md$/u.test(entry))
+  .filter(entry => /desktop-product-rename(?:-zerix)?\/guide(?:\.zh)?\.md$/u.test(entry))
   .map(entry => `docs/upgrade-guide/${entry}`)
 
 describe('desktop product name', () => {
-  it('names the product Zerix Desktop on every user-visible name carrier', () => {
+  it('names the product Zerix on every user-visible name carrier', () => {
     expect(renameGuides.length).toBeGreaterThan(0)
-    for (const path of [...nameCarriers, ...renameGuides]) expect(read(path), path).toContain('Zerix Desktop')
+    for (const path of [...nameCarriers, ...renameGuides]) expect(read(path), path).toContain('Zerix')
+    for (const path of nameCarriers) expect(read(path), path).not.toContain('Zerix Desktop')
+    const guide = read('docs/upgrade-guide/v0.3.1/desktop-product-rename-zerix/guide.md')
+    expect(guide).toContain('Zerix')
   })
 
-  it('rejects the retired product name on every user-visible name carrier and in all expected output', () => {
+  it('rejects the retired product names on every name carrier and in all expected output', () => {
     for (const path of [...new Set([...nameCarriers, ...expectationOutput, ...renameGuides])]) {
       expect(read(path), path).not.toContain('Zerix Chat')
     }
+    for (const path of expectationOutput) expect(read(path), path).not.toContain('Zerix Desktop')
+  })
+
+  it('EXE/DMG productName matches the Microsoft Store display name', async () => {
+    const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
+    const config = createElectronBuilderConfig({
+      DSH_DESKTOP_APP_ID: 'com.example.installer',
+      DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN: 'https://policy.example.com',
+      DSH_DESKTOP_MANDATORY_UPDATE_CONFIG: JSON.stringify({ allowedAuthOrigins: ['https://login.example.com'] }),
+      DSH_DESKTOP_TARGET_PLATFORM: 'win32',
+      DSH_DESKTOP_TARGET_ARCH: 'x64',
+      DSH_DESKTOP_UNSIGNED: '1',
+      DOWNLOAD_TEST_ORIGIN: 'https://desktop-updates.example.com',
+      DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
+    }, 'win32', 'x64')
+    expect(config.productName).toBe(config.appx.displayName)
+    expect(config.appx.displayName).toBe('Zerix')
   })
 })

@@ -1,53 +1,53 @@
 {
   "darwin:en-US": {
     "menu": [
-      { "label": "About Zerix Desktop", "role": "about" },
+      { "label": "About Zerix", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Desktop",
+      "applicationName": "Zerix",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
+      "copyright": "Zerix by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
       "iconPath": "<app icon>"
     }
   },
   "darwin:zh-CN": {
     "menu": [
-      { "label": "关于 Zerix Desktop", "role": "about" },
+      { "label": "关于 Zerix", "role": "about" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Desktop",
+      "applicationName": "Zerix",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
       "iconPath": "<app icon>"
     }
   },
   "win32:zh-CN": {
     "menu": [
-      { "label": "关于 Zerix Desktop" },
+      { "label": "关于 Zerix" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Desktop",
+      "applicationName": "Zerix",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
+      "copyright": "Zerix 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。",
       "iconPath": "<app icon>"
     }
   },
   "win32:en-US": {
     "menu": [
-      { "label": "About Zerix Desktop" },
+      { "label": "About Zerix" },
       { "type": "separator" }
     ],
     "options": {
-      "applicationName": "Zerix Desktop",
+      "applicationName": "Zerix",
       "applicationVersion": "1.0.0",
       "version": "",
-      "copyright": "Zerix Desktop by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
+      "copyright": "Zerix by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.",
       "iconPath": "<app icon>"
     }
   }

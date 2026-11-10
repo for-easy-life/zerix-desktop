@@ -580,7 +580,7 @@ export interface Config extends ContactConfig {
 
 /** Questionnaire destination and bonus notice timings shared by Host and Client. */
 export interface ContactConfig {
-  /** HTTPS questionnaire URL; override for a test form. */
+  /** HTTPS feedback form URL, opened as configured with no user or device data appended; override for a test form. */
   contactFormUrl: string
   /** Questionnaire source option; empty until Harness is supported by the form. */
   contactSource: string
@@ -1748,6 +1748,8 @@ export interface Config extends Omit<ProtocolConfig, 'models'> {
   modelsMaxAgeMs: Volatile<number>
   /** Field overrides by model id, layered over the account listing and the built-in catalog. */
   modelOverrides: Volatile<Record<string, ModelOverride>>
+  /** Built-in model ids offered while no listing has loaded; empty offers the whole built-in catalog. */
+  fallbackModels: Volatile<string[]>
 }
 
 /** Field overrides for one model; unset fields and empty lists inherit the underlying entry. */

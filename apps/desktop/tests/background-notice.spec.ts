@@ -31,7 +31,7 @@ it('keeps the window visible until confirmation and remembers acknowledgement ac
   f.notice.close(f.hide)
   expect(f.hide).not.toHaveBeenCalled()
   expect(existsSync(f.markerPath)).toBe(false)
-  expect(f.show).toHaveBeenCalledExactlyOnceWith({ type: 'info', title: 'Zerix Desktop',
+  expect(f.show).toHaveBeenCalledExactlyOnceWith({ type: 'info', title: 'Zerix',
     message: '正在运行的任务不会中断，可在系统托盘中重新打开窗口', buttons: ['确认'], defaultId: 0, cancelId: -1 })
   expect(JSON.stringify(f.show.mock.calls)).not.toContain('Zerix Chat')
   expect(f.focus).toHaveBeenCalledOnce()

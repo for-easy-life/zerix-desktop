@@ -558,10 +558,10 @@ describe('desktop main startup', () => {
     await vi.advanceTimersByTimeAsync(0)
     const zh = locale === 'zh-CN'
     expect(harness.dialog.showMessageBox).toHaveBeenLastCalledWith(expect.objectContaining({
-      type: 'info', title: zh ? '关于 Zerix Desktop' : 'About Zerix Desktop', message: 'Zerix Desktop',
+      type: 'info', title: zh ? '关于 Zerix' : 'About Zerix', message: 'Zerix',
       detail: zh
-        ? '版本 V1.0.0\n\nZerix Desktop 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。'
-        : 'Version V1.0.0\n\nZerix Desktop by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
+        ? '版本 V1.0.0\n\nZerix 由 For Easy Life 提供，基于 DeepSeek 的 DeepSeek Harness 构建，遵循 MIT 许可证。'
+        : 'Version V1.0.0\n\nZerix by For Easy Life. Built on DeepSeek Harness by DeepSeek, licensed under the MIT License.',
       buttons: [zh ? '确定' : 'OK'], cancelId: 0,
     }))
     // A dialog that cannot open is logged, not surfaced as an unhandled rejection.
@@ -979,7 +979,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 Zerix Desktop', 'separator', '检查更新…', '管理 zerix 命令…', 'separator', '退出',
+      '关于 Zerix', 'separator', '检查更新…', '管理 zerix 命令…', 'separator', '退出',
     ])
     expect(JSON.stringify(harness.menu.buildFromTemplate.mock.lastCall![0])).not.toContain('Zerix Chat')
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
@@ -1046,10 +1046,10 @@ describe('desktop main startup', () => {
     await harness.preparing.promise
     const window = harness.windows[0]!
     for (const [documentTitle, nativeTitle] of [
-      ['DeepSeek Harness', 'Zerix Desktop'],
-      ['Plan — draft — DeepSeek Harness', 'Plan — draft — Zerix Desktop'],
-      ['Zerix Chat', 'Zerix Desktop'],
-      ['Plan — draft — Zerix Chat', 'Plan — draft — Zerix Desktop'],
+      ['DeepSeek Harness', 'Zerix'],
+      ['Plan — draft — DeepSeek Harness', 'Plan — draft — Zerix'],
+      ['Zerix Chat', 'Zerix'],
+      ['Plan — draft — Zerix Chat', 'Plan — draft — Zerix'],
     ] as const) {
       const event = { preventDefault: vi.fn() }
       window.emit('page-title-updated', event, documentTitle)
