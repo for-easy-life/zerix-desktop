@@ -1840,7 +1840,7 @@ export const indonesianDictionaries: Readonly<Record<string, Readonly<Record<str
     'developerTools.description': 'Menampilkan trajektori, diff kode, dan semua preset Agen',
     'keepAwake.title': 'Biarkan komputer tetap menyala',
     'keepAwake.description': 'Cegah komputer tidur otomatis selama Zerix terbuka, supaya tugas yang sedang berjalan tidak terputus.',
-    'keepAwake.warning': 'Selama Zerix terbuka, komputer tidak akan tidur otomatis sehingga baterai laptop lebih cepat habis. Menutup layar laptop tetap membuat komputer tidur. Di Windows, saat memakai baterai, komputer tetap bisa tidur.',
+    'keepAwake.warning': 'Selama Zerix terbuka, komputer tidak akan tidur otomatis sehingga baterai laptop lebih cepat habis. Menutup layar laptop tetap membuat komputer tidur. Di Windows, layar juga tetap menyala.',
     'keepAwake.error': 'Tidak dapat mengubah pengaturan ini. Silakan coba lagi.',
     'advanced.nav': 'Lanjutan',
     'connection.error': 'Terputus',

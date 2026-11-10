@@ -123,7 +123,7 @@ it('sets and clears the Windows execution state with unsigned flags', () => {
   const native = vi.fn((_flags: number) => 0x80000000)
   const blocker = windowsExecutionStateBlocker(native)
   expect(blocker.start('prevent-app-suspension')).toBe(1)
-  expect(native).toHaveBeenLastCalledWith(0x80000001)
+  expect(native).toHaveBeenLastCalledWith(0x80000003)
   blocker.stop(1)
   expect(native).toHaveBeenLastCalledWith(0x80000000)
 })

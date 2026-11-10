@@ -11,12 +11,15 @@ export interface DesktopPowerBlocker {
 
 /** Windows `ES_CONTINUOUS`: the execution state persists until it is changed again. */
 const ES_CONTINUOUS = 0x80000000
-/** Windows `ES_SYSTEM_REQUIRED`: registers a SYSTEM power request; the display may still turn off. */
+/** Windows `ES_SYSTEM_REQUIRED`: registers a SYSTEM power request, which Modern Standby ends on battery after the sleep timeout. */
 const ES_SYSTEM_REQUIRED = 0x00000001
+/** Windows `ES_DISPLAY_REQUIRED`: registers a DISPLAY power request, which keeps the screen on and is not ended on battery. */
+const ES_DISPLAY_REQUIRED = 0x00000002
 
 /**
  * Blocker backed by Windows `SetThreadExecutionState`, which prevents idle sleep on Modern Standby
  * where Electron's `prevent-app-suspension` does not.
+ * It also requests the display, so the screen stays on while the blocker is active.
  * The state belongs to the calling thread, so `start` and `stop` must run on the Electron main thread;
  * Windows clears it when the process exits.
  * @param setThreadExecutionState - Bound native function taking `esFlags` and returning the previous state, or 0 on failure.
@@ -25,7 +28,7 @@ const ES_SYSTEM_REQUIRED = 0x00000001
 export function windowsExecutionStateBlocker(setThreadExecutionState: (flags: number) => number): DesktopPowerBlocker {
   return {
     start() {
-      if (setThreadExecutionState((ES_CONTINUOUS | ES_SYSTEM_REQUIRED) >>> 0) === 0) {
+      if (setThreadExecutionState((ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED) >>> 0) === 0) {
         throw new Error('desktop keep-awake: SetThreadExecutionState failed')
       }
       return 1
