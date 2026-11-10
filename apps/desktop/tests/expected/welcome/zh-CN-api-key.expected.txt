@@ -1,4 +1,4 @@
-Zerix Desktop
+Zerix
 Zerix
 添加一个 API Key 开始使用
 配置 Zerix 官方模型，即可开始使用

@@ -2,7 +2,7 @@
 !include "FileFunc.nsh"
 !define INSTALLER_SOURCE_DIR "${__FILEDIR__}\..\installer"
 !define /ifndef INSTALLER_BUILD_DIR "${__FILEDIR__}\..\.desktop-build\targets\win-x64\installer-ui"
-; Installations before the Zerix Desktop rename registered this executable; updates in place must still recognize it.
+; Installations from before the first product rename (DeepSeek Harness) registered this executable; updates in place for Zerix must still recognize it.
 !define /ifndef DSH_LEGACY_EXECUTABLE_FILENAME "DeepSeek Harness.exe"
 
 ManifestDPIAware true

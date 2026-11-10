@@ -1,6 +1,6 @@
-Zerix Desktop
 Zerix
-Welcome to Zerix Desktop
+Zerix
+Welcome to Zerix
 Build potential. Explore intelligence.
 Sign in
 Add API Key
