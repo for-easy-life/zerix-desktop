@@ -40,3 +40,21 @@ export interface DesktopKeepAwakeBridge {
   /** @returns the state the carrier applied, which may differ from the request. */
   setEnabled(enabled: boolean): Promise<boolean>
 }
+
+/** Zerix-only open-at-login state reported by the desktop carrier. */
+export interface DesktopStartupView {
+  /** False when the platform or build cannot register a login item. */
+  readonly supported: boolean
+  readonly enabled: boolean
+  /** True when the user turned startup off in Windows Settings, which the app cannot undo. */
+  readonly blockedByUser: boolean
+}
+
+/** Optional carrier preference that opens Zerix when the user signs in to Windows. */
+export interface DesktopStartupBridge {
+  state(): Promise<DesktopStartupView>
+  /** @returns the state read back after the change. */
+  setEnabled(enabled: boolean): Promise<DesktopStartupView>
+  /** Opens the Windows Startup apps settings page. */
+  openSettings(): Promise<void>
+}

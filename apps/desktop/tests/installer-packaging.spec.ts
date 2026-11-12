@@ -115,6 +115,7 @@ describe('installer preparation preserves application dependencies', () => {
         backgroundColor: 'transparent',
         languages: ['en-US', 'zh-CN'],
         artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
+        addAutoLaunchExtension: true,
       })
       await validateConfiguration(config as unknown as Configuration, debugLogger)
     })

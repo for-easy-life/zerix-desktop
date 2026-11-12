@@ -1855,6 +1855,11 @@ export const indonesianDictionaries: Readonly<Record<string, Readonly<Record<str
     'hostRelease.unknown': 'Tidak diketahui',
     'hostRelease.reload': 'Muat ulang untuk memuat versi baru',
     'hostRelease.later': 'Nanti saja',
+    'startup.title': 'Jalankan Zerix saat komputer menyala',
+    'startup.description': 'Zerix langsung jalan di tray setelah kamu login ke Windows, jadi jadwal tetap berjalan setelah komputer restart.',
+    'startup.blocked': 'Startup Zerix dimatikan dari Pengaturan Windows. Nyalakan lagi di Pengaturan → Aplikasi → Startup.',
+    'startup.openSettings': 'Buka Pengaturan Startup',
+    'startup.error': 'Pengaturan ini gagal diubah. Coba lagi.',
   },
   'settings.account': {
     modelSignInRequired: 'Model tidak tersedia. Silakan masuk lalu coba lagi.',

@@ -125,7 +125,8 @@ describe('ui-settings-general apply', () => {
   it('seats the Advanced section with keep-awake only when the desktop carrier offers it', async ({ mock, start }) => {
     const keepAwake = { enabled: vi.fn().mockResolvedValue(false), setEnabled: vi.fn() }
     const holder = globalThis as typeof globalThis & { dshDesktop?: unknown }
-    holder.dshDesktop = { protocolVersion: 1, keepAwake }
+    const startup = { state: vi.fn(), setEnabled: vi.fn(), openSettings: vi.fn() }
+    holder.dshDesktop = { protocolVersion: 1, keepAwake, startup }
     onTestFinished(() => { delete holder.dshDesktop })
     const { c, settings } = await client(mock, start)
     const rows = c.ctx.slots.entries('settings.general.item').filter(row => row.locale === NS)
@@ -136,6 +137,7 @@ describe('ui-settings-general apply', () => {
     c.ctx.locale.setLocale('en')
     expect(resolveSlotLabel(advanced.options.label)).toBe('Advanced')
     expect((advanced.inject as unknown as () => { bridge: unknown })().bridge).toBe(keepAwake)
+    expect((advanced.inject as unknown as () => { startup: unknown })().startup).toBe(startup)
   }, COLD_BOOT_TIMEOUT_MS)
 
   it('has no Advanced section without the desktop carrier', async ({ mock, start }) => {
