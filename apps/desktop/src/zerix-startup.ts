@@ -72,6 +72,7 @@ export function storeStartupTaskBackend(run: (action: StartupTaskAction) => Prom
 }
 
 const STARTUP_TASK_SCRIPT = [
+  '$ErrorActionPreference = \'Stop\'',
   'Add-Type -AssemblyName System.Runtime.WindowsRuntime',
   '$null = [Windows.ApplicationModel.StartupTask,Windows.ApplicationModel,ContentType=WindowsRuntime]',
   '$asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {'

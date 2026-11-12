@@ -1,4 +1,5 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
@@ -10,7 +11,7 @@ let dir: string
 let markerPath: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(process.env.TMPDIR ?? '/tmp', 'zerix-startup-'))
+  dir = mkdtempSync(join(tmpdir(), 'zerix-startup-'))
   markerPath = join(dir, 'desktop', 'startup.json')
 })
 afterEach(() => {
