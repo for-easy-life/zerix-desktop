@@ -151,7 +151,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - Test: `apps/desktop/tests/installer-packaging.spec.ts` (ekspektasi `appx`), `update-presentation.spec.ts`, `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `components.client.spec.tsx`.
 - **Milik Zerix (bukan upstream):** `packages/client/ui-brand-official/src/client/locale-id.ts` berisi key `startup.*` versi Indonesia.
 - **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh (termasuk mengembalikan `show()`/`showInactive()` di `enterWorkspace` dan menghapus `addAutoLaunchExtension`).
-- **PR:** (diisi saat PR dibuka).
+- **PR:** #89.
 
 ## Perubahan lain dari upstream
 
