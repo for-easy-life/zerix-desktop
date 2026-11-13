@@ -56,6 +56,15 @@ function createProductApi(): DshDesktopProductApi {
         return () => { ipcRenderer.off(DESKTOP_IPC.updatesPresentation, handle) }
       },
     },
+    // Zerix: deeplink prompt
+    deeplink: {
+      take: () => ipcRenderer.invoke(DESKTOP_IPC.deeplinkTake) as Promise<string | undefined>,
+      subscribe(listener) {
+        const handle = (): void => { listener() }
+        ipcRenderer.on(DESKTOP_IPC.deeplinkAvailable, handle)
+        return () => { ipcRenderer.off(DESKTOP_IPC.deeplinkAvailable, handle) }
+      },
+    },
   }
 }
 

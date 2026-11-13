@@ -31,6 +31,9 @@ export const DESKTOP_IPC = {
   windowFullscreen: 'dsh-desktop:window-fullscreen',
   windowsAppearance: 'dsh-desktop:windows-appearance',
   windowsMenu: 'dsh-desktop:windows-menu',
+  // Zerix: deeplink prompt
+  deeplinkTake: 'dsh-desktop:deeplink-take',
+  deeplinkAvailable: 'dsh-desktop:deeplink-available',
 } as const
 
 /** Desktop release update state rendered by desktop-owned UI. */
@@ -83,6 +86,13 @@ export interface DshDesktopProductApi {
     status(): Promise<DesktopUpdatePresentation>
     open(): Promise<void>
     subscribe(listener: (state: DesktopUpdatePresentation) => void): () => void
+  }
+  // Zerix: deeplink prompt
+  readonly deeplink?: {
+    /** @returns the pending `zerix://prompt` text and clears it, or undefined when none is pending. */
+    take(): Promise<string | undefined>
+    /** @param listener - called without payload when a prompt becomes pending; the renderer then calls `take`. */
+    subscribe(listener: () => void): () => void
   }
 }
 

@@ -116,7 +116,7 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Zerix', schemes: ['dsh'] }],
+    protocols: [{ name: 'Zerix', schemes: ['zerix'] }],
     extraMetadata: {
       // The MSIX manifest and Windows app settings show this instead of the workspace package description.
       description: 'Zerix by For Easy Life',

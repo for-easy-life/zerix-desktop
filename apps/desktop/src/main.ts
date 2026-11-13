@@ -65,6 +65,7 @@ import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 import { desktopWindowTitle } from './window-title.ts'
+import { DEEPLINK_SCHEME, createDeeplinkInbox, findDeeplinkArgument, parseDeeplink } from './deeplink.ts'
 
 let focusPrimaryWindow = (): void => {}
 let stopForRecovery = async (): Promise<void> => {}
@@ -1257,10 +1258,10 @@ async function main(): Promise<void> {
     window.focus()
   }
 
-  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
+  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient(DEEPLINK_SCHEME)
   app.on('open-url', (event, url) => {
     event.preventDefault()
-    if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
+    handleDeeplink(url)
   })
 
   app.on('activate', (_event, hasVisibleWindows) => {
@@ -1311,6 +1312,27 @@ async function main(): Promise<void> {
       if (!enteredWorkspace && !recovery.active) void showWelcome().catch((error: unknown) => { reportFatal(error, 'main') })
     }).catch((error: unknown) => { console.error(error); if (!quitting && !shellInstallerOwnsQuit) finishQuit() })
   })
+
+  // Zerix: deeplink prompt
+  // The prompt waits in the inbox until the renderer pulls it; it is never submitted here, and `open` never touches the inbox.
+  ipcMain.handle(DESKTOP_IPC.deeplinkTake, (event) => {
+    assertProductSender(event)
+    return deeplinkInbox.take()
+  })
+  handleDeeplink = (url) => {
+    const action = parseDeeplink(url)
+    if (action === undefined) return false
+    if (action.kind === 'prompt') {
+      deeplinkInbox.put(action.text)
+      if (mainWindow !== undefined && !mainWindow.isDestroyed()) mainWindow.webContents.send(DESKTOP_IPC.deeplinkAvailable)
+    }
+    focusPrimaryWindow()
+    return true
+  }
+  // Windows and Linux cold start: the renderer's first take() finds the prompt.
+  const coldStartLink = findDeeplinkArgument(process.argv)
+  const coldStartAction = coldStartLink === undefined ? undefined : parseDeeplink(coldStartLink)
+  if (coldStartAction?.kind === 'prompt') deeplinkInbox.put(coldStartAction.text)
 
   mainWindow = createMainWindow()
   if (typeof manifest !== 'object' || manifest === null) throw new Error('desktop policy: invalid application manifest')
@@ -1365,7 +1387,16 @@ async function main(): Promise<void> {
   publishUpdate(updateState)
 }
 
-const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimaryWindow() })
+// Zerix: deeplink prompt
+const deeplinkInbox = createDeeplinkInbox()
+/** Assigned by `main()`; @returns false when the URL is not a Zerix deeplink. */
+let handleDeeplink = (_url: string): boolean => false
+
+const ownsDesktopInstance = claimDesktopSingleInstance(app, (argv) => {
+  // Zerix: deeplink prompt
+  const link = findDeeplinkArgument(argv)
+  if (link === undefined || !handleDeeplink(link)) focusPrimaryWindow()
+})
 
 if (ownsDesktopInstance) void app.whenReady().then(main).catch(async (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error)

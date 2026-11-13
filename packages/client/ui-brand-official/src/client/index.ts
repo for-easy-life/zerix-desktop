@@ -4,8 +4,15 @@ import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import { indonesianDictionaries } from './locale-id.ts'
 import { OfficialBrandMark, OfficialBrandName, OfficialHeroMark } from './Brand.tsx'
+
+/** Desktop preload carrier for `zerix://prompt` text, pulled after a payload-free availability notification. */
+interface DesktopDeeplinkBridge {
+  take(): Promise<string | undefined>
+  subscribe(listener: () => void): () => void
+}
 
 /** Required service: the UI slot registry. */
 export const inject = ['slots']
@@ -33,5 +40,20 @@ export function apply(ctx: ClientContext): void {
     for (const [ns, dict] of Object.entries(indonesianDictionaries)) {
       scope.effect(() => scope.locale.register(ns, 'id', dict), `ui-brand-official: Indonesian ${ns}`)
     }
-  })
+  })  // Zerix: deeplink prompt
+  type Carrier = { dshDesktop?: { protocolVersion: number; deeplink?: DesktopDeeplinkBridge } }
+  const carrier = (globalThis as typeof globalThis & Carrier).dshDesktop
+  const deeplink = carrier?.protocolVersion === 1 ? carrier.deeplink : undefined
+  if (deeplink !== undefined) {
+    ctx.inject(['uiWorkspace'], (scope) => {
+      // The prompt only fills the new session's composer; the user reviews it and sends it.
+      const drain = async (): Promise<void> => {
+        const text = await deeplink.take()
+        if (text !== undefined) scope.uiWorkspace.startSession(undefined, { prompt: text, clearPreviousDraft: true })
+      }
+      const report = (error: unknown): void => { console.error('ui-brand-official: deeplink prompt failed', error) }
+      scope.effect(() => deeplink.subscribe(() => { drain().catch(report) }), 'ui-brand-official: deeplink prompt notifications')
+      drain().catch(report)
+    })
+  }
 }

@@ -66,7 +66,7 @@ macOS 安装会创建 `/usr/local/bin/dsh`；目录权限需要时，系统会�
 
 ## 关闭窗口与退出
 
-关闭主窗口（macOS 的关闭按钮和 ⌘W；Windows 的 ×、Alt+F4 和任务栏"关闭窗口"）会隐藏窗口；Windows 首次隐藏前需要确认。页面和 Host 继续运行，任务不受影响，下次显示时仍是原来的文档，会话、草稿和滚动位置都保留；macOS 全屏窗口先退出全屏再隐藏。macOS 通过 Dock 图标、再次启动或 `dsh://open` 找回窗口，Windows 通过托盘找回。最小化行为不变。进入工作区前关闭欢迎窗口，Windows 上走退出流程，macOS 上应用留在 Dock 中且没有窗口。
+关闭主窗口（macOS 的关闭按钮和 ⌘W；Windows 的 ×、Alt+F4 和任务栏"关闭窗口"）会隐藏窗口；Windows 首次隐藏前需要确认。页面和 Host 继续运行，任务不受影响，下次显示时仍是原来的文档，会话、草稿和滚动位置都保留；macOS 全屏窗口先退出全屏再隐藏。macOS 通过 Dock 图标、再次启动或 `zerix://open` 找回窗口，Windows 通过托盘找回。最小化行为不变。进入工作区前关闭欢迎窗口，Windows 上走退出流程，macOS 上应用留在 Dock 中且没有窗口。
 
 Windows 在整个运行期间常驻托盘图标。悬停提示为产品名，单击显示并聚焦窗口，右键菜单提供壳语言下的"打开 Zerix Desktop"和"退出 Zerix Desktop"。首次隐藏前复用更新弹窗，显示“正在运行的任务不会中断，可在系统托盘中重新打开窗口”和“确认”按钮。确认后隐藏窗口，并在 Electron userData 下写入 `background-close-confirmed`；Esc、关闭弹窗或加载失败均保持主窗口可见，不记录确认。重复关闭请求会聚焦已有壳弹窗。覆盖更新保留标记，卸载删除标记。旧的 `background-notice-shown` 标记不会跳过此确认。关闭窗口不发送系统通知。托盘位图是 `resources/tray-windows.ico`，由 `pnpm run render:tray-icon` 从 `resources/icon-windows.svg` 按 16、20、24、32、40、48、64 像素分别渲染，打包为 `resources/tray.ico`。macOS 不提供菜单栏图标。
 
@@ -84,7 +84,7 @@ Windows 在整个运行期间常驻托盘图标。悬停提示为产品名，单
 
 Zerix 字母标识原稿位于 `resources/icon.svg`、`resources/icon-windows.svg` 和 `resources/icon-macos.svg`，安装器图案位于 `installer/assets/brand.svg`、`brand-dark.svg` 和 `uninstaller-sidebar.svg`；这些源文件都是不含文字、渐变和滤镜的扁平矢量图。`pnpm run render:brand-assets` 按各使用方需要的尺寸渲染全部已提交的 PNG，包括透明的 1024×1024 平台图标和 1× 与 2× 安装器横幅，并打包托盘 ICO。electron-builder 为 Windows 应用、安装程序和卸载程序生成多尺寸 ICO（[Windows 图标要求](https://learn.microsoft.com/en-us/windows/apps/design/iconography/app-icon-construction)）。安装页面在两种主题下使用匹配的图案；卸载程序的欢迎和完成页共用 `installer/assets/uninstaller-sidebar.png`，准备阶段将其转换为 164×314 BMP。
 
-打包后的产品名称为 Zerix Desktop，用于 macOS 应用包与可执行文件、Windows 可执行文件、快捷方式、安装程序和卸载条目、`dsh://` 协议注册、原生窗口标题以及 macOS 日志目录。应用 ID、决定 userData 与更新缓存位置的 `@deepseek-ai/dsh-desktop` 包名、`dsh` 命令和 `deepseek-harness-` 制品前缀保持不变，旨在让更新继续指向现有安装。Windows 安装程序在检查运行中的应用和校验已注册的安装目录时会识别更名前的 `DeepSeek Harness.exe`。卸载程序保留 `%APPDATA%\DeepSeek Harness` 目录，因为它可能属于其他安装。更名前的 Windows 安装更新时，electron-builder 安装程序模板会删除其 `DeepSeek Harness` 开始菜单和桌面快捷方式，并为新的可执行文件创建 `Zerix Desktop` 快捷方式；指向旧可执行文件的任务栏固定项不会迁移，需要重新固定。此类安装能否原地更新（包括 macOS 应用包文件夹名）在已安装的 Windows 和 macOS 更新验证完成前仍未确认。打包后的应用在 `resources/licenses/` 下包含未经修改的仓库 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`，其 Windows 版本资源和 macOS 应用包带有保留 DeepSeek 版权声明的版权行。Web 客户端保留共享构建标题；桌面端在原生窗口标题中替换每个文档标题的产品部分。
+打包后的产品名称为 Zerix Desktop，用于 macOS 应用包与可执行文件、Windows 可执行文件、快捷方式、安装程序和卸载条目、`zerix://` 协议注册、原生窗口标题以及 macOS 日志目录。应用 ID、决定 userData 与更新缓存位置的 `@deepseek-ai/dsh-desktop` 包名、`dsh` 命令和 `deepseek-harness-` 制品前缀保持不变，旨在让更新继续指向现有安装。Windows 安装程序在检查运行中的应用和校验已注册的安装目录时会识别更名前的 `DeepSeek Harness.exe`。卸载程序保留 `%APPDATA%\DeepSeek Harness` 目录，因为它可能属于其他安装。更名前的 Windows 安装更新时，electron-builder 安装程序模板会删除其 `DeepSeek Harness` 开始菜单和桌面快捷方式，并为新的可执行文件创建 `Zerix Desktop` 快捷方式；指向旧可执行文件的任务栏固定项不会迁移，需要重新固定。此类安装能否原地更新（包括 macOS 应用包文件夹名）在已安装的 Windows 和 macOS 更新验证完成前仍未确认。打包后的应用在 `resources/licenses/` 下包含未经修改的仓库 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`，其 Windows 版本资源和 macOS 应用包带有保留 DeepSeek 版权声明的版权行。Web 客户端保留共享构建标题；桌面端在原生窗口标题中替换每个文档标题的产品部分。
 
 快捷键覆盖保存在 `app.getPath('userData')/keybindings.json`，与 `DSH_HOME` 分离。主进程校验并串行保存修改后才发布已接受键位。读取失败保留上次接受的键位并阻止编辑，包括全部恢复；不可读和未来版本的文件保持不变。开发时可通过 `DSH_DESKTOP_USER_DATA_DIR` 隔离这些偏好，启动器会输出解析后的路径。格式和冲突语义见[快捷键服务](../../packages/client/shortcuts/README.zh.md)。
 
@@ -214,7 +214,7 @@ Web 侧的对应命令是 `pnpm run dev:web` 与 `pnpm run start:web`，见[开�
 
 API Key 输入框初始为空，并通过 `autocomplete="new-password"` 请求 Chromium 不要自动填入已保存的登录密码。
 
-重复启动和 `dsh://open` 会保持工作区隐藏，直到启动凭据检查或欢迎页操作允许进入。从 Welcome 进入时，键盘焦点落在文档上，不选中侧边栏控件；Tab 导航仍可使用。
+重复启动和 `zerix://open` 会保持工作区隐藏，直到启动凭据检查或欢迎页操作允许进入。从 Welcome 进入时，键盘焦点落在文档上，不选中侧边栏控件；Tab 导航仍可使用。
 
 Desktop 在 Host 启动后、打开工作区前检查模型 API Key 引用是否已配置。没有已配置的密钥时，欢迎窗口提供 API Key 页面。“保存并继续”通过现有凭证服务写入 DeepSeek 官方提供方配置的引用，然后打开工作区。“稍后配置”打开工作区，但不保存草稿或完成标记；下次进程启动时会重新检查凭证。“返回登录”回到入口并清空未保存的密钥和校验提示。保存或打开工作区期间，按钮保持原文案并禁用竞争操作。Desktop preload 标记使 Web 凭证弹窗不再显示，同时保留模型设置页和欢迎须知。
 
@@ -369,7 +369,7 @@ node apps/desktop/node_modules/pnpm/bin/pnpm.mjs --dir apps/desktop run test:upd
 
 仅向应用提供的 `dshOnboarding.hasApiKey()` preload 方法返回欢迎后端当前的 API Key 存在状态布尔值；原生登录与引导共用凭证发现逻辑，且只有受管理的应用主 frame 可以调用。
 
-登录会在系统浏览器中打开配置的平台页面。Host 负责 PKCE 和临时本机回调，在进入工作区前保存凭证，再将浏览器跳转到平台完成页。打开和复制的授权链接通过 `theme=light` 或 `theme=dark` 携带当前生效的 Desktop 主题；`system` 在执行操作时解析。即使平台页面随后批准，取消仍会撤销本地尝试。设置中的账号页面提供退出；没有独立 API Key 时，退出后返回欢迎窗。浏览器登录成功后，Welcome 切换到工作区但不激活应用；完成页的 dsh://open 链接负责将客户端置前。打包应用注册 dsh://open，只显示窗口而不传递凭证。macOS 开发启动器在 `.desktop-build/development` 下准备经临时签名的 `Harness Dev.app`，在 Info.plist 中声明 `dsh` 并注册到 Launch Services。它加载当前工作区，并记录选定的开发 home、浏览器数据路径和调试设置，以供冷启动使用。启动此应用会将其设为 `dsh://` 默认处理程序；启动打包应用会重新注册打包版处理程序。生成的应用包不包含账号 token，依赖工作区和已准备的运行环境继续存在。
+登录会在系统浏览器中打开配置的平台页面。Host 负责 PKCE 和临时本机回调，在进入工作区前保存凭证，再将浏览器跳转到平台完成页。打开和复制的授权链接通过 `theme=light` 或 `theme=dark` 携带当前生效的 Desktop 主题；`system` 在执行操作时解析。即使平台页面随后批准，取消仍会撤销本地尝试。设置中的账号页面提供退出；没有独立 API Key 时，退出后返回欢迎窗。浏览器登录成功后，Welcome 切换到工作区但不激活应用；完成页的 zerix://open 链接负责将客户端置前。打包应用注册 zerix://open，只显示窗口而不传递凭证。`zerix://prompt?text=<URL 编码文本>` 会打开新会话并把文本放入输入框；文本不会自动发送，由用户检查后按发送。文本为纯 Unicode，最多 4000 个字符；超长文本会被忽略而不是截断，控制字符和双向覆盖字符会被移除。工作区打开前收到的提示会等到工作区加载后再交付。旧的 `dsh://` 协议不再注册，因此上游 DeepSeek Harness 安装仍可使用它。macOS 开发启动器在 `.desktop-build/development` 下准备经临时签名的 `Harness Dev.app`，在 Info.plist 中声明 `zerix` 并注册到 Launch Services。它加载当前工作区，并记录选定的开发 home、浏览器数据路径和调试设置，以供冷启动使用。启动此应用会将其设为 `zerix://` 默认处理程序；启动打包应用会重新注册打包版处理程序。生成的应用包不包含账号 token，依赖工作区和已准备的运行环境继续存在。
 
 账号失效并返回 Welcome 时，主进程保留一次性通知，直到渲染器通过所属窗口的 IPC 领取。重新加载 Welcome 不会重复提示；主动退登和冷启动不会生成该通知。
 

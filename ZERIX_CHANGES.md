@@ -107,6 +107,32 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Cara mengembalikan:** hapus `modelOverrides` dan `fallbackModels` dari row tersebut. Untuk menghapus opsinya sekalian, kembalikan ketiga file `llm-deepseek-account` dari upstream.
 - **PR:** CORE-60.
 
+### Skema deeplink `zerix://` menggantikan `dsh://`
+
+- **Yang diubah:** Zerix Desktop mendaftarkan skema URL `zerix` dan tidak lagi mendaftarkan `dsh`, karena instalasi DeepSeek Harness upstream juga mengklaim `dsh` dan keduanya akan berebut. `zerix://open` berperilaku seperti `dsh://open` sebelumnya (menampilkan jendela, tetap menunggu pemeriksaan kredensial/welcome).
+- **Lokasi:** `apps/desktop/src/main.ts` (`setAsDefaultProtocolClient`, handler `open-url`), `apps/desktop/scripts/electron-builder-config.mjs` dan `apps/desktop/electron-builder.config.d.mts` (protocols), `apps/desktop/scripts/development-app.ts` (`CFBundleURLSchemes`), `apps/desktop/README.md`/`README.zh.md`.
+- **Yang tetap ada:** perintah CLI `dsh`, prefix IPC `dsh-desktop:`, path `.dsh`, nama paket, dan prefix artefak `deepseek-harness-`. Hanya skema URL yang berubah.
+- **Efek samping:** link `dsh://open` (misalnya dari halaman penyelesaian login platform) tidak lagi membuka Zerix; halaman itu harus memakai `zerix://open`. `apps/desktop/tests/macos-signature.spec.ts` masih mengharapkan `schemes: ['dsh']` dan harus diubah ke `['zerix']`.
+- **Cara mengembalikan:** ganti `zerix` kembali ke `dsh` di file-file di atas.
+- **PR:** CORE-85 (nomor PR menyusul).
+
+## Fitur baru (tidak ada di upstream)
+
+### Deeplink prompt `zerix://prompt?text=`
+
+- **Apa:** `zerix://prompt?text=<teks ter-encode URL>` membuka sesi BARU dengan teks terisi di composer. Teks dari URL tidak tepercaya: tidak pernah dikirim otomatis, pengguna memeriksanya dan menekan kirim. Teks maksimal 4000 karakter (lebih panjang ditolak, bukan dipotong, lalu diperlakukan sebagai `zerix://open`); karakter kontrol dan bidi override dibuang; URL lebih dari 16384 karakter diabaikan.
+- **File milik Zerix:**
+  - `apps/desktop/src/deeplink.ts`: parser, pencari argumen argv, dan inbox satu-slot (prompt terbaru menang).
+  - `apps/desktop/tests/deeplink.spec.ts` dan `packages/client/ui-brand-official/tests/deeplink-prompt.client.spec.ts`.
+- **File upstream yang disentuh (titik konflik):**
+  - `apps/desktop/src/main.ts`: import baru di akhir daftar import; blok `// Zerix: deeplink prompt` di akhir modul (inbox, `handleDeeplink`, callback second-instance) dan blok yang sama sebelum `createMainWindow()` di `main()` (handler IPC `deeplinkTake`, cold start dari `process.argv`). Baris yang diubah: `setAsDefaultProtocolClient` dan handler `open-url`.
+  - `apps/desktop/src/single-instance.ts` dan `tests/single-instance.spec.ts`: listener `second-instance` kini meneruskan `argv`.
+  - `apps/desktop/src/ipc.ts`: dua kunci baru di akhir `DESKTOP_IPC` (`deeplinkTake`, `deeplinkAvailable`) dan anggota opsional `deeplink` di akhir `DshDesktopProductApi`.
+  - `apps/desktop/src/preload-app.ts`: `deeplink` di akhir `createProductApi()`.
+  - `packages/client/ui-brand-official/src/client/index.ts`: blok di akhir `apply()` yang menarik prompt dan memanggil `uiWorkspace.startSession(undefined, { prompt, clearPreviousDraft: true })`; `package.json` mendapat devDependency `dsh-client-ui-workspace` (hanya untuk tipe).
+- **Cara mengembalikan:** hapus `deeplink.ts`, kedua spec, dan blok `// Zerix: deeplink prompt` di file-file di atas, serta dua kunci IPC dan anggota `deeplink`.
+- **PR:** CORE-85 (nomor PR menyusul).
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.
