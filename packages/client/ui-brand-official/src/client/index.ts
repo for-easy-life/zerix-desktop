@@ -40,7 +40,8 @@ export function apply(ctx: ClientContext): void {
     for (const [ns, dict] of Object.entries(indonesianDictionaries)) {
       scope.effect(() => scope.locale.register(ns, 'id', dict), `ui-brand-official: Indonesian ${ns}`)
     }
-  })  // Zerix: deeplink prompt
+  })
+  // Zerix: deeplink prompt
   type Carrier = { dshDesktop?: { protocolVersion: number; deeplink?: DesktopDeeplinkBridge } }
   const carrier = (globalThis as typeof globalThis & Carrier).dshDesktop
   const deeplink = carrier?.protocolVersion === 1 ? carrier.deeplink : undefined

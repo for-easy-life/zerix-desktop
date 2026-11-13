@@ -1319,7 +1319,7 @@ async function main(): Promise<void> {
   if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient(DEEPLINK_SCHEME)
   app.on('open-url', (event, url) => {
     event.preventDefault()
-    handleDeeplink(url)
+    if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
   })
 
   app.on('activate', (_event, hasVisibleWindows) => {
@@ -1387,6 +1387,7 @@ async function main(): Promise<void> {
     focusPrimaryWindow()
     return true
   }
+  deeplinkHandlerReady = true
   // Windows and Linux cold start: the renderer's first take() finds the prompt.
   const coldStartLink = findDeeplinkArgument(process.argv)
   const coldStartAction = coldStartLink === undefined ? undefined : parseDeeplink(coldStartLink)
@@ -1449,6 +1450,25 @@ async function main(): Promise<void> {
 const deeplinkInbox = createDeeplinkInbox()
 /** Assigned by `main()`; @returns false when the URL is not a Zerix deeplink. */
 let handleDeeplink = (_url: string): boolean => false
+let deeplinkHandlerReady = false
+
+/** Routes a macOS `open-url` link; before `main()` assigns `handleDeeplink`, only a prompt is queued (the window opens anyway). */
+function routeDeeplink(url: string): void {
+  if (deeplinkHandlerReady) {
+    handleDeeplink(url)
+    return
+  }
+  const action = parseDeeplink(url)
+  if (action?.kind === 'prompt') deeplinkInbox.put(action.text)
+}
+
+// Electron delivers a cold-start `open-url` before `ready`; the listener must exist by `will-finish-launching`.
+app.on('will-finish-launching', () => {
+  app.on('open-url', (event, url) => {
+    event.preventDefault()
+    routeDeeplink(url)
+  })
+})
 
 const ownsDesktopInstance = claimDesktopSingleInstance(app, (argv) => {
   // Zerix: deeplink prompt

@@ -199,6 +199,7 @@ it.each([false, true])('starts welcome onboarding without carrying update focus 
   state.beforeWelcome.mockReturnValueOnce(loading.promise)
   const activate = () => {
     state.appListeners.get('second-instance')!({}, [])
+    state.appListeners.get('will-finish-launching')!()
     state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'zerix://open')
   }
   await import('../src/main.ts')
@@ -297,6 +298,7 @@ it.each([false, true])('starts welcome onboarding without carrying update focus 
   expect(state.focusWorkspace).not.toHaveBeenCalled()
   expect(state.moveTopWorkspace).not.toHaveBeenCalled()
   expect(state.openDevTools).not.toHaveBeenCalled()
+  state.appListeners.get('will-finish-launching')!()
   state.appListeners.get('open-url')!({ preventDefault: vi.fn() }, 'zerix://open')
   expect(state.showWorkspace).toHaveBeenCalledOnce()
   expect(state.focusWorkspace).toHaveBeenCalledOnce()

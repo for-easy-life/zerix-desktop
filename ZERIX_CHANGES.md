@@ -169,7 +169,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `apps/desktop/src/deeplink.ts`: parser, pencari argumen argv, dan inbox satu-slot (prompt terbaru menang).
   - `apps/desktop/tests/deeplink.spec.ts` dan `packages/client/ui-brand-official/tests/deeplink-prompt.client.spec.ts`.
 - **File upstream yang disentuh (titik konflik):**
-  - `apps/desktop/src/main.ts`: import baru di akhir daftar import; blok `// Zerix: deeplink prompt` di akhir modul (inbox, `handleDeeplink`, callback second-instance) dan blok yang sama sebelum `createMainWindow()` di `main()` (handler IPC `deeplinkTake`, cold start dari `process.argv`). Baris yang diubah: `setAsDefaultProtocolClient` dan handler `open-url`.
+  - `apps/desktop/src/main.ts`: import baru di akhir daftar import; blok `// Zerix: deeplink prompt` di akhir modul (inbox, `handleDeeplink`, listener awal `will-finish-launching` yang mendaftarkan `open-url` agar link cold start macOS tidak hilang sebelum `ready`, callback second-instance) dan blok yang sama sebelum `createMainWindow()` di `main()` (handler IPC `deeplinkTake`, cold start dari `process.argv`). Baris upstream yang diubah: hanya `setAsDefaultProtocolClient`; handler `open-url` upstream tetap utuh (pemeriksaan `dsh://open` tidak lagi cocok).
   - `apps/desktop/src/single-instance.ts` dan `tests/single-instance.spec.ts`: listener `second-instance` kini meneruskan `argv`.
   - `apps/desktop/src/ipc.ts`: dua kunci baru di akhir `DESKTOP_IPC` (`deeplinkTake`, `deeplinkAvailable`) dan anggota opsional `deeplink` di akhir `DshDesktopProductApi`.
   - `apps/desktop/src/preload-app.ts`: `deeplink` di akhir `createProductApi()`.
