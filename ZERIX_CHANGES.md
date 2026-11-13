@@ -107,6 +107,28 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Cara mengembalikan:** hapus `modelOverrides` dan `fallbackModels` dari row tersebut. Untuk menghapus opsinya sekalian, kembalikan ketiga file `llm-deepseek-account` dari upstream.
 - **PR:** CORE-60.
 
+## Fitur baru (tidak ada di upstream)
+
+### Settings "Koneksi MCP" (kelola server MCP dari aplikasi)
+
+- **Apa:** section Settings baru untuk tambah, edit, hapus, dan import JSON server MCP (stdio seperti `npx`, dan Streamable HTTP). Server jalan langsung tanpa restart lewat plugin hub yang memuat `@deepseek-ai/dsh-mcp-client` upstream sebagai child per server. Field secret (env/header) ditandai secret dan disimpan di `cordis.patch.yml` profil (bukan keychain). Section hanya tampil kalau toggle "Tampilkan tampilan coding" (developer tools) di Settings → Umum aktif (default aktif).
+- **File milik Zerix (aman saat merge upstream):** `packages/client/ui-mcp-connections/**`.
+- **File upstream yang disentuh (titik konflik):**
+  - `packages/bundle/web-app/cordis.patch.yml`: row baru `ui-mcp-connections` (`@deepseek-ai/dsh-client-ui-mcp-connections`) setelah `ui-brand-official`.
+  - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-client-ui-mcp-connections` (`workspace:*`).
+  - `packages/client/README.md`: satu baris tabel untuk `ui-mcp-connections/`.
+  - `packages/client/README.zh.md`: baris tabel yang sama dalam bahasa Chinese.
+  - `packages/client/README.i18n.yaml`: hash `/client-web-gui-browser-half/packages` (en dan zh) diperbarui mengikuti tabel.
+  - `packages/preset/agent-preset/skills/cordis-composition-reference/references/packages.md`: baris paket `ui-mcp-connections` ditambahkan.
+  - `pnpm-lock.yaml`: entri importer untuk paket baru.
+  - `scripts/package-dependency-policy.ts`: `@deepseek-ai/dsh-mcp-client` ditambahkan ke `PEER_REQUIRED_HOST_EXPORTS` (`apply`, `Config`, `inject`, `name`) supaya satu registry `serverName` dipakai bersama.
+  - `scripts/verify-package-readme-model-experience.ts`: entri `packages/client/ui-mcp-connections` (`kind: 'indirect'`) di `SENTENCE_MODEL_EXPERIENCE`.
+  - `tsconfig.base.json`: path alias `@deepseek-ai/dsh-client-ui-mcp-connections`.
+  - `tsconfig.client.json`: reference ke `ui-mcp-connections/tsconfig.client.json`.
+  - `tsconfig.host.json`: reference ke `ui-mcp-connections/tsconfig.host.json`.
+- **Cara mengembalikan:** hapus baris di `packages/bundle/web-app/cordis.patch.yml` + dependency di `packages/bundle/web-app/package.json`, lalu package-nya.
+- **PR:** CORE-82 (nomor PR menyusul).
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.
