@@ -15,6 +15,7 @@ import {
   ipcMain,
   Menu,
   powerMonitor,
+  powerSaveBlocker,
   nativeImage,
   nativeTheme,
   net,
@@ -65,6 +66,12 @@ import { DesktopQuitConfirmation } from './quit-confirmation.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 import { desktopWindowTitle } from './window-title.ts'
+import { DesktopKeepAwake, loadWindowsExecutionStateBlocker, type DesktopPowerBlocker } from './keep-awake.ts'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import {
+  DesktopStartup, ZERIX_HIDDEN_LAUNCH_ARG, loginItemBackend, powershellStartupTaskRunner, storeStartupTaskBackend,
+} from './zerix-startup.ts'
 import { DEEPLINK_SCHEME, createDeeplinkInbox, findDeeplinkArgument, parseDeeplink } from './deeplink.ts'
 
 let focusPrimaryWindow = (): void => {}
@@ -710,6 +717,53 @@ async function main(): Promise<void> {
   const shortcuts = installDesktopShortcuts(() => mainWindow, app.getPath('userData'),
     process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'windows' : 'linux', () => { refreshApplicationMenu() }, window => updateOverlays.input(window))
   app.on('will-quit', () => { shortcuts.dispose() })
+  // Zerix: keep-awake (one block; keep it contiguous for clean upstream syncs).
+  let keepAwakeBlocker: DesktopPowerBlocker = powerSaveBlocker
+  if (process.platform === 'win32') {
+    try {
+      keepAwakeBlocker = await loadWindowsExecutionStateBlocker()
+    } catch (error) {
+      console.warn('dsh desktop: SetThreadExecutionState unavailable; falling back to powerSaveBlocker', error)
+    }
+  }
+  const keepAwake = new DesktopKeepAwake({
+    path: join(app.getPath('userData'), 'desktop', 'keep-awake.json'), blocker: keepAwakeBlocker,
+  })
+  app.on('will-quit', () => { keepAwake.dispose() })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeGet, (event) => {
+    assertProductSender(event)
+    return keepAwake.enabled()
+  })
+  ipcMain.handle(DESKTOP_IPC.keepAwakeSet, (event, enabled: unknown) => {
+    assertProductSender(event)
+    if (typeof enabled !== 'boolean') throw new TypeError('dsh desktop: keep-awake requires a boolean')
+    return keepAwake.set(enabled)
+  })
+  // Zerix: run at login (one block; keep it contiguous for clean upstream syncs).
+  const startupBackend = process.platform === 'win32' && app.isPackaged
+    ? process.windowsStore
+      ? storeStartupTaskBackend(powershellStartupTaskRunner(
+        (file, args) => promisify(execFile)(file, args, { windowsHide: true, timeout: 15_000 })))
+      : loginItemBackend(app)
+    : undefined
+  const desktopStartup = new DesktopStartup({
+    markerPath: join(app.getPath('userData'), 'desktop', 'startup.json'), backend: startupBackend,
+  })
+  void desktopStartup.applyDefault()
+  let zerixLaunchHidden = process.platform === 'win32' && process.argv.includes(ZERIX_HIDDEN_LAUNCH_ARG)
+  ipcMain.handle(DESKTOP_IPC.startupGet, (event) => {
+    assertProductSender(event)
+    return desktopStartup.state()
+  })
+  ipcMain.handle(DESKTOP_IPC.startupSet, (event, enabled: unknown) => {
+    assertProductSender(event)
+    if (typeof enabled !== 'boolean') throw new TypeError('dsh desktop: startup requires a boolean')
+    return desktopStartup.set(enabled)
+  })
+  ipcMain.handle(DESKTOP_IPC.startupOpenSettings, async (event) => {
+    assertProductSender(event)
+    if (process.platform === 'win32') await shell.openExternal('ms-settings:startupapps')
+  })
 
   ipcMain.handle(DESKTOP_IPC.boot, async (event) => {
     assertDesktopSender(event, ['app'])
@@ -1148,8 +1202,12 @@ async function main(): Promise<void> {
     const window = mainWindow ?? createMainWindow()
     await navigateMain(applicationUrl)
     if (isQuitting() || recovery.active || window.isDestroyed()) return
-    if (activate) window.show()
-    else window.showInactive()
+    const zerixStayHidden = zerixLaunchHidden && welcomeWindow === undefined // Zerix: launched at login, stay in the tray
+    zerixLaunchHidden = false
+    if (!zerixStayHidden) { // Zerix: otherwise the tray or a relaunch reveals the window
+      if (activate) window.show()
+      else window.showInactive()
+    }
     enteredWorkspace = true
     if (welcomeWindow !== undefined) {
       welcomeWindow.close()

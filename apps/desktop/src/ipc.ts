@@ -31,6 +31,11 @@ export const DESKTOP_IPC = {
   windowFullscreen: 'dsh-desktop:window-fullscreen',
   windowsAppearance: 'dsh-desktop:windows-appearance',
   windowsMenu: 'dsh-desktop:windows-menu',
+  keepAwakeGet: 'dsh-desktop:keep-awake-get',
+  keepAwakeSet: 'dsh-desktop:keep-awake-set',
+  startupGet: 'dsh-desktop:startup-get',
+  startupSet: 'dsh-desktop:startup-set',
+  startupOpenSettings: 'dsh-desktop:startup-open-settings',
   // Zerix: deeplink prompt
   deeplinkTake: 'dsh-desktop:deeplink-take',
   deeplinkAvailable: 'dsh-desktop:deeplink-available',
@@ -87,6 +92,28 @@ export interface DshDesktopProductApi {
     open(): Promise<void>
     subscribe(listener: (state: DesktopUpdatePresentation) => void): () => void
   }
+  /** Device-local preference that stops the computer from idle-sleeping while Desktop runs. */
+  readonly keepAwake: {
+    /** @returns whether the computer is currently kept awake. */
+    enabled(): Promise<boolean>
+    /**
+     * @param enabled - Requested state.
+     * @returns the state Desktop applied; rejects when it could not be saved.
+     */
+    setEnabled(enabled: boolean): Promise<boolean>
+  }
+  /** Zerix-only preference to open Desktop in the tray when the user signs in to Windows. */
+  readonly startup: {
+    /** @returns whether open-at-login is supported, enabled, or turned off by the user in Windows Settings. */
+    state(): Promise<DesktopStartupState>
+    /**
+     * @param enabled - Requested state.
+     * @returns the state read back after writing; rejects when it could not be changed.
+     */
+    setEnabled(enabled: boolean): Promise<DesktopStartupState>
+    /** Opens the Windows Startup apps settings page; does nothing on other platforms. */
+    openSettings(): Promise<void>
+  }
   // Zerix: deeplink prompt
   readonly deeplink?: {
     /** @returns the pending `zerix://prompt` text and clears it, or undefined when none is pending. */
@@ -111,4 +138,14 @@ export function assertDesktopSender(event: IpcMainInvokeEvent, hostnames: readon
   if (url.protocol !== `${SCHEME}:` || !hostnames.includes(url.hostname)) {
     throw new Error('dsh desktop: rejected IPC from an unowned renderer')
   }
+}
+
+// Zerix: lives here so the client-project preload can type it without importing the main-process module.
+/** Startup state shown by the settings row. */
+export interface DesktopStartupState {
+  /** False on platforms or builds that cannot register a login item. */
+  readonly supported: boolean
+  readonly enabled: boolean
+  /** True when the user turned startup off in Windows Settings, which the app cannot undo. */
+  readonly blockedByUser: boolean
 }

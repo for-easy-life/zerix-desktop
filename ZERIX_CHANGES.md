@@ -1,10 +1,19 @@
 # Perubahan Zerix Desktop dari Upstream DeepSeek Harness
 
-Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Desktop dibanding upstream DeepSeek Harness. Tujuannya: siapa pun yang sync upstream, debug, atau mau mengembalikan fitur tahu persis apa yang sengaja dimatikan, di mana, dan kenapa.
+Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSeek Harness: yang disembunyikan (hide), yang diubah, dan fitur baru yang tidak ada di upstream. Tujuannya: saat merge tag DSH berikutnya, siapa pun tahu persis file mana yang milik Zerix, file upstream mana yang kita sentuh, dan konflik mana yang harus dipertahankan versi Zerix-nya. Juga untuk debug atau mengembalikan fitur.
 
 ## Aturan
 
-- Setiap PR yang menyembunyikan atau mengubah perilaku/tampilan upstream **wajib** menambah atau memperbarui entri di dokumen ini dalam PR yang sama.
+- Setiap PR yang menyembunyikan, mengubah, atau **menambah fitur baru** **wajib** menambah atau memperbarui entri di dokumen ini dalam PR yang sama.
+- Untuk fitur baru, pisahkan **file baru milik Zerix** (aman, tidak bentrok dengan upstream) dari **file upstream yang disentuh** (titik rawan konflik saat merge tag DSH), dan jelaskan apa yang ditambahkan di tiap file upstream itu.
+- **Tambahan Zerix selalu di paling bawah.** Di file upstream, kode Zerix ditaruh di paling bawah blok yang relevan atau sebagai satu blok utuh, jangan diselipkan di tengah kode upstream:
+  - key baru di akhir objek (kamus locale, `DESKTOP_IPC`, dll.);
+  - registrasi baru di akhir `apply()`;
+  - import baru di baris tersendiri di akhir daftar import;
+  - logika di satu blok yang diberi komentar `// Zerix: ...`.
+
+  Baris upstream jangan diubah kalau bisa ditambah di bawahnya. UI tambahan Zerix juga tampil di paling bawah (misalnya `order` lebih besar dari semua row upstream). Saat sync tag DSH, posisi ini **dipertahankan**: upstream masuk di atas, tambahan Zerix tetap di paling bawah. Dengan begitu konflik merge cuma muncul di ujung blok dan gampang diselesaikan.
+- **Pengaturan khusus Zerix masuk ke section Settings "Lanjutan"** (en "Advanced", zh "高级"; id `advanced`, `order: 1000`, jadi paling bawah di menu Settings). Section ini cuma berisi pengaturan baru di luar bawaan DSH. Jangan taruh pengaturan Zerix di section upstream (General, Models, dll.). Setiap pengaturan di sini wajib punya teks dalam 3 bahasa: `en`, `zh`, dan `id` (`ui-brand-official/src/client/locale-id.ts`).
 - Hide dilakukan di sisi consumer (berhenti me-render slot, memfilter id, atau komponen `return null`). Registrasi plugin, kontrak slot, data, dan ekspor upstream dibiarkan, supaya fitur bisa dikembalikan dengan satu perubahan kecil dan diff terhadap upstream tetap minim.
 - Format entri: apa yang disembunyikan/diubah, lokasi kode, apa yang tetap ada, cara mengembalikan, dan PR.
 
@@ -112,11 +121,46 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 - **Yang diubah:** Zerix Desktop mendaftarkan skema URL `zerix` dan tidak lagi mendaftarkan `dsh`, karena instalasi DeepSeek Harness upstream juga mengklaim `dsh` dan keduanya akan berebut. `zerix://open` berperilaku seperti `dsh://open` sebelumnya (menampilkan jendela, tetap menunggu pemeriksaan kredensial/welcome).
 - **Lokasi:** `apps/desktop/src/main.ts` (`setAsDefaultProtocolClient`, handler `open-url`), `apps/desktop/scripts/electron-builder-config.mjs` dan `apps/desktop/electron-builder.config.d.mts` (protocols), `apps/desktop/scripts/development-app.ts` (`CFBundleURLSchemes`), `apps/desktop/README.md`/`README.zh.md`.
 - **Yang tetap ada:** perintah CLI `dsh`, prefix IPC `dsh-desktop:`, path `.dsh`, nama paket, dan prefix artefak `deepseek-harness-`. Hanya skema URL yang berubah.
-- **Efek samping:** link `dsh://open` (misalnya dari halaman penyelesaian login platform) tidak lagi membuka Zerix; halaman itu harus memakai `zerix://open`. `apps/desktop/tests/macos-signature.spec.ts` masih mengharapkan `schemes: ['dsh']` dan harus diubah ke `['zerix']`.
+- **Efek samping:** link `dsh://open` (misalnya dari halaman penyelesaian login platform) tidak lagi membuka Zerix; halaman itu harus memakai `zerix://open`.
 - **Cara mengembalikan:** ganti `zerix` kembali ke `dsh` di file-file di atas.
 - **PR:** CORE-85 (nomor PR menyusul).
 
 ## Fitur baru (tidak ada di upstream)
+
+### Toggle "Biarkan komputer tetap menyala" (keep awake)
+
+- **Yang ditambah:** toggle di Settings → **Lanjutan** (section baru `advanced`, `order: 1000`, isinya baru toggle ini), default mati. Section Lanjutan cuma muncul di app desktop. Kalau ON, OS ditahan supaya tidak idle-sleep selama Zerix terbuka; setting power plan OS tidak diubah. Di macOS/Linux layar tetap boleh mati; di Windows layar ikut ditahan menyala (lihat di bawah). Di Windows lewat `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)` via `koffi` (request kategori `SYSTEM` + `DISPLAY`). `DISPLAY` ditambah karena di laptop Modern Standby yang pakai baterai, Windows memutus request `SYSTEM`/`EXECUTION` ~5 menit setelah sleep timeout, sedangkan request `DISPLAY` tidak diputus; keputusan Aziz: selalu aktif di Windows, tanpa opsi tambahan, karena user awam, karena `powerSaveBlocker` `prevent-app-suspension` di Windows hanya jadi request `EXECUTION` yang tidak menahan sleep di laptop Modern Standby; kalau `koffi` gagal di-load, fallback ke `powerSaveBlocker`. macOS/Linux tetap Electron `powerSaveBlocker` `prevent-app-suspension`. Ada warning saat ON (baterai lebih boros, tutup lid tetap sleep, di Windows layar juga tetap menyala). Status disimpan di `<userData>/desktop/keep-awake.json` dan dilepas saat app keluar. Hanya muncul di app desktop, tidak di web.
+- **File baru milik Zerix:** `apps/desktop/src/keep-awake.ts`, `apps/desktop/tests/keep-awake.spec.ts`, `packages/client/ui-settings-general/src/client/KeepAwakeRow.tsx`, `KeepAwakeRow.module.css`, `AdvancedSection.tsx`, `AdvancedSection.module.css`.
+- **File upstream yang disentuh (cek saat merge tag DSH):**
+  - `apps/desktop/src/ipc.ts`: channel `keepAwakeGet`/`keepAwakeSet` di akhir `DESKTOP_IPC`, field `keepAwake` di akhir `DshDesktopProductApi`.
+  - `apps/desktop/src/preload-app.ts`: objek `keepAwake` di akhir `createProductApi()`.
+  - `apps/desktop/src/main.ts`: import `powerSaveBlocker` + `DesktopKeepAwake` + `loadWindowsExecutionStateBlocker`; satu blok `// Zerix: keep-awake` berisi pemilihan blocker per platform, konstruksi service + `will-quit` dispose, dan dua `ipcMain.handle`.
+  - `apps/desktop/package.json` + `pnpm-lock.yaml`: `koffi` 3.1.1 pindah dari `devDependencies` ke `dependencies` (supaya ikut ke paket rilis dan lolos cek packaged-imports bundle main). File `.node`-nya sudah tercakup pola `asarUnpack` yang ada.
+  - `packages/client/ui-settings-general/src/client/index.ts`: import di akhir daftar import, dan blok `// Zerix` di akhir `apply()` yang mendaftarkan section `settings.section` id `advanced` (pakai carrier sendiri `keepAwakeCarrier`). Baris upstream nggak diubah.
+  - `packages/client/ui-settings-general/src/types.ts`: interface `DesktopKeepAwakeBridge`.
+  - `packages/client/ui-settings-general/src/client/locales.ts`: key `keepAwake.*` dan `advanced.nav` di akhir objek `en` dan `zh`.
+  - Test: `apps/desktop/tests/update-presentation.spec.ts`, `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `components.client.spec.tsx`.
+- **Milik Zerix (bukan upstream):** `packages/client/ui-brand-official/src/client/locale-id.ts` berisi key `keepAwake.*` dan `advanced.nav` ("Lanjutan") versi Indonesia.
+- **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh.
+- **PR:** #85.
+
+### Toggle "Jalankan Zerix saat komputer menyala" (run at login)
+
+- **Yang ditambah:** toggle di Settings → **Lanjutan**, tepat di bawah keep-awake, default ON. Default ON diterapkan sekali saja lewat marker `<userData>/desktop/startup.json` (`{ "defaultApplied": true }`, baru ditulis setelah dibaca ulang dan terbukti aktif atau diblokir user; kalau belum, dicoba lagi di launch berikutnya), jadi pilihan OFF dari user bertahan setelah restart dan update. Hanya Windows: NSIS lewat `app.setLoginItemSettings` dengan argumen `--zerix-hidden` (saat dijalankan karena login, Zerix langsung mulai tersembunyi di tray; window baru muncul lewat tray atau saat Zerix dibuka lagi); MSIX Store lewat `StartupTask` `SlackStartup` di manifest (`appx.addAutoLaunchExtension`, TaskId di-hardcode electron-builder 26) yang dibaca/diubah lewat helper PowerShell WinRT. Jalur MSIX belum diverifikasi di paket MSIX asli. Kalau user mematikannya di Windows Settings (`DisabledByUser`), app tidak bisa menyalakannya lagi: switch dikunci, tampil catatan dan tombol yang membuka `ms-settings:startupapps`. macOS/dev build: baris tampil tapi switch nonaktif. Docker/web: section Lanjutan tidak tampil (tidak berubah).
+- **File baru milik Zerix:** `apps/desktop/src/zerix-startup.ts`, `apps/desktop/tests/zerix-startup.spec.ts`, `packages/client/ui-settings-general/src/client/StartupRow.tsx` (memakai ulang `KeepAwakeRow.module.css`).
+- **File upstream yang disentuh (cek saat merge tag DSH):**
+  - `apps/desktop/src/ipc.ts`: channel `startupGet`/`startupSet`/`startupOpenSettings` di akhir `DESKTOP_IPC`, field `startup` di akhir `DshDesktopProductApi`, dan interface `DesktopStartupState` di akhir file (ditaruh di sini karena `ipc.ts`/`preload-app.ts` masuk project client dan tidak boleh meng-import modul main-process `zerix-startup.ts`).
+  - `apps/desktop/src/preload-app.ts`: objek `startup` di akhir `createProductApi()`, `import type` `DesktopStartupState` dari `./ipc.ts` di akhir daftar import.
+  - `apps/desktop/src/main.ts`: import baru di akhir daftar import; satu blok `// Zerix: run at login` setelah blok keep-awake (pemilihan backend, marker default, tiga `ipcMain.handle`, flag `zerixLaunchHidden`); satu-satunya baris upstream yang diubah ada di `enterWorkspace` (`window.show()`/`showInactive()` dilewati saat launch tersembunyi dan tidak ada welcome window; flag selalu dipakai habis di `enterWorkspace` pertama, jadi sign-in tetap menampilkan window; diberi komentar `// Zerix: launched at login, stay in the tray`).
+  - `apps/desktop/scripts/electron-builder-config.mjs`: `addAutoLaunchExtension: true` di akhir blok `appx`.
+  - `packages/client/ui-settings-general/src/types.ts`: `DesktopStartupView` dan `DesktopStartupBridge` di akhir file.
+  - `packages/client/ui-settings-general/src/client/AdvancedSection.tsx`: render `StartupRow` di bawah `KeepAwakeRow` bila carrier menyediakan `startup`.
+  - `packages/client/ui-settings-general/src/client/index.ts`: hanya di dalam blok `// Zerix` (carrier ikut membawa `startup`, di-inject bersama `bridge`).
+  - `packages/client/ui-settings-general/src/client/locales.ts`: key `startup.*` di akhir objek `en` dan `zh`.
+  - Test: `apps/desktop/tests/installer-packaging.spec.ts` (ekspektasi `appx`), `update-presentation.spec.ts`, `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `components.client.spec.tsx`.
+- **Milik Zerix (bukan upstream):** `packages/client/ui-brand-official/src/client/locale-id.ts` berisi key `startup.*` versi Indonesia.
+- **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh (termasuk mengembalikan `show()`/`showInactive()` di `enterWorkspace` dan menghapus `addAutoLaunchExtension`).
+- **PR:** #89.
 
 ### Deeplink prompt `zerix://prompt?text=`
 
@@ -137,9 +181,9 @@ Dokumen ini mencatat semua yang disembunyikan (hide) atau diubah di Zerix Deskto
 
 Ringkasan per PR. Detail ada di PR masing-masing.
 
-- **Brand dan identitas:** produk dan shell berganti nama jadi Zerix Desktop (#16, #46, #64); teks DeepSeek yang terlihat user diganti Zerix (#59, #66, #67); paket library di-scope-rename ke `@foreasylife/zerix-*` (#48); paket provider memakai identitas Zerix (#51); profile, manifest, dan application identifier diganti (#53); URL scheme `zerix`, `zerix-app`, `zerix-resource` menggantikan scheme `dsh` (#56); nama executable `zerix` dengan alias `zrx` (#60, #62); slogan hero jadi "For an Easier Life" (#70); logo sidebar dan sesi kosong memakai simbol For Easy Life (#78).
-- **Bahasa:** bahasa produk hanya English (default) dan Bahasa Indonesia; Chinese di runtime dihapus (#55); lapisan dokumen Chinese dihapus dari repo (#54).
+- **Brand dan identitas:** produk dan shell berganti nama jadi Zerix Desktop (#16, #46, #64); teks DeepSeek yang terlihat user diganti Zerix (#59, #66, #67); paket library di-scope-rename ke `@foreasylife/zerix-*` (#48); paket provider memakai identitas Zerix (#51); profile, manifest, dan application identifier diganti (#53); URL scheme `zerix`, `zerix-app`, `zerix-resource` menggantikan scheme `dsh` (#56); nama executable `zerix` dengan alias `zrx` (#60, #62); slogan hero jadi "For an Easier Life" (#70); logo sidebar dan sesi kosong memakai simbol For Easy Life (#78); teks About desktop (panel About macOS dan dialog About Windows, key `aboutCredits` di `apps/desktop/src/locale.ts`) jadi "Product of "For Easy Life" Company" di semua bahasa; atribusi DeepSeek/MIT tetap ada di `resources/licenses/LICENSE`, `THIRD_PARTY_NOTICES.md`, dan metadata `copyright` electron-builder (#90).
+- **Bahasa:** bahasa produk hanya English (default) dan Bahasa Indonesia; Chinese di runtime dihapus (#55); lapisan dokumen Chinese dihapus dari repo (#54); Bahasa Indonesia dikirim sebagai language pack official di `ui-brand-official` (#84).
 - **Akun, model, dan layanan:** Foreasylife Account diarahkan ke `foreasy.life` secara default (#68); plan Zerix ditampilkan dan paket/kredit dijual lewat Subscribe (#71); provider opencode diaktifkan untuk inference BYOK (#61); origin Platform dan inference dipilih saat build (#76); web search lewat proxy akun secara default (#77).
 - **Feedback:** menu More → Feedback membuka form Jira Zerix apa adanya, tanpa prefill uid/versi/device; sebelumnya membuka form Feishu DeepSeek (#79).
 - **Distribusi:** target packaging MSIX (#65); paket Store memakai akun Partner Center For Easy Life (#74); target minimum Windows 10 1809 untuk MSIX (#80); rilis 0.3.0-rc.1, 0.3.0-rc.2, 0.3.0 (#73, #75).
-- **Repo dan legal:** semua workflow GitHub Actions dihapus (#12); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).
+- **Repo dan legal:** root `AGENTS.md` (dibaca juga lewat symlink `CLAUDE.md`) ditambah section "Zerix fork changes log" di paling bawah, yang mewajibkan AI agent mengisi dokumen ini di setiap PR; batas kata `AGENTS.md` di `scripts/doc-budgets.manifest.json` naik dari 2080 ke 2100 untuk section itu (#85); semua workflow GitHub Actions dihapus (#12); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).

@@ -10,6 +10,7 @@ import { syncNativeTheme } from './preload-theme.ts'
 import { syncWindowsAppearance } from './preload-windows.ts'
 import { installMandatoryUpdateOverlay } from './preload-mandatory-overlay.ts'
 import { createDesktopBrowserBridge } from './preload-browser.ts'
+import type { DesktopStartupState } from './ipc.ts'
 
 function createProductApi(): DshDesktopProductApi {
   return {
@@ -55,6 +56,15 @@ function createProductApi(): DshDesktopProductApi {
         ipcRenderer.on(DESKTOP_IPC.updatesPresentation, handle)
         return () => { ipcRenderer.off(DESKTOP_IPC.updatesPresentation, handle) }
       },
+    },
+    keepAwake: {
+      enabled: () => ipcRenderer.invoke(DESKTOP_IPC.keepAwakeGet) as Promise<boolean>,
+      setEnabled: enabled => ipcRenderer.invoke(DESKTOP_IPC.keepAwakeSet, enabled) as Promise<boolean>,
+    },
+    startup: {
+      state: () => ipcRenderer.invoke(DESKTOP_IPC.startupGet) as Promise<DesktopStartupState>,
+      setEnabled: enabled => ipcRenderer.invoke(DESKTOP_IPC.startupSet, enabled) as Promise<DesktopStartupState>,
+      openSettings: () => ipcRenderer.invoke(DESKTOP_IPC.startupOpenSettings) as Promise<void>,
     },
     // Zerix: deeplink prompt
     deeplink: {
