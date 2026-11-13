@@ -115,6 +115,41 @@ it('does not re-enable after the marker exists, so a later user OFF survives', a
   expect((await startup.state()).enabled).toBe(false)
 })
 
+it('writes the default even when the first read already claims enabled', async () => {
+  const backend = {
+    read: vi.fn(async () => ({ enabled: true, blockedByUser: false })),
+    write: vi.fn(async (_enabled: boolean) => {}),
+  }
+  await new DesktopStartup({ markerPath, backend }).applyDefault()
+  expect(backend.write).toHaveBeenCalledWith(true)
+  expect(existsSync(markerPath)).toBe(true)
+})
+
+it('leaves no marker and logs when the read-back is still disabled, then retries next launch', async () => {
+  const log = vi.fn()
+  const backend = {
+    read: vi.fn(async () => ({ enabled: false, blockedByUser: false })),
+    write: vi.fn(async (_enabled: boolean) => {}),
+  }
+  const startup = new DesktopStartup({ markerPath, backend, log })
+  await startup.applyDefault()
+  expect(existsSync(markerPath)).toBe(false)
+  expect(log).toHaveBeenCalledWith(expect.stringContaining('will retry'))
+  await startup.applyDefault()
+  expect(backend.write).toHaveBeenCalledTimes(2)
+})
+
+it('does nothing when the marker already exists', async () => {
+  const backend = fakeBackend({ enabled: false, blockedByUser: false })
+  const startup = new DesktopStartup({ markerPath, backend })
+  await startup.applyDefault()
+  backend.read.mockClear()
+  backend.write.mockClear()
+  await startup.applyDefault()
+  expect(backend.read).not.toHaveBeenCalled()
+  expect(backend.write).not.toHaveBeenCalled()
+})
+
 it('does not enable when the user blocked startup, but still records the marker', async () => {
   const backend = fakeBackend({ enabled: false, blockedByUser: true })
   await new DesktopStartup({ markerPath, backend }).applyDefault()
@@ -123,9 +158,9 @@ it('does not enable when the user blocked startup, but still records the marker'
 })
 
 it('swallows backend errors at startup and leaves no marker so it retries next launch', async () => {
-  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const log = vi.fn()
   const backend = { read: vi.fn().mockRejectedValue(new Error('boom')), write: vi.fn() }
-  await expect(new DesktopStartup({ markerPath, backend }).applyDefault()).resolves.toBeUndefined()
-  expect(warn).toHaveBeenCalled()
+  await expect(new DesktopStartup({ markerPath, backend, log }).applyDefault()).resolves.toBeUndefined()
+  expect(log).toHaveBeenCalledWith(expect.any(String), expect.any(Error))
   expect(existsSync(markerPath)).toBe(false)
 })

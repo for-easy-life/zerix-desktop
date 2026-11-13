@@ -113,6 +113,8 @@ export interface DesktopStartupOptions {
   readonly markerPath: string
   /** Undefined on unsupported platforms and development builds. */
   readonly backend: DesktopStartupBackend | undefined
+  /** Receives startup failures and "will retry" notices; defaults to `console.warn`. */
+  readonly log?: (message: string, error?: unknown) => void
 }
 
 /** Open-at-login preference whose default (ON) is applied once per user profile. */
@@ -121,18 +123,25 @@ export class DesktopStartup {
 
   /**
    * Enable startup the first time only, so a later user choice survives restarts and updates.
-   * Failures are logged and never thrown because this runs at application startup.
+   * Always writes `true` unless the user blocked startup, because the pre-write read is not trusted.
+   * The marker is recorded only after a read-back shows startup enabled or blocked by the user;
+   * otherwise the next launch retries. Failures are logged and never thrown because this runs at application startup.
    */
   async applyDefault(): Promise<void> {
     const { backend, markerPath } = this.options
+    const log = this.options.log ?? ((message: string, error?: unknown) => { console.warn(message, error) })
     if (backend === undefined || existsSync(markerPath)) return
     try {
-      const current = await backend.read()
-      if (!current.blockedByUser && !current.enabled) await backend.write(true)
+      if (!(await backend.read()).blockedByUser) await backend.write(true)
+      const applied = await backend.read()
+      if (!applied.enabled && !applied.blockedByUser) {
+        log('dsh desktop: open-at-login default not applied; will retry on next launch')
+        return
+      }
       mkdirSync(dirname(markerPath), { recursive: true, mode: 0o700 })
       writeFileSync(markerPath, JSON.stringify({ defaultApplied: true }), { mode: 0o600 })
     } catch (error) {
-      console.warn('dsh desktop: could not apply the default open-at-login setting', error)
+      log('dsh desktop: could not apply the default open-at-login setting', error)
     }
   }
 
