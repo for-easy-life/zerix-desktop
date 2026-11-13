@@ -43,6 +43,16 @@ export const zh = {
   'hostRelease.unknown': '未解析',
   'hostRelease.reload': '刷新以加载新版本',
   'hostRelease.later': '暂不刷新',
+  'keepAwake.title': '保持电脑唤醒',
+  'keepAwake.description': 'Zerix 打开期间阻止电脑自动睡眠，正在运行的任务不会中断。',
+  'keepAwake.warning': 'Zerix 打开期间电脑不会自动睡眠，笔记本电池消耗会更快。合上笔记本盖子仍会进入睡眠。在 Windows 上，屏幕也会保持开启。',
+  'keepAwake.error': '无法更改此设置，请重试。',
+  'advanced.nav': '高级',
+  'startup.title': '开机时启动 Zerix',
+  'startup.description': '登录 Windows 后 Zerix 会在托盘中启动，电脑重启后计划任务也会继续运行。',
+  'startup.blocked': 'Zerix 的开机启动已在 Windows 设置中关闭。请在 设置 → 应用 → 启动 中重新开启。',
+  'startup.openSettings': '打开启动设置',
+  'startup.error': '无法更改此设置，请重试。',
 } satisfies Record<string, string>
 
 /** The settings namespace key union. */
@@ -91,4 +101,14 @@ export const en = {
   'hostRelease.unknown': 'Unknown',
   'hostRelease.reload': 'Reload to load the new version',
   'hostRelease.later': 'Not now',
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<SettingsKey, string>

@@ -197,3 +197,7 @@ Five canonical triage labels map to this repo's tracker. See `.agents/agents/tri
 ### Domain docs
 
 Single-context: `docs/glossary.md` plus Agent Notes under `.agents/notes/implemented/`. See `.agents/agents/domain.md`.
+
+## Zerix fork changes log
+
+Every PR that hides, changes, or adds anything relative to upstream DeepSeek Harness MUST update [ZERIX_CHANGES.md](ZERIX_CHANGES.md) in the same PR, following its rules.

@@ -2,11 +2,16 @@ import { expect, it } from 'vitest'
 import { desktopUpdateErrorSummary, presentDesktopUpdate } from '../src/update-presentation.ts'
 import { en, zh } from '../src/locale.ts'
 import type { DesktopUpdateState, DshDesktopProductApi } from '../src/ipc.ts'
-import type { DesktopUpdateBridge } from '@deepseek-ai/dsh-client-ui-settings-general/types'
+import type { DesktopKeepAwakeBridge, DesktopUpdateBridge } from '@deepseek-ai/dsh-client-ui-settings-general/types'
+import type { DesktopStartupBridge } from '@deepseek-ai/dsh-client-ui-settings-general/types'
 
 it('keeps the Electron preload assignable to the product consumer', () => {
   const assign = (bridge: DshDesktopProductApi['updates']): DesktopUpdateBridge => bridge
   expect(assign).toBeTypeOf('function')
+  const assignKeepAwake = (bridge: DshDesktopProductApi['keepAwake']): DesktopKeepAwakeBridge => bridge
+  expect(assignKeepAwake).toBeTypeOf('function')
+  const assignStartup = (bridge: DshDesktopProductApi['startup']): DesktopStartupBridge => bridge
+  expect(assignStartup).toBeTypeOf('function')
 })
 
 it('records visible ordinary-update states without authorizing downloads or installation', async () => {

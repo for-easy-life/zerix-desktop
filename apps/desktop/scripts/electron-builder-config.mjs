@@ -302,6 +302,8 @@ export function createElectronBuilderConfig(
       backgroundColor: 'transparent',
       languages: ['en-US', 'zh-CN'],
       artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.${windowsTarget === 'msix' ? 'msix' : 'appx'}`,
+      // Zerix: StartupTask so the Store package can run at login (TaskId SlackStartup, enabled after first launch).
+      addAutoLaunchExtension: true,
     },
     detectUpdateChannel: false,
     publish: update === undefined ? null : [{ provider: 'generic', url: update.publicUrl, channel: update.channel }],
