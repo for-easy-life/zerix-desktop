@@ -4,6 +4,9 @@
   "version": "0.4.0",
   "private": true,
   "license": "MIT",
+  "author": {
+    "name": "For Easy Life"
+  },
   "type": "module",
   "main": "lib/main.js",
   "scripts": {
