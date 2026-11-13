@@ -135,6 +135,24 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh.
 - **PR:** #85.
 
+### Toggle "Jalankan Zerix saat komputer menyala" (run at login)
+
+- **Yang ditambah:** toggle di Settings → **Lanjutan**, tepat di bawah keep-awake, default ON. Default ON diterapkan sekali saja lewat marker `<userData>/desktop/startup.json` (`{ "defaultApplied": true }`, baru ditulis setelah dibaca ulang dan terbukti aktif atau diblokir user; kalau belum, dicoba lagi di launch berikutnya), jadi pilihan OFF dari user bertahan setelah restart dan update. Hanya Windows: NSIS lewat `app.setLoginItemSettings` dengan argumen `--zerix-hidden` (saat dijalankan karena login, Zerix langsung mulai tersembunyi di tray; window baru muncul lewat tray atau saat Zerix dibuka lagi); MSIX Store lewat `StartupTask` `SlackStartup` di manifest (`appx.addAutoLaunchExtension`, TaskId di-hardcode electron-builder 26) yang dibaca/diubah lewat helper PowerShell WinRT. Jalur MSIX belum diverifikasi di paket MSIX asli. Kalau user mematikannya di Windows Settings (`DisabledByUser`), app tidak bisa menyalakannya lagi: switch dikunci, tampil catatan dan tombol yang membuka `ms-settings:startupapps`. macOS/dev build: baris tampil tapi switch nonaktif. Docker/web: section Lanjutan tidak tampil (tidak berubah).
+- **File baru milik Zerix:** `apps/desktop/src/zerix-startup.ts`, `apps/desktop/tests/zerix-startup.spec.ts`, `packages/client/ui-settings-general/src/client/StartupRow.tsx` (memakai ulang `KeepAwakeRow.module.css`).
+- **File upstream yang disentuh (cek saat merge tag DSH):**
+  - `apps/desktop/src/ipc.ts`: channel `startupGet`/`startupSet`/`startupOpenSettings` di akhir `DESKTOP_IPC`, field `startup` di akhir `DshDesktopProductApi`, dan interface `DesktopStartupState` di akhir file (ditaruh di sini karena `ipc.ts`/`preload-app.ts` masuk project client dan tidak boleh meng-import modul main-process `zerix-startup.ts`).
+  - `apps/desktop/src/preload-app.ts`: objek `startup` di akhir `createProductApi()`, `import type` `DesktopStartupState` dari `./ipc.ts` di akhir daftar import.
+  - `apps/desktop/src/main.ts`: import baru di akhir daftar import; satu blok `// Zerix: run at login` setelah blok keep-awake (pemilihan backend, marker default, tiga `ipcMain.handle`, flag `zerixLaunchHidden`); satu-satunya baris upstream yang diubah ada di `enterWorkspace` (`window.show()`/`showInactive()` dilewati saat launch tersembunyi dan tidak ada welcome window; flag selalu dipakai habis di `enterWorkspace` pertama, jadi sign-in tetap menampilkan window; diberi komentar `// Zerix: launched at login, stay in the tray`).
+  - `apps/desktop/scripts/electron-builder-config.mjs`: `addAutoLaunchExtension: true` di akhir blok `appx`.
+  - `packages/client/ui-settings-general/src/types.ts`: `DesktopStartupView` dan `DesktopStartupBridge` di akhir file.
+  - `packages/client/ui-settings-general/src/client/AdvancedSection.tsx`: render `StartupRow` di bawah `KeepAwakeRow` bila carrier menyediakan `startup`.
+  - `packages/client/ui-settings-general/src/client/index.ts`: hanya di dalam blok `// Zerix` (carrier ikut membawa `startup`, di-inject bersama `bridge`).
+  - `packages/client/ui-settings-general/src/client/locales.ts`: key `startup.*` di akhir objek `en` dan `zh`.
+  - Test: `apps/desktop/tests/installer-packaging.spec.ts` (ekspektasi `appx`), `update-presentation.spec.ts`, `packages/client/ui-settings-general/tests/apply.client.spec.ts`, `components.client.spec.tsx`.
+- **Milik Zerix (bukan upstream):** `packages/client/ui-brand-official/src/client/locale-id.ts` berisi key `startup.*` versi Indonesia.
+- **Cara menghapus:** hapus file baru di atas, lalu buang tambahan di tiap file upstream yang disentuh (termasuk mengembalikan `show()`/`showInactive()` di `enterWorkspace` dan menghapus `addAutoLaunchExtension`).
+- **PR:** #89.
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.

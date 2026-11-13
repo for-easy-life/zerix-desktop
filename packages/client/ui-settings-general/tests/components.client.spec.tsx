@@ -10,6 +10,7 @@ import type { TriggerContentProps } from '../src/client/chrome.tsx'
 import { SettingsDocumentAction } from '../src/client/SettingsDocumentAction.tsx'
 import { DeveloperToolsRow } from '../src/client/DeveloperToolsRow.tsx'
 import { KeepAwakeRow } from '../src/client/KeepAwakeRow.tsx'
+import { StartupRow } from '../src/client/StartupRow.tsx'
 import { AdvancedSection } from '../src/client/AdvancedSection.tsx'
 import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
 import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
@@ -237,6 +238,78 @@ describe('AdvancedSection', () => {
     expect(screen.queryByRole('note')).toBeNull()
     fireEvent.click(toggle)
     expect((await screen.findByRole('note')).textContent).toBe(en['keepAwake.warning'])
+  })
+})
+
+describe('StartupRow', () => {
+  type View = { supported: boolean; enabled: boolean; blockedByUser: boolean }
+  const view = (patch: Partial<View> = {}): View => ({ supported: true, enabled: false, blockedByUser: false, ...patch })
+  const mount = (bridge: {
+    state: () => Promise<View>
+    setEnabled: (enabled: boolean) => Promise<View>
+    openSettings?: () => Promise<void>
+  }) =>
+    render(<StartupRow t={t} bridge={{ openSettings: async () => {}, ...bridge }} />)
+
+  it('renders the checked state from the bridge', async () => {
+    mount({ state: async () => view({ enabled: true }), setEnabled: async () => view() })
+    const toggle = screen.getByRole('switch', { name: en['startup.title'] })
+    await waitFor(() => { expect(toggle.getAttribute('aria-checked')).toBe('true') })
+    expect(toggle.hasAttribute('disabled')).toBe(false)
+  })
+
+  it('toggling calls setEnabled and shows the returned state', async () => {
+    const setEnabled = vi.fn(async (next: boolean) => view({ enabled: next }))
+    mount({ state: async () => view(), setEnabled })
+    const toggle = screen.getByRole('switch')
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    fireEvent.click(toggle)
+    await waitFor(() => { expect(toggle.getAttribute('aria-checked')).toBe('true') })
+    expect(setEnabled).toHaveBeenLastCalledWith(true)
+  })
+
+  it('disables the switch without a note or button when unsupported', async () => {
+    mount({ state: async () => view({ supported: false }), setEnabled: async () => view() })
+    const toggle = screen.getByRole('switch')
+    await waitFor(() => { expect(screen.getByText(en['startup.description'])).toBeTruthy() })
+    await new Promise(resolve => setTimeout(resolve, 0))
+    expect(toggle.hasAttribute('disabled')).toBe(true)
+    expect(screen.queryByRole('note')).toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('explains a user block and opens Windows Startup settings', async () => {
+    const openSettings = vi.fn(async () => {})
+    mount({ state: async () => view({ blockedByUser: true }), setEnabled: async () => view(), openSettings })
+    expect((await screen.findByRole('note')).textContent).toBe(en['startup.blocked'])
+    expect(screen.getByRole('switch').hasAttribute('disabled')).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: en['startup.openSettings'] }))
+    expect(openSettings).toHaveBeenCalledOnce()
+  })
+
+  it('shows an alert when the initial read, a change or opening settings fails', async () => {
+    const setEnabled = vi.fn().mockRejectedValue(new Error('ipc'))
+    mount({ state: () => Promise.reject(new Error('ipc')), setEnabled })
+    expect((await screen.findByRole('alert')).textContent).toBe(en['startup.error'])
+    const toggle = screen.getByRole('switch')
+    await waitFor(() => { expect(toggle.hasAttribute('disabled')).toBe(false) })
+    fireEvent.click(toggle)
+    await waitFor(() => { expect(setEnabled).toHaveBeenCalled() })
+    expect(screen.getByRole('alert')).toBeTruthy()
+  })
+
+  it('shows an alert when opening settings is rejected', async () => {
+    mount({ state: async () => view({ blockedByUser: true }), setEnabled: async () => view(), openSettings: () => Promise.reject(new Error('x')) })
+    fireEvent.click(await screen.findByRole('button', { name: en['startup.openSettings'] }))
+    expect((await screen.findByRole('alert')).textContent).toBe(en['startup.error'])
+  })
+
+  it('ignores a read that resolves after unmount', async () => {
+    let resolve!: (value: View) => void
+    const view1 = mount({ state: () => new Promise<View>((r) => { resolve = r }), setEnabled: async () => view() })
+    view1.unmount()
+    resolve(view({ enabled: true }))
+    await Promise.resolve()
   })
 })
 
