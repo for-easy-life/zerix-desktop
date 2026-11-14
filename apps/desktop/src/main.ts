@@ -72,6 +72,7 @@ import { promisify } from 'node:util'
 import {
   DesktopStartup, ZERIX_HIDDEN_LAUNCH_ARG, loginItemBackend, powershellStartupTaskRunner, storeStartupTaskBackend,
 } from './zerix-startup.ts'
+import { DEEPLINK_SCHEME, createDeeplinkInbox, findDeeplinkArgument, parseDeeplink } from './deeplink.ts'
 
 let focusPrimaryWindow = (): void => {}
 let stopForRecovery = async (): Promise<void> => {}
@@ -1315,7 +1316,7 @@ async function main(): Promise<void> {
     window.focus()
   }
 
-  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
+  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient(DEEPLINK_SCHEME)
   app.on('open-url', (event, url) => {
     event.preventDefault()
     if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
@@ -1370,6 +1371,28 @@ async function main(): Promise<void> {
     }).catch((error: unknown) => { console.error(error); if (!quitting && !shellInstallerOwnsQuit) finishQuit() })
   })
 
+  // Zerix: deeplink prompt
+  // The prompt waits in the inbox until the renderer pulls it; it is never submitted here, and `open` never touches the inbox.
+  ipcMain.handle(DESKTOP_IPC.deeplinkTake, (event) => {
+    assertProductSender(event)
+    return deeplinkInbox.take()
+  })
+  handleDeeplink = (url) => {
+    const action = parseDeeplink(url)
+    if (action === undefined) return false
+    if (action.kind === 'prompt') {
+      deeplinkInbox.put(action.text)
+      if (mainWindow !== undefined && !mainWindow.isDestroyed()) mainWindow.webContents.send(DESKTOP_IPC.deeplinkAvailable)
+    }
+    focusPrimaryWindow()
+    return true
+  }
+  deeplinkHandlerReady = true
+  // Windows and Linux cold start: the renderer's first take() finds the prompt.
+  const coldStartLink = findDeeplinkArgument(process.argv)
+  const coldStartAction = coldStartLink === undefined ? undefined : parseDeeplink(coldStartLink)
+  if (coldStartAction?.kind === 'prompt') deeplinkInbox.put(coldStartAction.text)
+
   mainWindow = createMainWindow()
   if (typeof manifest !== 'object' || manifest === null) throw new Error('desktop policy: invalid application manifest')
   const developmentPolicy = app.isPackaged ? undefined : process.env.DSH_DESKTOP_MANDATORY_UPDATE_CONFIG
@@ -1423,7 +1446,35 @@ async function main(): Promise<void> {
   publishUpdate(updateState)
 }
 
-const ownsDesktopInstance = claimDesktopSingleInstance(app, () => { focusPrimaryWindow() })
+// Zerix: deeplink prompt
+const deeplinkInbox = createDeeplinkInbox()
+/** Assigned by `main()`; @returns false when the URL is not a Zerix deeplink. */
+let handleDeeplink = (_url: string): boolean => false
+let deeplinkHandlerReady = false
+
+/** Routes a macOS `open-url` link; before `main()` assigns `handleDeeplink`, only a prompt is queued (the window opens anyway). */
+function routeDeeplink(url: string): void {
+  if (deeplinkHandlerReady) {
+    handleDeeplink(url)
+    return
+  }
+  const action = parseDeeplink(url)
+  if (action?.kind === 'prompt') deeplinkInbox.put(action.text)
+}
+
+// Electron delivers a cold-start `open-url` before `ready`; the listener must exist by `will-finish-launching`.
+app.on('will-finish-launching', () => {
+  app.on('open-url', (event, url) => {
+    event.preventDefault()
+    routeDeeplink(url)
+  })
+})
+
+const ownsDesktopInstance = claimDesktopSingleInstance(app, (argv) => {
+  // Zerix: deeplink prompt
+  const link = findDeeplinkArgument(argv)
+  if (link === undefined || !handleDeeplink(link)) focusPrimaryWindow()
+})
 
 if (ownsDesktopInstance) void app.whenReady().then(main).catch(async (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error)

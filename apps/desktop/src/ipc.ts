@@ -36,6 +36,9 @@ export const DESKTOP_IPC = {
   startupGet: 'dsh-desktop:startup-get',
   startupSet: 'dsh-desktop:startup-set',
   startupOpenSettings: 'dsh-desktop:startup-open-settings',
+  // Zerix: deeplink prompt
+  deeplinkTake: 'dsh-desktop:deeplink-take',
+  deeplinkAvailable: 'dsh-desktop:deeplink-available',
 } as const
 
 /** Desktop release update state rendered by desktop-owned UI. */
@@ -110,6 +113,13 @@ export interface DshDesktopProductApi {
     setEnabled(enabled: boolean): Promise<DesktopStartupState>
     /** Opens the Windows Startup apps settings page; does nothing on other platforms. */
     openSettings(): Promise<void>
+  }
+  // Zerix: deeplink prompt
+  readonly deeplink?: {
+    /** @returns the pending `zerix://prompt` text and clears it, or undefined when none is pending. */
+    take(): Promise<string | undefined>
+    /** @param listener - called without payload when a prompt becomes pending; the renderer then calls `take`. */
+    subscribe(listener: () => void): () => void
   }
 }
 

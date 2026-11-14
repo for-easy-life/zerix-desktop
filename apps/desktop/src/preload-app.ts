@@ -66,6 +66,15 @@ function createProductApi(): DshDesktopProductApi {
       setEnabled: enabled => ipcRenderer.invoke(DESKTOP_IPC.startupSet, enabled) as Promise<DesktopStartupState>,
       openSettings: () => ipcRenderer.invoke(DESKTOP_IPC.startupOpenSettings) as Promise<void>,
     },
+    // Zerix: deeplink prompt
+    deeplink: {
+      take: () => ipcRenderer.invoke(DESKTOP_IPC.deeplinkTake) as Promise<string | undefined>,
+      subscribe(listener) {
+        const handle = (): void => { listener() }
+        ipcRenderer.on(DESKTOP_IPC.deeplinkAvailable, handle)
+        return () => { ipcRenderer.off(DESKTOP_IPC.deeplinkAvailable, handle) }
+      },
+    },
   }
 }
 

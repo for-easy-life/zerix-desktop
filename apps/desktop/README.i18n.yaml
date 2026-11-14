@@ -18,19 +18,19 @@
   en: 6efc3a41d72cbedc
   zh: 4b5faa06ee2c21ba
 /zerix-desktop/terminal-command:
-  en: 5f2d25a1d8472647
+  en: 75ab367b585fcd4d
   zh: 2acb5c5d7d1917e2
 /zerix-desktop/closing-the-window-and-quitting:
-  en: cfb8d120849663dd
-  zh: 6ea8f6c636438b6a
+  en: bddd63ed7cd9d9ea
+  zh: fa6af48ebf8a1a16
 /zerix-desktop/key-technical-decisions:
-  en: 0ec84075110b0370
-  zh: d64e91881078be01
+  en: 7861482e6aef7113
+  zh: 2ae4d2b81b8838d3
 /zerix-desktop/key-technical-decisions/bundled-workspace-dependencies:
   en: 3368ff9b955ada69
   zh: e9209ef6ad4fd305
 /zerix-desktop/bundled-command-runtime:
-  en: 372297005b57a08b
+  en: 07e4000c8a298efc
   zh: 074a635ac17e4362
 /zerix-desktop/installation-ownership:
   en: 22153a298a6662e1
@@ -45,14 +45,14 @@
   en: fe6d23e6a3d3bc66
   zh: d60c8d3a55747916
 /zerix-desktop/develop/startup-onboarding:
-  en: a51346b8d880ddba
-  zh: 7913214c1c66063c
+  en: 289f2ab49fd1a06e
+  zh: b39765d8bbfe7559
 /zerix-desktop/develop/welcome-window-appearance:
   en: 617a89aeb28131b9
   zh: 4d84bd5d86501c86
 /zerix-desktop/package:
-  en: ac31ebdd9de54f34
-  zh: 921e534d5c4b3a16
+  en: e992172eb0bbd936
+  zh: e412b5e2bdaf0624
 /zerix-desktop/windows-installer-interface:
   en: 8cb4b7babbd8714d
   zh: b4aebc1d2d152e01
@@ -72,8 +72,8 @@
   en: 8264b135871e8978
   zh: 0939aafb1b2961fc
 /zerix-desktop/known-limitations:
-  en: c63d4dc7a9104954
-  zh: a4c676e5b46a6ac0
+  en: cae185d0c30057cc
+  zh: 291ffd8a4ea63ec5
 /zerix-desktop/dev-note:
   en: 8e26b460ba31f21b
   zh: fbcd0307b3867125
