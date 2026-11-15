@@ -190,7 +190,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `apps/cli/tests/profile-mcp.spec.ts`: test bahwa `mcp-manager` hanya dipasang di profile web.
 - **Test `mcp-client.e2e.ts`:** tetap versi master (versi rc.3 butuh `tool-testkit`/`tool-executor-native`). Cuma ditambah field `closeTimeoutMs` dan `expandTemplates` (ditandai `// Zerix:`), karena dua field itu wajib di `Config` rc.3.
 - **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma zod 4.4.3 (versi paket tetap `0.2.2-rc.3`, tidak di-bump).
-- **PR:** (#PR)
+- **PR:** #94
 
 ### MCP: tool `install_mcp_server` (paket Zerix `dsh-mcp-install-via-prompt`)
 
@@ -205,7 +205,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `docs/tool-catalog.md`, `docs/tool-catalog.zh.md`, `docs/tool-catalog.i18n.yaml`: baris tabel dan bagian `install_mcp_server` di paling bawah; versi Inggris dibuat `pnpm run gen-tool-catalog`, sisi Mandarin ditambah lewat pairing lalu direkam ulang dengan `verify-translation-pairing --write`.
   - `pnpm-lock.yaml`: dibuat otomatis oleh `pnpm install`.
 - **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `mcp-install-via-prompt` di `cordis.patch.yml`.
-- **PR:** (#PR)
+- **PR:** #94
 
 ## Perubahan lain dari upstream
 
