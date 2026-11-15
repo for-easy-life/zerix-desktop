@@ -177,6 +177,20 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** hapus `deeplink.ts`, kedua spec, dan blok `// Zerix: deeplink prompt` di file-file di atas, serta dua kunci IPC dan anggota `deeplink`.
 - **PR:** CORE-85 (nomor PR menyusul).
 
+### MCP: plugin resmi `dsh-mcp-manager` dari upstream dsh-v0.2.2-rc.3 (backport lebih awal)
+
+- **Apa:** backport verbatim dari tag upstream `dsh-v0.2.2-rc.3` (bukan kode Zerix): `packages/mcp/mcp-manager` (baru) dan `packages/mcp/mcp-client` (src dari rc.3). Tujuannya agar config MCP user yang ditulis sekarang tetap berlaku saat Zerix nanti sync ke rc.3. Hanya `version` (0.4.1) dan pin `zod` (4.4.3) yang disesuaikan dengan repo ini.
+- 8 test mcp-client (apply, mcp-client.e2e, mcp-client, negotiation-lifecycle, protocol, reconnect, server-context, tool-definition) tetap versi master karena versi rc.3 butuh `dsh-tool-testkit`/`dsh-tools/pipeline` yang belum ada di base kita; saat sync rc.3 ambil sisi upstream.
+- **File upstream yang disentuh untuk wiring:**
+  - `packages/bundle/web-app/cordis.patch.yml`: baris `mcp-manager` beserta komentarnya, tepat setelah `settings-controller`.
+  - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-mcp-manager`.
+  - `tsconfig.base.json`: path `dsh-mcp-client/types`, `dsh-mcp-manager/types`, `dsh-mcp-manager`.
+  - `tsconfig.host.json`: project reference `mcp-manager`.
+  - `scripts/verify-package-readme-model-experience.ts`: entri `mcp-manager`.
+  - `apps/cli/tests/profile-mcp.spec.ts`: test bahwa `mcp-manager` hanya dipasang di profile web.
+- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma version 0.4.1 dan zod 4.4.3.
+- **PR:** (#PR)
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.
