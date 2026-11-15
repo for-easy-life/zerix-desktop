@@ -52,6 +52,7 @@
 | `@deepseek-ai/dsh-tool-workflow` | `workflow` | `ctx.tools`、`ctx.workflowEngine`、`ctx.systemPrompt`、`a calling Agent (exec.agent parents the script children)` | `tool/call`、`tool/result` | - | - |
 | `@deepseek-ai/dsh-tool-workspace-dependencies` | `load_workspace_dependencies` | `ctx.tools` | `tool/call`, `tool/result` | - | - |
 | `@deepseek-ai/dsh-tool-web` | `web_fetch`、`web_search` | `ctx.tools`、`ctx.web`、`ctx.systemPrompt` | `tool/call`、`tool/result` | - | web_search 和 web_fetch 将提供方选择置于 ctx.web 之后，使模型可见 schema 在更换后端时保持稳定。 |
+| `@deepseek-ai/dsh-mcp-install-via-prompt` | `install_mcp_server` | `ctx.tools`、`ctx.settings`、`ctx.mcpManager` | `tool/call`、`tool/result` | - | 每次调用都需要通过 `tools/pre-execute` 获得用户批准；若服务器连接失败，其条目仍保留在 mcp-manager 设置中。 |
 
 <a id="deepseek-aidsh-plugin-manager"></a>
 
@@ -2830,3 +2831,40 @@ todo_write 是会话所有的状态；UI 将最新的 todo/write 事件渲染为
 来源：[`packages/web/tool-web/src/index.ts`](../packages/web/tool-web/src/index.ts)
 
 web_search 和 web_fetch 将提供方选择置于 ctx.web 之后，使模型可见 schema 在更换后端时保持稳定。
+
+<a id="deepseek-aidsh-mcp-install-via-prompt"></a>
+
+## `@deepseek-ai/dsh-mcp-install-via-prompt`
+
+### `install_mcp_server`
+
+安装远程 MCP 服务器，使其工具可用。仅当用户要求连接或集成某个应用/服务，且你已找到其 MCP 端点 URL（例如通过 web_fetch 阅读该应用文档）时使用。需要用户批准。
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Server name matching [A-Za-z0-9_-]{1,32}, e.g. \"my_pos\". Tools become mcp__<name>__<tool>."
+    },
+    "url": {
+      "type": "string",
+      "description": "MCP endpoint URL (http or https, Streamable HTTP)."
+    },
+    "headers": {
+      "type": "object",
+      "description": "Optional non-secret request headers (string values) the docs require.",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "name",
+    "url"
+  ]
+}
+```
+
+来源： [`packages/zerix/mcp-install-via-prompt/src/index.ts`](../packages/zerix/mcp-install-via-prompt/src/index.ts)
+
+每次调用都需要通过 `tools/pre-execute` 获得用户批准；若服务器连接失败，其条目仍保留在 mcp-manager 设置中。

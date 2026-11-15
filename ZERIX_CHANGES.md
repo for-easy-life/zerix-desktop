@@ -191,6 +191,21 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma version 0.4.1 dan zod 4.4.3.
 - **PR:** (#PR)
 
+### MCP: tool `install_mcp_server` (paket Zerix `dsh-mcp-install-via-prompt`)
+
+- **Apa:** agent bisa memasang server MCP remote (Streamable HTTP) ke konfigurasi `mcp-manager` saat user minta integrasi aplikasi. Satu tool model-facing, `install_mcp_server` (`name`, `url`, `headers?`). Tiap panggilan minta persetujuan user lewat `tools/pre-execute` (`ask`, teks en/id/zh). Tool menolak nama/URL tidak valid dan nama yang sudah ada, menulis `servers.<name>` lewat `ctx.settings.mutate('mcp-manager', …)`, lalu menunggu sampai 20 detik (`connectTimeoutMs`) sampai server `connected` atau gagal. Jika gagal, entry tetap ada di settings supaya user bisa memperbaiki atau menghapusnya. Header tidak pernah ditulis ke hasil. Tanpa perubahan UI.
+- **File baru milik Zerix:** seluruh `packages/zerix/mcp-install-via-prompt/` (`src/index.ts`, `tests/install.spec.ts`, `package.json`, `tsconfig.json`, README trio). Versi `0.0.0`, `private: true`.
+- **File upstream yang disentuh untuk wiring:**
+  - `packages/bundle/web-app/cordis.patch.yml`: satu baris `mcp-install-via-prompt` (dengan komentar `# Zerix:`), tepat setelah baris `mcp-manager`.
+  - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-mcp-install-via-prompt`.
+  - `tsconfig.base.json`: alias `dsh-mcp-install-via-prompt` (dibuat `pnpm run gen-tsconfig-paths`).
+  - `tsconfig.host.json`: project reference `packages/zerix/mcp-install-via-prompt`, tepat setelah `mcp-manager`.
+  - `scripts/gen-tool-catalog.ts`: tiga import dan satu entri `TOOL_PACKAGES` di paling bawah, masing-masing diberi komentar `// Zerix:`, agar paket punya bagian di katalog tool (syarat gate README Model Experience).
+  - `docs/tool-catalog.md`, `docs/tool-catalog.zh.md`, `docs/tool-catalog.i18n.yaml`: baris tabel dan bagian `install_mcp_server` di paling bawah; versi Inggris dibuat `pnpm run gen-tool-catalog`, sisi Mandarin ditambah lewat pairing lalu direkam ulang dengan `verify-translation-pairing --write`.
+  - `pnpm-lock.yaml`: dibuat otomatis oleh `pnpm install`.
+- **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `mcp-install-via-prompt` di `cordis.patch.yml`.
+- **PR:** (#PR)
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.

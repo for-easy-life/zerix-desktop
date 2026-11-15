@@ -78,6 +78,10 @@ import * as ToolSubagent from '@deepseek-ai/dsh-tool-subagent'
 import { registerListSubagentModels } from '../packages/subagent/tool-subagent/src/list-models.ts'
 import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
 import WorkflowEngine from '@deepseek-ai/dsh-workflow'
+// Zerix: install_mcp_server catalog entry (see ZERIX_CHANGES.md)
+import * as McpInstallViaPrompt from '@deepseek-ai/dsh-mcp-install-via-prompt'
+import type McpServerManager from '@deepseek-ai/dsh-mcp-manager'
+import type { SettingsForms } from '@deepseek-ai/dsh-settings'
 import type { WorkflowRun, WorkflowStartRequest } from '@deepseek-ai/dsh-workflow'
 import * as ToolRalph from '@deepseek-ai/dsh-tool-ralph'
 import * as ToolWorkflow from '@deepseek-ai/dsh-tool-workflow'
@@ -687,6 +691,22 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
     note:
       'web_search and web_fetch keep provider selection behind ctx.web so model-visible schemas stay stable across backend swaps.',
+  },
+  // Zerix: install_mcp_server catalog entry (see ZERIX_CHANGES.md)
+  {
+    pkg: '@deepseek-ai/dsh-mcp-install-via-prompt',
+    dir: 'mcp-install-via-prompt',
+    source: 'packages/zerix/mcp-install-via-prompt/src/index.ts',
+    requires: ['ctx.tools', 'ctx.settings', 'ctx.mcpManager'],
+    writes: ['tool/call', 'tool/result'],
+    async mount(ctx) {
+      // Schema harvest never writes settings or reads the server fleet.
+      ctx.provide('settings', {} as SettingsForms)
+      ctx.provide('mcpManager', {} as McpServerManager)
+      await ctx.plugin(McpInstallViaPrompt)
+    },
+    note:
+      'Each call needs user approval through `tools/pre-execute`; the server entry stays in mcp-manager settings if it fails to connect.',
   },
 ]
 

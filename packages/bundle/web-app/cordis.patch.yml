@@ -158,6 +158,11 @@
       name: '@deepseek-ai/dsh-mcp-manager'
       inject: [credentials]
 
+    # Zerix: install_mcp_server tool (user-approved) that writes a remote server
+    # into the mcp-manager settings above; see ZERIX_CHANGES.md.
+    - id: mcp-install-via-prompt
+      name: '@deepseek-ai/dsh-mcp-install-via-prompt'
+
     # Workspace commands and reconnect-safe projection over Typert Remote.
     - id: workspace-controller
       name: '@deepseek-ai/dsh-api-workspace-controller'
