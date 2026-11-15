@@ -105,6 +105,8 @@ describe('fixture server — controlled scenarios', () => {
     cwd: packageDir,
     toolCallTimeoutMs: 15_000,
     failOnStartupError: false,
+    closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+    expandTemplates: false,
   }
 
   beforeAll(async () => {
@@ -204,6 +206,8 @@ describe('fixture server — duplicate serverName', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
 
@@ -226,6 +230,8 @@ describe('fixture server — disposal', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     })
 
     // Tools are registered before dispose.
@@ -249,6 +255,8 @@ describe('fixture server — crash recovery', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
       reconnect,
     }
   }
@@ -333,6 +341,8 @@ describe('server-everything — official test server', () => {
     cwd: '',
     toolCallTimeoutMs: 30_000,
     failOnStartupError: false,
+    closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+    expandTemplates: false,
   }
 
   beforeAll(async () => {
@@ -402,6 +412,8 @@ describe('server-filesystem — real filesystem operations', () => {
       cwd: '',
       toolCallTimeoutMs: 30_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
   }, 60_000)
@@ -512,6 +524,8 @@ describe('streamable-http — in-process MCP server', () => {
       headers: { Authorization: 'Bearer e2e-test-token' },
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
   }, 30_000)

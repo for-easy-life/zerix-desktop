@@ -188,7 +188,8 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `tsconfig.host.json`: project reference `mcp-manager`.
   - `scripts/verify-package-readme-model-experience.ts`: entri `mcp-manager`.
   - `apps/cli/tests/profile-mcp.spec.ts`: test bahwa `mcp-manager` hanya dipasang di profile web.
-- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma version 0.4.1 dan zod 4.4.3.
+- **Test `mcp-client.e2e.ts`:** tetap versi master (versi rc.3 butuh `tool-testkit`/`tool-executor-native`). Cuma ditambah field `closeTimeoutMs` dan `expandTemplates` (ditandai `// Zerix:`), karena dua field itu wajib di `Config` rc.3.
+- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma zod 4.4.3 (versi paket tetap `0.2.2-rc.3`, tidak di-bump).
 - **PR:** (#PR)
 
 ### MCP: tool `install_mcp_server` (paket Zerix `dsh-mcp-install-via-prompt`)
