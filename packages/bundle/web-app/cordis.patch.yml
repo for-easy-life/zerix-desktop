@@ -462,6 +462,10 @@
     - id: ui-settings-web-search
       name: '@deepseek-ai/dsh-client-ui-settings-web-search'
 
+    # Zerix: Settings → MCP Servers page over mcp-manager (ZERIX_CHANGES.md).
+    - id: ui-mcp-servers
+      name: '@deepseek-ai/dsh-zerix-ui-mcp-servers'
+
     # Plan control: the composer plan seat over the plan projection + /plan channel.
     - id: ui-plan
       name: '@deepseek-ai/dsh-client-ui-plan'

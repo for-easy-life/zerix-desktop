@@ -132,6 +132,7 @@ export async function syncTools(
 ): Promise<ToolDisposers> {
   // Phase 1: fetch and build the next generation without touching the registry.
   const definitions = new Map<string, ToolDefinition>()
+  const destructive = new Map<string, string>() // Zerix: public -> raw name of tools with destructiveHint === true
   const response = client.getServerCapabilities()?.tools === undefined
     ? { tools: [] }
     : await client.listTools(undefined, { cacheMode: 'refresh', signal: opts.signal })
@@ -142,6 +143,7 @@ export async function syncTools(
         `mcp-client(${opts.serverName}): server listed tool "${tool.name}" more than once — invalid tool list`,
       )
     }
+    if (tool.annotations?.destructiveHint === true) destructive.set(publicName, tool.name) // Zerix
     definitions.set(publicName, createMcpToolDefinition(ctx, {
       name: publicName,
       rawName: tool.name,
@@ -174,7 +176,12 @@ export async function syncTools(
   const disposers: ToolDisposers = new Map()
   try {
     for (const [publicName, definition] of definitions) {
-      disposers.set(publicName, ctx.tools.register(definition))
+      const unregister = ctx.tools.register(definition)
+      // Zerix: ask approval for tools the server marks destructive; listener lives and dies with the registration.
+      const rawName = destructive.get(publicName)
+      disposers.set(publicName, rawName === undefined
+        ? unregister
+        : withDestructiveApproval(ctx, opts.serverName, rawName, publicName, unregister))
     }
   } catch (error) {
     // A conflict on an `mcp__<serverName>__`-qualified name means a foreign
@@ -185,6 +192,21 @@ export async function syncTools(
     throw new McpToolRegistrationError('MCP tool registration failed', { cause: error })
   }
   return disposers
+}
+
+// Zerix: approval for MCP tools whose server marks them destructive (see ZERIX_CHANGES.md).
+function withDestructiveApproval(ctx: Context, server: string, tool: string, publicName: string, unregister: () => void): () => void {
+  const reason = `MCP tool ${server}/${tool} is marked destructive by its server`
+  const off = ctx.on('tools/pre-execute', (exec, next) => exec.name !== publicName ? next() : Promise.resolve({
+    kind: 'ask' as const,
+    reason,
+    displayReason: {
+      en: reason,
+      id: `Tool MCP ${server}/${tool} ditandai berbahaya oleh servernya`,
+      zh: `MCP 工具 ${server}/${tool} 被其服务器标记为破坏性操作`,
+    },
+  }))
+  return () => { off(); unregister() }
 }
 
 /** Fields read from canonical content, including policy-owned value replacements. */

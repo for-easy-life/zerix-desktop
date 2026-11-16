@@ -207,6 +207,29 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `mcp-install-via-prompt` di `cordis.patch.yml`.
 - **PR:** #94
 
+### MCP: approval untuk tool yang ditandai `destructiveHint` oleh server
+
+- **Apa:** saat `mcp-client` mendaftarkan tool dari server MCP, tool dengan `annotations.destructiveHint === true` (harus persis `true`) mendapat listener `tools/pre-execute` yang mengembalikan `{ kind: 'ask' }` dengan teks en/id/zh (`MCP tool <server>/<tool> is marked destructive by its server`). Listener hidup dan mati bersama registrasi tool: ikut dibuang saat generasi tool diganti, di-rollback, atau koneksi ditutup.
+- **Keputusan:** tool tanpa label atau dengan `destructiveHint: false` berjalan **tanpa approval**. Itu tanggung jawab server yang menandai tool-nya; Zerix tidak menebak.
+- **File baru milik Zerix:** `packages/mcp/mcp-client/tests/zerix-destructive-approval.spec.ts`.
+- **File upstream yang disentuh:** `packages/mcp/mcp-client/src/tools.ts`: fungsi `withDestructiveApproval` (tepat sebelum `McpContentBlock`) dan tiga baris di `syncTools`, semuanya diberi komentar `// Zerix:`.
+- **Cara mengembalikan:** hapus fungsi dan baris bertanda `// Zerix` di `tools.ts` serta spec-nya. Hapus patch ini saat `mcp-client` upstream sudah meneruskan annotations ke approval.
+- **PR:** #94
+
+### MCP: halaman Settings Server MCP (paket Zerix `ui-mcp-servers`)
+
+- **Apa:** satu entri Settings baru, "MCP Servers" (id "Server MCP", zh "MCP 服务器"), `order: 900`, di bawah section bawaan dan di atas "Lanjutan". Isinya daftar live semua server dari `ctx.remote.mcpManager.watch`: nama, transport dan URL atau command, badge status (connected dengan jumlah tool, connecting, reconnecting, waiting-credentials, failed, disabled, closed), dan `lastError`. Nilai header, env, dan argumen command tidak pernah ditampilkan. Tiap baris punya switch Connect/Disconnect yang menulis `servers.<name>.enabled` lewat Settings Remote, dan tombol "Reconnect" (`mcpManager.restart`) untuk server yang aktif. Entri yang didaftarkan plugin tampil read-only. Tidak ada UI tambah/ubah/hapus server. Keadaan kosong menyuruh user meminta agent mengintegrasikan aplikasi.
+- **File baru milik Zerix:** seluruh `packages/zerix/ui-mcp-servers/` (`src/index.ts`, `src/client/*`, `tests/*.client.spec.ts`, `locale/`, `package.json`, `tsconfig.json`, `tsdown.config.ts`, README trio). Versi `0.0.0`, `private: true`.
+- **File upstream yang disentuh untuk wiring:**
+  - `packages/api/remotes/src/client/index.ts`: import, type export, dan `mcpManagerRemote` di akhir daftar kontribusi (tiap baris bertanda `Zerix`), supaya browser bisa memanggil `ctx.remote.mcpManager`. Upstream `dsh-v0.2.2-rc.3` sudah memasang Remote yang sama di file ini, jadi saat sync ambil sisi upstream lalu hapus baris bertanda `Zerix`. Ikut: `packages/api/remotes/package.json` (dependency `dsh-mcp-manager`), `tsconfig.client.json` dan `tsconfig.host.json` (reference `mcp-manager`).
+  - `packages/bundle/web-app/cordis.patch.yml`: baris `ui-mcp-servers` (dengan komentar `# Zerix:`), setelah `ui-settings-web-search`.
+  - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-zerix-ui-mcp-servers`.
+  - `tsconfig.base.json`: alias tulisan tangan `dsh-zerix-ui-mcp-servers` (nama paket beda dari nama direktori), `tsconfig.client.json`: project reference.
+  - `scripts/verify-package-readme-model-experience.ts`: entri `packages/zerix/ui-mcp-servers`.
+  - `pnpm-lock.yaml`: dibuat otomatis oleh `pnpm install`.
+- **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `ui-mcp-servers` di `cordis.patch.yml`.
+- **PR:** #94
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.

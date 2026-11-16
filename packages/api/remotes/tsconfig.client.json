@@ -43,6 +43,9 @@
       "path": "../../goal/goal"
     },
     {
+      "path": "../../mcp/mcp-manager"
+    },
+    {
       "path": "../../schedule/schedule"
     },
     {
