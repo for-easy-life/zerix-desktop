@@ -101,7 +101,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Lokasi:** `apps/desktop/src/main.ts` `applicationItems()` tidak lagi menambahkan item `cliCommandMenu`.
 - **Yang tetap ada:** `DesktopCommandManager` (`apps/desktop/src/command-management.ts`) dan instance `commandManager` di `main.ts` (masih dipakai `commandManager.idle()` sebelum update); semua locale key `cliCommand*` (en/zh/id) di `apps/desktop/src/locale.ts`. Perintah `zerix` yang sudah terpasang di mesin user sebelum versi ini tidak dihapus otomatis.
 - **Cara mengembalikan:** tambahkan lagi item `{ label: currentDesktopLocale().messages.cliCommandMenu, click: () => { void commandManager.show() } }` untuk `darwin`/`win32` setelah item "Periksa pembaruan…", lalu kembalikan `en.cliCommandMenu` di spec `main-startup.spec.ts` dan golden `tests/expected/application-menu-*.json`.
-- **PR:** #PR.
+- **PR:** #96.
 
 ## Perilaku yang diubah
 
