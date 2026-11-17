@@ -3,9 +3,6 @@
     "label": "检查更新…"
   },
   {
-    "label": "管理 zerix 命令…"
-  },
-  {
     "role": "hide",
     "label": "隐藏 Zerix"
   },
