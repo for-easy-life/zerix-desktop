@@ -205,6 +205,15 @@ abstract describeRecord(key: CredentialKey): Promise<CredentialRecordInfo>
 abstract listRecords(): Promise<readonly CredentialRecordEntry[]>
 
 /**
+ * Enumerate the references this provider stores, names only. Providers that
+ * can enumerate override this; the base answer is an empty list. Zerix
+ * session-log redaction resolves each returned reference to learn the secret
+ * values an export must mask.
+ * @returns the stored references, values excluded.
+ */
+listRefs(): Promise<readonly CredentialRef[]>
+
+/**
  * Serialized read-modify-write over one record — the only write path.
  * `mutate` sees the record as it stands at the moment the write is
  * exclusive, and returning `undefined` leaves the entry untouched. Exclusion

@@ -642,6 +642,11 @@ export class LocalCredentialProvider extends CredentialProvider {
     return Promise.resolve({ configured: false, writable: true })
   }
 
+  // Zerix: reference enumeration for session-log export redaction.
+  override listRefs(): Promise<readonly CredentialRef[]> {
+    return Promise.resolve([...this.values.keys()].map(name => credentialRef(name)))
+  }
+
   override async set(ref: CredentialRef, value: string): Promise<void> {
     if (value.length === 0) {
       throw new Error(`credentials-local: an empty value cannot be stored for "${ref}"; use unset`)

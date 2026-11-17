@@ -872,6 +872,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'every stored record, values excluded.',
       },
       {
+        signature: 'listRefs(): Promise<readonly CredentialRef[]>',
+        description: 'Enumerate the references this provider stores, names only. Providers that can enumerate override this; the base answer is an empty list. Zerix session-log redaction resolves each returned reference to learn the secret values an export must mask.',
+        parameters: [],
+        returns: 'the stored references, values excluded.',
+      },
+      {
         signature: 'abstract modifyRecord( key: CredentialKey, mutate: (current: CredentialRecord | undefined) => Promise<CredentialRecord | undefined>, ): Promise<CredentialRecord | undefined>',
         description: 'Serialized read-modify-write over one record — the only write path. `mutate` sees the record as it stands at the moment the write is exclusive, and returning `undefined` leaves the entry untouched. Exclusion holds across processes where the backing store supports it, which is what makes a token refresh safe: two processes rotating one refresh token concurrently would otherwise lose whichever wrote first.',
         parameters: [{ name: 'key', description: 'the record to modify.' }, { name: 'mutate', description: 'receives the current record and returns its replacement, or `undefined` to leave it.' }],

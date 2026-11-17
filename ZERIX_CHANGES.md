@@ -177,6 +177,25 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** hapus `deeplink.ts`, kedua spec, dan blok `// Zerix: deeplink prompt` di file-file di atas, serta dua kunci IPC dan anggota `deeplink`.
 - **PR:** CORE-85 (nomor PR menyusul).
 
+### Session log export: redaksi secret sebelum diunduh
+
+- **Apa:** "Download session log" (`/export`) kini mengganti secret di semua teks log yang masuk ke ZIP (log sesi root dan semua subagent) dengan `[REDACTED]`. Sumbernya berurutan: (1) nilai persis semua credential yang dikenal Host, yaitu setiap ref di credentials store dan setiap string di payload record (token, secret), termasuk bentuk JSON-escaped-nya, nilai < 8 karakter diabaikan; (2) pola umum sebagai jaring pengaman: `Authorization: Bearer <token>`, key gaya `sk-…`, dan baris YAML/ENV/JSON dengan nama key yang terlihat rahasia (`*_KEY`, `*_TOKEN`, `*_SECRET`, `password`, `token`, `secret`), hanya nilainya yang diganti. Setiap baris JSONL tetap valid. Penyebabnya: hasil `grep` atas `~/.dsh/.credentials.yaml` oleh agent tersimpan di log sesi lalu ikut terekspor dan terbagikan. Kalau credentials store tidak bisa dibaca saat export dimulai, export dijawab HTTP 500 (gagal tertutup), bukan mengirim log mentah. Lampiran biner tidak diubah.
+- **Batasan:** log di disk TIDAK diredaksi, hanya hasil export. Redaksi bersifat best-effort untuk secret yang tidak dikenal Host (tidak ada di credentials store dan tidak cocok pola umum). Hanya ref yang tersimpan di `.credentials.yaml` yang dienumerasi; nilai yang hanya ada di environment proses atau `.env` hanya terlindungi oleh pola umum.
+- **File baru milik Zerix:**
+  - `packages/zerix/session-log-redact/` (paket `@deepseek-ai/dsh-session-log-redact`): `src/redact.ts` (fungsi murni), `src/index.ts` (service `ctx.sessionLogRedact`), `tests/`, README trio.
+  - `packages/zerix/README.md`, `README.zh.md`, `README.i18n.yaml` (README grup baru).
+  - `packages/credentials/credentials/tests/zerix-list-refs.spec.ts` dan `packages/credentials/credentials-local/tests/zerix-list-refs.spec.ts`.
+- **File upstream yang disentuh (titik konflik):**
+  - `packages/credentials/credentials/src/index.ts`: method non-abstract `listRefs()` (basis mengembalikan `[]`) setelah `listRecords()`, ditandai `// Zerix:`.
+  - `packages/credentials/credentials-local/src/index.ts`: override `listRefs()` dari map `values` (hanya nama), ditandai `// Zerix:`.
+  - `packages/session-query/session-log-export/src/archive.ts`: field opsional `redact` di `SessionLogExportReady`, tipe `SessionLogRedactor`, deklarasi `Context.sessionLogRedact`, dan dua yield log (root dan subagent) dibungkus `redact(...)`.
+  - `packages/session-query/session-log-export/src/index.ts`: blok `// Zerix:` yang memanggil `ctx.get('sessionLogRedact')?.prepare()` (gagal tertutup 500) dan field `redact` pada `ready`.
+  - `packages/bundle/web-app/cordis.patch.yml` dan `package.json`: satu row `session-log-redact` di akhir blok insert dan satu dependency.
+  - Hasil generator (jalankan ulang `pnpm run gen-cordis-catalog`, `gen-config-catalog`, `gen-plugin-packages` saat merge tag DSH): `docs/subsystems/credentials.md` + `.zh.md`, `packages/extensions/tool-cordis/src/api-catalog.ts` (memuat `listRefs`), `docs/config-catalog.md` + `.zh.md` (baris paket baru), `packages/preset/agent-preset/skills/cordis-composition-reference/references/packages.md` (grup `zerix`; deskripsi `ui-brand-official` ikut tersegarkan karena sudah basi di baseline), dan `scripts/gen-cordis-catalog.ts` (`SERVICE_WALK_EXEMPTIONS` untuk `sessionLogRedact`, di akhir objek).
+  - Registri paket baru: `tsconfig.base.json` (alias, hasil `gen-tsconfig-paths`), `tsconfig.host.json`, `pnpm-lock.yaml`, `packages/README.md` + `README.zh.md` (baris grup `zerix`), `scripts/verify-package-readme-model-experience.ts`, `scripts/verify-subsystem-pages.ts`.
+- **Cara mengembalikan:** hapus `packages/zerix/` dan kedua spec `zerix-list-refs.spec.ts`; buang blok `// Zerix:` di `archive.ts`, `index.ts` session-log-export, serta `listRefs()` di kedua file credentials; hapus row dan dependency di bundle web-app, entri registri di atas, lalu jalankan `pnpm install`.
+- **PR:** (nomor PR menyusul).
+
 ## Perubahan lain dari upstream
 
 Ringkasan per PR. Detail ada di PR masing-masing.
