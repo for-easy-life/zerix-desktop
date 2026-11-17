@@ -194,7 +194,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - Hasil generator (jalankan ulang `pnpm run gen-cordis-catalog`, `gen-config-catalog`, `gen-plugin-packages` saat merge tag DSH): `docs/subsystems/credentials.md` + `.zh.md`, `packages/extensions/tool-cordis/src/api-catalog.ts` (memuat `listRefs`), `docs/config-catalog.md` + `.zh.md` (baris paket baru), `packages/preset/agent-preset/skills/cordis-composition-reference/references/packages.md` (grup `zerix`; deskripsi `ui-brand-official` ikut tersegarkan karena sudah basi di baseline), dan `scripts/gen-cordis-catalog.ts` (`SERVICE_WALK_EXEMPTIONS` untuk `sessionLogRedact`, di akhir objek).
   - Registri paket baru: `tsconfig.base.json` (alias, hasil `gen-tsconfig-paths`), `tsconfig.host.json`, `pnpm-lock.yaml`, `packages/README.md` + `README.zh.md` (baris grup `zerix`), `scripts/verify-package-readme-model-experience.ts`, `scripts/verify-subsystem-pages.ts`.
 - **Cara mengembalikan:** hapus `packages/zerix/` dan kedua spec `zerix-list-refs.spec.ts`; buang blok `// Zerix:` di `archive.ts`, `index.ts` session-log-export, serta `listRefs()` di kedua file credentials; hapus row dan dependency di bundle web-app, entri registri di atas, lalu jalankan `pnpm install`.
-- **PR:** (nomor PR menyusul).
+- **PR:** #95.
 
 ## Perubahan lain dari upstream
 
