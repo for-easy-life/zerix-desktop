@@ -1,8 +1,9 @@
 /**
  * MCP Servers settings plugin, browser half. Registers one Settings section
  * above Zerix's "Advanced" entry and the Indonesian dictionary of its copy.
- * Live status comes from `remote.mcpManager.watch`; the only write is
- * `servers.<name>.enabled` through the Settings Remote.
+ * Live status comes from `remote.mcpManager.watch`; settings writes are
+ * `servers.<name>` through the Settings Remote; secret header values go to
+ * the Credentials Remote.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: pulls the shell's SlotMap merge (the 'settings.section' entry).
@@ -36,7 +37,7 @@ const NS = 'settings.mcpServers'
 const SECTION_ORDER = 900
 
 /** Required services; the section registers through `slots.inject()` because ui-settings activates independently. */
-export const inject = ['slots', 'locale', 'remote', 'remote.settings', 'remote.mcpManager', 'configForms']
+export const inject = ['slots', 'locale', 'remote', 'remote.settings', 'remote.mcpManager', 'remote.credentials', 'configForms']
 
 /**
  * Register the section and follow the manager's server stream.
@@ -51,6 +52,10 @@ export function apply(ctx: ClientContext): void {
     ctx.configForms.describe(),
     (ops, revision) => ctx.remote.settings.mutate(MANAGER_SETTINGS_NS, ops, revision),
     name => ctx.remote.mcpManager.restart(name),
+    async (ref, value) => {
+      const response = await ctx.remote.credentials.set(ref, value)
+      return response.ok ? undefined : response.error.message
+    },
   )
   ctx.effect(() => () => { controller.dispose() }, 'ui-mcp-servers: controller')
 

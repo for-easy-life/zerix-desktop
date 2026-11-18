@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/zerix/ui-mcp-servers/README.md
 /:
-  en: ff0e7fac068ecd0e
-  zh: dd84485753b1dc68
+  en: 178cf465184d5804
+  zh: 9359ad92ea8b4139
 /deepseek-ai-dsh-zerix-ui-mcp-servers:
   en: a513bc828a98c23b
   zh: 5264ff47621912b7
 /deepseek-ai-dsh-zerix-ui-mcp-servers/summary:
-  en: cd78fe831b7565d4
-  zh: 78f4a5366c089655
+  en: 1f18eaf412576bd9
+  zh: 0e5ef0a45c069894
 /deepseek-ai-dsh-zerix-ui-mcp-servers/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /deepseek-ai-dsh-zerix-ui-mcp-servers/use-this-package:
-  en: d8643c105e0e71d4
-  zh: 5a5ffbff1c10ba80
+  en: 3109e632b1ae48c2
+  zh: 14390f1ed68d0cc0
 /deepseek-ai-dsh-zerix-ui-mcp-servers/understand-the-implementation:
-  en: b9ec309cf3de2a49
-  zh: 7e5bc7e713efa87f
+  en: 58f78f3761bce3e7
+  zh: 67aab48f1d090bd3
 /deepseek-ai-dsh-zerix-ui-mcp-servers/further-exploration:
   en: b1e27f7621e74a0a
   zh: de2273333d5250b1
@@ -30,8 +30,8 @@
   en: ca75c51c89c2c9b0
   zh: 6e1c9a8fdde89577
 /deepseek-ai-dsh-zerix-ui-mcp-servers/known-limitations-and-deferred-work:
-  en: 0e96acf61dcf02b0
-  zh: eac7ccbd0b768f58
+  en: edc1a84215ea7a42
+  zh: cd14fad4b85e515d
 /deepseek-ai-dsh-zerix-ui-mcp-servers/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: e88aeb617ffb74ea
