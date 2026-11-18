@@ -188,14 +188,20 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `tsconfig.host.json`: project reference `mcp-manager`.
   - `scripts/verify-package-readme-model-experience.ts`: entri `mcp-manager`.
   - `apps/cli/tests/profile-mcp.spec.ts`: test bahwa `mcp-manager` hanya dipasang di profile web.
-- **Test `mcp-client.e2e.ts`:** tetap versi master (versi rc.3 butuh `tool-testkit`/`tool-executor-native`). Cuma ditambah field `closeTimeoutMs` dan `expandTemplates` (ditandai `// Zerix:`), karena dua field itu wajib di `Config` rc.3.
-- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma zod 4.4.3 (versi paket tetap `0.2.2-rc.3`, tidak di-bump).
+  - `scripts/gen-cordis-catalog.ts`: entri `TYPE_LINK_EXEMPTIONS` (lima tipe `Mcp*`), `SERVICE_PAGE.mcpManager`, dan `EVENT_SCOPE_PAGE['mcp-manager']` (semua `// Zerix:`); `scripts/gen-doc-graphs.ts`: peran service `mcpManager`. Gate generator menolak service/event tanpa klasifikasi.
+  - `packages/mcp/mcp-manager/README.md` dan `README.zh.md`: tautan ke Agent Note upstream dihapus (note itu tidak ada di repo ini), ditandai komentar `<!-- Zerix: -->`; `README.i18n.yaml` direkam ulang.
+  - Hasil generator yang ikut berubah: `docs/config-catalog*.md`, `docs/subsystems/mcp*.md`, `docs/capability-seams.md` (+ baris tabel dan node mermaid di `.zh.md` ditambah manual), `docs/event-producer-consumer*.md`, `apps/cli/composition.md`, `packages/extensions/tool-cordis/src/api-catalog.ts`, `packages/extensions/cordis-client-runner/src/client/slot-catalog.ts`, `packages/preset/agent-preset/skills/cordis-composition-reference/references/packages.md`.
+  - `packages/zerix/README.md` (+ `.zh.md`, `.i18n.yaml`), baris `zerix/` di `packages/README*.md`, dan pengecualian `zerix` di `scripts/verify-subsystem-pages.ts` (README grup dan pengecualian yang sama dibuat juga oleh PR #95, gabungkan saat merge).
+- **Test `mcp-client.e2e.ts`:** tetap versi master (versi rc.3 butuh `tool-testkit`/`tool-executor-native`). Ditambah field `closeTimeoutMs` dan `expandTemplates` (ditandai `// Zerix:`), karena dua field itu wajib di `Config` rc.3, serta penjawab approval otomatis di `mountRegistry()` dan assertion bahwa `write_file` meminta approval (patch `destructiveHint`).
+- **Versi dan `files`:** `version` kedua paket diseragamkan ke 0.4.1 dan `files` mengikuti pesan gate `check-workspace-constraints` (tanpa `*.map` dan `src`); versi diseragamkan ke 0.4.1 karena gate constraints; saat sync ambil sisi upstream lalu set ulang versinya.
+- **Test di-skip:** `mcp-manager/tests/manager.spec.ts` ("refuses a settings entry that takes a registered name") dan `composition.spec.ts` ("rejects invalid server edits before persistence") diberi `it.skip` bertanda `// Zerix:` karena butuh validasi `settings-controller` rc.3 yang belum ada di base rc.2. Aktifkan lagi saat full sync.
+- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma zod 4.4.3, `version` 0.4.1, dan `files` (lihat poin "Versi dan `files`").
 - **PR:** #94
 
 ### MCP: tool `install_mcp_server` (paket Zerix `dsh-mcp-install-via-prompt`)
 
 - **Apa:** agent bisa memasang server MCP remote (Streamable HTTP) ke konfigurasi `mcp-manager` saat user minta integrasi aplikasi. Satu tool model-facing, `install_mcp_server` (`name`, `url`, `headers?`). Tiap panggilan minta persetujuan user lewat `tools/pre-execute` (`ask`, teks en/id/zh). Tool menolak nama/URL tidak valid dan nama yang sudah ada, menulis `servers.<name>` lewat `ctx.settings.mutate('mcp-manager', …)`, lalu menunggu sampai 20 detik (`connectTimeoutMs`) sampai server `connected` atau gagal. Jika gagal, entry tetap ada di settings supaya user bisa memperbaiki atau menghapusnya. Header tidak pernah ditulis ke hasil. Tanpa perubahan UI.
-- **File baru milik Zerix:** seluruh `packages/zerix/mcp-install-via-prompt/` (`src/index.ts`, `tests/install.spec.ts`, `package.json`, `tsconfig.json`, README trio). Versi `0.0.0`, `private: true`.
+- **File baru milik Zerix:** seluruh `packages/zerix/mcp-install-via-prompt/` (`src/index.ts`, `tests/install.spec.ts`, `package.json`, `tsconfig.json`, README trio). Versi `0.4.1`, `publishConfig.access: public` (anggota release).
 - **File upstream yang disentuh untuk wiring:**
   - `packages/bundle/web-app/cordis.patch.yml`: satu baris `mcp-install-via-prompt` (dengan komentar `# Zerix:`), tepat setelah baris `mcp-manager`.
   - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-mcp-install-via-prompt`.
@@ -219,12 +225,12 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 ### MCP: halaman Settings Server MCP (paket Zerix `ui-mcp-servers`)
 
 - **Apa:** satu entri Settings baru, "MCP Servers" (id "Server MCP", zh "MCP 服务器"), `order: 900`, di bawah section bawaan dan di atas "Lanjutan". Isinya daftar live semua server dari `ctx.remote.mcpManager.watch`: nama, transport dan URL atau command, badge status (connected dengan jumlah tool, connecting, reconnecting, waiting-credentials, failed, disabled, closed), dan `lastError`. Nilai header, env, dan argumen command tidak pernah ditampilkan. Tiap baris punya switch Connect/Disconnect yang menulis `servers.<name>.enabled` lewat Settings Remote, dan tombol "Reconnect" (`mcpManager.restart`) untuk server yang aktif. Entri yang didaftarkan plugin tampil read-only. Tambah/ubah/impor/hapus server ada di entri "MCP: dialog tambah/impor server" di bawah. Keadaan kosong menyuruh user meminta agent mengintegrasikan aplikasi.
-- **File baru milik Zerix:** seluruh `packages/zerix/ui-mcp-servers/` (`src/index.ts`, `src/client/*`, `tests/*.client.spec.ts`, `locale/`, `package.json`, `tsconfig.json`, `tsdown.config.ts`, README trio). Versi `0.0.0`, `private: true`.
+- **File baru milik Zerix:** seluruh `packages/zerix/ui-mcp-servers/` (`src/index.ts`, `src/client/*`, `tests/*.client.spec.ts`, `locale/`, `package.json`, `tsconfig.json`, `tsdown.config.ts`, README trio). Versi `0.4.1`, `publishConfig.access: public` (anggota release).
 - **File upstream yang disentuh untuk wiring:**
   - `packages/api/remotes/src/client/index.ts`: import, type export, dan `mcpManagerRemote` di akhir daftar kontribusi (tiap baris bertanda `Zerix`), supaya browser bisa memanggil `ctx.remote.mcpManager`. Upstream `dsh-v0.2.2-rc.3` sudah memasang Remote yang sama di file ini, jadi saat sync ambil sisi upstream lalu hapus baris bertanda `Zerix`. Ikut: `packages/api/remotes/package.json` (dependency `dsh-mcp-manager`), `tsconfig.client.json` dan `tsconfig.host.json` (reference `mcp-manager`).
   - `packages/bundle/web-app/cordis.patch.yml`: baris `ui-mcp-servers` (dengan komentar `# Zerix:`), setelah `ui-settings-web-search`.
   - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-zerix-ui-mcp-servers`.
-  - `tsconfig.base.json`: alias tulisan tangan `dsh-zerix-ui-mcp-servers` (nama paket beda dari nama direktori), `tsconfig.client.json`: project reference.
+  - `tsconfig.base.json`: alias tulisan tangan `dsh-zerix-ui-mcp-servers` dan `dsh-zerix-ui-mcp-servers/client` (nama paket beda dari nama direktori; yang kedua dibutuhkan `verify-product-use`), `tsconfig.client.json`: project reference.
   - `scripts/verify-package-readme-model-experience.ts`: entri `packages/zerix/ui-mcp-servers`.
   - `pnpm-lock.yaml`: dibuat otomatis oleh `pnpm install`.
 - **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `ui-mcp-servers` di `cordis.patch.yml`.

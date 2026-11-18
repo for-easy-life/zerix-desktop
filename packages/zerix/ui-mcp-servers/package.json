@@ -1,8 +1,10 @@
 {
   "name": "@deepseek-ai/dsh-zerix-ui-mcp-servers",
   "description": "Zerix-owned Settings page listing MCP servers with connect, disconnect, and reconnect controls",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.4.1",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",

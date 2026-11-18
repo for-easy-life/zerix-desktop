@@ -283,6 +283,8 @@ describe('connection status surface', () => {
     const handle = connectionStatusOf(wrapper)!
     const observed = vi.fn()
     handle.onChange(observed)
+    // Zerix: identical to upstream rc.3; oxlint flags the void-returning await.
+    // oxlint-disable-next-line typescript/await-thenable, typescript/no-confusing-void-expression
     await fiber.update({ ...config, args: ['updated'] })
     await fiber.await()
     expect(mockConnect).toHaveBeenCalledTimes(2)

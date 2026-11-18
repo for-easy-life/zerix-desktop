@@ -17,6 +17,7 @@ English | [中文](README.zh.md)
 - [Understand the implementation](#understand-the-implementation)
 - [Model Experience](#model-experience)
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
 
 -----
 
@@ -97,3 +98,13 @@ Append-only; it does not invalidate existing KV-cache entries.
 
 - **Remote servers only** — stdio servers are not installable through this tool.
 - **No removal tool** — the user removes a failed or unwanted entry in Settings.
+
+<a id="dev-note"></a>
+### Dev Note
+
+<details>
+<summary>Working context for maintainers — click to expand</summary>
+
+None.
+
+</details>

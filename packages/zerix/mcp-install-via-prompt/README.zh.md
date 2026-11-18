@@ -17,6 +17,7 @@ kind: "package-reference"
 - [理解实现](#understand-the-implementation)
 - [模型体验](#model-experience)
 - [已知限制与延期工作](#known-limitations-and-deferred-work)
+- [开发备注](#dev-note)
 
 -----
 
@@ -97,3 +98,13 @@ assistant 调用保留其参数。结果是一行简短文本，或指明失败�
 
 - **仅支持远程服务器** — 无法通过此工具安装 stdio 服务器。
 - **没有移除工具** — 用户在设置中移除失败或不需要的条目。
+
+<a id="dev-note"></a>
+### 开发备注
+
+<details>
+<summary>Working context for maintainers — click to expand</summary>
+
+None.
+
+</details>

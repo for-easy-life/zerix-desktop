@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
 import type { McpManagedServerView } from '@deepseek-ai/dsh-mcp-manager'
 import type { ToolDefinition, ToolExecution } from '@deepseek-ai/dsh-tools'
 import { apply } from '../src/index.ts'
@@ -21,7 +20,7 @@ function setup(connectTimeoutMs?: number): Harness {
     settings: { mutate },
     tools: { register: (definition: ToolDefinition) => { tool = definition; return () => {} } },
     on: (_event: string, listener: Harness['preExecute']) => { preExecute = listener; return () => {} },
-  } as unknown as Context
+  } as never // Zerix: partial Context stand-in
   apply(ctx, connectTimeoutMs === undefined ? {} : { connectTimeoutMs })
   return { tool: tool!, mutate, rows, preExecute: preExecute! }
 }

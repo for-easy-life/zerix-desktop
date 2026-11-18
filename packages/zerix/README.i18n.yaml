@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/zerix/README.md
+/:
+  en: eaee96ca483701a8
+  zh: bf3b5006bf8f270e
+/packages-zerix:
+  en: 636ba3494dd5276e
+  zh: d76e5946314067ea
+/packages-zerix/summary:
+  en: 792254dc8889eeaf
+  zh: ea0767ef31e19bb5
+/packages-zerix/table-of-contents:
+  en: 1eb35b015a6c423f
+  zh: a120f34f802b44db
+/packages-zerix/packages:
+  en: 17ddaacdfa7674c0
+  zh: f5553960066ed97d
+/packages-zerix/related-documentation:
+  en: 9f0866f630910c32
+  zh: 0944713dd5a2792e
+/packages-zerix/dev-note:
+  en: 5de1d6304e00c58f
+  zh: 5de1d6304e00c58f
