@@ -12,8 +12,8 @@
   en: 670d76ac829531d3
   zh: 3fd32cd741f9d39e
 /deepseek-ai-dsh-mcp-install-via-prompt/table-of-contents:
-  en: 3460b3e585e0c020
-  zh: bb83d3d282b286d8
+  en: 76368b6b1da79c80
+  zh: 52384aee991ac542
 /deepseek-ai-dsh-mcp-install-via-prompt/use-this-package:
   en: ae06be7a915c6182
   zh: 01d906a566985970
@@ -57,5 +57,8 @@
   en: d27234e734ee686d
   zh: 6c7b3ca17cdd491a
 /deepseek-ai-dsh-mcp-install-via-prompt/known-limitations-and-deferred-work:
-  en: 210e5354bec5500e
-  zh: cd736ebbc5df9526
+  en: 2c043f2927bfca97
+  zh: 601accc24602fdc1
+/deepseek-ai-dsh-mcp-install-via-prompt/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: cdd2a143b725accd

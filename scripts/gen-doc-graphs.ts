@@ -197,6 +197,14 @@ const SERVICE_ROLES: ServiceRole[] = [
     consumers: ['mcp-resources'],
     note: 'Connection-owned providers serve shared resource tools in the calling agent scope.',
   },
+  // Zerix: rc.3 backport service role.
+  {
+    key: 'mcpManager',
+    pkg: 'mcp-manager',
+    title: 'Live MCP server fleet',
+    mode: 'service',
+    note: 'Mounts one mcp-client per enabled entry, aggregates connection status, and serves restart, probe, and watch to Remote clients.',
+  },
   {
     key: 'browserUse',
     pkg: 'browser-use',
