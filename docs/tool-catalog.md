@@ -48,6 +48,7 @@ This table connects model-visible tool names to the plugin package and service s
 | `@deepseek-ai/dsh-tool-workflow` | `workflow` | `ctx.tools`, `ctx.workflowEngine`, `ctx.systemPrompt`, `a calling Agent (exec.agent parents the script children)` | `tool/call`, `tool/result` | - | - |
 | `@deepseek-ai/dsh-tool-workspace-dependencies` | `load_workspace_dependencies` | `ctx.tools` | `tool/call`, `tool/result` | - | - |
 | `@deepseek-ai/dsh-tool-web` | `web_fetch`, `web_search` | `ctx.tools`, `ctx.web`, `ctx.systemPrompt` | `tool/call`, `tool/result` | - | web_search and web_fetch keep provider selection behind ctx.web so model-visible schemas stay stable across backend swaps. |
+| `@deepseek-ai/dsh-mcp-install-via-prompt` | `install_mcp_server` | `ctx.tools`, `ctx.settings`, `ctx.mcpManager` | `tool/call`, `tool/result` | - | Each call needs user approval through `tools/pre-execute`; the server entry stays in mcp-manager settings if it fails to connect. |
 
 <a id="deepseek-aidsh-plugin-manager"></a>
 
@@ -2822,3 +2823,40 @@ Search the web for current information. Returns an optional summary answer and a
 Source: [`packages/web/tool-web/src/index.ts`](../packages/web/tool-web/src/index.ts)
 
 web_search and web_fetch keep provider selection behind ctx.web so model-visible schemas stay stable across backend swaps.
+
+<a id="deepseek-aidsh-mcp-install-via-prompt"></a>
+
+## `@deepseek-ai/dsh-mcp-install-via-prompt`
+
+### `install_mcp_server`
+
+Install a remote MCP server so its tools become available. Use only when the user asks to connect or integrate an app/service and you have found its MCP endpoint URL (for example by reading the app's docs with web_fetch). Requires user approval.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Server name matching [A-Za-z0-9_-]{1,32}, e.g. \"my_pos\". Tools become mcp__<name>__<tool>."
+    },
+    "url": {
+      "type": "string",
+      "description": "MCP endpoint URL (http or https, Streamable HTTP)."
+    },
+    "headers": {
+      "type": "object",
+      "description": "Optional non-secret request headers (string values) the docs require.",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "name",
+    "url"
+  ]
+}
+```
+
+Source: [`packages/zerix/mcp-install-via-prompt/src/index.ts`](../packages/zerix/mcp-install-via-prompt/src/index.ts)
+
+Each call needs user approval through `tools/pre-execute`; the server entry stays in mcp-manager settings if it fails to connect.

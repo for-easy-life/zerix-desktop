@@ -150,6 +150,19 @@
     - id: settings-controller
       name: '@deepseek-ai/dsh-api-settings-controller'
 
+    # One shared MCP server fleet: Settings-configured servers plus servers
+    # that installed plugins register, with status and recovery over Remote.
+    # Credential templates and OAuth grants resolve through the credentials
+    # provider, so the manager starts after it.
+    - id: mcp-manager
+      name: '@deepseek-ai/dsh-mcp-manager'
+      inject: [credentials]
+
+    # Zerix: install_mcp_server tool (user-approved) that writes a remote server
+    # into the mcp-manager settings above; see ZERIX_CHANGES.md.
+    - id: mcp-install-via-prompt
+      name: '@deepseek-ai/dsh-mcp-install-via-prompt'
+
     # Workspace commands and reconnect-safe projection over Typert Remote.
     - id: workspace-controller
       name: '@deepseek-ai/dsh-api-workspace-controller'
@@ -448,6 +461,10 @@
 
     - id: ui-settings-web-search
       name: '@deepseek-ai/dsh-client-ui-settings-web-search'
+
+    # Zerix: Settings → MCP Servers page over mcp-manager (ZERIX_CHANGES.md).
+    - id: ui-mcp-servers
+      name: '@deepseek-ai/dsh-zerix-ui-mcp-servers'
 
     # Plan control: the composer plan seat over the plan projection + /plan channel.
     - id: ui-plan

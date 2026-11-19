@@ -15,7 +15,7 @@ function jsonl(...events: unknown[]): string {
 }
 
 function parseLines(text: string): unknown[] {
-  return text.trimEnd().split('\n').map(line => JSON.parse(line) as unknown)
+  return text.trimEnd().split('\n').map((line): unknown => JSON.parse(line))
 }
 
 describe('createRedactor exact values', () => {

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/zerix/ui-mcp-servers/README.md
+/:
+  en: 178cf465184d5804
+  zh: 9359ad92ea8b4139
+/deepseek-ai-dsh-zerix-ui-mcp-servers:
+  en: a513bc828a98c23b
+  zh: 5264ff47621912b7
+/deepseek-ai-dsh-zerix-ui-mcp-servers/summary:
+  en: 1f18eaf412576bd9
+  zh: 0e5ef0a45c069894
+/deepseek-ai-dsh-zerix-ui-mcp-servers/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-zerix-ui-mcp-servers/use-this-package:
+  en: 3109e632b1ae48c2
+  zh: 14390f1ed68d0cc0
+/deepseek-ai-dsh-zerix-ui-mcp-servers/understand-the-implementation:
+  en: 58f78f3761bce3e7
+  zh: 67aab48f1d090bd3
+/deepseek-ai-dsh-zerix-ui-mcp-servers/further-exploration:
+  en: b1e27f7621e74a0a
+  zh: de2273333d5250b1
+/deepseek-ai-dsh-zerix-ui-mcp-servers/model-experience:
+  en: 6b7c6f82ab6c8435
+  zh: 4517689c899abcbe
+/deepseek-ai-dsh-zerix-ui-mcp-servers/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 6e1c9a8fdde89577
+/deepseek-ai-dsh-zerix-ui-mcp-servers/known-limitations-and-deferred-work:
+  en: edc1a84215ea7a42
+  zh: cd14fad4b85e515d
+/deepseek-ai-dsh-zerix-ui-mcp-servers/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: e88aeb617ffb74ea
