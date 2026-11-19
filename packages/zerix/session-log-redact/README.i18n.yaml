@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/zerix/session-log-redact/README.md
+/:
+  en: 7b6f764120ba64df
+  zh: e087f5da7fb08938
+/deepseek-ai-dsh-session-log-redact:
+  en: a6409f29baa71fd3
+  zh: da9b357039dc6368
+/deepseek-ai-dsh-session-log-redact/summary:
+  en: 3dbf531c59877862
+  zh: e284da82d2ff8bcc
+/deepseek-ai-dsh-session-log-redact/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/deepseek-ai-dsh-session-log-redact/use-this-package:
+  en: 3537c4e2e2c700d0
+  zh: e959e9ae8fcbb324
+/deepseek-ai-dsh-session-log-redact/use-this-package/what-gets-redacted:
+  en: 81bfd7ecc3a9d820
+  zh: 7009a6d76fcb5705
+/deepseek-ai-dsh-session-log-redact/use-this-package/failure-behavior:
+  en: d1f3780551a4d2a0
+  zh: 003ded68a77fdcad
+/deepseek-ai-dsh-session-log-redact/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/deepseek-ai-dsh-session-log-redact/understand-the-implementation/source-map:
+  en: 43d9da6212c05beb
+  zh: 0816201a07157ff8
+/deepseek-ai-dsh-session-log-redact/understand-the-implementation/seam:
+  en: 62df23482f08750f
+  zh: 845944ca248523a1
+/deepseek-ai-dsh-session-log-redact/understand-the-implementation/export-shape:
+  en: cbe4bbdadb8d6a18
+  zh: 6f020d0670b45eee
+/deepseek-ai-dsh-session-log-redact/further-exploration:
+  en: b4a4360b7027b9e8
+  zh: a4b14e67614778f9
+/deepseek-ai-dsh-session-log-redact/model-experience:
+  en: e38d1c375911a969
+  zh: aaa10a86b5b1b292
+/deepseek-ai-dsh-session-log-redact/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/deepseek-ai-dsh-session-log-redact/known-limitations-and-deferred-work:
+  en: 2879790bcd2a8ac1
+  zh: f5243acfb15dda4d
+/deepseek-ai-dsh-session-log-redact/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
