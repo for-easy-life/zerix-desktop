@@ -232,7 +232,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 ### MCP: halaman Settings Server MCP (paket Zerix `ui-mcp-servers`)
 
-- **Apa:** satu entri Settings baru, "MCP Servers" (id "Server MCP", zh "MCP 服务器"), `order: 900`, di bawah section bawaan dan di atas "Lanjutan". Isinya daftar live semua server dari `ctx.remote.mcpManager.watch`: nama, transport dan URL atau command, badge status (connected dengan jumlah tool, connecting, reconnecting, waiting-credentials, failed, disabled, closed), dan `lastError`. Nilai header, env, dan argumen command tidak pernah ditampilkan. Tiap baris punya switch Connect/Disconnect yang menulis `servers.<name>.enabled` lewat Settings Remote, dan tombol "Reconnect" (`mcpManager.restart`) untuk server yang aktif. Entri yang didaftarkan plugin tampil read-only. Tidak ada UI tambah/ubah/hapus server. Keadaan kosong menyuruh user meminta agent mengintegrasikan aplikasi.
+- **Apa:** satu entri Settings baru, "MCP Servers" (id "Server MCP", zh "MCP 服务器"), `order: 900`, di bawah section bawaan dan di atas "Lanjutan". Isinya daftar live semua server dari `ctx.remote.mcpManager.watch`: nama, transport dan URL atau command, badge status (connected dengan jumlah tool, connecting, reconnecting, waiting-credentials, failed, disabled, closed), dan `lastError`. Nilai header, env, dan argumen command tidak pernah ditampilkan. Tiap baris punya switch Connect/Disconnect yang menulis `servers.<name>.enabled` lewat Settings Remote, dan tombol "Reconnect" (`mcpManager.restart`) untuk server yang aktif. Entri yang didaftarkan plugin tampil read-only. Tambah/ubah/impor/hapus server ada di entri "MCP: dialog tambah/impor server" di bawah. Keadaan kosong menyuruh user meminta agent mengintegrasikan aplikasi.
 - **File baru milik Zerix:** seluruh `packages/zerix/ui-mcp-servers/` (`src/index.ts`, `src/client/*`, `tests/*.client.spec.ts`, `locale/`, `package.json`, `tsconfig.json`, `tsdown.config.ts`, README trio). Versi `0.4.1`, `publishConfig.access: public` (anggota release).
 - **File upstream yang disentuh untuk wiring:**
   - `packages/api/remotes/src/client/index.ts`: import, type export, dan `mcpManagerRemote` di akhir daftar kontribusi (tiap baris bertanda `Zerix`), supaya browser bisa memanggil `ctx.remote.mcpManager`. Upstream `dsh-v0.2.2-rc.3` sudah memasang Remote yang sama di file ini, jadi saat sync ambil sisi upstream lalu hapus baris bertanda `Zerix`. Ikut: `packages/api/remotes/package.json` (dependency `dsh-mcp-manager`), `tsconfig.client.json` dan `tsconfig.host.json` (reference `mcp-manager`).
@@ -243,6 +243,18 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
   - `pnpm-lock.yaml`: dibuat otomatis oleh `pnpm install`.
 - **Cara mengembalikan / menonaktifkan:** beri `disabled: true` pada baris `ui-mcp-servers` di `cordis.patch.yml`.
 - **PR:** #94
+
+### MCP: dialog tambah/impor server di halaman Server MCP
+
+- **Apa:** halaman Settings "Server MCP" mendapat tombol "Tambah server" dan "Impor JSON" di atas daftar, serta tombol "Ubah" dan "Hapus" per baris server remote. Dialog tambah/ubah mengisi nama, URL (http/https), dan header. Dialog impor menerima JSON gaya Claude Desktop `{ "mcpServers": { … } }` dengan pratinjau per entri; entri `command` dilewati dengan catatan "dilewati: server perintah lokal tidak didukung di sini", nama yang sudah ada juga dilewati. Hapus lewat dialog konfirmasi. Semua teks en/zh/id.
+- **Hanya server remote (`streamable-http`).** UI tidak membuat atau mengubah server `stdio`, sesuai README `mcp-manager` yang sengaja tidak memberi browser jalan untuk mendefinisikan perintah. Server `stdio` tetap tampil di daftar, tombol "Ubah" nonaktif; atur lewat file konfigurasi.
+- **Secret tidak pernah disimpan sebagai teks biasa.** Header bertanda secret (default aktif untuk `Authorization` dan nama yang memuat key/token/secret/password) ditulis ke credentials store lewat `ctx.remote.credentials.set` dengan ref `MCP_<NAMA>_<HEADER>` (huruf besar, snake), dan config hanya berisi `${credential:REF}` (prefix `Bearer` tetap di luar template). Nilai tidak pernah ditampilkan kembali: saat ubah, header tersimpan tampil "•••• tersimpan" dengan tombol "Ganti". Jika credential gagal disimpan, config tidak ditulis.
+- **Tulisan config:** hanya namespace `mcp-manager`, path `servers.<name>` lewat `settings.mutate` yang sama dengan switch `enabled`. Tambah/impor: `set servers.<name>`; ubah: `set servers.<name>.url` dan `.headers` (field lain seperti timeout tidak disentuh); hapus: `unset servers.<name>`.
+- **Keterbatasan:** hapus server tidak menghapus credential-nya dari credentials store (ref `MCP_*` tertinggal). Dua nama/header yang berbeda hanya pada tanda baca (`a-b` dan `a_b`) menghasilkan ref yang sama.
+- **File baru milik Zerix:** `packages/zerix/ui-mcp-servers/src/client/server-form.ts`, `ServerDialog.tsx`, `ImportDialog.tsx`, `tests/server-form.client.spec.ts`.
+- **File Zerix yang diubah:** `packages/zerix/ui-mcp-servers/` (`controller.ts`, `model.ts`, `McpServersSection.tsx` dan `.module.css`, `index.ts` menambah `remote.credentials` ke `inject`, `locales.ts`, `locale-id.ts`, tes controller, README trio). Tanpa perubahan di file upstream.
+- **Cara mengembalikan / menonaktifkan:** `disabled: true` pada baris `ui-mcp-servers` menghapus seluruh halaman; untuk hanya mencabut dialog, hapus tombol dan dialog di `McpServersSection.tsx`.
+- **PR:** (nomor PR menyusul)
 
 ## Perubahan lain dari upstream
 

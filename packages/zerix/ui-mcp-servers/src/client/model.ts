@@ -1,8 +1,8 @@
 /**
  * Pure model of the MCP Servers page: joins the manager's live server views
  * with the redacted `mcp-manager` settings value into display rows, and builds
- * the one settings write the page makes. Header and environment values are
- * never read, so no row can carry them.
+ * the `enabled` write. Header and environment values are never read into rows;
+ * only the edit form reads one remote entry's headers on demand.
  */
 
 import type { McpManagedServerView, SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
@@ -38,6 +38,8 @@ export interface ServerRow {
   canToggle: boolean
   /** Reconnect applies: the entry is configured and enabled. */
   canRestart: boolean
+  /** Edit and delete apply: a settings-owned `streamable-http` entry in a writable profile. */
+  canEdit: boolean
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -84,7 +86,7 @@ export function rowsOf(views: readonly McpManagedServerView[], settingsValue: un
     if (!isRecord(entry)) {
       return {
         name: view.name, owner: 'plugin', transport: undefined, target: '', enabled: status.kind !== 'disabled',
-        status, canToggle: false, canRestart: false,
+        status, canToggle: false, canRestart: false, canEdit: false,
       } satisfies ServerRow
     }
     const transport = entry['transport'] === 'streamable-http' ? 'streamable-http' : 'stdio'
@@ -100,8 +102,27 @@ export function rowsOf(views: readonly McpManagedServerView[], settingsValue: un
       status,
       canToggle: writable,
       canRestart: enabled,
+      canEdit: writable && transport === 'streamable-http',
     } satisfies ServerRow
   })
+}
+
+/**
+ * Read one settings-owned `streamable-http` entry for the edit form.
+ * @param settingsValue - the `mcp-manager` namespace value.
+ * @param name - the `servers` key.
+ * @returns the URL and headers, or undefined for a missing or non-remote entry.
+ */
+export function remoteEntryOf(
+  settingsValue: unknown, name: string,
+): { name: string; url: string; headers: Record<string, string> } | undefined {
+  const servers = isRecord(settingsValue) && isRecord(settingsValue['servers']) ? settingsValue['servers'] : {}
+  const entry = servers[name]
+  if (!isRecord(entry) || entry['transport'] !== 'streamable-http') return undefined
+  const rawHeaders = isRecord(entry['headers']) ? entry['headers'] : {}
+  const headers: Record<string, string> = {}
+  for (const [key, value] of Object.entries(rawHeaders)) if (typeof value === 'string') headers[key] = value
+  return { name, url: typeof entry['url'] === 'string' ? entry['url'] : '', headers }
 }
 
 /**
