@@ -37,11 +37,25 @@ const localBin = join(packageDir, 'node_modules', '.bin')
 
 // ---- Helpers ----
 
+// Zerix: destructiveHint tools ask for approval; this answerer grants every request and records the tool names.
+const approvedTools: string[] = []
+
 async function mountRegistry(): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  ctx.provide('approval', {
+    request: (req: { toolName: string }) => {
+      approvedTools.push(req.toolName)
+      return Promise.resolve('allowed-once')
+    },
+  } as never) // Zerix
   return ctx
+}
+
+// Zerix: stand-in agent for the approval route; the answerer above never reads it.
+function approvalAgent(): object {
+  return {}
 }
 
 /** Exact-route adapter used to prove real MCP image admission without an API key. */
@@ -105,6 +119,8 @@ describe('fixture server — controlled scenarios', () => {
     cwd: packageDir,
     toolCallTimeoutMs: 15_000,
     failOnStartupError: false,
+    closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+    expandTemplates: false,
   }
 
   beforeAll(async () => {
@@ -204,6 +220,8 @@ describe('fixture server — duplicate serverName', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
 
@@ -226,6 +244,8 @@ describe('fixture server — disposal', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     })
 
     // Tools are registered before dispose.
@@ -249,6 +269,8 @@ describe('fixture server — crash recovery', () => {
       cwd: packageDir,
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
       reconnect,
     }
   }
@@ -333,6 +355,8 @@ describe('server-everything — official test server', () => {
     cwd: '',
     toolCallTimeoutMs: 30_000,
     failOnStartupError: false,
+    closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+    expandTemplates: false,
   }
 
   beforeAll(async () => {
@@ -402,6 +426,8 @@ describe('server-filesystem — real filesystem operations', () => {
       cwd: '',
       toolCallTimeoutMs: 30_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
   }, 60_000)
@@ -427,8 +453,10 @@ describe('server-filesystem — real filesystem operations', () => {
     const writeResult = await ctx.tools.execute({
       signal: testToolSignal,
       callId: nextCallId(), name: 'mcp__filesystem__write_file', arguments: { path: filePath, content },
+      agent: approvalAgent() as never, // Zerix
     })
     expect(writeResult.isError).toBe(false)
+    expect(approvedTools).toContain('mcp__filesystem__write_file') // Zerix: destructiveHint asked for approval
 
     // Assert the filesystem effect independently of the tool result.
     const onDisk = await readFile(filePath, 'utf8')
@@ -512,6 +540,8 @@ describe('streamable-http — in-process MCP server', () => {
       headers: { Authorization: 'Bearer e2e-test-token' },
       toolCallTimeoutMs: 15_000,
       failOnStartupError: false,
+      closeTimeoutMs: 5_000, // Zerix: rc.3 Config fields; master e2e kept until testkit is synced
+      expandTemplates: false,
     }
     await apply(ctx, config)
   }, 30_000)

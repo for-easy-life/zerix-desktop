@@ -65,6 +65,7 @@ export const SERVICE_PAGE: Record<string, string> = {
   profileContext: 'boot.md',
   hmr: 'boot.md',
   mcpResources: 'mcp.md',
+  mcpManager: 'mcp.md', // Zerix: rc.3 backport
   agentLoop: 'core.md',
   agentDefaultModel: 'core.md',
   agentPresets: 'core.md',
@@ -219,6 +220,7 @@ export const SERVICE_WALK_EXEMPTIONS: Record<string, string> = {
  * {@link EVENT_WALK_EXEMPTIONS} names each one with its documentation owner.
  */
 export const EVENT_SCOPE_PAGE: Record<string, string> = {
+  'mcp-manager': 'mcp.md', // Zerix: rc.3 backport
   'app-boot': 'boot.md',
   hmr: 'boot.md',
   'plugin-manager': 'boot.md',
@@ -983,6 +985,12 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   TerminalFrame: 'Browser terminal stream frames are owned by packages/api/terminal-controller/README.md',
   TerminalRetentionFrame: 'Browser terminal window holds are owned by packages/api/terminal-controller/README.md',
   WebTerminalId: 'Browser terminal identity is owned by packages/api/terminal-controller/README.md',
+  // Zerix: mcp-manager types are documented in its README; added with the rc.3 backport.
+  McpManagedServerStatus: 'MCP server status states are owned by packages/mcp/mcp-manager/README.md and src/types.ts',
+  McpManagedServerView: 'MCP server list rows are owned by packages/mcp/mcp-manager/README.md and src/types.ts',
+  McpServerRegistration: 'plugin-registered MCP server entries are owned by packages/mcp/mcp-manager/README.md and src/types.ts',
+  McpProbeResult: 'MCP probe results are owned by packages/mcp/mcp-manager/README.md and src/types.ts',
+  McpProbeOptions: 'MCP probe options are owned by packages/mcp/mcp-manager/README.md and src/types.ts',
 }
 
 /** Repository data policy consumed by the Cordis catalog projector. */

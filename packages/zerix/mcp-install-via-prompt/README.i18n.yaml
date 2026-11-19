@@ -1,0 +1,64 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/zerix/mcp-install-via-prompt/README.md
+/:
+  en: e9bb59967851fd52
+  zh: 8e87592e239a40cc
+/deepseek-ai-dsh-mcp-install-via-prompt:
+  en: 4ecede9d18b10d53
+  zh: 3ff82b4065140608
+/deepseek-ai-dsh-mcp-install-via-prompt/summary:
+  en: 670d76ac829531d3
+  zh: 3fd32cd741f9d39e
+/deepseek-ai-dsh-mcp-install-via-prompt/table-of-contents:
+  en: 76368b6b1da79c80
+  zh: 52384aee991ac542
+/deepseek-ai-dsh-mcp-install-via-prompt/use-this-package:
+  en: ae06be7a915c6182
+  zh: 01d906a566985970
+/deepseek-ai-dsh-mcp-install-via-prompt/use-this-package/when-to-call-the-tool:
+  en: 4deeebf859ca6528
+  zh: aad033b12ca789a6
+/deepseek-ai-dsh-mcp-install-via-prompt/use-this-package/what-the-model-gets-back:
+  en: 9084493a387a6982
+  zh: 55686d95d10b6cff
+/deepseek-ai-dsh-mcp-install-via-prompt/use-this-package/when-the-call-fails:
+  en: 5d48e898feb538c0
+  zh: b60ecb84f37fb1a6
+/deepseek-ai-dsh-mcp-install-via-prompt/understand-the-implementation:
+  en: 40cd6a524e936ac8
+  zh: c96d7b8ae39964f5
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-schema:
+  en: e4c7376d4f29dbd5
+  zh: 6b7a9eaf69c9ea53
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-schema/what-the-model-sees:
+  en: 9b2210db7fb68353
+  zh: c9793661719489f7
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-schema/token-effect:
+  en: 97cce067584eadff
+  zh: 53c91e9b1af097d6
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-schema/kv-cache-effect:
+  en: 79a20d1db0f4a32e
+  zh: f9ee94a3b87df252
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-call-history-and-result:
+  en: 9717b983b6a857e3
+  zh: 611a2dadf7c0c706
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-call-history-and-result/what-the-model-sees:
+  en: c95306ecde94f1e8
+  zh: 946b824e38d16f19
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-call-history-and-result/token-effect:
+  en: 388f855d59302da0
+  zh: b70f6e53bb5d37d6
+/deepseek-ai-dsh-mcp-install-via-prompt/model-experience/tool-call-history-and-result/kv-cache-effect:
+  en: d27234e734ee686d
+  zh: 6c7b3ca17cdd491a
+/deepseek-ai-dsh-mcp-install-via-prompt/known-limitations-and-deferred-work:
+  en: 2c043f2927bfca97
+  zh: 601accc24602fdc1
+/deepseek-ai-dsh-mcp-install-via-prompt/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: cdd2a143b725accd
