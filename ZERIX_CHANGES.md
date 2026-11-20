@@ -133,6 +133,23 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** ganti `zerix` kembali ke `dsh` di file-file di atas.
 - **PR:** CORE-85 (nomor PR menyusul).
 
+### Identitas di system prompt: "powered by Zerix"
+
+- **Yang diubah:** kalimat pertama system prompt untuk profile web (desktop dan Docker) jadi "You are an AI agent powered by Zerix." lewat opsi config baru `harnessIdentity` di `dsh-system-prompt`; tanpa opsi itu perilaku upstream tetap.
+- **Lokasi:** `packages/core/system-prompt/src/index.ts` (key `harnessIdentity` di akhir `Config` dan schema, plus satu baris `text:` section `harness:identity`), `packages/bundle/web-app/cordis.patch.yml` (row `system-prompt`), golden `snapshots/web/*/system-prompt.expected.md` yang diubah, `apps/web/tests/replay-round-trip.e2e.ts`.
+- **Yang tetap ada:** profile lain (headless, sdk, acp) masih "DeepSeek Harness"; teks runtime context "Current DeepSeek Harness Web GUI URL" belum diubah; README system-prompt belum menyebut opsi baru.
+- **Konflik saat sync DSH:** baris `text:` identity dan akhir objek Config/schema.
+- **Cara mengembalikan:** hapus key `harnessIdentity` dari row web-app.
+- **PR:** (#PR).
+
+### Nama file ekspor log sesi: zerix-session-<id>.zip
+
+- **Yang diubah:** "Unduh log sesi" / `/export` mengunduh `zerix-session-<id>.zip`, sebelumnya `dsh-session-<id>.zip`.
+- **Lokasi:** `packages/session-query/session-log-export/src/archive.ts` dan `src/client/controller.ts` (`sessionLogZipFilename`), plus tes `archive.host.spec.ts`, `controller.client.spec.ts`, `apps/web/tests/navigation-panes.e2e.ts`.
+- **Yang tetap ada:** isi ZIP dan path di dalamnya; README paket masih menyebut `dsh-session-<id>.zip`.
+- **Cara mengembalikan:** ganti prefix kembali ke `dsh-session-`.
+- **PR:** (#PR).
+
 ## Fitur baru (tidak ada di upstream)
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
