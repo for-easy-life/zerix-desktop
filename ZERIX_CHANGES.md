@@ -140,7 +140,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Yang tetap ada:** profile lain (headless, sdk, acp) masih "DeepSeek Harness"; teks runtime context "Current DeepSeek Harness Web GUI URL" belum diubah; README system-prompt belum menyebut opsi baru.
 - **Konflik saat sync DSH:** baris `text:` identity dan akhir objek Config/schema.
 - **Cara mengembalikan:** hapus key `harnessIdentity` dari row web-app.
-- **PR:** (#PR).
+- **PR:** #99.
 
 ### Nama file ekspor log sesi: zerix-session-<id>.zip
 
@@ -148,7 +148,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Lokasi:** `packages/session-query/session-log-export/src/archive.ts` dan `src/client/controller.ts` (`sessionLogZipFilename`), plus tes `archive.host.spec.ts`, `controller.client.spec.ts`, `apps/web/tests/navigation-panes.e2e.ts`.
 - **Yang tetap ada:** isi ZIP dan path di dalamnya; README paket masih menyebut `dsh-session-<id>.zip`.
 - **Cara mengembalikan:** ganti prefix kembali ke `dsh-session-`.
-- **PR:** (#PR).
+- **PR:** #99.
 
 ## Fitur baru (tidak ada di upstream)
 
