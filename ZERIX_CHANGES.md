@@ -152,10 +152,10 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 ### Manifest MSIX mendeklarasikan `id-ID`
 
-- **Yang diubah:** `appx.languages` sekarang `['en-US', 'zh-CN', 'id-ID']`, jadi manifest MSIX (`<Resources>`) ikut mendeklarasikan Bahasa Indonesia dan Microsoft Store menampilkannya di daftar bahasa yang didukung. `id-ID` ditaruh paling akhir supaya bahasa default paket tetap `en-US`.
+- **Yang diubah:** `appx.languages` sekarang `['id-ID', 'en-US', 'zh-CN']` (upstream `['en-US', 'zh-CN']`), jadi manifest MSIX (`<Resources>`) ikut mendeklarasikan Bahasa Indonesia dan Microsoft Store menampilkannya di daftar bahasa yang didukung. `id-ID` ditaruh paling depan, jadi bahasa default paket adalah `id-ID` (entri pertama = default).
 - **Lokasi:** `apps/desktop/scripts/electron-builder-config.mjs` (`appx.languages`), `apps/desktop/electron-builder.config.d.mts` (tuple tipe), `apps/desktop/tests/installer-packaging.spec.ts` (ekspektasi).
-- **Yang tetap ada:** `en-US` (default) dan `zh-CN`; `installerLanguages` NSIS (`en_US`, `zh_CN`) tidak diubah.
-- **Cara mengembalikan:** hapus `'id-ID'` dari ketiga file di atas.
+- **Yang tetap ada:** `en-US` dan `zh-CN` tetap dideklarasikan; `installerLanguages` NSIS (`en_US`, `zh_CN`) tidak diubah.
+- **Cara mengembalikan:** kembalikan ke `['en-US', 'zh-CN']` di ketiga file di atas.
 - **PR:** #100.
 
 ## Fitur baru (tidak ada di upstream)

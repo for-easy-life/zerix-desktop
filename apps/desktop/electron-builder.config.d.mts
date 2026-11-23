@@ -67,7 +67,7 @@ export interface DesktopElectronBuilderConfig {
     readonly minVersion: '10.0.17763.0'
     readonly maxVersionTested: '10.0.26100.0'
     readonly backgroundColor: 'transparent'
-    readonly languages: readonly ['en-US', 'zh-CN', 'id-ID']
+    readonly languages: readonly ['id-ID', 'en-US', 'zh-CN']
     readonly artifactName: string
   }
   readonly beforeBuild: () => Promise<boolean>
