@@ -300,7 +300,8 @@ export function createElectronBuilderConfig(
       maxVersionTested: '10.0.26100.0',
       // Logos come from build/appx (pnpm run render:brand-assets); transparent keeps Start and taskbar icons unplated.
       backgroundColor: 'transparent',
-      languages: ['en-US', 'zh-CN'],
+      // Zerix: id-ID first = default package language, so the Microsoft Store lists Bahasa Indonesia (see ZERIX_CHANGES.md).
+      languages: ['id-ID', 'en-US', 'zh-CN'],
       artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.${windowsTarget === 'msix' ? 'msix' : 'appx'}`,
       // Zerix: StartupTask so the Store package can run at login (TaskId SlackStartup, enabled after first launch).
       addAutoLaunchExtension: true,

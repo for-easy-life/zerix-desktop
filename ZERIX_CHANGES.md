@@ -150,6 +150,14 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** ganti prefix kembali ke `dsh-session-`.
 - **PR:** #99.
 
+### Manifest MSIX mendeklarasikan `id-ID`
+
+- **Yang diubah:** `appx.languages` sekarang `['id-ID', 'en-US', 'zh-CN']` (upstream `['en-US', 'zh-CN']`), jadi manifest MSIX (`<Resources>`) ikut mendeklarasikan Bahasa Indonesia dan Microsoft Store menampilkannya di daftar bahasa yang didukung. `id-ID` ditaruh paling depan, jadi bahasa default paket adalah `id-ID` (entri pertama = default).
+- **Lokasi:** `apps/desktop/scripts/electron-builder-config.mjs` (`appx.languages`), `apps/desktop/electron-builder.config.d.mts` (tuple tipe), `apps/desktop/tests/installer-packaging.spec.ts` (ekspektasi).
+- **Yang tetap ada:** `en-US` dan `zh-CN` tetap dideklarasikan; `installerLanguages` NSIS (`en_US`, `zh_CN`) tidak diubah.
+- **Cara mengembalikan:** kembalikan ke `['en-US', 'zh-CN']` di ketiga file di atas.
+- **PR:** #100.
+
 ## Fitur baru (tidak ada di upstream)
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
