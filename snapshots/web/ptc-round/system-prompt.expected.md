@@ -1,4 +1,4 @@
-You are an AI agent powered by DeepSeek Harness.
+You are an AI agent powered by Zerix.
 
 You are a coding agent powered by the deepseek-v4-flash model.
 
