@@ -113,7 +113,7 @@ describe('installer preparation preserves application dependencies', () => {
         minVersion: '10.0.17763.0',
         maxVersionTested: '10.0.26100.0',
         backgroundColor: 'transparent',
-        languages: ['en-US', 'zh-CN'],
+        languages: ['en-US', 'zh-CN', 'id-ID'],
         artifactName: `deepseek-harness-\${version}-\${os}-\${arch}-unsigned.${extension}`,
         addAutoLaunchExtension: true,
       })
