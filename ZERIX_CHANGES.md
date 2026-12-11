@@ -165,7 +165,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Yang tetap ada:** paket OTel, row `otel` dan `desktop-product-telemetry` (terpasang tanpa koneksi jaringan), config mode/URL row log sesi, dan penyimpanan feedback lokal di sesi.
 - **Konflik saat sync DSH:** hanya dua baris itu dan dua tes tadi. Ambil versi upstream, lalu pasang lagi `disabled: true` dan `enabled: false`.
 - **Cara mengembalikan:** hapus `disabled: true` dan kembalikan `enabled: true`, plus tesnya.
-- **PR:** (#PR).
+- **PR:** #110.
 
 ## Fitur baru (tidak ada di upstream)
 
