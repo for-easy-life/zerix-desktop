@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-session-log-redact",
   "description": "Zerix: redacts credential-store secrets and common secret patterns from exported Session logs",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "publishConfig": {
     "access": "public"
   },
