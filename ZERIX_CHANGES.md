@@ -158,6 +158,15 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** kembalikan ke `['en-US', 'zh-CN']` di ketiga file di atas.
 - **PR:** #100.
 
+### OpenTelemetry (log sesi + analytics produk) dimatikan
+
+- **Yang diubah:** dua kanal OTLP upstream, yang default-nya mengirim ke `https://dsh-otel-collector.deepseeksvc.com/v1/logs`, sekarang mati. Row `session-telemetry-otel` diberi `disabled: true` (keadaan yang sama dengan opt-out upstream `DSH_TELEMETRY_DISABLED`), dan `product-analytics` diberi `enabled: false`. Alasan: [ADR 0002](adr/0002-disable-otel-telemetry.md).
+- **Lokasi:** `packages/bundle/base/cordis.patch.yml` (row `session-telemetry-otel`), `packages/bundle/web-app/cordis.patch.yml` (row `product-analytics`), tes `packages/bundle/base/tests/base.spec.ts` dan `packages/bundle/web-app/tests/product-analytics.spec.ts`.
+- **Yang tetap ada:** paket OTel, row `otel` dan `desktop-product-telemetry` (terpasang tanpa koneksi jaringan), config mode/URL row log sesi, dan penyimpanan feedback lokal di sesi.
+- **Konflik saat sync DSH:** hanya dua baris itu dan dua tes tadi. Ambil versi upstream, lalu pasang lagi `disabled: true` dan `enabled: false`.
+- **Cara mengembalikan:** hapus `disabled: true` dan kembalikan `enabled: true`, plus tesnya.
+- **PR:** (#PR).
+
 ## Fitur baru (tidak ada di upstream)
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
