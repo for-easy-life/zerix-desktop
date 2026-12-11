@@ -809,4 +809,19 @@ describe('SystemPrompt', () => {
       expect(text).toBe('v = literal {{sneaky}} inside!')
     })
   })
+
+  it('harnessIdentity replaces the identity sentence; the default keeps the DeepSeek Harness sentence', async () => {
+    const custom = new Context()
+    const fallback = new Context()
+    try {
+      await custom.plugin(SystemPrompt, { harnessIdentity: 'You are an AI agent powered by Zerix.' })
+      await fallback.plugin(SystemPrompt)
+      const identity = (assembly: PromptAssembly) => assembly.sections.find(section => section.name === 'harness:identity')?.text
+      expect(identity(await custom.systemPrompt.assemble())).toBe('You are an AI agent powered by Zerix.')
+      expect(identity(await fallback.systemPrompt.assemble())).toBe(IDENTITY)
+    } finally {
+      await custom.fiber.dispose()
+      await fallback.fiber.dispose()
+    }
+  })
 })

@@ -276,6 +276,8 @@ export interface Config {
    * hidden in one scope may be absent there. Omitted means lexicographic order.
    */
   toolOrder?: string[]
+  /** Zerix: replaces the fixed harness identity sentence when set (default: the DeepSeek Harness sentence). */
+  harnessIdentity?: string
 }
 
 /**
@@ -434,6 +436,8 @@ export class SystemPrompt extends Service {
     personaSuffix: z.string().default(''),
     // Preserve omission because an explicit empty order lacks the rest marker.
     toolOrder: z.array(z.string()).default(undefined as unknown as string[]),
+    // Zerix: optional identity override (see ZERIX_CHANGES.md).
+    harnessIdentity: z.string(),
   })
 
   private readonly layers = new ScopedLayers(
@@ -450,7 +454,7 @@ export class SystemPrompt extends Service {
       this.section({
         name: 'harness:identity',
         order: this.getSectionOrder('HARNESS_IDENTITY'),
-        text: 'You are an AI agent powered by DeepSeek Harness.',
+        text: config.harnessIdentity ?? 'You are an AI agent powered by DeepSeek Harness.',
       })
     }
     this.section({

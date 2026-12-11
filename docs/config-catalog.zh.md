@@ -3653,6 +3653,8 @@ export interface Config {
    * hidden in one scope may be absent there. Omitted means lexicographic order.
    */
   toolOrder?: string[]
+  /** Zerix: replaces the fixed harness identity sentence when set (default: the DeepSeek Harness sentence). */
+  harnessIdentity?: string
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-system-prompt -->
