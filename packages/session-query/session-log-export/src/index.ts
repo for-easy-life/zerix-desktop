@@ -128,11 +128,20 @@ async function sessionLogExportResponse(
       { status: 500 },
     )
   }
+  // Zerix: build the redactor from the credential store before any byte is produced.
+  let redact: SessionLogExportReady['redact']
+  try {
+    redact = await ctx.get('sessionLogRedact')?.prepare()
+  } catch {
+    // Fail closed without echoing the error: an export that cannot mask secrets must not ship them.
+    return new Response('session log export failed to prepare secret redaction', { status: 500 })
+  }
   const ready: SessionLogExportReady = {
     sessionQuery: deps.sessionQuery,
     sessionPersistence: deps.sessionPersistence,
     attachments: deps.attachments,
     sessions: deps.sessions,
+    redact, // Zerix: redaction hook
   }
   let rootContent: string | undefined
   try {

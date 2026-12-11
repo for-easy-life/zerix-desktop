@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-The zerix group holds packages that exist only in the Zerix Desktop fork. Each one adds behavior through a registration surface of an upstream package instead of editing that package's logic, so merging a new upstream tag stays cheap. Today it ships the MCP server installer tool and the Settings page that lists MCP servers.
+The zerix group holds packages that exist only in the Zerix Desktop fork. Each one adds behavior through a registration surface of an upstream package instead of editing that package's logic, so merging a new upstream tag stays cheap. Today it ships the MCP server installer tool, the Settings page that lists MCP servers, and the Session-log export secret redaction.
 
 ## Table of Contents
 
@@ -26,6 +26,7 @@ The zerix group holds packages that exist only in the Zerix Desktop fork. Each o
 |---|---|---|
 | [`mcp-install-via-prompt`](mcp-install-via-prompt/README.md) | `install_mcp_server` tool that adds a remote MCP server to `mcp-manager` after user approval | — |
 | [`ui-mcp-servers`](ui-mcp-servers/README.md) | Settings page listing MCP servers with connect, disconnect, and reconnect controls | — |
+| [`session-log-redact`](session-log-redact/README.md) | Masks credential-store secrets and common secret patterns in exported Session logs | `ctx.sessionLogRedact` |
 
 -----
 
