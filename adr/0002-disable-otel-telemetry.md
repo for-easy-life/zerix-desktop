@@ -15,7 +15,7 @@ Zerix Desktop mewarisi dua kanal OpenTelemetry (OTLP/HTTP) dari DeepSeek Harness
 
 `DSH_TELEMETRY_DISABLED=1` di workflow dist cuma env job CI, gak ikut ke installer, dan cuma mematikan log sesi.
 
-Aziz minta OTel di Desktop dimatikan (diteruskan Alvin, 2026-12-11), karena khawatir beban infra. Kita juga gak punya collector OTLP sendiri, jadi data yang terkirim saat ini cuma berakhir di DeepSeek.
+Aziz gak pernah memutuskan Zerix pakai OTel. Ini ikut kebawa dari upstream. Dia minta dimatikan (diteruskan Alvin, 2026-12-11) karena khawatir beban infra. Kebutuhan sebenarnya cuma ZIP log sesi dikirim ke tim waktu user ngasih feedback, dan itu diputuskan di [ADR 0003](0003-feedback-session-log-zip-upload.md). Kita juga gak punya collector OTLP sendiri, jadi data yang terkirim saat ini cuma berakhir di DeepSeek.
 
 Pertanyaannya: gimana mematikan dua kanal itu dengan diff sekecil mungkin ke upstream?
 
