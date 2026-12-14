@@ -139,12 +139,13 @@ describe.each(OPERATIONS)('%s in a conversation on the DeepSeek account route', 
     expect(asked).toEqual([`${ACCOUNT}/${operation}`, `${ACCOUNT}/${operation}`])
   })
 
-  it('derives the account endpoint from DEEPSEEK_BASE_URL', async () => {
+  it('derives the account endpoint from the account route origin, not DEEPSEEK_BASE_URL', async () => {
     const { ctx, sent } = await mount({
       routes: [accountRoute({})], account: signedIn(), environment: { DEEPSEEK_BASE_URL: 'https://internal.deepseek.test/anthropic' },
     })
     await operate(ctx, operation, 'deepseek-account')
-    expect(sent()).toEqual([{ endpoint: `https://internal.deepseek.test/v1/tools/${operation}`, authorization: null, token: 'account-token' }])
+    // Zerix: the Foreasylife Account route defaults to api.foreasy.life and ignores DEEPSEEK_BASE_URL.
+    expect(sent()).toEqual([{ endpoint: `https://api.foreasy.life/v1/tools/${operation}`, authorization: null, token: 'account-token' }])
   })
 
   it('invalidates the token the API rejects with 401', async () => {

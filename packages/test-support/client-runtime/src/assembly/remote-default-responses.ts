@@ -71,6 +71,8 @@ export const remoteDefaultResponses: RemoteTable = {
     'terminal/watch': openStream([[]]),
     // ui-connector-account `apply`: the registered connector accounts, none in a default composition, then open.
     'connectorAccounts/watch': openStream([{ accounts: [] }]),
+    // Zerix: ui-mcp-servers follows the manager's server list (complete list per frame), none in a default composition, then open.
+    'mcpManager/watch': openStream([[]]),
     // client-hmr browser `apply`: open without a baseline, so the page keeps the boot graph the harness composed.
     'pluginEvents/follow': openStream(),
   },

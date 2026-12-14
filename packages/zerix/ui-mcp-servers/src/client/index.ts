@@ -15,7 +15,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { McpManagedServerView } from '@deepseek-ai/dsh-api-remotes/client'
 import { McpServersController } from './controller.ts'
 import { indonesianMcpServers } from './locale-id.ts'
-import { en, zh, type McpServersKey } from './locales.ts'
+import { en, zh, ja, es, fr, de, ru, pt, type McpServersKey } from './locales.ts'
 import { MANAGER_SETTINGS_NS } from './model.ts'
 import { McpServersSection } from './McpServersSection.tsx'
 import type { McpServersSectionInjected } from './McpServersSection.tsx'
@@ -44,7 +44,7 @@ export const inject = ['slots', 'locale', 'remote', 'remote.settings', 'remote.m
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-mcp-servers: copy dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-mcp-servers: copy dictionaries')
   // The id pack may be absent; the dictionary is inert unless the language is defined elsewhere.
   ctx.effect(() => ctx.locale.register(NS, 'id', indonesianMcpServers), 'ui-mcp-servers: Indonesian copy')
 

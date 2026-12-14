@@ -89,7 +89,7 @@ describe('official browser-brand plugin', () => {
     expect(img?.getAttribute('src')).toContain('for-easy-life-symbol')
   })
 
-  it('registers the whale as a self-contained frame layer without replacing the hero mark', async () => {
+  it('registers the whale as a self-contained frame layer and fills the hero mark with the Zerix symbol', async () => {
     vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'official')
     const subject = await bench()
     const fiber = subject.ctx.plugin({ inject: [...inject], apply })
@@ -98,7 +98,8 @@ describe('official browser-brand plugin', () => {
       const [entry] = subject.slots.entries('conversation.hero.frame')
       expect(entry?.options.id).toBe('pixel-whale')
       expect(entry?.inject).toBeUndefined()
-      expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
+      // Zerix: the hero mark is replaced by the For Easy Life symbol (ZERIX_CHANGES.md, brand and identity).
+      expect(subject.slots.entries(HERO_HOLE)).toHaveLength(1)
     } finally {
       await fiber.dispose()
     }

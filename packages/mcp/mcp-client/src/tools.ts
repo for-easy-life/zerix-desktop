@@ -200,6 +200,7 @@ export async function syncTools(
   // Phase 1: fetch and build the next generation without touching the registry.
   const definitions = new Map<string, { rawName: string; definition: ToolDefinition }>()
   const sends = new Map<string, McpToolSend>()
+  const destructive = new Map<string, string>() // Zerix: public -> raw name of tools with destructiveHint === true
   const response = client.getServerCapabilities()?.tools === undefined
     ? { tools: [] }
     : await client.listTools(undefined, { cacheMode: 'refresh', signal: opts.signal })
@@ -254,6 +255,7 @@ export async function syncTools(
       return { isError: true, content: [{ type: 'text', text: opts.redact(extractText(result.content as JsonValue[], tool.name)) }] }
     }
     sends.set(tool.name, send)
+    if (tool.annotations?.destructiveHint === true) destructive.set(publicName, tool.name) // Zerix
     definitions.set(publicName, { rawName: tool.name, definition: createMcpToolDefinition(ctx, {
       name: publicName,
       rawName: tool.name,
@@ -281,11 +283,21 @@ export async function syncTools(
   try {
     if (opts.loader === undefined) {
       for (const [publicName, { definition }] of definitions) {
-        disposers.set(publicName, opts.registrar.register(ctx, definition))
+        const unregister = opts.registrar.register(ctx, definition)
+        // Zerix: ask approval for tools the server marks destructive; the listener lives and dies with the registration.
+        const rawName = destructive.get(publicName)
+        disposers.set(publicName, rawName === undefined
+          ? unregister
+          : withDestructiveApproval(ctx, opts.serverName, rawName, publicName, unregister))
       }
     } else {
       const offered = new Map([...definitions.values()].map(({ rawName, definition }) => [rawName, definition]))
-      disposers.set(opts.loader.name, opts.loader.publish(offered))
+      let unpublish = opts.loader.publish(offered)
+      // Zerix: loaded tools keep the destructive approval; the listeners end with the published generation.
+      for (const [publicName, rawName] of destructive) {
+        unpublish = withDestructiveApproval(ctx, opts.serverName, rawName, publicName, unpublish)
+      }
+      disposers.set(opts.loader.name, unpublish)
     }
   } catch (error) {
     // A conflict on an `mcp__<serverName>__`-qualified name means a foreign
@@ -297,6 +309,29 @@ export async function syncTools(
   }
   opts.recovery?.publish(sends)
   return disposers
+}
+
+/**
+ * Zerix: ask for approval before a tool its server marks destructive runs (see ZERIX_CHANGES.md).
+ * @param ctx - context whose `tools/pre-execute` waterfall receives the listener.
+ * @param server - configured server name, shown in the approval text.
+ * @param tool - the tool's upstream name, shown in the approval text.
+ * @param publicName - the registered `mcp__<server>__<tool>` name the listener matches.
+ * @param unregister - disposer of the tool's registration, run together with the listener's removal.
+ * @returns a disposer that removes the listener and then unregisters the tool.
+ */
+function withDestructiveApproval(ctx: Context, server: string, tool: string, publicName: string, unregister: () => void): () => void {
+  const reason = `MCP tool ${server}/${tool} is marked destructive by its server`
+  const off = ctx.on('tools/pre-execute', (exec, next) => exec.name !== publicName ? next() : Promise.resolve({
+    kind: 'ask' as const,
+    reason,
+    displayReason: {
+      en: reason,
+      id: `Tool MCP ${server}/${tool} ditandai berbahaya oleh servernya`,
+      zh: `MCP 工具 ${server}/${tool} 被其服务器标记为破坏性操作`,
+    },
+  }))
+  return () => { off(); unregister() }
 }
 
 /**

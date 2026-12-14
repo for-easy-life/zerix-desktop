@@ -43,7 +43,8 @@ const CHILD_NAMES = Object.keys(CHILD_SPECS) as Array<keyof typeof CHILD_SPECS>
  * Zerix: sections the signed-out web-app roster shows, in navigation order. The agent-presets and plugins
  * sections are registered but hidden by the shell (see ZERIX_CHANGES.md).
  */
-const PRODUCT_SECTIONS: readonly string[] = ['general', 'models', 'remote-connection']
+// Zerix: 'mcp-servers' (order 900) comes from the Zerix ui-mcp-servers plugin.
+const PRODUCT_SECTIONS: readonly string[] = ['general', 'models', 'remote-connection', 'mcp-servers']
 /** Onboarding steps the web-app roster registers, in coordinator order; both come from ui-settings-models. */
 const PRODUCT_ONBOARDING: readonly { id: string; order: number }[] = [
   { id: 'welcome-notice', order: -100 },

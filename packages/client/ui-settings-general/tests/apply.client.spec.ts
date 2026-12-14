@@ -140,8 +140,10 @@ describe('ui-settings-general apply', () => {
     holder.dshDesktop = { protocolVersion: 1, keepAwake, startup }
     onTestFinished(() => { delete holder.dshDesktop })
     const { c, settings } = await client(mock, start)
-    const rows = c.ctx.slots.entries('settings.general.item').filter(row => row.locale === NS)
-    expect(rows.map(row => row.options.id)).toEqual(['developer-tools', 'current-version'])
+    // Zerix: rows live in the rc.1 display/updates group slots; the keep-awake bridge adds no General row.
+    const displayRows = c.ctx.slots.entries('settings.general.group.display.item').filter(row => row.locale === NS)
+    const updatesRows = c.ctx.slots.entries('settings.general.group.updates.item').filter(row => row.locale === NS)
+    expect([...displayRows, ...updatesRows].map(row => row.options.id)).toEqual(['developer-tools', 'current-version'])
     const advanced = ownEntries(c, 'settings.section').find(entry => entry.options.id === 'advanced')!
     expect(advanced.options.order).toBe(1000)
     settings.mutate.mockResolvedValueOnce(ok(localeView('en', 1)))

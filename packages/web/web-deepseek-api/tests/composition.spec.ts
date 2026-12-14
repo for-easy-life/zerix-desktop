@@ -142,7 +142,8 @@ describe('web-deepseek-api over the real model routes', () => {
     const { ctx, sent } = await bootComposition({}, { DEEPSEEK_BASE_URL: 'https://internal.deepseek.test/anthropic' })
     expect([await ctx.web.searchReady('moonshotai'), await ctx.web.fetchReady(undefined)]).toEqual([true, true])
     await ctx.web.search({ query: 'q' })
-    expect(sent()).toEqual([{ endpoint: 'https://internal.deepseek.test/v1/tools/search', authorization: null, token: 'account-token' }])
+    // Zerix: the Foreasylife Account route defaults to api.foreasy.life and ignores DEEPSEEK_BASE_URL.
+    expect(sent()).toEqual([{ endpoint: 'https://api.foreasy.life/v1/tools/search', authorization: null, token: 'account-token' }])
   })
 
   it('bills each capability as its billing setting chooses', async () => {
@@ -152,7 +153,8 @@ describe('web-deepseek-api over the real model routes', () => {
     await ctx.web.search({ query: 'q' })
     await ctx.web.fetch({ url: 'https://example.test/' })
     expect(sent()).toEqual([
-      { endpoint: 'https://internal.deepseek.test/v1/tools/search', authorization: null, token: 'account-token' },
+      // Zerix: account billing goes to api.foreasy.life; the API-key fetch still follows DEEPSEEK_BASE_URL.
+      { endpoint: 'https://api.foreasy.life/v1/tools/search', authorization: null, token: 'account-token' },
       { endpoint: 'https://internal.deepseek.test/v1/tools/fetch', authorization: 'Bearer chat-key', token: null },
     ])
   })

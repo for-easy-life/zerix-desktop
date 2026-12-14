@@ -260,7 +260,8 @@ it('lists each DeepSeek route only when its own credential is present', async ()
   vi.stubGlobal('fetch', vi.fn((input: string | URL | Request) => Promise.resolve(listingRequest(input) ?? new Response(null, { status: 500 }))))
   const ctx = await harness()
   let token: string | undefined
-  ctx.provide('deepseekAccount', accountStub({ token: url => new URL(url).origin === 'https://api.deepseek.com' ? token : undefined }))
+  // Zerix: the account route's origin is api.foreasy.life; DEEPSEEK_BASE_URL only reaches the API-key route.
+  ctx.provide('deepseekAccount', accountStub({ token: url => new URL(url).origin === 'https://api.foreasy.life' ? token : undefined }))
   expect(await ctx.llm.listModels('deepseek-account')).toEqual([])
   expect(await ctx.llm.listModels('deepseek-official')).toEqual([])
   token = 'fixture-account-token'

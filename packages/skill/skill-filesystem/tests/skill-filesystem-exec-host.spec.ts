@@ -310,7 +310,7 @@ describe('skill roots in a non-local execution host', () => {
       })
 
       // Nothing watches the execution host, so the next lookup discovers a change made there.
-      await writeSkill(join(workspace, '.dsh/skills'), 'added-skill', 'Added in the execution host', 'Added body.')
+      await writeSkill(join(workspace, '.zrx/skills'), 'added-skill', 'Added in the execution host', 'Added body.')
       expect((await ctx.skills.list(lookup)).map(skill => skill.name)).toEqual(['added-skill', 'installed-skill', 'project-skill'])
 
       expect((await ctx.skills.list({ cwd: local })).map(skill => skill.description)).toEqual(['Installed on the host', 'Local project skill'])
@@ -388,17 +388,18 @@ describe('skill roots in a non-local execution host', () => {
     await mkdir(join(workspace, '.git'), { recursive: true })
     await mkdir(join(workspace, 'deep/nested/sub'), { recursive: true })
 
-    await writeSkill(join(workspace, '.dsh/skills'), 'dsh-one', 'DSH skill one', 'Body 1.')
-    await writeSkill(join(workspace, '.dsh/skills'), 'shared-name', 'DSH wins over agents', 'DSH body.')
-    await writeFlatSkill(join(workspace, '.dsh/skills'), 'flat-dsh', 'Flat DSH skill', 'Flat body.')
+    await writeSkill(join(workspace, '.zrx/skills'), 'dsh-one', 'DSH skill one', 'Body 1.')
+    await writeSkill(join(workspace, '.zrx/skills'), 'shared-name', 'DSH wins over agents', 'DSH body.')
+    await writeFlatSkill(join(workspace, '.zrx/skills'), 'flat-dsh', 'Flat DSH skill', 'Flat body.')
     await writeSkill(join(workspace, '.agents/skills'), 'agents-one', 'Agents skill one', 'Body A1.')
     await writeSkill(join(workspace, '.agents/skills'), 'shared-name', 'Agents loses to DSH', 'Agents body.')
     await writeSkill(join(workspace, '.agents/skills'), 'agents-two', 'Agents skill two', 'Body A2.')
 
-    // Symlinked skill directory inside .dsh/skills.
+    // Zerix: project skills are read from .zrx/skills, not upstream .dsh/skills.
+    // Symlinked skill directory inside .zrx/skills.
     await mkdir(external, { recursive: true })
     await writeFile(join(external, 'SKILL.md'), '---\nname: linked-skill\ndescription: Linked directory skill\n---\n\nLinked body.\n')
-    await symlink(external, join(workspace, '.dsh/skills/linked-skill'))
+    await symlink(external, join(workspace, '.zrx/skills/linked-skill'))
 
     const ctx = new Context()
     await ctx.plugin(SkillRegistry)
@@ -431,7 +432,7 @@ describe('skill roots in a non-local execution host', () => {
       ])
       const linked = skills.find(s => s.name === 'linked-skill')
       expect(linked?.path).toBe(join(external, 'SKILL.md'))
-      expect(linked?.resourceBase).toEqual({ kind: 'directory', path: join(workspace, '.dsh/skills/linked-skill'), host: 'build' })
+      expect(linked?.resourceBase).toEqual({ kind: 'directory', path: join(workspace, '.zrx/skills/linked-skill'), host: 'build' })
       expect((await ctx.skills.get('linked-skill', lookup))?.content).toBe('Linked body.')
     } finally {
       await ctx.fiber.dispose()
@@ -496,7 +497,7 @@ describe('skill roots in a non-local execution host', () => {
     await mkdir(workspace, { recursive: true })
     await writeSkill(join(home, '.agents/skills'), 'host-skill', 'Host skill', 'Host body.')
 
-    // Empty checkout (no .git, no .dsh/skills, no .agents/skills).
+    // Empty checkout (no .git, no .zrx/skills, no .agents/skills).
     const { ctx: emptyCtx, calls: emptyCalls } = await setupInProcess(home, { cwd: workspace })
     try {
       const snapshot = await emptyCtx.skills.snapshot({ cwd: workspace, host: 'build' })
@@ -508,7 +509,7 @@ describe('skill roots in a non-local execution host', () => {
     }
 
     // Populate checkout with valid, invalid, binary, non-UTF-8, broken symlink, non-.md, dir-without-SKILL.md, and dir-named-SKILL.md.
-    const dshSkills = join(workspace, '.dsh/skills')
+    const dshSkills = join(workspace, '.zrx/skills')
     const agentsSkills = join(workspace, '.agents/skills')
     await writeSkill(dshSkills, 'valid-skill', 'Valid skill', 'Body.')
     await writeFlatSkill(dshSkills, 'flat-skill', 'Flat skill', 'Flat body.')
@@ -544,11 +545,11 @@ describe('skill roots in a non-local execution host', () => {
     const home = join(dir, 'home')
     const workspace = join(dir, 'workspace')
     await mkdir(join(workspace, '.git'), { recursive: true })
-    await writeSkill(join(workspace, '.dsh/skills'), 'dsh-skill', 'DSH skill', 'Body.')
+    await writeSkill(join(workspace, '.zrx/skills'), 'dsh-skill', 'DSH skill', 'Body.')
     await writeSkill(join(workspace, '.agents/skills'), 'agents-skill', 'Agents skill', 'Body.')
     await writeSkill(join(home, '.agents/skills'), 'host-skill', 'Host skill', 'Host body.')
 
-    const dshRoot = join(workspace, '.dsh/skills')
+    const dshRoot = join(workspace, '.zrx/skills')
     const customFs = withFsError('readdir', target =>
       target === dshRoot ? Object.assign(new Error('permission denied'), { code: 'EACCES' }) : undefined,
     )
@@ -588,11 +589,11 @@ describe('skill roots in a non-local execution host', () => {
     const home = join(dir, 'home')
     const workspace = join(dir, 'workspace')
     await mkdir(join(workspace, '.git'), { recursive: true })
-    await writeSkill(join(workspace, '.dsh/skills'), 'vanishing', 'Vanishing', 'Body.')
-    await writeSkill(join(workspace, '.dsh/skills'), 'surviving', 'Surviving', 'Body.')
+    await writeSkill(join(workspace, '.zrx/skills'), 'vanishing', 'Vanishing', 'Body.')
+    await writeSkill(join(workspace, '.zrx/skills'), 'surviving', 'Surviving', 'Body.')
     await writeSkill(join(workspace, '.agents/skills'), 'agents-ok', 'Agents OK', 'Body.')
 
-    const vanishingFile = join(workspace, '.dsh/skills/vanishing/SKILL.md')
+    const vanishingFile = join(workspace, '.zrx/skills/vanishing/SKILL.md')
 
     // 1. TOCTOU disappearance on readFile skips silently; surviving skill still discovered.
     const toctouFs = withFsError('readFile', target =>
@@ -609,7 +610,7 @@ describe('skill roots in a non-local execution host', () => {
 
     // 2. Non-absent stat error on an entry fails that root; non-absent non-Error stat throw on SKILL.md fails that root.
     const entryStatErrFs = withFsError('stat', (target) => {
-      if (target === join(workspace, '.dsh/skills/vanishing')) {
+      if (target === join(workspace, '.zrx/skills/vanishing')) {
         return Object.assign(new Error('entry stat failed'), { code: 'EACCES' })
       }
       if (target === join(workspace, '.agents/skills/agents-ok/SKILL.md')) {
@@ -645,10 +646,10 @@ describe('skill roots in a non-local execution host', () => {
     // 4. Single file exceeding remainingUnits fails that root at the pre-read size check (path-length independent).
     const sizeCheckWorkspace = join(dir, 'size-check-workspace')
     await mkdir(join(sizeCheckWorkspace, '.git'), { recursive: true })
-    const oversizedPath = join(sizeCheckWorkspace, '.dsh/skills/oversized.md')
+    const oversizedPath = join(sizeCheckWorkspace, '.zrx/skills/oversized.md')
     const sizeCheckListUnits = listUnitsForEntries([{ name: 'oversized.md', fullPath: oversizedPath }])
     const sizeCheckMaxUnits = sizeCheckListUnits + 50
-    await writeFlatSkill(join(sizeCheckWorkspace, '.dsh/skills'), 'oversized', 'Oversized', 'x'.repeat(sizeCheckMaxUnits + 100))
+    await writeFlatSkill(join(sizeCheckWorkspace, '.zrx/skills'), 'oversized', 'Oversized', 'x'.repeat(sizeCheckMaxUnits + 100))
     const { ctx: fileTooLargeCtx } = await setupInProcess(home, {
       cwd: sizeCheckWorkspace,
       maxMessageBytes: 4096 + sizeCheckMaxUnits * 2,
@@ -665,8 +666,8 @@ describe('skill roots in a non-local execution host', () => {
     // 5. Cumulative usedUnits exceeding maxUnits after reading (path + content + overhead pushes over admitEntry budget).
     const admitFileWorkspace = join(dir, 'admit-file-workspace')
     await mkdir(join(admitFileWorkspace, '.git'), { recursive: true })
-    const tinySkillPath = join(admitFileWorkspace, '.dsh/skills/tiny.md')
-    await writeFlatSkill(join(admitFileWorkspace, '.dsh/skills'), 'tiny', 'Tiny', 'Ok.')
+    const tinySkillPath = join(admitFileWorkspace, '.zrx/skills/tiny.md')
+    await writeFlatSkill(join(admitFileWorkspace, '.zrx/skills'), 'tiny', 'Tiny', 'Ok.')
     const admitFileListUnits = listUnitsForEntries([{ name: 'tiny.md', fullPath: tinySkillPath }])
     const admitFileMaxUnits = admitFileListUnits + 40
     const { ctx: totalTooLargeCtx } = await setupInProcess(home, {
@@ -684,11 +685,11 @@ describe('skill roots in a non-local execution host', () => {
     }
 
     // 6. Failing root 1 rolls back usedUnits so root 2 still succeeds within the message budget.
-    await writeSkill(join(workspace, '.dsh/skills'), 'z-oversized', 'Oversized', 'x'.repeat(2000))
+    await writeSkill(join(workspace, '.zrx/skills'), 'z-oversized', 'Oversized', 'x'.repeat(2000))
     const rollbackListUnits = listUnitsForEntries([
-      { name: 'surviving', fullPath: join(workspace, '.dsh/skills/surviving') },
-      { name: 'vanishing', fullPath: join(workspace, '.dsh/skills/vanishing') },
-      { name: 'z-oversized', fullPath: join(workspace, '.dsh/skills/z-oversized') },
+      { name: 'surviving', fullPath: join(workspace, '.zrx/skills/surviving') },
+      { name: 'vanishing', fullPath: join(workspace, '.zrx/skills/vanishing') },
+      { name: 'z-oversized', fullPath: join(workspace, '.zrx/skills/z-oversized') },
     ])
     const rollbackMaxUnits = Math.max(rollbackListUnits + 400, 1500)
     const { ctx: rollbackCtx } = await setupInProcess(home, {
@@ -700,7 +701,7 @@ describe('skill roots in a non-local execution host', () => {
       const snapshot = await rollbackCtx.skills.snapshot({ cwd: workspace, host: 'build' })
       expect(snapshot.complete).toBe(false)
       expect(snapshot.skills.map(s => s.name)).toEqual(['agents-ok'])
-      expect(rollbackWarn).toHaveBeenCalledWith(expect.stringContaining(`skill root "${join(workspace, '.dsh/skills')}" in execution host "build" skipped:`))
+      expect(rollbackWarn).toHaveBeenCalledWith(expect.stringContaining(`skill root "${join(workspace, '.zrx/skills')}" in execution host "build" skipped:`))
     } finally {
       await rollbackCtx.fiber.dispose()
     }
@@ -708,10 +709,10 @@ describe('skill roots in a non-local execution host', () => {
     // 7. Warning entries also charge against the message budget and roll back so root 2 still succeeds.
     const warningWorkspace = join(dir, 'warning-workspace')
     await mkdir(join(warningWorkspace, '.git'), { recursive: true })
-    await mkdir(join(warningWorkspace, '.dsh/skills'), { recursive: true })
+    await mkdir(join(warningWorkspace, '.zrx/skills'), { recursive: true })
     await writeSkill(join(warningWorkspace, '.agents/skills'), 'agents-ok', 'Agents OK', 'Body.')
     await Promise.all(Array.from({ length: 120 }, (_, i) =>
-      writeFile(join(warningWorkspace, '.dsh/skills', `bin-${String(i).padStart(3, '0')}.md`), Buffer.from([0x2d, 0x00, 0x0a])),
+      writeFile(join(warningWorkspace, '.zrx/skills', `bin-${String(i).padStart(3, '0')}.md`), Buffer.from([0x2d, 0x00, 0x0a])),
     ))
     const { ctx: warnBudgetCtx } = await setupInProcess(home, { cwd: warningWorkspace, maxMessageBytes: 65_536 })
     const warnBudgetLog = vi.spyOn(warnBudgetCtx.logger, 'warn')
@@ -729,8 +730,8 @@ describe('skill roots in a non-local execution host', () => {
     // 8. Single tiny binary file whose warning text alone overflows maxUnits (cross-platform deterministic hit of admitEntry).
     const singleWarnWorkspace = join(dir, 'single-warn-workspace')
     await mkdir(join(singleWarnWorkspace, '.git'), { recursive: true })
-    await mkdir(join(singleWarnWorkspace, '.dsh/skills'), { recursive: true })
-    const tinyBinPath = join(singleWarnWorkspace, '.dsh/skills', 'tiny.md')
+    await mkdir(join(singleWarnWorkspace, '.zrx/skills'), { recursive: true })
+    const tinyBinPath = join(singleWarnWorkspace, '.zrx/skills', 'tiny.md')
     await writeFile(tinyBinPath, Buffer.from([0x2d, 0x00, 0x0a]))
     const singleWarnListUnits = listUnitsForEntries([{ name: 'tiny.md', fullPath: tinyBinPath }])
     const singleWarnMaxUnits = singleWarnListUnits + 40
@@ -748,7 +749,7 @@ describe('skill roots in a non-local execution host', () => {
     }
 
     // 9. Entry whose stat is neither directory nor file (e.g. socket/FIFO) is ignored cross-platform.
-    const specialEntry = join(workspace, '.dsh/skills/vanishing')
+    const specialEntry = join(workspace, '.zrx/skills/vanishing')
     const specialFs: typeof fsPromises = {
       ...fsPromises,
       stat: (async (target: Parameters<typeof fsPromises.stat>[0], options?: Parameters<typeof fsPromises.stat>[1]) => {
@@ -783,10 +784,10 @@ describe('skill roots in a non-local execution host', () => {
     const home = join(dir, 'home')
     const workspace = join(dir, 'workspace')
     await mkdir(join(workspace, '.git'), { recursive: true })
-    await mkdir(join(workspace, '.dsh/skills'), { recursive: true })
+    await mkdir(join(workspace, '.zrx/skills'), { recursive: true })
     await writeSkill(join(workspace, '.agents/skills'), 'agents-ok', 'Agents OK', 'Body.')
     await Promise.all(Array.from({ length: 85 }, (_, i) =>
-      writeFile(join(workspace, '.dsh/skills', `bin-${String(i).padStart(3, '0')}.md`), Buffer.from([0x2d, 0x00, 0x0a])),
+      writeFile(join(workspace, '.zrx/skills', `bin-${String(i).padStart(3, '0')}.md`), Buffer.from([0x2d, 0x00, 0x0a])),
     ))
 
     const ctx = new Context()

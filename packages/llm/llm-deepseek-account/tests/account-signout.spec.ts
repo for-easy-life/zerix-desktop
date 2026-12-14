@@ -15,7 +15,8 @@ afterEach(async () => {
 const SIGNED_OUT_CANCEL = [{ kind: 'hook', reason: 'deepseek-account/signed-out' }, { keepInbox: true }]
 const SIGNED_OUT_FAILURE = {
   code: 'ACCOUNT_SIGN_IN_REQUIRED',
-  message: 'The DeepSeek account signed out before this request finished. Sign in to DeepSeek to use the account provider.',
+  // Zerix: brand name in the sign-out message.
+  message: 'The Zerix account signed out before this request finished. Sign in to Zerix to use the account provider.',
 }
 
 /**

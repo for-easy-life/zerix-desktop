@@ -24,6 +24,8 @@ async function mount(uiWorkspace = { startSession: vi.fn() }) {
   vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'official')
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
+  // The plugin injects `theme` for the whale frame layer, so the fiber does not start without it.
+  ctx.provide('theme', {} as never)
   ctx.provide('uiWorkspace', uiWorkspace as never)
   const fiber = ctx.plugin({ inject: [...inject], apply })
   await fiber.await()
