@@ -188,9 +188,13 @@ describe('installer preparation preserves application dependencies', () => {
     })
 
     it('ships the python-docx template sources only in the NSIS installer', async () => {
-      const runtime = (config: Awaited<ReturnType<typeof windowsConfig>>) => config.extraResources[0]
-      expect(runtime(await windowsConfig()).filter).toBeUndefined()
-      expect(runtime(await windowsConfig('msix')).filter).toEqual(['**/*', '!**/site-packages/docx/templates/default-docx-template/**'])
+      const runtime = (config: Awaited<ReturnType<typeof windowsConfig>>) => {
+        const [first] = config.extraResources
+        expect(first).toBeDefined()
+        return first
+      }
+      expect(runtime(await windowsConfig())?.filter).toBeUndefined()
+      expect(runtime(await windowsConfig('msix'))?.filter).toEqual(['**/*', '!**/site-packages/docx/templates/default-docx-template/**'])
     })
 
     it('builds release Store packages only from stable versions, without our Authenticode token or an update feed', async () => {
