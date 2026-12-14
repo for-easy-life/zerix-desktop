@@ -119,4 +119,4 @@ Diadaptasi **setelah** sync ke `dsh-v0.2.3-alpha.4`, karena layout publisher ups
 - Layar wajib update + versi minimum: platform-web-service #59, zerix-desktop-dist #7.
 - Remote config sendiri: platform-web-service #106 (`GET /api/v0/config`).
 - Upstream: `dsh-v0.2.3-alpha.4` `apps/desktop-publisher/src/desktop-auto-update-environment.mjs`, `apps/desktop/src/update-settings.ts`, `apps/desktop/src/updates/electron-updater/provider.ts`, `apps/desktop/scripts/electron-builder-config.mjs`.
-- Pertanyaan bisnis yang masih terbuka (bukan keputusan engineering): beli Apple Developer ID buat auto-update Mac, dan sertifikat code signing Windows buat ngilangin SmartScreen. Keputusan Aziz.
+- Beli Apple Developer ID (auto-update Mac) dan sertifikat code signing Windows (ngilangin SmartScreen) **ditunda** (Alvin, 2026-12-14): harganya belum sebanding sama biaya kita sekarang. Jadi build tetap unsigned: Windows exe auto-update dengan peringatan SmartScreen, Mac tetap download manual. Ditinjau lagi lewat ADR baru kalau budget-nya udah masuk.
