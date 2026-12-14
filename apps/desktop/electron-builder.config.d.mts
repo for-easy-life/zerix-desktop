@@ -10,21 +10,12 @@ export interface DesktopElectronBuilderConfig {
   readonly directories: {
     readonly output: string
   }
-  readonly files: readonly [
-    ...string[],
-    { readonly from: string, readonly to: 'dsh', readonly filter: readonly ['**/*'] },
-    { readonly from: string, readonly to: 'dsh/node_modules', readonly filter: readonly ['**/*'] },
-  ]
+  readonly files: readonly [...string[], { readonly from: string, readonly to: 'dsh', readonly filter: readonly ['**/*'] }, { readonly from: string, readonly to: 'dsh/node_modules', readonly filter: readonly ['**/*'] }]
+  // Zerix: `description` overrides the workspace package description shown by the MSIX manifest.
   readonly extraMetadata: { readonly description: string; readonly dshDesktopAppId: string }
   readonly asarUnpack: readonly string[]
-  readonly extraResources: readonly [
-    /** Store packages filter out runtime files MakeAppx rejects. */
-    { readonly from: string, readonly to: 'runtime', readonly filter?: readonly string[] },
-    { readonly from: string, readonly to: 'icon.png' },
-    ...{ readonly from: string, readonly to: 'tray.ico' }[],
-    { readonly from: string, readonly to: 'licenses/LICENSE' },
-    { readonly from: string, readonly to: 'licenses/THIRD_PARTY_NOTICES.md' },
-  ]
+  // Zerix: Store packages filter out runtime files MakeAppx rejects; license files ship under `licenses/`.
+  readonly extraResources: readonly { readonly from: string, readonly to: 'runtime' | 'icon.png' | 'tray.ico' | 'licenses/LICENSE' | 'licenses/THIRD_PARTY_NOTICES.md', readonly filter?: readonly string[] }[]
   readonly mac: {
     readonly extendInfo: {
       readonly CFBundleLocalizations: readonly string[]

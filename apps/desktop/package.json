@@ -37,6 +37,8 @@
     "package:mac:x64": "tsx scripts/package-target.ts mac-x64",
     "package:mac:x64:unsigned": "tsx scripts/package-target.ts mac-x64 --unsigned",
     "package:mac:x64:dir": "tsx scripts/package-target.ts mac-x64 --dir",
+    "package:linux:x64:local": "tsx scripts/package-target.ts linux-x64 --unsigned",
+    "package:linux:x64": "tsx scripts/package-target.ts linux-x64",
     "package:win:x64": "tsx scripts/package-target.ts win-x64",
     "package:win:x64:unsigned": "tsx scripts/package-target.ts win-x64 --unsigned",
     "package:win:x64:dir": "tsx scripts/package-target.ts win-x64 --dir",
@@ -46,11 +48,7 @@
     "upload:latest:mac:arm64": "tsx scripts/upload-target.ts mac-arm64 --latest",
     "upload:latest:mac:x64": "tsx scripts/upload-target.ts mac-x64 --latest",
     "upload:latest:win:x64": "tsx scripts/upload-target.ts win-x64 --latest",
-    "purge:latest": "tsx scripts/upload-target.ts --latest --purge-only",
-    "render:brand-assets": "tsx scripts/render-brand-assets.ts",
-    "package:win:msix": "tsx scripts/package-target.ts win-x64 --msix",
-    "package:win:msix:unsigned": "tsx scripts/package-target.ts win-x64 --msix --unsigned",
-    "package:win:x64:msix": "tsx scripts/package-target.ts win-x64 --msix"
+    "purge:latest": "tsx scripts/upload-target.ts --latest --purge-only"
   },
   "dependencies": {
     "electron-updater": "^6.8.9",
@@ -58,8 +56,7 @@
     "ws": "^8.21.3",
     "@deepseek-ai/dsh-api-gateway": "workspace:*",
     "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "koffi": "3.1.1"
+    "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
     "@deepseek-ai/dsh-shared-texture": "workspace:*",
@@ -84,6 +81,7 @@
     "electron-builder": "^26.17.0",
     "extract-zip": "^2.0.1",
     "js-yaml": "^4.3.2",
+    "koffi": "3.1.1",
     "node-api-headers": "1.9.0",
     "pnpm": "11.28.5",
     "sharp": "0.35.5",

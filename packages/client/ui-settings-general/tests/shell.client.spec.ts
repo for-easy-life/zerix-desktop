@@ -40,10 +40,8 @@ const CHILD_SPECS = {
 const CHILD_NAMES = Object.keys(CHILD_SPECS) as Array<keyof typeof CHILD_SPECS>
 
 /**
- * Section ids the web-app roster shows, in nav order: this package, then
- * ui-settings-models and the remote-connection section (the plugins and
- * agent-presets sections are registered but hidden by the shell per CORE-24).
- * A plugin adding a section changes this list.
+ * Zerix: sections the signed-out web-app roster shows, in navigation order. The agent-presets and plugins
+ * sections are registered but hidden by the shell (see ZERIX_CHANGES.md).
  */
 const PRODUCT_SECTIONS: readonly string[] = ['general', 'models', 'remote-connection']
 /** Onboarding steps the web-app roster registers, in coordinator order; both come from ui-settings-models. */
