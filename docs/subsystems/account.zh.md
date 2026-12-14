@@ -58,6 +58,13 @@ Account login, credentials, and client-safe Remote operations.
 @Remote getBalance(client: AccountClientMetadata): Promise<AccountDetails['balance'] | null>
 
 /**
+ * Zerix: query the duration-based Platform subscription independently of profile and wallet data.
+ * @param client - identity of the requesting UI for this call.
+ * @returns subscription outcome, or null if signed out or the grant changed during the query.
+ */
+@Remote getSubscription(client: AccountClientMetadata): Promise<AccountDetails['subscription'] | null>
+
+/**
  * Query unconsumed account notifications in server order without reading profile data.
  * @param client - identity of the requesting UI for this call; its language selects the server-authored message.
  * @returns notifications with their next query delay, or null if signed out or the grant changed during the query.

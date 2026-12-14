@@ -1216,6 +1216,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'balance outcome, or null if signed out or the grant changed during the query.',
       },
       {
+        signature: '@Remote getSubscription(client: AccountClientMetadata): Promise<AccountDetails[\'subscription\'] | null>',
+        description: 'Zerix: query the duration-based Platform subscription independently of profile and wallet data.',
+        parameters: [{ name: 'client', description: 'identity of the requesting UI for this call.' }],
+        returns: 'subscription outcome, or null if signed out or the grant changed during the query.',
+      },
+      {
         signature: '@Remote async getNotifications(client: AccountClientMetadata): Promise<AccountNotificationBatch | null>',
         description: 'Query unconsumed account notifications in server order without reading profile data.',
         parameters: [{ name: 'client', description: 'identity of the requesting UI for this call; its language selects the server-authored message.' }],
@@ -7459,7 +7465,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'AccountDetails',
-    declaration: 'export interface AccountDetails {\n    readonly profile: {\n        readonly status: \'ready\';\n        readonly value: AccountProfile;\n    } | {\n        readonly status: \'failed\';\n    };\n    readonly balance: {\n        readonly status: \'ready\';\n        readonly value: readonly AccountWallet[];\n        readonly bonusWallets: readonly AccountWallet[];\n    } | {\n        readonly status: \'failed\';\n    };\n}',
+    declaration: 'export interface AccountDetails {\n    readonly profile: {\n        readonly status: \'ready\';\n        readonly value: AccountProfile;\n    } | {\n        readonly status: \'failed\';\n    };\n    readonly balance: {\n        readonly status: \'ready\';\n        readonly value: readonly AccountWallet[];\n        readonly bonusWallets: readonly AccountWallet[];\n    } | {\n        readonly status: \'failed\';\n    };\n    readonly subscription: {\n        readonly status: \'ready\';\n        readonly value: AccountSubscription | null;\n    } | {\n        readonly status: \'failed\';\n    };\n}',
   },
   {
     name: 'AccountLinks',
@@ -7494,6 +7500,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface AccountRequestCredential {\n    readonly headers: Readonly<Record<string, string>>;\n    readonly credentialHeaders?: Readonly<Record<string, string>> | undefined;\n    reject(): Promise<void>;\n    readonly revoked: AbortSignal;\n}',
   },
   {
+    name: 'AccountSubscription',
+    declaration: 'export interface AccountSubscription {\n    readonly planName: string;\n    readonly status: \'active\' | \'expired\';\n    readonly expiresAt: number;\n}',
+  },
+  {
     name: 'AccountUpdate',
     declaration: 'export interface AccountUpdate {\n    readonly type: \'snapshot\' | \'credentials-changed\';\n    readonly state: AccountView;\n}',
   },
@@ -7507,7 +7517,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'AccountWallet',
-    declaration: 'export interface AccountWallet {\n    readonly currency: \'CNY\' | \'USD\';\n    readonly balance: string;\n}',
+    declaration: 'export interface AccountWallet {\n    readonly currency: \'CNY\' | \'USD\' | \'IDR\';\n    readonly balance: string;\n}',
   },
   {
     name: 'ActionCardDecision',

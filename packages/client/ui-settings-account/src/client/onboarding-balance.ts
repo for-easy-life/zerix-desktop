@@ -21,6 +21,7 @@ export function hasActiveSubscription(subscription: NonNullable<AccountSnapshot[
 }
 
 /**
+ * Check whether the account can already run tasks, through an active plan or wallet credit.
  * @param details - current account query outcomes.
  * @returns whether an active plan or positive wallet credit already lets the account run tasks.
  */
@@ -29,6 +30,7 @@ export function isOnboardingFunded(details: AccountSnapshot['details']): boolean
 }
 
 /**
+ * Check whether the balance and subscription reads have both answered.
  * @param details - current account query outcomes.
  * @returns whether both reads answered, so missing credit is a fact rather than a pending read.
  */

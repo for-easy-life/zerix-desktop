@@ -8,7 +8,7 @@ consulted: foreasylife-software-builder, Alvin (Bestelle)
 
 ## Context and Problem Statement
 
-Zerix Desktop mewarisi dua kanal OpenTelemetry (OTLP/HTTP) dari DeepSeek Harness. Di master `73807df` (0.5.0) dua-duanya nyala, dan tujuan default-nya collector DeepSeek, bukan server kita:
+Zerix Desktop mewarisi dua kanal OpenTelemetry (OTLP/HTTP) dari DeepSeek Harness. Di master rilis 0.5.0 dua-duanya nyala, dan tujuan default-nya collector DeepSeek, bukan server kita:
 
 - **Log sesi** (`session-telemetry-otel`, bundle `base`): mode `FEEDBACK_ONLY`, URL `DSH_TELEMETRY_OTLP_URL ?? https://dsh-otel-collector.deepseeksvc.com/v1/logs`. Isi log sesi dikirim setelah user ngasih feedback (`/feedback` atau rating pesan).
 - **Analytics produk** (`desktop-product-telemetry` + `product-analytics`, bundle `web-app`, profil `desktop`): `enabled: true`, endpoint `DSH_PRODUCT_ANALYTICS_OTLP_URL`. Variabel itu gak pernah diisi di `zerix-desktop` maupun `zerix-desktop-dist`, jadi jatuh ke default schema `https://dsh-otel-collector.deepseeksvc.com/v1/logs`. Isinya klik onboarding/auth, mode kirim pesan, kompresi konteks, toggle plugin, OS/arch/CPU, plus `device_id`/`user_id` kalau ada.

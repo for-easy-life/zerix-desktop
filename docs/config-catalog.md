@@ -869,7 +869,7 @@ export interface Config extends ContactConfig {
 
 /** Questionnaire destination shared by Host and Client. */
 export interface ContactConfig {
-  /** HTTPS questionnaire URL; override for a test form. */
+  /** HTTPS feedback form URL, opened as configured with no user or device data appended; override for a test form. */
   contactFormUrl: string
   /** Questionnaire source option; empty until Harness is supported by the form. */
   contactSource: string
@@ -1287,7 +1287,7 @@ export interface Config {
   rewriteBrowserOrigin?: boolean
   /** Host-only headers for Platform and notification APIs; account authorization cannot be overridden. */
   requestHeaders?: Record<string, string>
-  /** Overrides for profile, balance, notification and embedded Platform requests;
+  /** Overrides for profile, balance, subscription, notification and embedded Platform requests;
    * Cookie pairs merge by name. Logout retains requestHeaders.
    */
   accountRequestHeaders?: Record<string, string>
@@ -2903,6 +2903,8 @@ export interface Config {
 export interface Config extends Omit<ProtocolConfig, 'models'>, ModelListingConfig {
   /** Field overrides by model id, layered over the account listing and the built-in catalog. */
   modelOverrides: Volatile<Record<string, ModelOverride>>
+  /** Built-in model ids offered while no listing has loaded; empty offers the whole built-in catalog. */
+  fallbackModels: Volatile<string[]>
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-llm-deepseek-account -->
@@ -3562,6 +3564,23 @@ export interface McpOAuthConfig {
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-mcp-client -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-mcp-install-via-prompt -->
+<a id="deepseek-aidsh-mcp-install-via-prompt"></a>
+
+## `@deepseek-ai/dsh-mcp-install-via-prompt`
+
+- `inject`: `tools` · `settings` · `mcpManager`
+- `source`: [`packages/zerix/mcp-install-via-prompt/src/index.ts:16`](../packages/zerix/mcp-install-via-prompt/src/index.ts)
+
+```ts config-catalog
+/** Cordis row for the install tool. */
+export interface Config {
+  /** Longest wait, in milliseconds, for the new server to connect or fail. Defaults to 20 000. */
+  connectTimeoutMs?: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-mcp-install-via-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-mcp-manager -->
 <a id="deepseek-aidsh-mcp-manager"></a>
@@ -5225,6 +5244,8 @@ export interface Config {
    * is absent from its order. Omitted means lexicographic order.
    */
   toolOrder?: string[]
+  /** Zerix: replaces the fixed harness identity sentence when set (default: the DeepSeek Harness sentence). */
+  harnessIdentity?: string
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-system-prompt -->
@@ -6746,6 +6767,7 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@deepseek-ai/dsh-user-questions` | — | [`packages/interaction/user-questions/src/index.ts`](../packages/interaction/user-questions/src/index.ts) |
 | `@deepseek-ai/dsh-webhook` | `agents` · `agentDefaultModel` · `agentPresets` · `permissionPresets` · `sessionTitle` · `workspaceRegistry` | [`packages/experimental/webhook/src/index.ts`](../packages/experimental/webhook/src/index.ts) |
 | `@deepseek-ai/dsh-working-directory-context` | `systemPrompt` · `workingDirectory` | [`packages/context/working-directory-context/src/index.ts`](../packages/context/working-directory-context/src/index.ts) |
+| `@deepseek-ai/dsh-zerix-ui-mcp-servers` | — | [`packages/zerix/ui-mcp-servers/src/index.ts`](../packages/zerix/ui-mcp-servers/src/index.ts) |
 <!-- END GENERATED config-catalog:no-config -->
 
 ## Seam packages (not directly loadable)
