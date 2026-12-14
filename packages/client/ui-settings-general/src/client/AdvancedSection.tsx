@@ -1,5 +1,5 @@
 /** The Zerix Advanced section: one column for Zerix-only desktop settings, currently the keep-awake toggle. */
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { KeepAwakeRow, type KeepAwakeRowInjected } from './KeepAwakeRow.tsx'
 import css from './AdvancedSection.module.css'
 import { StartupRow } from './StartupRow.tsx'

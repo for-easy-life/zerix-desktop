@@ -107,6 +107,7 @@ export const VIEWER_ENDPOINT_CLASSES = {
   'account/getBalance': 'owner-only', // owner account and sign-in; the served page never reads it
   'account/getProfile': 'owner-only', // owner account and sign-in; the served page never reads it
   'account/getState': 'owner-only', // owner account and sign-in; the served page never reads it
+  'account/getSubscription': 'owner-only', // Zerix: owner account and sign-in; the served page never reads it
   'account/getNotificationContent': 'owner-only', // owner account and sign-in; the served page never reads it
   'account/getNotifications': 'owner-only', // owner account and sign-in; the served page never reads it
   'account/reportNotificationEvent': 'owner-only', // owner account and sign-in; the served page never reads it

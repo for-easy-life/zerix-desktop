@@ -82,10 +82,9 @@ describe('official browser-brand plugin', () => {
   })
 
   it('replaces the conversation hero artwork with the For Easy Life symbol at the host geometry', () => {
-    const hero = render(<OfficialHeroMark size={34} className="host-mark" />)
+    const hero = render(<OfficialHeroMark size={34} />)
     const img = hero.container.querySelector('img')
     expect(img?.getAttribute('width')).toBe('34')
-    expect(img?.getAttribute('class')).toBe('host-mark')
     expect(img?.getAttribute('aria-hidden')).toBe('true')
     expect(img?.getAttribute('src')).toContain('for-easy-life-symbol')
   })

@@ -261,6 +261,17 @@ export const ja = {
   'hostRelease.unknown': '不明',
   'hostRelease.reload': '再読み込みして新しいバージョンを読み込む',
   'hostRelease.later': '後で',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
@@ -341,6 +352,17 @@ export const es = {
   'hostRelease.unknown': 'Desconocido',
   'hostRelease.reload': 'Recargar para cargar la nueva versión.',
   'hostRelease.later': 'Ahora no',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>
 
 /** French dictionary, checked against the English keys. */
@@ -421,6 +443,17 @@ export const fr = {
   'hostRelease.unknown': 'Inconnu',
   'hostRelease.reload': 'Recharger pour charger la nouvelle version',
   'hostRelease.later': 'Pas maintenant',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>
 
 /** German dictionary, checked against the English keys. */
@@ -501,6 +534,17 @@ export const de = {
   'hostRelease.unknown': 'Unbekannt',
   'hostRelease.reload': 'Neu laden, um die neue Version zu laden',
   'hostRelease.later': 'Nicht jetzt',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>
 
 /** Russian dictionary, checked against the English keys. */
@@ -581,6 +625,17 @@ export const ru = {
   'hostRelease.unknown': 'Неизвестно',
   'hostRelease.reload': 'Перезагрузите, чтобы загрузить новую версию',
   'hostRelease.later': 'Не сейчас',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>
 
 /** Portuguese dictionary, checked against the English keys. */
@@ -661,4 +716,15 @@ export const pt = {
   'hostRelease.unknown': 'Desconhecido',
   'hostRelease.reload': 'Recarregue para carregar a nova versão',
   'hostRelease.later': 'Agora não',
+  // Zerix: keep-awake, advanced and startup copy; English text until translated.
+  'keepAwake.title': 'Keep computer awake',
+  'keepAwake.description': 'Stop the computer from going to sleep while Zerix is open, so running tasks keep going.',
+  'keepAwake.warning': "Your computer won't sleep on its own while Zerix is open, so a laptop battery drains faster. Closing the laptop lid still puts it to sleep. On Windows, the screen also stays on.",
+  'keepAwake.error': 'Could not change this setting. Please try again.',
+  'advanced.nav': 'Advanced',
+  'startup.title': 'Open Zerix when the computer starts',
+  'startup.description': 'Zerix starts in the tray after you sign in to Windows, so scheduled tasks keep running after a restart.',
+  'startup.blocked': 'Zerix startup was turned off in Windows Settings. Turn it back on under Settings → Apps → Startup.',
+  'startup.openSettings': 'Open Startup settings',
+  'startup.error': 'Could not change this setting. Please try again.',
 } satisfies Record<keyof typeof en, string>

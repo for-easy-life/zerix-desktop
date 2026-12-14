@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, Checkbox, IconCloseOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Checkbox, IconCloseOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { McpServersKey } from './locales.ts'
 import { blankHeader, isSecretHeaderName, validateDraft } from './server-form.ts'
 import type { DraftIssue, HeaderDraft, ServerDraft } from './server-form.ts'

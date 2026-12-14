@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { McpServersKey } from './locales.ts'
 import { parseImport } from './server-form.ts'
 import type { ImportEntry } from './server-form.ts'

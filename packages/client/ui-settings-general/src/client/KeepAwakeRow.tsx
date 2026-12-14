@@ -1,7 +1,7 @@
 /** Settings control for keeping the computer awake while the desktop shell runs. */
 import { useEffect, useState } from 'react'
-import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { DesktopKeepAwakeBridge } from '../types.ts'
 import css from './KeepAwakeRow.module.css'
 

@@ -102,7 +102,7 @@ export function apply(ctx: Context): void {
         return result.value
       }),
       read('subscription', async () => {
-        const result = await ctx.remote.account.getSubscription(client())
+        const result = await ctx.remote.account.getSubscription(client(ctx.locale.getSnapshot().active))
         if (!result.ok) throw new Error('account subscription failed')
         return result.value
       }),

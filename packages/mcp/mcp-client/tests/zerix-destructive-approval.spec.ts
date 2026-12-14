@@ -9,7 +9,8 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import type { PreToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import { syncTools } from '../src/tools.ts'
+import { McpStatusCell } from '../src/status.ts'
+import { syncTools, type ToolBridgeOptions } from '../src/tools.ts'
 
 async function setup() {
   const ctx = new Context()
@@ -27,7 +28,9 @@ async function setup() {
   const client = new Client({ name: 'c', version: '1' })
   await client.connect(clientTransport)
   onTestFinished(async () => { await client.close(); await serving.close() })
-  const opts = { serverName: 'fixture', toolCallTimeoutMs: 1_000, signal: new AbortController().signal }
+  const opts: ToolBridgeOptions = {
+    serverName: 'fixture', toolCallTimeoutMs: 1_000, signal: new AbortController().signal, registrar: new McpStatusCell(() => {}),
+  }
   const gate = (name: string) => ctx.waterfall(
     'tools/pre-execute', { name } as ToolExecution, () => Promise.resolve<PreToolDecision>({ kind: 'allow' }),
   )

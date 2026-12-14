@@ -12,7 +12,7 @@ export const MANAGER_SETTINGS_NS = 'mcp-manager'
 
 /** Display state of one server, mapped from the manager's status union. */
 export type StatusKind =
-  | 'connected' | 'connecting' | 'reconnecting' | 'waiting-credentials' | 'failed' | 'disabled' | 'closed'
+  | 'connected' | 'connecting' | 'reconnecting' | 'waiting-credentials' | 'waiting-authorization' | 'failed' | 'disabled' | 'closed'
 
 /** Status badge of a row. */
 export interface RowStatus {
@@ -58,6 +58,7 @@ export function statusOf(status: McpManagedServerView['status']): RowStatus {
     case 'disabled': return { kind: 'disabled' }
     case 'closed': return { kind: 'closed' }
     case 'waiting-credentials': return { kind: 'waiting-credentials', lastError: status.lastError }
+    case 'waiting-authorization': return { kind: 'waiting-authorization', lastError: status.lastError }
     case 'reconnecting': return { kind: 'reconnecting', lastError: status.lastError }
     case 'failed':
       if (status.reason === 'load') return { kind: 'failed', lastError: status.lastError }

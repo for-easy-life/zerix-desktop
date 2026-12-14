@@ -23,7 +23,7 @@ import type { McpServersSectionInjected } from './McpServersSection.tsx'
 export type { McpServersSectionInjected, McpServersSectionProps } from './McpServersSection.tsx'
 export type { McpServersKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The MCP Servers section copy. */
     'settings.mcpServers': McpServersKey

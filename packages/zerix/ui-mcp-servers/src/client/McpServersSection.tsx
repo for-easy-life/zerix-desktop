@@ -7,8 +7,8 @@
 
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, IconPlusOutlineRegular, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, IconPlusOutlineRegular, Modal, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { McpActionOutcome, McpServersController } from './controller.ts'
 import type { McpServersKey } from './locales.ts'
 import type { ServerRow } from './model.ts'
@@ -37,7 +37,7 @@ function badgeClass(kind: ServerRow['status']['kind']): string {
   const base = styles['badge'] as string
   if (kind === 'connected') return `${base} ${styles['badgeConnected'] as string}`
   if (kind === 'failed') return `${base} ${styles['badgeFailed'] as string}`
-  if (kind === 'waiting-credentials') return `${base} ${styles['badgeWaiting'] as string}`
+  if (kind === 'waiting-credentials' || kind === 'waiting-authorization') return `${base} ${styles['badgeWaiting'] as string}`
   return base
 }
 

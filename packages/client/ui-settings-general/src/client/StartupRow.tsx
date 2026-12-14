@@ -1,7 +1,7 @@
 /** Zerix settings control for opening the desktop shell when the user signs in to the computer. */
 import { useEffect, useState } from 'react'
-import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { DesktopStartupBridge, DesktopStartupView } from '../types.ts'
 import css from './KeepAwakeRow.module.css'
 

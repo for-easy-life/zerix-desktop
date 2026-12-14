@@ -2,7 +2,7 @@
 /** Duration-based plan surfaces: the account card plan row, onboarding funding, and the quota notice. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots'
+import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { QuotaNoticeOwnerProps } from '@deepseek-ai/dsh-client-ui-chat/client'
 import type { AccountDetails, AccountSubscription, AccountView } from '@deepseek-ai/dsh-deepseek-account/types'
 import type { ThemeSnapshot } from '@deepseek-ai/dsh-client-ui-theme/client'
@@ -39,10 +39,9 @@ function mountSection(details: Partial<AccountDetails> | undefined, copy: typeof
     openPlatformPage: pages.open,
     hooks: {
       account: { getSnapshot: () => snapshot, subscribe: () => () => {} },
-      theme: { getSnapshot: () => theme, subscribe: () => () => {} },
     },
     hasRunningAccountTasks: vi.fn(async () => false), contactUs: vi.fn(), showLogin: vi.fn(), setOnboarding: vi.fn(),
-    bonusNoticeShown: vi.fn(), bonusNoticeDismissed: vi.fn(), refreshAccount: vi.fn(async () => {}), avatarFailed: vi.fn(),
+    refreshAccount: vi.fn(async () => {}), avatarFailed: vi.fn(),
     start: vi.fn(async () => {}), cancel: vi.fn(async () => {}), signOut: vi.fn(async () => {}),
   }
   render(<AccountSection {...({} as GlobalStandardProps)} {...operations}
