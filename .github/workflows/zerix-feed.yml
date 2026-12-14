@@ -1,0 +1,83 @@
+name: Zerix · publish update feed
+
+# Commits one channel feed to the gh-pages branch (served by GitHub Pages).
+# Every channel shares one concurrency group, so stable/develop/nightly never race on gh-pages,
+# and a run may only change its own channel file.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      channel:
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: zerix-pages-feed
+  cancel-in-progress: false
+
+env:
+  # Must match the feed URL the app resolves: <Pages origin>/<FEED_PREFIX>/<target>/<channel>.yml
+  FEED_PREFIX: dsh-desk/feeds
+  PAGES_BRANCH: gh-pages
+
+jobs:
+  publish:
+    name: Feed ${{ inputs.channel }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+      CHANNEL: ${{ inputs.channel }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download feed asset
+        run: |
+          set -euo pipefail
+          case "$CHANNEL" in stable|develop|nightly) ;; *) echo "::error::channel '$CHANNEL' tidak valid"; exit 1 ;; esac
+          mkdir -p "$RUNNER_TEMP/feed"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/feed" --pattern "feed-win-x64-$CHANNEL.yml" --clobber
+          test -s "$RUNNER_TEMP/feed/feed-win-x64-$CHANNEL.yml"
+          cat "$RUNNER_TEMP/feed/feed-win-x64-$CHANNEL.yml"
+      - name: Commit feed to gh-pages
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pages"
+          git init -q "$work"
+          cd "$work"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin "$PAGES_BRANCH" >/dev/null; then
+            git fetch -q --depth 1 origin "$PAGES_BRANCH"
+            git checkout -q -B "$PAGES_BRANCH" FETCH_HEAD
+          else
+            git checkout -q --orphan "$PAGES_BRANCH"
+            touch .nojekyll
+            git add .nojekyll
+          fi
+          dest="$FEED_PREFIX/win-x64/$CHANNEL.yml"
+          mkdir -p "$(dirname "$dest")"
+          cp "$RUNNER_TEMP/feed/feed-win-x64-$CHANNEL.yml" "$dest"
+          git add -A
+          changed="$(git diff --cached --name-only)"
+          if [ -z "$changed" ]; then echo "Feed $CHANNEL tidak berubah"; exit 0; fi
+          # Guard: this run may only touch its own channel file (and .nojekyll on first creation).
+          unexpected="$(printf '%s\n' "$changed" | grep -vxF -e "$dest" -e .nojekyll || true)"
+          if [ -n "$unexpected" ]; then
+            echo "::error::Feed $CHANNEL mengubah file lain: $unexpected"
+            exit 1
+          fi
+          git commit -q -m "feed($CHANNEL): $TAG"
+          git push -q origin "HEAD:refs/heads/$PAGES_BRANCH"
+          echo "Feed $CHANNEL -> $dest ($TAG)"
+      - name: Remove feed asset from release
+        run: gh release delete-asset "$TAG" "feed-win-x64-$CHANNEL.yml" --yes
