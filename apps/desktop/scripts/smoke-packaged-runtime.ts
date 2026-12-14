@@ -15,11 +15,11 @@ const artifacts = desktopArtifactOutput(paths, { unsigned: values.unsigned, skip
 // Zerix: `unpackedDesktopPaths` names the upstream product, so the Zerix executable names are resolved here.
 const application = windows ? join(artifacts, 'win-unpacked')
   : target === 'linux-x64' ? join(artifacts, 'linux-unpacked')
-  : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'Zerix.app', 'Contents')
+    : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'Zerix.app', 'Contents')
 const resources = join(application, windows || target === 'linux-x64' ? 'resources' : 'Resources')
 const executable = windows ? join(application, 'zerix.exe')
   : target === 'linux-x64' ? join(application, 'zerix')
-  : join(application, 'MacOS', 'Zerix')
+    : join(application, 'MacOS', 'Zerix')
 const descriptor = await verifyDesktopRuntime(paths.dsh, readDesktopRuntime(paths.dsh).release.version,
   resolveDesktopPackageTarget(target))
 // Store packages are signed by Microsoft at submission, not by our Authenticode certificate.

@@ -19,9 +19,7 @@ export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
  * @returns the For Easy Life symbol image.
  */
 export function OfficialHeroMark({ size }: HeroBrandMarkOwnerProps) {
-  return (
-    <img src={forEasyLifeSymbol} width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ objectFit: 'contain' }} />
-  )
+  return <OfficialBrandMark size={size} />
 }
 
 /**

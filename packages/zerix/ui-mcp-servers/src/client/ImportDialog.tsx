@@ -1,6 +1,6 @@
 /** Import dialog: previews a pasted `mcpServers` document before adding its remote servers. */
 
-import { useId, useMemo, useState } from 'react'
+import { useCallback, useId, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { McpServersKey } from './locales.ts'
@@ -38,11 +38,11 @@ export function ImportDialog({ existing, onImport, onClose, t }: ImportDialogPro
   const [saving, setSaving] = useState(false)
   const [failure, setFailure] = useState<string | undefined>(undefined)
   const result = useMemo(() => text.trim() === '' ? undefined : parseImport(text, existing), [text, existing])
-  const entries = result?.ok === true ? result.entries : []
+  const entries = useMemo(() => result?.ok === true ? result.entries : [], [result])
   const addable = entries.filter(entry => entry.status === 'add').length
-  const close = (): void => { if (!saving) onClose() }
+  const close = useCallback(() => { if (!saving) onClose() }, [saving, onClose])
 
-  const confirm = (): void => {
+  const confirm = useCallback(() => {
     if (addable === 0 || saving) return
     setSaving(true)
     setFailure(undefined)
@@ -50,7 +50,7 @@ export function ImportDialog({ existing, onImport, onClose, t }: ImportDialogPro
       if (message === undefined) onClose()
       else setFailure(message)
     }).finally(() => { setSaving(false) })
-  }
+  }, [addable, saving, entries, onImport, onClose])
 
   return (
     <Modal
