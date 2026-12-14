@@ -2,3 +2,6 @@
     - id: remote-config
       name: '@deepseek-ai/dsh-remote-config'
       disabled: false
+      # Zerix: remote configuration comes from the Foreasylife platform, never harness.deepseek.com.
+      config:
+        endpoint: https://api.foreasy.life/api/v0/config
