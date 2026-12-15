@@ -4055,6 +4055,9 @@ importers:
       '@deepseek-ai/dsh-mcp-account':
         specifier: workspace:*
         version: link:../../mcp/mcp-account
+      '@deepseek-ai/dsh-mcp-install-via-prompt':
+        specifier: workspace:*
+        version: link:../../zerix/mcp-install-via-prompt
       '@deepseek-ai/dsh-mcp-manager':
         specifier: workspace:*
         version: link:../../mcp/mcp-manager
@@ -4196,6 +4199,9 @@ importers:
       '@deepseek-ai/dsh-workspace-changes':
         specifier: workspace:*
         version: link:../../deliverables/workspace-changes
+      '@deepseek-ai/dsh-zerix-ui-mcp-servers':
+        specifier: workspace:*
+        version: link:../../zerix/ui-mcp-servers
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
