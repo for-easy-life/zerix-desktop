@@ -29,13 +29,15 @@ jobs:
     name: Docker image (linux/amd64)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    environment: production
+    # Environment production hanya boleh dari master / tag zerix-v*. Build PR tidak di-push,
+    # jadi tidak memakai environment itu dan memakai origin staging (sama seperti zerix-pr-build).
+    environment: ${{ github.event_name != 'pull_request' && 'production' || '' }}
     permissions:
       contents: read
       packages: write
     env:
-      DEFAULT_PLATFORM_ORIGIN: ${{ vars.DEFAULT_PLATFORM_ORIGIN }}
-      DEFAULT_INFERENCE_ORIGIN: ${{ vars.DEFAULT_INFERENCE_ORIGIN }}
+      DEFAULT_PLATFORM_ORIGIN: ${{ github.event_name == 'pull_request' && 'https://staging-platform.foreasy.life' || vars.DEFAULT_PLATFORM_ORIGIN }}
+      DEFAULT_INFERENCE_ORIGIN: ${{ github.event_name == 'pull_request' && 'https://staging-platform-api.foreasy.life' || vars.DEFAULT_INFERENCE_ORIGIN }}
     steps:
       - name: Resolve tag
         id: resolve
