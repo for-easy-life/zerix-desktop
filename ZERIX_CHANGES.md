@@ -168,6 +168,15 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** hapus `disabled: true` dan kembalikan `enabled: true`, plus tesnya.
 - **PR:** #110.
 
+### Computer Use (CUA) dimatikan
+
+- **Yang diubah:** sejak `dsh-v0.3.0-rc.2` upstream memasang Computer Use (kontrol mouse/keyboard dan aplikasi desktop) sebagai plugin bawaan di Windows dan macOS. Di Zerix, row `ui-cua` diberi `disabled: true` di semua platform. Alasan: fitur ini mengoperasikan komputer user, dan tidak ditawarkan ke user awam (keputusan Alvin, 2026-12-15). Toggle-nya juga ada di halaman Plugins yang sudah disembunyikan Zerix.
+- **Lokasi:** `packages/bundle/web-app/cua.patch.yml` (row `ui-cua`), tes `packages/bundle/web-app/tests/cua-platform.spec.ts` (baris bertanda `// Zerix:`).
+- **Yang tetap ada:** paket `packages/computer-use/*` dan row `cua-runtime`. Karena tidak ada yang menyediakan `cuaEnabled`, runtime group tidak pernah dimuat.
+- **Konflik saat sync DSH:** row `ui-cua` dan tes tadi. Ambil upstream, lalu pasang lagi `disabled: true`.
+- **Cara mengembalikan:** kembalikan `disabled` row `ui-cua` ke ekspresi platform upstream dan hapus baris `// Zerix:` di tes.
+- **PR:** #113.
+
 ### Layanan akun: origin default Foreasylife, notifikasi akun dan impor chat DeepSeek dimatikan
 
 - **Yang diubah:**

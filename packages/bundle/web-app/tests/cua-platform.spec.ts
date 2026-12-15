@@ -9,6 +9,8 @@ import ComputerUseGroup from '../../../computer-use/cua/src/runtime-group.ts'
 it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s and selects its native provider', async (platform) => {
   const patch = parseEntryYaml(await readFile(new URL('../cua.patch.yml', import.meta.url), 'utf8')) as { insert: EntryOptions[] }[]
   const rows = patch[0]!.insert.find(entry => entry.id === 'cua-runtime')!.config as EntryOptions[]
+  // Zerix: Computer Use is off for Zerix users on every platform.
+  expect(patch[0]!.insert.find(entry => entry.id === 'ui-cua')?.disabled).toBe(true)
   for (const id of ['cua-macos', 'cua-windows']) {
     const row = rows.find(entry => entry.id === id)
     expect(row?.name).toBe(`@deepseek-ai/dsh-${id}`)
@@ -37,7 +39,8 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
     const disable = platform === 'linux' ? undefined : ctx.provide('cuaEnabled', true)
     await ctx.loader.await()
     const imports = imported.mock.calls.map(call => call[0])
-    expect(imports.includes('@deepseek-ai/dsh-cua')).toBe(platform !== 'linux')
+    // Zerix: the ui-cua row is disabled on every platform (cua.patch.yml), so its package is never imported.
+    expect(imports.includes('@deepseek-ai/dsh-cua')).toBe(false)
     expect(imports.includes('@deepseek-ai/dsh-computer-use')).toBe(platform !== 'linux')
     expect(imports.includes('@deepseek-ai/dsh-cua-macos')).toBe(platform === 'darwin')
     expect(imports.includes('@deepseek-ai/dsh-cua-windows')).toBe(platform === 'win32')

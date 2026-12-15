@@ -1,7 +1,10 @@
 - insert:
     - id: ui-cua
       name: '@deepseek-ai/dsh-cua'
-      disabled: !!js "process.platform !== 'darwin' && process.platform !== 'win32'"
+      # Zerix: off on every platform. Computer Use operates the user's mouse and keyboard and is not
+      # offered to Zerix users; its toggle lives on the Plugins page, which Zerix hides. Without this
+      # row nothing provides `cuaEnabled`, so the runtime group below never loads.
+      disabled: true
     - id: cua-runtime
       name: '@deepseek-ai/dsh-cua/runtime-group'
       group: true
