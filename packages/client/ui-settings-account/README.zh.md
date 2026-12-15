@@ -113,7 +113,7 @@ Desktop preload 标记在账号凭证已存储后启用引导。进度属于本�
 <a id="dev-note"></a>
 ### 开发备注
 
-[桌面登录决策](../../../.agents/notes/implemented/architecture/2026-09-14-deepseek-account-login.zh.md)记录取消和存储的职责。
+[`dsh-deepseek-account`](../../account/deepseek-account/README.zh.md) 负责登录取消与凭证存储。
 
 用量和充值在原生页面加载完成前显示居中的 24px 加载图标，不显示加载文字；返回操作始终可用。加载 SVG 从 Figma 节点 2957:72553 内嵌到本地样式。
 
