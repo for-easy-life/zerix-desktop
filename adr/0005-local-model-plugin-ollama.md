@@ -48,7 +48,8 @@ Opsi yang dipilih: "1. Plugin Zerix + Ollama", karena Ollama sudah menangani hal
   - Baca spek lewat `systeminformation` (MIT): total RAM, GPU, dan VRAM. Di Apple Silicon memorinya unified, jadi yang dipakai RAM.
   - Download lewat `POST /api/pull` dengan progres `completed`/`total` yang diteruskan ke UI.
   - Sesudah download selesai, buat model turunan `zerix-<id>` lewat `POST /api/create` dengan `parameters.num_ctx` dari katalog. Ini wajib, karena default Ollama cuma 4k context di VRAM < 24 GiB, padahal Ollama sendiri menyarankan minimal 64000 token untuk agent dan coding (docs.ollama.com/context-length).
-  - Terakhir, tulis route `zerix-local` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: <ollamaOrigin>/v1`, header `Authorization: Bearer ollama`, dan daftar model yang sudah terpasang. Model itu langsung muncul di pemilih model di samping Zerix Account.
+  - Terakhir, tulis route `zerix-local` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: <ollamaOrigin>/v1`, header `Authorization: Bearer ollama`, dan daftar model.
+  - Daftar model di route itu adalah **semua model yang terpasang di Ollama user** (`GET /api/tags`), bukan cuma yang dari katalog (Alvin, 2026-12-15). Daftar ini disinkronkan ulang setiap halaman dibuka dan setiap download atau hapus selesai. Model di luar katalog dipakai apa adanya dengan context bawaan Ollama, dan di halaman diberi label "di luar katalog". Model-model ini langsung muncul di pemilih model di samping Zerix Account.
 - **Client:** halaman Settings milik Zerix, "Model lokal", `order: 900` (pola yang sama dengan halaman Server MCP). Isinya:
   - kalau Ollama belum ada: tombol "Install Ollama" yang membuka `https://ollama.com/download` di browser, plus tombol "Cek lagi";
   - spek yang terdeteksi (RAM, GPU, VRAM);
@@ -72,7 +73,7 @@ Model teratas yang ditandai "Pilihan terbaik" adalah model terbesar yang masih b
 - Endpoint `GET /api/v0/local-models`, publik tanpa login (model lokal gak menyentuh akun atau kredit), dengan header cache.
 - Respons: `{ version, models: [{ id, ollama_tag, display_name, description: {en, id}, size_bytes, min_ram_mb, min_vram_mb, num_ctx, capabilities: ["tools", "vision"] }] }`.
 - Sumbernya file JSON di repo backend, diubah lewat PR. Halaman admin baru dibuat lewat ADR baru kalau gonta-ganti daftar mulai sering.
-- Isi daftar model awal (model apa saja, berapa batas spek) menunggu keputusan Aziz/Alvin. Engineering cuma menyiapkan format dan satu contoh.
+- Katalog cuma menentukan model mana yang **kita sarankan untuk di-download** dan batas speknya. Katalog tidak membatasi model yang bisa dipakai, karena yang terpasang di Ollama tetap muncul semua. Isi katalog awal (model apa saja, berapa batas spek) menunggu keputusan Aziz/Alvin. Engineering cuma menyiapkan format dan satu contoh.
 
 ### Per target
 
