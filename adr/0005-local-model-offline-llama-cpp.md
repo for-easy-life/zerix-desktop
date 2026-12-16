@@ -20,7 +20,9 @@ Yang sudah ada di master `0be074b`:
 
 - **Adapter model sudah terpasang.** Bawaan upstream: `@deepseek-ai/dsh-llm-pi-ai` di-mount dorman di bundle base dengan 0 route. Route aktif tanpa restart begitu namespace setting `llm-pi-ai` diisi (`packages/bundle/base/cordis.patch.yml:132-140`). Adapter ini bisa bicara dengan server OpenAI-compatible yang di-host sendiri (`api: openai-completions` + `baseURL`, `packages/llm/llm-pi-ai/README.md:12,62`). Server tanpa key tetap butuh header `Authorization` (README yang sama, baris 254).
 - **Route ditulis lewat satu `settings.mutate`** di `providers.<route>`, pola yang dipakai `CustomProviderCard` (`packages/client/ui-settings-models/src/client/CustomProviderCard.tsx:171-180`). Paket Zerix juga sudah memakai pola ini (`packages/zerix/ui-mcp-servers`).
-- **Pemilih model cuma punya satu slot,** yaitu label (`conversation.input.model.label`, `packages/client/ui-model-selection/src/client/ModelSelect.tsx:448`). Belum ada tempat untuk tombol unduh di dalam dropdown.
+- **Pemilih model cuma punya satu slot,** yaitu label per model (`conversation.input.model.label`, `packages/client/ui-model-selection/src/client/ModelSelect.tsx:448`). Slot ini dirender di dalam `<button>` item model, jadi gak bisa diisi tombol lain.
+- **Pemilih model menyaring grup provider.** Tanpa BYOK, cuma grup `deepseek-account` ("Foreasylife Account") yang ditampilkan (`ModelSelect.tsx:97-101`, patch Zerix dari Alvin). Route `llm-pi-ai` baru gak akan kelihatan tanpa mengubah filter itu.
+- **Judul grup cuma teks.** `MenuGroup` menerima `label: string` (`packages/client/ui-primitives/src/MenuGroup.tsx:10`), jadi belum bisa ada ikon `?` di sebelahnya.
 - **Di Zerix, panel Plugins dan "Add model provider" disembunyikan** (`ZERIX_CHANGES.md:61-74,90-95`), jadi fitur ini harus ikut dikirim di dalam app.
 - Desktop belum punya mesin inference lokal sama sekali.
 
@@ -68,9 +70,13 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 ### Daftar model dan pemilih model
 
-- Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model yang **sudah diunduh**. Model itu muncul di pemilih seperti model lain.
+- Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
-- **Model yang belum diunduh** muncul di bagian "Model offline" di bawah dropdown pemilih model, lengkap dengan label rekomendasi, ukuran, tombol Unduh, dan progres. Bagian ini butuh **satu slot baru** di `ModelSelect.tsx`: satu baris `renderSlot('conversation.input.model.footer')` di akhir dropdown, sebagai blok `// Zerix`. Ini satu-satunya perubahan di komponen upstream. Begitu unduhan selesai, model pindah ke daftar utama dan langsung terpilih.
+- **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya datang dari katalog (`help_url`), jadi bisa diganti tanpa rilis app. Artikelnya ditulis Hardi (CMO).
+- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Lewat slot label yang sudah ada, plugin menambahkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Direkomendasikan". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
+- Perubahan upstream untuk ini (semua blok `// Zerix` di akhir):
+  - `ModelSelect.tsx`: filter non-BYOK ikut meloloskan grup `zerix-offline`, lalu judul grup diberi slot baru `conversation.input.model.group-action` dengan id grup.
+  - `MenuGroup.tsx`: prop opsional `action?: ReactNode` yang dirender di samping `label`.
 - Halaman Settings milik Zerix, "Model offline" (`order: 900`, pola Server MCP), dipakai untuk melihat spek yang terdeteksi, pemakaian disk, dan menghapus model.
 - Semua teks ada di en/zh/id. Copy final ditulis Hardi (CMO).
 
@@ -78,6 +84,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 - Backend platform-web-service menyediakan `GET /api/v0/local-models`, publik tanpa login, dengan header cache. Isinya:
   - `runtime`: tag build llama.cpp, plus URL dan `sha256` per varian;
+  - `help_url`: URL artikel blog untuk ikon `?`;
   - `models`: daftar `{ id, hf_repo, hf_quant, display_name, description: {en, id}, size_bytes, min_ram_mb, min_vram_mb, ctx_size, tools, vision }`.
 - Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
 - Spek dibaca lokal dengan `systeminformation` (MIT): RAM, GPU, dan VRAM. Di Apple Silicon yang dipakai RAM unified. Kalau VRAM gak terbaca jelas (misalnya GPU terintegrasi di Windows), aturan RAM yang dipakai.
@@ -93,7 +100,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Good: user gak install apa-apa di luar Zerix, dan installer gak membengkak. Yang cuma pakai Zerix Account gak mengunduh apa pun.
 - Good: unduh model, progres, jeda/lanjut, ganti model, dan tool calling semuanya dari `llama-server`. Kode kita sebatas pengelola proses dan UI.
 - Good: chat lewat `llm-pi-ai` yang sudah teruji upstream. Gak ada adapter LLM baru.
-- Bad: satu perubahan di komponen upstream (`ModelSelect.tsx`, satu slot). Berisiko konflik kecil saat sync DSH, dan resep re-apply-nya dicatat di `ZERIX_CHANGES.md`.
+- Bad: dua file upstream berubah, yaitu `ModelSelect.tsx` (filter grup + slot judul grup) dan `MenuGroup.tsx` (prop `action`). Masing-masing beberapa baris, tapi bisa konflik kecil saat sync DSH. Resep re-apply-nya dicatat di `ZERIX_CHANGES.md`.
 - Bad: binary llama.cpp diunduh dari GitHub dan dijalankan dari folder user. Ini dijaga lewat `sha256` dari backend. Belum teruji: Defender/SmartScreen di Windows, Gatekeeper di macOS untuk binary yang diunduh lewat Node tanpa atribut karantina, dan apakah paket MSIX boleh spawn exe dari `$DSH_HOME`. Alvin perlu cek di hardware asli sebelum fitur ini dirilis.
 - Bad: model offline kecil lemah di tool calling dan instruksi agent yang panjang, jadi kualitasnya jauh di bawah Zerix Basic/Pro. Copy UI harus jujur soal ini (ditulis Hardi).
 - Bad: model diunduh langsung dari Hugging Face. Kalau HF lambat atau diblokir di jaringan user, unduhan gagal. Pindah ke mirror milik kita lewat ADR baru kalau ini kejadian.
@@ -110,7 +117,10 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
   - penulisan route sama persis dengan format `CustomProviderCard`;
   - proses dimatikan saat idle dan saat app keluar.
 - Tes di sandbox Linux dengan `llama-server` asli (build `ubuntu-x64` CPU) dan model GGUF kecil: unduh lewat `POST /models` sampai `download_finished`, model muncul di route, lalu satu chat + satu tool call lewat `llm-pi-ai`.
-- QA web: bagian "Model offline" di dropdown pemilih, progres unduhan, lalu model pindah ke daftar utama.
+- QA web, tanpa BYOK:
+  - grup "Local model" tampil di bawah "Foreasylife Account";
+  - ikon `?` membuka URL blog (dicek lewat stub `window.open`);
+  - memilih model yang belum diunduh memulai unduhan, dan progresnya tampil di tombol pemilih.
 - Uji hardware asli oleh Alvin: Windows (GPU NVIDIA lewat Vulkan, dan tanpa GPU), macOS Apple Silicon, installer NSIS dan MSIX.
 - `ZERIX_CHANGES.md` dapat entri "Fitur baru", termasuk slot `ModelSelect.tsx` sebagai titik konflik.
 
