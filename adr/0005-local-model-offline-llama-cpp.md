@@ -1,0 +1,146 @@
+---
+date: 2026-12-16
+decision-makers: Aziz (Albasyir)
+consulted: foreasylife-software-builder, Alvin (Bestelle)
+---
+
+# Model offline di Zerix: llama.cpp diunduh dan dijalankan Zerix sendiri
+
+## Context and Problem Statement
+
+Aziz (2026-12-15/16) mau model yang benar-benar lokal, dengan alur buat user seperti ini:
+
+- buka Zerix;
+- di pemilih model ada model offline;
+- kalau belum diunduh, tinggal klik unduh, lalu langsung bisa dipakai.
+
+Syaratnya tanpa dependency lain: "kita gk pakek ollama", "dari zerixnya install sendiri pasang sendiri". Daftar model dan rekomendasinya datang dari kita, dan rekomendasi disesuaikan dengan spek komputer user. Alvin (2026-12-15): "kita nggak cari duit dari local model", jadi fitur ini gratis. Konsepnya nanti dipakai ulang di Zorva.
+
+Yang sudah ada di master `0be074b`:
+
+- **Adapter model sudah terpasang.** Bawaan upstream: `@deepseek-ai/dsh-llm-pi-ai` di-mount dorman di bundle base dengan 0 route. Route aktif tanpa restart begitu namespace setting `llm-pi-ai` diisi (`packages/bundle/base/cordis.patch.yml:132-140`). Adapter ini bisa bicara dengan server OpenAI-compatible yang di-host sendiri (`api: openai-completions` + `baseURL`, `packages/llm/llm-pi-ai/README.md:12,62`). Server tanpa key tetap butuh header `Authorization` (README yang sama, baris 254).
+- **Route ditulis lewat satu `settings.mutate`** di `providers.<route>`, pola yang dipakai `CustomProviderCard` (`packages/client/ui-settings-models/src/client/CustomProviderCard.tsx:171-180`). Paket Zerix juga sudah memakai pola ini (`packages/zerix/ui-mcp-servers`).
+- **Pemilih model cuma punya satu slot,** yaitu label (`conversation.input.model.label`, `packages/client/ui-model-selection/src/client/ModelSelect.tsx:448`). Belum ada tempat untuk tombol unduh di dalam dropdown.
+- **Di Zerix, panel Plugins dan "Add model provider" disembunyikan** (`ZERIX_CHANGES.md:61-74,90-95`), jadi fitur ini harus ikut dikirim di dalam app.
+- Desktop belum punya mesin inference lokal sama sekali.
+
+Pertanyaannya: mesin inference apa yang dipasang dan dijalankan Zerix sendiri, dan bagaimana menyambungkannya ke pemilih model dengan perubahan upstream sekecil mungkin?
+
+## Decision Drivers
+
+- Tanpa install apa pun di luar Zerix.
+- Installer Zerix gak boleh membengkak buat user yang gak pakai model offline.
+- Pakai yang sudah jadi. Gak menulis mesin inference, adapter LLM, atau downloader model sendiri.
+- Diff ke upstream sekecil mungkin. Logikanya masuk paket `packages/zerix/`.
+- Daftar model dikontrol dari backend, jadi ganti daftar gak perlu rilis app.
+- Spek komputer user gak dikirim ke server.
+
+## Considered Options
+
+1. **Zerix mengunduh binary resmi `llama-server` (llama.cpp) saat pertama dipakai, lalu menjalankannya dalam mode router.**
+2. **`node-llama-cpp` di dalam proses Host.**
+3. **Binary `llama-server` dibawa di dalam installer.**
+4. **Ollama yang di-install user** (isi awal ADR ini, ditolak Aziz).
+
+## Decision Outcome
+
+Opsi yang dipilih: "1. Unduh `llama-server` resmi saat pertama dipakai, jalankan dalam mode router". Alasannya, `llama-server` sendiri sudah menyediakan hampir semua bagian yang dibutuhkan:
+
+- endpoint `/v1/chat/completions` OpenAI-compatible dengan streaming dan tool calling untuk hampir semua model (`--jinja`, aktif default), jadi langsung cocok dengan `llm-pi-ai` yang sudah terpasang;
+- **mode router**: satu proses melayani banyak model, memuat model otomatis sesuai field `model` di request, dan membongkar model lama kalau memori gak cukup (`--models-max`, `--models-memory-margin`);
+- unduh model dari Hugging Face lewat `POST /models` dengan progres di `GET /models/sse` (`download_progress`, `download_finished`). Unduhan bisa dijeda dan dilanjutkan, dan `DELETE /models` menghapusnya;
+- build resmi per platform di setiap rilis GitHub `ggml-org/llama.cpp`.
+
+Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi, dan UI. Semuanya ada di paket `packages/zerix/local-models` (Host + Client), ikut di bundle `web-app` seperti `ui-mcp-servers`. Host dan Client berkomunikasi lewat Remote milik paket ini, yang di-mount dengan satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts` (pola MCP).
+
+### Mesin: binary `llama-server`
+
+- Binary-nya diunduh saat user pertama kali mengunduh model offline, bukan saat install Zerix. Tempatnya `$DSH_HOME/local-models/bin/<build>/`.
+- Varian per platform:
+  - Windows x64: build Vulkan (sekitar 29 MB, jalan di GPU NVIDIA, AMD, dan Intel tanpa CUDA toolkit), dengan build CPU sebagai cadangan kalau Vulkan gagal start.
+  - Windows arm64: build CPU.
+  - macOS Apple Silicon: build `macos-arm64` (Metal, sekitar 16 MB).
+  - macOS Intel: gak didukung, karena rilis llama.cpp gak menyediakan build `macos-x64`. Model offline gak ditampilkan.
+  - Docker: dimatikan. Docker itu jalur cloud dan biasanya tanpa GPU.
+- Versi build (tag `bNNNNN`), URL, dan `sha256` tiap varian datang dari katalog backend, bukan hardcode. File yang `sha256`-nya gak cocok dibuang dan gak dijalankan.
+- Prosesnya di-spawn oleh Host saat model offline pertama dipakai, di `127.0.0.1` dengan port acak dan `--api-key` acak per sesi app. Proses dimatikan saat Zerix keluar, dan juga dimatikan setelah 10 menit tanpa request (field `Config`), supaya RAM/VRAM user lepas.
+- Argumen: `--models-dir $DSH_HOME/local-models/models`, `--models-preset <file preset yang ditulis plugin>` (berisi `ctx-size` per model dari katalog), dan `--models-max 1`.
+
+### Daftar model dan pemilih model
+
+- Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model yang **sudah diunduh**. Model itu muncul di pemilih seperti model lain.
+- Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
+- **Model yang belum diunduh** muncul di bagian "Model offline" di bawah dropdown pemilih model, lengkap dengan label rekomendasi, ukuran, tombol Unduh, dan progres. Bagian ini butuh **satu slot baru** di `ModelSelect.tsx`: satu baris `renderSlot('conversation.input.model.footer')` di akhir dropdown, sebagai blok `// Zerix`. Ini satu-satunya perubahan di komponen upstream. Begitu unduhan selesai, model pindah ke daftar utama dan langsung terpilih.
+- Halaman Settings milik Zerix, "Model offline" (`order: 900`, pola Server MCP), dipakai untuk melihat spek yang terdeteksi, pemakaian disk, dan menghapus model.
+- Semua teks ada di en/zh/id. Copy final ditulis Hardi (CMO).
+
+### Katalog dan rekomendasi
+
+- Backend platform-web-service menyediakan `GET /api/v0/local-models`, publik tanpa login, dengan header cache. Isinya:
+  - `runtime`: tag build llama.cpp, plus URL dan `sha256` per varian;
+  - `models`: daftar `{ id, hf_repo, hf_quant, display_name, description: {en, id}, size_bytes, min_ram_mb, min_vram_mb, ctx_size, tools, vision }`.
+- Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
+- Spek dibaca lokal dengan `systeminformation` (MIT): RAM, GPU, dan VRAM. Di Apple Silicon yang dipakai RAM unified. Kalau VRAM gak terbaca jelas (misalnya GPU terintegrasi di Windows), aturan RAM yang dipakai.
+- Labelnya:
+  - **Direkomendasikan:** muat di VRAM atau memori unified.
+  - **Bisa, tapi lambat:** cuma muat di RAM.
+  - **Gak cukup:** tombol Unduh dimatikan.
+- Model terbesar yang masih berlabel Direkomendasikan ditandai "Pilihan terbaik". Angka spek gak pernah dikirim ke server.
+- Isi daftar model awal menunggu keputusan Aziz/Alvin. Engineering menyiapkan format dan satu contoh.
+
+### Consequences
+
+- Good: user gak install apa-apa di luar Zerix, dan installer gak membengkak. Yang cuma pakai Zerix Account gak mengunduh apa pun.
+- Good: unduh model, progres, jeda/lanjut, ganti model, dan tool calling semuanya dari `llama-server`. Kode kita sebatas pengelola proses dan UI.
+- Good: chat lewat `llm-pi-ai` yang sudah teruji upstream. Gak ada adapter LLM baru.
+- Bad: satu perubahan di komponen upstream (`ModelSelect.tsx`, satu slot). Berisiko konflik kecil saat sync DSH, dan resep re-apply-nya dicatat di `ZERIX_CHANGES.md`.
+- Bad: binary llama.cpp diunduh dari GitHub dan dijalankan dari folder user. Ini dijaga lewat `sha256` dari backend. Belum teruji: Defender/SmartScreen di Windows, Gatekeeper di macOS untuk binary yang diunduh lewat Node tanpa atribut karantina, dan apakah paket MSIX boleh spawn exe dari `$DSH_HOME`. Alvin perlu cek di hardware asli sebelum fitur ini dirilis.
+- Bad: model offline kecil lemah di tool calling dan instruksi agent yang panjang, jadi kualitasnya jauh di bawah Zerix Basic/Pro. Copy UI harus jujur soal ini (ditulis Hardi).
+- Bad: model diunduh langsung dari Hugging Face. Kalau HF lambat atau diblokir di jaringan user, unduhan gagal. Pindah ke mirror milik kita lewat ADR baru kalau ini kejadian.
+- Bad: build Vulkan bisa lebih lambat dari CUDA di GPU NVIDIA. Build CUDA 200–400 MB terlalu besar untuk unduhan pertama, jadi ditunda.
+- Neutral: route `zerix-offline` ditulis lewat format profil `llm-pi-ai`. Kalau upstream mengubah format itu, gak ada konflik git, tapi plugin perlu disesuaikan setelah sync.
+- Neutral: gak ada pendapatan dari fitur ini, sesuai keputusan Alvin.
+
+### Confirmation
+
+- Tes unit:
+  - pemilihan varian binary per OS/arch dan cadangan CPU;
+  - verifikasi `sha256` (file salah ditolak);
+  - aturan rekomendasi untuk spek palsu: GPU 8 GB, tanpa GPU, Apple Silicon 16 GB;
+  - penulisan route sama persis dengan format `CustomProviderCard`;
+  - proses dimatikan saat idle dan saat app keluar.
+- Tes di sandbox Linux dengan `llama-server` asli (build `ubuntu-x64` CPU) dan model GGUF kecil: unduh lewat `POST /models` sampai `download_finished`, model muncul di route, lalu satu chat + satu tool call lewat `llm-pi-ai`.
+- QA web: bagian "Model offline" di dropdown pemilih, progres unduhan, lalu model pindah ke daftar utama.
+- Uji hardware asli oleh Alvin: Windows (GPU NVIDIA lewat Vulkan, dan tanpa GPU), macOS Apple Silicon, installer NSIS dan MSIX.
+- `ZERIX_CHANGES.md` dapat entri "Fitur baru", termasuk slot `ModelSelect.tsx` sebagai titik konflik.
+
+## Pros and Cons of the Options
+
+### 1. Unduh `llama-server` resmi + mode router
+
+- Good: tanpa install terpisah, installer tetap kecil, semua fitur berat sudah ada di build resmi.
+- Bad: ada proses anak yang harus dikelola, dan binary hasil unduhan perlu dicek keamanannya (`sha256`, perilaku antivirus).
+
+### 2. `node-llama-cpp` di dalam Host
+
+- Good: satu paket npm, deteksi GPU dan unduh model sudah ada.
+- Bad: gak OpenAI-compatible. Kita harus menulis adapter LLM sendiri, termasuk streaming dan tool calling. Itu kode custom yang besar.
+- Bad: binary native per platform (paket CUDA-nya ratusan MB) ikut di installer Electron/MSIX untuk semua user, dan crash di native ikut menjatuhkan Host.
+
+### 3. `llama-server` di dalam installer
+
+- Good: langsung jalan tanpa unduhan binary.
+- Bad: semua user menanggung ukuran tambahan, dan varian GPU harus dipilih saat build. Update llama.cpp juga harus lewat rilis Zerix.
+
+### 4. Ollama yang di-install user
+
+- Good: kode paling sedikit.
+- Bad: user harus install aplikasi lain. Ini melanggar syarat "tanpa dependency lain", jadi ditolak Aziz (2026-12-16).
+
+## More Information
+
+- llama.cpp server, mode router dan API `/models`: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+- Tool calling: https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md
+- Rilis binary: https://github.com/ggml-org/llama.cpp/releases (contoh `b13359`, 2026-12-16: `win-vulkan-x64` 29 MB, `macos-arm64` 16 MB, `win-cpu-x64` 26 MB).
+- `systeminformation` (MIT). 6.0.0 rilis 2026-12-12; kalau ada regresi, pakai 5.x terakhir.
+- Pola halaman Settings Zerix: `packages/zerix/ui-mcp-servers`.
