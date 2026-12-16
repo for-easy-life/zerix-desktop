@@ -57,7 +57,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 ### Mesin: binary `llama-server`
 
-- Binary-nya diunduh saat user pertama kali mengunduh model offline, bukan saat install Zerix. Tempatnya `$DSH_HOME/local-models/bin/<build>/`.
+- Binary-nya diunduh di latar belakang saat user pertama kali membuka pemilih model, bukan saat install Zerix. Binary ini dipakai juga untuk membaca GPU (lihat "GPU, CPU, atau keduanya"). Tempatnya `$DSH_HOME/local-models/bin/<build>/`.
 - Varian per platform:
   - Windows x64: build Vulkan (sekitar 29 MB, jalan di GPU NVIDIA, AMD, dan Intel tanpa CUDA toolkit), dengan build CPU sebagai cadangan kalau Vulkan gagal start.
   - Windows arm64: build CPU.
@@ -73,7 +73,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
 - **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya datang dari katalog (`help_url`), jadi bisa diganti tanpa rilis app. Artikelnya ditulis Hardi (CMO).
-- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Direkomendasikan". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
+- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Tercepat (GPU)". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
 - **Nol perubahan di komponen UI upstream** (Aziz, 2026-12-16: "gw gk mau sampe ke UI, plugin aja gantinya"). Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
 - Pemilih milik plugin memakai data yang sama dengan upstream: `ModelDirectoryResolver` (`ctx.modelDirectories`, diekspor `ui-model-selection`) dan `select` yang sama. Jadi pilihan model tetap tersimpan di sesi dan tetap sinkron dengan perintah `/model`. Pemilih ini menampilkan grup Foreasylife Account dan Local model (dengan ikon `?`), plus panel effort, dan memakai primitive `ui-primitives` (`MenuGroup`, `MenuSurface`) supaya tampilannya sama.
 - File upstream yang tetap tersentuh cuma wiring yang dibutuhkan semua paket Zerix, persis seperti `ui-mcp-servers`: row di bundle `web-app` + `package.json`, `tsconfig` paths/references, dan katalog yang di-generate. Mount Remote dicoba dari dalam paket sendiri. Kalau gak bisa, baru pakai satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts`, pola yang sama dengan MCP.
@@ -102,7 +102,7 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
   - spawn/stop `llama-server`, termasuk mati saat idle;
   - teruskan SSE progres ke Client;
   - tulis route `zerix-offline`;
-  - baca spek pakai `systeminformation`, satu-satunya dependency baru.
+  - baca spek dari `os` + `llama-server --list-devices`, jadi gak ada dependency baru.
 - Client, sekitar 250–350 baris: pemilih model Zerix (dua grup, ikon `?`, label ukuran/rekomendasi/progres, ikon hapus, panel effort).
 - Tes unit untuk keduanya.
 - Wiring standar paket Zerix (bundle, `tsconfig`, katalog generate). Gak menyentuh komponen UI upstream.
@@ -124,15 +124,42 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - Backend platform-web-service menyediakan `GET /api/v0/local-models`, publik tanpa login, dengan header cache. Isinya:
   - `runtime`: tag build llama.cpp, plus URL dan `sha256` per varian;
   - `help_url`: URL artikel blog untuk ikon `?`;
-  - `models`: daftar `{ id, hf_repo, hf_quant, display_name, description: {en, id}, size_bytes, min_ram_mb, min_vram_mb, ctx_size, tools, vision }`.
+  - `models`: daftar `{ id, rank, hf_repo, hf_quant, display_name, description: {en, id}, size_bytes, weights_mb, kv_mb_per_1k_ctx, ctx_size, moe, cpu_ok, preset_args, tools, vision }`.
 - Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
-- Spek dibaca lokal dengan `systeminformation` (MIT): RAM, GPU, dan VRAM. Di Apple Silicon yang dipakai RAM unified. Kalau VRAM gak terbaca jelas (misalnya GPU terintegrasi di Windows), aturan RAM yang dipakai.
-- Labelnya:
-  - **Direkomendasikan:** muat di VRAM atau memori unified.
-  - **Bisa, tapi lambat:** cuma muat di RAM.
-  - **Gak cukup:** tombol Unduh dimatikan.
-- Model terbesar yang masih berlabel Direkomendasikan ditandai "Pilihan terbaik". Angka spek gak pernah dikirim ke server.
 - Isi daftar model awal menunggu keputusan Aziz/Alvin. Engineering menyiapkan format dan satu contoh.
+
+### GPU, CPU, atau keduanya
+
+Aziz (2026-12-16): "pikirin jg pakek GPU / CPU, bisa gk pakek ke2nya, klo pakek salah satu gmn", dan index (katalog) harus tahu model mana yang cocok buat PC user.
+
+**Bisa pakai keduanya, dan itu bawaan `llama-server`.** Default-nya `-ngl auto` dan `--fit on`: sebanyak mungkin layer model ditaruh di VRAM, sisanya jalan di RAM/CPU, dan context otomatis diatur supaya muat di memori yang ada (minimal 4096, `--fit-ctx`). Untuk model MoE, `--cpu-moe`/`--n-cpu-moe` menyimpan bobot expert di CPU sementara bagian lain tetap di GPU. Jadi plugin **gak** mengatur pembagian GPU/CPU sendiri. Kalau ada model yang perlu argumen khusus, nilainya ditaruh di `preset_args` katalog dan ditulis apa adanya ke file preset router. Gak perlu kode.
+
+Ada tiga mode jalan, dan yang menentukan llama.cpp sendiri saat model dimuat:
+
+- **GPU penuh:** model + context muat di VRAM. Paling cepat.
+- **GPU + CPU:** sebagian layer di VRAM, sisanya di RAM. Lebih lambat dari GPU penuh, tapi jauh lebih cepat dari CPU saja, terutama untuk model MoE.
+- **CPU saja:** tanpa GPU yang bisa dipakai (gak ada GPU, driver Vulkan gak ada, atau Mac Intel yang memang gak didukung). Cuma layak untuk model kecil.
+
+**Spek dibaca dari dua sumber, tanpa dependency tambahan:**
+
+- RAM dari `os.totalmem()` / `os.freemem()` bawaan Node.
+- GPU dan VRAM dari `llama-server --list-devices`. Daftar perangkatnya sama persis dengan yang nanti dipakai llama.cpp: GPU Vulkan di Windows, Metal di Apple Silicon beserta memori yang boleh dipakai GPU. Ini lebih jujur daripada library spek umum, karena GPU yang gak bisa dipakai Vulkan memang gak akan muncul. Karena itu `systeminformation` dihapus dari rencana.
+- Akibatnya binary `llama-server` (16–29 MB) diunduh di latar belakang saat user pertama kali membuka pemilih model, bukan saat klik unduh model. Sebelum binary siap, label model tampil "Mengecek komputer…".
+
+**Rumus rekomendasi (dihitung lokal, angka spek gak dikirim ke server).** Untuk tiap model, `butuh = weights_mb + kv_mb_per_1k_ctx × ctx_size/1000 + 512` MB, lalu:
+
+- `butuh ≤ VRAM − 1024` → **Tercepat (GPU)**.
+- Selain itu, kalau ada GPU dan `butuh ≤ VRAM + RAM − 4096` → **Lancar (GPU + CPU)**. Margin 4 GB disisakan untuk OS dan Zerix.
+- Selain itu, kalau `cpu_ok` true dan `butuh ≤ RAM − 4096` → **Lambat (CPU saja)**.
+- Selain itu → **Gak cukup**, dan model gak ditampilkan.
+
+Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah field `Config`, jadi bisa diubah tanpa ubah kode.
+
+**"Pilihan terbaik"** diambil dari model ber-`rank` tertinggi di katalog yang dapat label terbaik yang tersedia di PC itu. Urutannya Tercepat dulu, lalu Lancar, lalu Lambat. Jadi kurasi tetap di tangan kita lewat `rank` (misalnya kualitas tool calling), dan PC user cuma menentukan model mana yang lolos. `cpu_ok` juga diisi kita: hanya model kecil yang masih enak dipakai tanpa GPU.
+
+**User gak memilih GPU/CPU sendiri di fase 1.** Pilihan otomatis dari llama.cpp sudah cukup untuk user awam, dan satu toggle lagi berarti kode dan teks tambahan. Kalau nanti ada keluhan (misalnya GPU dipakai game), tambah lewat ADR baru dengan `--device none` di preset.
+
+**Kesalahan estimasi tetap aman.** Rumusnya cuma buat label. Kalau ternyata gak muat, `--fit` mengecilkan context atau memindahkan layer ke CPU. Setelah model pernah dimuat, router melaporkan memori yang benar-benar dipakai (`GET /models`, field `memory`), dan label model itu diperbarui dengan angka asli.
 
 ### Consequences
 
@@ -154,7 +181,9 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - Tes unit:
   - pemilihan varian binary per OS/arch dan cadangan CPU;
   - verifikasi `sha256` (file salah ditolak);
-  - aturan rekomendasi untuk spek palsu: GPU 8 GB, tanpa GPU, Apple Silicon 16 GB;
+  - rumus rekomendasi untuk spek palsu: GPU 8 GB + RAM 16 GB (Tercepat dan Lancar), tanpa GPU + RAM 8 GB (cuma model `cpu_ok`), Apple Silicon 16 GB;
+  - pemilihan "Pilihan terbaik" berdasarkan `rank` dan label;
+  - parsing output `--list-devices` dari build Vulkan, Metal, dan CPU;
   - penulisan route sama persis dengan format `CustomProviderCard`;
   - proses dimatikan saat idle dan saat app keluar.
 - Tes di sandbox Linux dengan `llama-server` asli (build `ubuntu-x64` CPU) dan model GGUF kecil: unduh lewat `POST /models` sampai `download_finished`, model muncul di route, lalu satu chat + satu tool call lewat `llm-pi-ai`.
@@ -195,5 +224,5 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - llama.cpp server, mode router dan API `/models`: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
 - Tool calling: https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md
 - Rilis binary: https://github.com/ggml-org/llama.cpp/releases (contoh `b13359`, 2026-12-16: `win-vulkan-x64` 29 MB, `macos-arm64` 16 MB, `win-cpu-x64` 26 MB).
-- `systeminformation` (MIT). 6.0.0 rilis 2026-12-12; kalau ada regresi, pakai 5.x terakhir.
+- Opsi `-ngl auto`, `--fit`, `--fit-target`, `--cpu-moe`, `--list-devices`, dan field `memory` router: README server llama.cpp di atas.
 - Pola paket Zerix (Host + Client + Remote): `packages/zerix/ui-mcp-servers`.
