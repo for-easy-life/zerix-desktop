@@ -43,6 +43,7 @@ Pertanyaannya: mesin inference apa yang dipasang dan dijalankan Zerix sendiri, d
 2. **`node-llama-cpp` di dalam proses Host.**
 3. **Binary `llama-server` dibawa di dalam installer.**
 4. **Ollama yang di-install user** (isi awal ADR ini, ditolak Aziz).
+5. **`llamafile`, satu executable untuk semua OS.**
 
 ## Decision Outcome
 
@@ -124,9 +125,30 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - Backend platform-web-service menyediakan `GET /api/v0/local-models`, publik tanpa login, dengan header cache. Isinya:
   - `runtime`: tag build llama.cpp, plus URL dan `sha256` per varian;
   - `help_url`: URL artikel blog untuk ikon `?`;
-  - `models`: daftar `{ id, rank, hf_repo, hf_quant, display_name, description: {en, id}, size_bytes, weights_mb, kv_mb_per_1k_ctx, ctx_size, moe, cpu_ok, preset_args, tools, vision }`.
+  - `models`: daftar tipis `{ hf_repo, hf_quant, rank, cpu_ok, preset_args? }`. Cuma itu yang kita isi tangan.
+- Semua data lain gak kita ketik, tapi diambil dari Hugging Face:
+  - ukuran file per kuantisasi dari `GET https://huggingface.co/api/models/<repo>/tree/main` (field `size` tiap `.gguf`);
+  - arsitektur dan context maksimal dari `GET https://huggingface.co/api/models/<repo>?expand[]=gguf` (`architecture`, `context_length`).
+  Hasilnya ikut di-cache bareng katalog.
 - Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
 - Isi daftar model awal menunggu keputusan Aziz/Alvin. Engineering menyiapkan format dan satu contoh.
+
+### Kenapa `llama-server`, dan siapa yang memilih model
+
+Aziz (2026-12-16) bertanya: kenapa `llama-server`, ada gak yang cukup satu executable, apakah llama bisa mendeteksi yang terbaik sendiri sehingga index bisa dibuang, dan apakah llama bisa membantu memilih model atau mencarinya di Hugging Face.
+
+- **`llama-server` memang executable.** Rilis resminya berupa satu `llama-server.exe` plus DLL backend (Vulkan/CPU) dalam satu zip di Windows, dan satu binary di macOS. Gak ada installer dan gak ada runtime lain. `llama-server` adalah server resmi dari proyek llama.cpp sendiri, jadi selalu dapat fitur terbaru (mode router, `--fit`).
+- **Alternatif satu file: `llamafile` (Mozilla, Apache 2.0).** Satu file yang jalan di semua OS, isinya juga llama.cpp. Gak dipilih karena:
+  - mengikuti llama.cpp dengan jeda, dan mode router + unduh lewat `POST /models` belum dipastikan ada `[Asumsi Belum Teruji]`;
+  - di Windows, executable di atas 4 GB gak bisa jalan (README llamafile), jadi bobot model tetap harus terpisah, sama seperti `llama-server`.
+  Untuk kita, satu file gak memberi keuntungan, karena Zerix yang mengunduh dan menjalankannya, bukan user.
+- **Yang dideteksi llama sendiri: cara menjalankan model yang sudah dipilih.** Pembagian GPU/CPU, jumlah layer di VRAM, dan context ditangani `-ngl auto` + `--fit on` (lihat bagian berikut). Untuk urusan ini index gak dibutuhkan.
+- **Yang gak bisa dilakukan llama: memilih model.** llama.cpp cuma menjalankan model yang kita sebutkan (`-hf <repo>:<quant>` atau `POST /models`). Gak ada perintah untuk "carikan model terbaik buat PC ini". Jadi tetap harus ada yang menentukan daftar model. Karena itu index gak dibuang, tapi dikurangi sampai tinggal yang memang keputusan kita: repo, kuantisasi, urutan (`rank`), dan layak-CPU (`cpu_ok`). Sisanya diambil dari Hugging Face.
+- **Alternatif: `llmfit`** (MIT, sekitar 41 ribu bintang, rilis v1.1.26 2026-12-14). Binary ini mendeteksi hardware, menilai ratusan model, dan mengeluarkan JSON (`llmfit recommend --json`) lengkap dengan `gguf_sources` (repo HF), `run_mode`, `fit_level`, dan `capability_ids` (`tool_use`). Gak dipilih untuk fase 1 karena:
+  - di Windows, GPU cuma terdeteksi lewat `nvidia-smi` (docs `platform-support.md`), jadi GPU AMD/Intel dianggap gak ada;
+  - nambah satu binary pihak ketiga lagi yang harus diunduh dan diverifikasi;
+  - skornya umum, gak menilai kemampuan agent/tool calling yang dibutuhkan Zerix, dan daftarnya berubah tiap rilis llmfit tanpa kontrol kita.
+  Tinjau ulang lewat ADR baru kalau mengurus index terbukti merepotkan. Spek GPU dari `--list-devices` bisa dioper ke `llmfit --memory=<VRAM> --ram=<RAM>`.
 
 ### GPU, CPU, atau keduanya
 
@@ -146,7 +168,7 @@ Ada tiga mode jalan, dan yang menentukan llama.cpp sendiri saat model dimuat:
 - GPU dan VRAM dari `llama-server --list-devices`. Daftar perangkatnya sama persis dengan yang nanti dipakai llama.cpp: GPU Vulkan di Windows, Metal di Apple Silicon beserta memori yang boleh dipakai GPU. Ini lebih jujur daripada library spek umum, karena GPU yang gak bisa dipakai Vulkan memang gak akan muncul. Karena itu `systeminformation` dihapus dari rencana.
 - Akibatnya binary `llama-server` (16–29 MB) diunduh di latar belakang saat user pertama kali membuka pemilih model, bukan saat klik unduh model. Sebelum binary siap, label model tampil "Mengecek komputer…".
 
-**Rumus rekomendasi (dihitung lokal, angka spek gak dikirim ke server).** Untuk tiap model, `butuh = weights_mb + kv_mb_per_1k_ctx × ctx_size/1000 + 512` MB, lalu:
+**Rumus rekomendasi (dihitung lokal, angka spek gak dikirim ke server).** Untuk tiap model, `butuh = ukuran file GGUF × 1,2 + 512` MB. Faktor 1,2 menutup KV cache pada context minimal `--fit` (4096). Faktor ini field `Config`, dan dikalibrasi waktu uji hardware. Lalu:
 
 - `butuh ≤ VRAM − 1024` → **Tercepat (GPU)**.
 - Selain itu, kalau ada GPU dan `butuh ≤ VRAM + RAM − 4096` → **Lancar (GPU + CPU)**. Margin 4 GB disisakan untuk OS dan Zerix.
@@ -192,6 +214,7 @@ Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah fi
   - ikon `?` membuka URL blog (dicek lewat stub `window.open`);
   - memilih model yang belum diunduh memulai unduhan, dan progresnya tampil di tombol pemilih.
 - Uji hardware asli oleh Alvin: Windows (GPU NVIDIA lewat Vulkan, dan tanpa GPU), macOS Apple Silicon, installer NSIS dan MSIX.
+- Tes unit: metadata dari HF (`tree` + `expand[]=gguf`) diparsing jadi ukuran file per kuantisasi, dari respons HF yang direkam.
 - `git diff origin/master --stat -- packages/client` cuma memuat file wiring, tanpa satu pun file `.tsx` upstream.
 - Tes: pemilih upstream gak dirender selama plugin terpasang, dan muncul lagi saat row plugin dicabut dari bundle.
 - `ZERIX_CHANGES.md` dapat entri "Fitur baru", termasuk langkah membandingkan `ModelSelect.tsx` di setiap sync.
@@ -219,10 +242,18 @@ Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah fi
 - Good: kode paling sedikit.
 - Bad: user harus install aplikasi lain. Ini melanggar syarat "tanpa dependency lain", jadi ditolak Aziz (2026-12-16).
 
+### 5. `llamafile` (satu executable untuk semua OS)
+
+- Good: satu file, lisensi Apache 2.0, isinya llama.cpp.
+- Bad: mengikuti llama.cpp dengan jeda, dan mode router belum dipastikan ada. Bobot model di atas 4 GB tetap harus terpisah di Windows. Gak lebih sederhana untuk kita dibanding `llama-server`.
+
 ## More Information
 
 - llama.cpp server, mode router dan API `/models`: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
 - Tool calling: https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md
 - Rilis binary: https://github.com/ggml-org/llama.cpp/releases (contoh `b13359`, 2026-12-16: `win-vulkan-x64` 29 MB, `macos-arm64` 16 MB, `win-cpu-x64` 26 MB).
 - Opsi `-ngl auto`, `--fit`, `--fit-target`, `--cpu-moe`, `--list-devices`, dan field `memory` router: README server llama.cpp di atas.
+- `llamafile`: https://github.com/mozilla-ai/llamafile (catatan batas 4 GB Windows di README).
+- `llmfit`: https://github.com/AlexsJones/llmfit (`docs/json-output.md`, `docs/platform-support.md`, `docs/cli.md` hardware overrides).
+- Hugging Face Hub API: `/api/models/<repo>/tree/main` (ukuran file) dan `/api/models/<repo>?expand[]=gguf` (arsitektur, context).
 - Pola paket Zerix (Host + Client + Remote): `packages/zerix/ui-mcp-servers`.
