@@ -177,6 +177,12 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** kembalikan `disabled` row `ui-cua` ke ekspresi platform upstream dan hapus baris `// Zerix:` di tes.
 - **PR:** #113.
 
+### Build Windows: helper `app-cast` dikompilasi dengan opt-out STL1011
+
+- **Yang diubah:** `packages/computer-use/app-cast/native/build.mjs` menambah `/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` ke perintah `cl` (baris bertanda `// Zerix:`). MSVC 14.52 di runner GitHub `windows-2025` (Visual Studio 18) menjadikan STL1011 untuk `<experimental/coroutine>` sebuah error, sehingga packaging Windows gagal (run dist `49500364140`). Upstream membangun dengan toolchain lain.
+- **Cara mengembalikan / konflik saat sync DSH:** hapus baris itu kalau upstream sudah pindah ke `/std:c++20` atau build lulus tanpa define ini.
+- **PR:** #113.
+
 ### Layanan akun: origin default Foreasylife, notifikasi akun dan impor chat DeepSeek dimatikan
 
 - **Yang diubah:**

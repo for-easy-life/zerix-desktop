@@ -48,6 +48,9 @@ function buildWindows() {
   const output = resolve(bin, 'dsh-app-cast-helper.exe')
   run('cl', [
     '/nologo', '/std:c++17', '/EHsc', '/MD', '/O2', '/utf-8', '/D_WIN32_WINNT=0x0A00',
+    // Zerix: MSVC 14.52 (Visual Studio 18 on GitHub windows-2025) turns STL1011 for <experimental/coroutine>, which
+    // C++/WinRT includes under C++17, into an error; this is Microsoft's documented opt-out for that error.
+    '/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS',
     '/I' + dirname(resolve(sdkRoot, sdk.header)), resolve(root, 'windows/Main.cpp'),
     '/Fo' + resolve(scratch, 'Main.obj'), '/Fe' + output, library,
     '/link', 'windowsapp.lib', 'd3d11.lib', 'd3dcompiler.lib', 'dxgi.lib', 'user32.lib', 'advapi32.lib', 'bcrypt.lib',
