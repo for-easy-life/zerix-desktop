@@ -1,4 +1,4 @@
-import { execFile, spawnSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
 import { createServer } from 'node:http'
 import { promisify } from 'node:util'
 import { createHash } from 'node:crypto'
@@ -12,7 +12,6 @@ import { desktopBuildRecordFilename, desktopWebsiteInstallerUrl } from '@deepsee
 import { dump, load } from 'js-yaml'
 import { expect, it, vi } from 'vitest'
 import { prepareDesktopRollout, rolloutDesktopRelease } from '@deepseek-ai/dsh-desktop-publisher/desktop-rollout.ts'
-import * as cosTransport from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-cos.ts'
 import * as websitePublisher from '@deepseek-ai/dsh-desktop-publisher/publish-website-ci.ts'
 import { prepareDesktopRolloutCi, publishDesktopRolloutCi } from '@deepseek-ai/dsh-desktop-publisher/publish-desktop-rollout-ci.ts'
 import { createDesktopPublicationRecord } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-record.ts'
@@ -191,113 +190,8 @@ it('requires initial publication evidence and prepares approval without installe
   } finally { await rm(f.root, { recursive: true, force: true }) }
 })
 
-it('keeps rollout approval and website recovery separate without tag creation or full package verification', async () => {
-  const text = await readFile('.github/workflows/desktop-rollout.yml', 'utf8')
-  expect(text).not.toContain('DOWNLOAD_PROD_EO_ZONE_ID')
-  const workflow = load(text) as {
-    name: string
-    on: { workflow_dispatch: { inputs: Record<string, { required?: boolean; default?: unknown }> } }
-    jobs: Record<string, {
-      name?: string
-      outputs?: Record<string, string>
-      if?: string
-      environment?: unknown
-      env?: Record<string, string>
-      needs?: string[]
-    }>
-  }
-  expect(workflow.name).toBe('Publish Desktop · Rollout & Website')
-  expect(workflow.on.workflow_dispatch.inputs.package_run_attempt!.required).toBe(true)
-  expect(workflow.on.workflow_dispatch.inputs.rollout_stable!.default).toBe(false)
-  expect(workflow.on.workflow_dispatch.inputs.rollout_nightly!.default).toBe(false)
-  expect(workflow.on.workflow_dispatch.inputs.upload_website!.default).toBe(false)
-  expect(workflow.on.workflow_dispatch.inputs.rollout_percentage!.default).toBe('')
-  expect(workflow.jobs.publish!.environment).toContain('desktop-production')
-  expect(workflow.jobs.publish!.if).toBe("needs.prepare.outputs.rollout-requested == 'true'")
-  const upload = workflow.jobs['upload-website-installer']!
-  const purge = workflow.jobs['purge-website-installer']!
-  expect(workflow.jobs.prepare!.outputs!['rollout-requested']).toBe('${{ steps.check.outputs.rollout-requested }}')
-  expect(upload.name).toBe('Website ${{ needs.prepare.outputs.label }}')
-  expect(upload.environment).toBe('desktop-production')
-  expect(upload.if).toBe("${{ !cancelled() && inputs.upload_website && needs.prepare.result == 'success' && needs.prepare.outputs.preset != 'test' && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.prepare.outputs.rollout-requested == 'false')) }}")
-  expect(purge.environment).toBeUndefined()
-  expect(purge.if).toBe("${{ !cancelled() && inputs.upload_website && needs.prepare.outputs.preset != 'test' && needs.upload-website-installer.result == 'success' }}")
-  expect(purge.needs).toEqual(['route', 'prepare', 'upload-website-installer'])
-  expect(upload.needs).toEqual(['route', 'prepare', 'publish'])
-  expect(text).not.toMatch(/create-github-app-token|publish-desktop-ci.ts|resolve-retained-desktop-publish-ci.ts/u)
-  expect(text).toContain('publish-desktop-rollout-ci.ts route')
-  expect(workflow.jobs.publish!.env!.DESKTOP_UPLOAD_WEBSITE).toBe('${{ inputs.upload_website }}')
-  expect(workflow.jobs.publish!.env!.DESKTOP_ROLLOUT_STABLE).toBe('${{ inputs.rollout_stable }}')
-  expect(workflow.jobs.publish!.env!.DESKTOP_ROLLOUT_NIGHTLY).toBe('${{ inputs.rollout_nightly }}')
-})
-
-it.each(['apply', 'changed-approval', 'replaced-feed', 'website'] as const)('checks approval, current feed and audit at the %s entrypoint', async (scenario) => {
-  const f = await fixture('mac-arm64', 'production', 'stable')
-  try {
-    const config = join(f.root, 'config')
-    const credentialsFile = join(f.root, 'credentials.json')
-    await mkdir(join(config, 'publishing'), { recursive: true })
-    await writeFile(credentialsFile, JSON.stringify({ secretId: 'fixture', secretKey: 'fixture' }))
-    await writeFile(join(config, 'publishing/production.json'), JSON.stringify({
-      edgeOneZoneId: 'zone-fixture', bucket: 'bucket-123', origin: 'https://download.deepseek.com', credentialsFile,
-      githubApp: { clientId: 'app', privateKeyFile: join(f.root, 'absent-key') },
-    }))
-    if (scenario !== 'website') {
-      const record = await createDesktopPublicationRecord(join(f.root, 'upload-records'), {
-        repository: 'owner/repo', runId: '42', attempt: '1', actor: 'operator',
-        destination: `bucket-123/${f.plan.upload.publicUrl}nightly`, operation: 'publish', reason: 'fixture',
-      })
-      await record.record({ type: 'feeds-complete' })
-    }
-    const nightlyPlan = await prepareDesktopRollout(f.directory, f.manifest, f.environment, 'nightly')
-    const env = { RUNNER_NAME: 'runner', GITHUB_REPOSITORY: 'owner/repo', DSH_PACKAGING_CONFIG_DIR: config,
-      DESKTOP_PUBLISH_ROUTE: JSON.stringify({ ...f.manifest.source, runnerLabel: 'dsh-runner' }),
-      DESKTOP_ROLLOUT_STABLE: 'false',
-      DESKTOP_ROLLOUT_NIGHTLY: scenario === 'website' ? 'false' : 'true',
-      DESKTOP_ROLLOUT_PERCENTAGE: scenario === 'website' ? '   ' : '30', DESKTOP_UPLOAD_WEBSITE: scenario === 'website' ? 'true' : 'false',
-      GITHUB_OUTPUT: join(f.root, 'output'), GITHUB_STEP_SUMMARY: join(f.root, 'summary') }
-    const context = await prepareDesktopRolloutCi(env)
-    await publishDesktopRolloutCi('check', env)
-    expect(await readFile(env.GITHUB_OUTPUT, 'utf8')).toContain(`approval=${context.approval}`)
-    expect(await readFile(env.GITHUB_OUTPUT, 'utf8')).toContain(`rollout-requested=${scenario !== 'website'}\n`)
-    if (scenario === 'website') {
-      const summary = await readFile(env.GITHUB_STEP_SUMMARY, 'utf8')
-      expect(summary).toContain('仅官网发布跳过渠道首次发布记录校验')
-      expect(summary).toContain('固定下载地址无防降级保护，发布较早版本会替换较新安装包')
-    }
-    const mock = transport(dump({ ...(load(nightlyPlan.expected) as object), stagingPercentage: 10 }))
-    if (scenario === 'replaced-feed') mock.replace(null)
-    const createTransport = vi.spyOn(cosTransport, 'desktopPublishCos').mockReturnValue(mock.api)
-    const website = vi.spyOn(websitePublisher, 'publishWebsiteCi').mockImplementation(async (mode) => {
-      expect(mode).toBe('upload')
-      expect(mock.reads).toHaveLength(0)
-      expect(mock.writes).toHaveLength(0)
-    })
-    vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-    const approved = { ...env, DESKTOP_ROLLOUT_APPROVAL: scenario === 'changed-approval' ? 'changed' : context.approval }
-    const execution = publishDesktopRolloutCi(scenario === 'website' ? 'website-upload' : 'apply', approved)
-    if (scenario === 'changed-approval' || scenario === 'replaced-feed') {
-      await expect(execution).rejects.toThrow(scenario === 'changed-approval' ? 'approved inputs' : 'feed is missing')
-      expect(mock.writes).toHaveLength(0)
-      expect(website).not.toHaveBeenCalled()
-      if (scenario === 'changed-approval') expect(createTransport).not.toHaveBeenCalled()
-    } else if (scenario === 'website') {
-      await execution
-      expect(website).toHaveBeenCalledOnce()
-      expect(createTransport).not.toHaveBeenCalled()
-      expect(mock.reads).toHaveLength(0)
-    } else {
-      await execution
-      expect(mock.writes).toHaveLength(1)
-      expect(website).not.toHaveBeenCalled()
-      const output = await readFile(env.GITHUB_OUTPUT, 'utf8')
-      const directory = output.split('\n').find(line => line.startsWith('record='))!.slice('record='.length)
-      expect(JSON.parse(await readFile(join(directory, 'result.json'), 'utf8'))).toMatchObject({ status: 'complete' })
-      expect(await readFile(join(directory, 'events.jsonl'), 'utf8')).toContain('put-verified')
-      expect(await readFile(env.GITHUB_STEP_SUMMARY, 'utf8')).toContain('10% → 30%')
-    }
-  } finally { vi.restoreAllMocks(); await rm(f.root, { recursive: true, force: true }) }
-})
+// Zerix: two tests that parsed .github/workflows/desktop-rollout.yml were removed with that upstream workflow;
+// Zerix Desktop does not run the upstream COS rollout (ZERIX_CHANGES.md, "Repo dan legal").
 
 it('routes without package binaries only for the explicit metadata-only reader and keeps reviewer checks', async () => {
   const f = await fixture()
@@ -446,40 +340,3 @@ it.each(['missing-yaml', 'wrong-approval', 'not-uploaded', 'wrong-zone', 'not-se
       expect(submit).not.toHaveBeenCalled()
     } finally { vi.restoreAllMocks(); await rm(f.root, { recursive: true, force: true }) }
   })
-
-it('executes the master guard and keeps all rollout preflights ahead of dependency installation', async () => {
-  const workflow = load(await readFile('.github/workflows/desktop-rollout.yml', 'utf8')) as {
-    jobs: Record<string, { steps: Array<{ id?: string; run?: string; uses?: string; env?: Record<string, string> }> }>
-  }
-  const route = workflow.jobs.route!.steps
-  const command = route[0]!.run!
-  for (const ref of ['refs/heads/master', 'refs/heads/stale-feature']) {
-    const result = spawnSync(process.execPath, ['-e', command.slice('node -e "'.length, -1)], {
-      env: { ...process.env, GITHUB_REF: ref }, encoding: 'utf8', timeout: 30_000,
-    })
-    expect(result.error).toBeUndefined()
-    expect(result.status).toBe(ref === 'refs/heads/master' ? 0 : 1)
-  }
-  const preflight = route.findIndex(step => step.id === 'preflight')
-  expect(preflight).toBeGreaterThan(0)
-  expect(preflight).toBeLessThan(route.findIndex(step => step.uses?.startsWith('pnpm/')))
-  expect(route.find(step => step.id === 'route')?.env?.DESKTOP_PACKAGE_ATTEMPT).toBe('${{ steps.preflight.outputs.attempt }}')
-  for (const [name, job] of Object.entries(workflow.jobs)) {
-    if (name === 'route') continue
-    const local = job.steps.findIndex(step => step.run?.includes('preflight-desktop-publish-local.mjs'))
-    expect(local).toBeGreaterThanOrEqual(0)
-    expect(local).toBeLessThan(job.steps.findIndex(step => step.run === 'pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts'))
-  }
-})
-
-
-it.each(['nightly', 'develop'] as const)('rejects a %s installer before website rollout preparation', async (channel) => {
-  const f = await fixture('mac-arm64', 'production', channel)
-  try {
-    await expect(prepareDesktopRolloutCi({
-      RUNNER_NAME: 'runner', GITHUB_REPOSITORY: 'owner/repo', DSH_PACKAGING_CONFIG_DIR: join(f.root, 'config'),
-      DESKTOP_PUBLISH_ROUTE: JSON.stringify({ ...f.manifest.source, runnerLabel: 'dsh-runner' }),
-      DESKTOP_UPLOAD_WEBSITE: 'true',
-    })).rejects.toThrow('installer must be built for stable')
-  } finally { await rm(f.root, { recursive: true, force: true }) }
-})
