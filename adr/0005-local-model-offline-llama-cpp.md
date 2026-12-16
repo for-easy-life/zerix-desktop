@@ -73,10 +73,10 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
 - **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya datang dari katalog (`help_url`), jadi bisa diganti tanpa rilis app. Artikelnya ditulis Hardi (CMO).
-- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Lewat slot label yang sudah ada, plugin menambahkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Direkomendasikan". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
-- Perubahan upstream untuk ini (semua blok `// Zerix` di akhir):
-  - `ModelSelect.tsx`: filter non-BYOK ikut meloloskan grup `zerix-offline`, lalu judul grup diberi slot baru `conversation.input.model.group-action` dengan id grup.
-  - `MenuGroup.tsx`: prop opsional `action?: ReactNode` yang dirender di samping `label`.
+- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Direkomendasikan". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
+- **Nol perubahan di komponen UI upstream** (Aziz, 2026-12-16: "gw gk mau sampe ke UI, plugin aja gantinya"). Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
+- Pemilih milik plugin memakai data yang sama dengan upstream: `ModelDirectoryResolver` (`ctx.modelDirectories`, diekspor `ui-model-selection`) dan `select` yang sama. Jadi pilihan model tetap tersimpan di sesi dan tetap sinkron dengan perintah `/model`. Pemilih ini menampilkan grup Foreasylife Account dan Local model (dengan ikon `?`), plus panel effort, dan memakai primitive `ui-primitives` (`MenuGroup`, `MenuSurface`) supaya tampilannya sama.
+- File upstream yang tetap tersentuh cuma wiring yang dibutuhkan semua paket Zerix, persis seperti `ui-mcp-servers`: row di bundle `web-app` + `package.json`, `tsconfig` paths/references, dan katalog yang di-generate. Mount Remote dicoba dari dalam paket sendiri. Kalau gak bisa, baru pakai satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts`, pola yang sama dengan MCP.
 - Halaman Settings milik Zerix, "Model offline" (`order: 900`, pola Server MCP), dipakai untuk melihat spek yang terdeteksi, pemakaian disk, dan menghapus model.
 - Semua teks ada di en/zh/id. Copy final ditulis Hardi (CMO).
 
@@ -100,7 +100,9 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Good: user gak install apa-apa di luar Zerix, dan installer gak membengkak. Yang cuma pakai Zerix Account gak mengunduh apa pun.
 - Good: unduh model, progres, jeda/lanjut, ganti model, dan tool calling semuanya dari `llama-server`. Kode kita sebatas pengelola proses dan UI.
 - Good: chat lewat `llm-pi-ai` yang sudah teruji upstream. Gak ada adapter LLM baru.
-- Bad: dua file upstream berubah, yaitu `ModelSelect.tsx` (filter grup + slot judul grup) dan `MenuGroup.tsx` (prop `action`). Masing-masing beberapa baris, tapi bisa konflik kecil saat sync DSH. Resep re-apply-nya dicatat di `ZERIX_CHANGES.md`.
+- Good: komponen UI upstream gak disentuh, jadi gak ada konflik git di UI saat sync DSH. Mencabut plugin dari bundle otomatis mengembalikan pemilih upstream.
+- Bad: kita punya pemilih model sendiri. Perbaikan upstream di `ModelSelect.tsx` (pencarian, navigasi keyboard, effort) gak otomatis ikut. Ini risiko penyesuaian, bukan konflik: setiap sync DSH, diff `ModelSelect.tsx` dibandingkan dan yang perlu diporting ke pemilih Zerix. Langkahnya dicatat di `ZERIX_CHANGES.md`.
+- Bad: pemilih Zerix bergantung ke API `ModelDirectoryResolver` dan `ModelSelectInjected`. Kalau upstream mengubah bentuknya, typecheck akan gagal setelah sync dan harus disesuaikan.
 - Bad: binary llama.cpp diunduh dari GitHub dan dijalankan dari folder user. Ini dijaga lewat `sha256` dari backend. Belum teruji: Defender/SmartScreen di Windows, Gatekeeper di macOS untuk binary yang diunduh lewat Node tanpa atribut karantina, dan apakah paket MSIX boleh spawn exe dari `$DSH_HOME`. Alvin perlu cek di hardware asli sebelum fitur ini dirilis.
 - Bad: model offline kecil lemah di tool calling dan instruksi agent yang panjang, jadi kualitasnya jauh di bawah Zerix Basic/Pro. Copy UI harus jujur soal ini (ditulis Hardi).
 - Bad: model diunduh langsung dari Hugging Face. Kalau HF lambat atau diblokir di jaringan user, unduhan gagal. Pindah ke mirror milik kita lewat ADR baru kalau ini kejadian.
@@ -122,7 +124,9 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
   - ikon `?` membuka URL blog (dicek lewat stub `window.open`);
   - memilih model yang belum diunduh memulai unduhan, dan progresnya tampil di tombol pemilih.
 - Uji hardware asli oleh Alvin: Windows (GPU NVIDIA lewat Vulkan, dan tanpa GPU), macOS Apple Silicon, installer NSIS dan MSIX.
-- `ZERIX_CHANGES.md` dapat entri "Fitur baru", termasuk slot `ModelSelect.tsx` sebagai titik konflik.
+- `git diff origin/master --stat -- packages/client` cuma memuat file wiring, tanpa satu pun file `.tsx` upstream.
+- Tes: pemilih upstream gak dirender selama plugin terpasang, dan muncul lagi saat row plugin dicabut dari bundle.
+- `ZERIX_CHANGES.md` dapat entri "Fitur baru", termasuk langkah membandingkan `ModelSelect.tsx` di setiap sync.
 
 ## Pros and Cons of the Options
 
