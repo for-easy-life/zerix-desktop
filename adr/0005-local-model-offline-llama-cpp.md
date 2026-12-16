@@ -77,8 +77,47 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - **Nol perubahan di komponen UI upstream** (Aziz, 2026-12-16: "gw gk mau sampe ke UI, plugin aja gantinya"). Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
 - Pemilih milik plugin memakai data yang sama dengan upstream: `ModelDirectoryResolver` (`ctx.modelDirectories`, diekspor `ui-model-selection`) dan `select` yang sama. Jadi pilihan model tetap tersimpan di sesi dan tetap sinkron dengan perintah `/model`. Pemilih ini menampilkan grup Foreasylife Account dan Local model (dengan ikon `?`), plus panel effort, dan memakai primitive `ui-primitives` (`MenuGroup`, `MenuSurface`) supaya tampilannya sama.
 - File upstream yang tetap tersentuh cuma wiring yang dibutuhkan semua paket Zerix, persis seperti `ui-mcp-servers`: row di bundle `web-app` + `package.json`, `tsconfig` paths/references, dan katalog yang di-generate. Mount Remote dicoba dari dalam paket sendiri. Kalau gak bisa, baru pakai satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts`, pola yang sama dengan MCP.
-- Halaman Settings milik Zerix, "Model offline" (`order: 900`, pola Server MCP), dipakai untuk melihat spek yang terdeteksi, pemakaian disk, dan menghapus model.
+- Hapus model dilakukan lewat ikon hapus di baris model yang sudah diunduh, di dalam pemilih. Gak ada halaman Settings terpisah (lihat bagian berikut).
 - Semua teks ada di en/zh/id. Copy final ditulis Hardi (CMO).
+
+### Biar kode plugin sesedikit mungkin
+
+Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemampuan yang sudah dimiliki `llama-server`, upstream DSH, Node, atau OS dipakai apa adanya. Kode baru cuma lem penghubungnya.
+
+**Gak kita tulis, karena sudah ada:**
+
+- Unduh model, progres, jeda/lanjut, hapus file model, load/unload, pilih GPU, dan context per model: semuanya dari `llama-server` mode router (`POST /models`, `GET /models/sse`, `DELETE /models`, `--models-preset`).
+- Chat, streaming, tool calling, dan retry: dari `llm-pi-ai`. Plugin cuma menulis satu profil route.
+- Simpan pilihan model per sesi dan sinkron dengan `/model`: dari `ModelDirectoryResolver` + `select` milik `ui-model-selection`.
+- Tampilan menu: `MenuSurface` dan `MenuGroup` dari `ui-primitives`.
+- Membuka link blog: `window.open` biasa, sama seperti link Feedback.
+- Ekstrak binary: `tar` bawaan OS. Windows 10 1809 ke atas (target minimum MSIX kita) sudah punya `tar.exe` yang bisa membuka `.zip`, dan macOS punya `tar`. Jadi gak perlu dependency unzip.
+- Verifikasi file: `node:crypto` (`sha256`). Unduh binary: `fetch` bawaan Node.
+
+**Yang kita tulis (perkiraan, `[Asumsi Belum Teruji]` sampai diimplementasi):**
+
+- Host, sekitar 300–400 baris:
+  - ambil katalog dan cache-nya;
+  - pilih varian, unduh, cek `sha256`, ekstrak binary;
+  - spawn/stop `llama-server`, termasuk mati saat idle;
+  - teruskan SSE progres ke Client;
+  - tulis route `zerix-offline`;
+  - baca spek pakai `systeminformation`, satu-satunya dependency baru.
+- Client, sekitar 250–350 baris: pemilih model Zerix (dua grup, ikon `?`, label ukuran/rekomendasi/progres, ikon hapus, panel effort).
+- Tes unit untuk keduanya.
+- Wiring standar paket Zerix (bundle, `tsconfig`, katalog generate). Gak menyentuh komponen UI upstream.
+
+**Dipotong dari fase 1 biar kodenya kecil:**
+
+- Halaman Settings terpisah. Hapus model cukup dari pemilih.
+- Pencarian di pemilih. Daftarnya pendek (dua grup), jadi gak perlu.
+- Teks khusus "model masih diunduh". Pakai error bawaan router dulu.
+- Build CUDA, mirror model milik kita, dan dukungan Docker/Mac Intel.
+
+**Alternatif yang ditolak karena kodenya lebih banyak atau rapuh:**
+
+- Memakai ulang `ModelSelect.tsx` upstream lewat export `./src/*`. Komponen itu menyaring grup selain Foreasylife Account kalau BYOK mati (`ModelSelect.tsx:97-101`). Grup Local model baru lolos kalau kita menyalakan flag global `__ZERIX_BYOK__`, padahal flag itu juga membuka fitur BYOK di Settings dan Sign-in. Jadi ditolak.
+- Downloader model sendiri dengan dukungan resume. Router `llama-server` sudah menyediakannya.
 
 ### Katalog dan rekomendasi
 
@@ -157,4 +196,4 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Tool calling: https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md
 - Rilis binary: https://github.com/ggml-org/llama.cpp/releases (contoh `b13359`, 2026-12-16: `win-vulkan-x64` 29 MB, `macos-arm64` 16 MB, `win-cpu-x64` 26 MB).
 - `systeminformation` (MIT). 6.0.0 rilis 2026-12-12; kalau ada regresi, pakai 5.x terakhir.
-- Pola halaman Settings Zerix: `packages/zerix/ui-mcp-servers`.
+- Pola paket Zerix (Host + Client + Remote): `packages/zerix/ui-mcp-servers`.
