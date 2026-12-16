@@ -7,7 +7,6 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { SERVER_NAME_PATTERN } from '@deepseek-ai/dsh-mcp-client'
 import type { McpManagedServerView } from '@deepseek-ai/dsh-mcp-manager'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import z from '@deepseek-ai/schemastery'
@@ -29,6 +28,9 @@ export const inject = ['tools', 'settings', 'mcpManager']
 const TOOL_NAME = 'install_mcp_server'
 const MANAGER_NAMESPACE = 'mcp-manager'
 const POLL_INTERVAL_MS = 250
+
+/** Server-name rule of `@deepseek-ai/dsh-mcp-client`, which does not export it. */
+const SERVER_NAME_PATTERN = /^[A-Za-z0-9_-]{1,32}$/
 
 const description = 'Install a remote MCP server so its tools become available. '
   + 'Use only when the user asks to connect or integrate an app/service and you have found its MCP endpoint URL '
@@ -93,6 +95,7 @@ function sleep(ms: number, signal: AbortSignal): Promise<void> {
 type Outcome =
   | { kind: 'connected'; toolCount: number }
   | { kind: 'failed'; detail: string }
+  | { kind: 'needs-authorization'; detail: string }
   | { kind: 'timeout' }
 
 /** Classify one manager row; `undefined` means the server is still starting. */
@@ -103,6 +106,8 @@ function classify(row: McpManagedServerView): Outcome | undefined {
       return { kind: 'connected', toolCount: status.toolCount }
     case 'failed':
       return { kind: 'failed', detail: ('lastError' in status ? status.lastError : undefined) ?? `failed (${status.reason})` }
+    case 'waiting-authorization':
+      return { kind: 'needs-authorization', detail: status.lastError }
     case 'waiting-credentials':
     case 'reconnecting':
       return { kind: 'failed', detail: status.lastError }
@@ -185,6 +190,11 @@ export function apply(ctx: Context, config: Config = {}): void {
           return {
             message: `Installed MCP server "${request.name}" (${outcome.toolCount} tools). `
               + `Its tools are named mcp__${request.name}__<tool>.`,
+          }
+        case 'needs-authorization':
+          return {
+            message: `MCP server "${request.name}" was added but needs authorization (${outcome.detail}). `
+              + `Ask the user to authorize it in Settings; its tools appear as mcp__${request.name}__<tool> afterwards.`,
           }
         case 'failed':
           throw new Error(`MCP server "${request.name}" was added but did not connect: ${outcome.detail}. ${kept}`)

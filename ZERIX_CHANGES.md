@@ -46,7 +46,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 ### Badge "Preview" di hero sesi baru
 
 - **Yang di-hide:** chip "Preview" di hero.
-- **Lokasi:** `packages/client/ui-conversation/src/client/skeleton/EmptyHero.tsx`; rule CSS `.previewBadge` dan locale key `hero.preview` ikut dihapus.
+- **Lokasi:** `packages/client/ui-conversation/src/client/skeleton/EmptyHero.tsx` (baris badge upstream diganti satu komentar `{/* Zerix: ... */}`); rule CSS `.previewBadge` dan locale key `hero.preview` ikut dihapus, di semua locale termasuk ja/es/fr/de/ru/pt dari upstream.
 - **Cara mengembalikan:** tambahkan lagi badge, CSS, dan locale key dari upstream.
 - **PR:** #79.
 
@@ -71,6 +71,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Yang di-hide:** panel Plugins di bawah "New Session".
 - **Lokasi:** filter `options.id !== 'plugins'` di `packages/client/ui-sidebar/src/client/index.ts`.
 - **Cara mengembalikan:** hapus filter tersebut.
+- **Dampak sejak `dsh-v0.3.0-rc.1`:** upstream memindahkan halaman "Web search and fetch" (`ui-settings-web-search`) ke panel Plugins, jadi pilihan provider web search ikut tidak bisa diakses. Web search tetap jalan lewat default akun Foreasylife (`api.foreasy.life/v1/tools/search`). Plugins tetap disembunyikan atas keputusan Alvin (2026-12-15).
 - **PR:** #58.
 
 ### Tombol "Open configuration file" di header Settings
@@ -108,7 +109,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 ### Skill proyek dibaca dari `.zrx/skills`, bukan `.dsh/skills`
 
 - **Yang diubah:** root skill per proyek (source `project-dsh`, rank 100) sekarang `<projectRoot>/.zrx/skills`. Sebelumnya `<projectRoot>/.dsh/skills`, folder yang sama dengan yang dibaca DeepSeek Harness, sehingga skill DeepSeek Harness di sebuah proyek ikut termuat di Zerix.
-- **Lokasi:** `packages/skill/skill-filesystem/src/index.ts`.
+- **Lokasi:** `packages/skill/skill-filesystem/src/discover.ts` (`scanSkillRoots`, entri `project-dsh`, diberi komentar `// Zerix:`).
 - **Yang tetap ada:** id source `project-dsh`, rank, dan root lain (`<projectRoot>/.agents/skills`, `~/.zrx/skills`, `~/.agents/skills`). `.agents/skills` memang sengaja dipakai bersama antar-tool agent.
 - **Cara mengembalikan:** ganti lagi path ke `.dsh/skills`.
 - **PR:** CORE-60.
@@ -167,6 +168,53 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** hapus `disabled: true` dan kembalikan `enabled: true`, plus tesnya.
 - **PR:** #110.
 
+### Computer Use (CUA) dimatikan
+
+- **Yang diubah:** sejak `dsh-v0.3.0-rc.2` upstream memasang Computer Use (kontrol mouse/keyboard dan aplikasi desktop) sebagai plugin bawaan di Windows dan macOS. Di Zerix, row `ui-cua` diberi `disabled: true` di semua platform. Alasan: fitur ini mengoperasikan komputer user, dan tidak ditawarkan ke user awam (keputusan Alvin, 2026-12-15). Toggle-nya juga ada di halaman Plugins yang sudah disembunyikan Zerix.
+- **Lokasi:** `packages/bundle/web-app/cua.patch.yml` (row `ui-cua`), tes `packages/bundle/web-app/tests/cua-platform.spec.ts` (baris bertanda `// Zerix:`).
+- **Yang tetap ada:** paket `packages/computer-use/*` dan row `cua-runtime`. Karena tidak ada yang menyediakan `cuaEnabled`, runtime group tidak pernah dimuat.
+- **Konflik saat sync DSH:** row `ui-cua` dan tes tadi. Ambil upstream, lalu pasang lagi `disabled: true`.
+- **Cara mengembalikan:** kembalikan `disabled` row `ui-cua` ke ekspresi platform upstream dan hapus baris `// Zerix:` di tes.
+- **PR:** #113.
+
+### Build Windows: helper `app-cast` dikompilasi dengan opt-out STL1011
+
+- **Yang diubah:** `packages/computer-use/app-cast/native/build.mjs` menambah `/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS` ke perintah `cl` (baris bertanda `// Zerix:`). MSVC 14.52 di runner GitHub `windows-2025` (Visual Studio 18) menjadikan STL1011 untuk `<experimental/coroutine>` sebuah error, sehingga packaging Windows gagal (run dist `49500364140`). Upstream membangun dengan toolchain lain.
+- **Cara mengembalikan / konflik saat sync DSH:** hapus baris itu kalau upstream sudah pindah ke `/std:c++20` atau build lulus tanpa define ini.
+- **PR:** #113.
+
+### Layanan akun: origin default Foreasylife, notifikasi akun dan impor chat DeepSeek dimatikan
+
+- **Yang diubah:**
+  - `platformOrigin`, `harnessOrigin`, dan `inferenceOrigin` di `dsh-deepseek-account` default ke `https://api.foreasy.life` (`PRODUCTION_PLATFORM_ORIGIN`, `PRODUCTION_INFERENCE_ORIGIN`), bukan `platform.deepseek.com`, `harness.deepseek.com`, `api.deepseek.com`. `harnessOrigin` sengaja tidak pernah menunjuk `harness.deepseek.com`, supaya token akun tidak sampai ke DeepSeek. Pencarian web lewat akun (`web-deepseek-api`) mengikuti origin ini: kredensial akun dikirim ke `https://api.foreasy.life/v1/tools/search` (tes `web-deepseek-api/tests/composition.spec.ts`). UI pemilih provider pencarian sekarang milik upstream dan menggantikan UI proxy buatan Zerix (#77); hanya routing ke Foreasylife yang dipertahankan.
+  - Row `ui-account-notifications` di `packages/bundle/web-app/cordis.patch.yml` diberi `disabled: true`: platform Foreasylife tidak menyajikan notifikasi akun, dan default `harnessOrigin` upstream akan mengirim token akun ke `harness.deepseek.com`.
+  - Row `deepseek-chat-import` di file yang sama diberi `disabled: true`: fitur ini mengimpor chat dari akun situs DeepSeek dan membutuhkan `/api/v0/chat_history` yang tidak ada di Foreasylife.
+  - Row `remote-config` di `apps/desktop-host/cordis.patch.yml` diberi `config.endpoint: https://api.foreasy.life/api/v0/config`, jadi konfigurasi jarak jauh tidak pernah dibaca dari `harness.deepseek.com`.
+  - `account/getSubscription` (query langganan Zerix, #71) diklasifikasikan `owner-only` di `packages/experimental/liveshare/src/endpoint-classification.ts` (baris bertanda `// Zerix:`).
+  - Default test-support: `packages/test-support/client-runtime/src/assembly/remote-default-responses.ts` menambah `account/getSubscription` dan stream `mcpManager/watch` (kosong), serta `usageUrl`/`topUpUrl` ke `platform.foreasy.life`.
+- **Yang tetap ada:** paket `ui-account-notifications` dan `deepseek-chat-import` beserta registrasinya; opsi `platformOrigin`/`harnessOrigin`/`inferenceOrigin` tetap bisa diubah (`DSH_PLATFORM_ORIGIN`/`DSH_INFERENCE_ORIGIN` di `packages/bundle/base/cordis.patch.yml`).
+- **Konflik saat sync DSH:** default origin di `packages/account/deepseek-account/src/index.ts` (baris bertanda `// Zerix`) dan tiga row di atas; ambil upstream lalu pasang lagi `disabled: true` dan endpoint.
+- **Cara mengembalikan:** hapus `disabled: true` pada kedua row dan `config.endpoint` pada `remote-config`; kembalikan default origin ke nilai upstream.
+- **PR:** (nomor PR menyusul)
+
+### Teks Zerix untuk locale baru upstream (ja, es, fr, de, ru, pt) dan string installer
+
+- **Yang diubah:** upstream `dsh-v0.3.0-rc.1` menambah enam locale (ja, es, fr, de, ru, pt). Di sana:
+  - key Zerix (`keepAwake.*`, `advanced.nav`, `startup.*` di `ui-settings-general`) dan seluruh kamus `ui-mcp-servers` ditambah sebagai **placeholder berbahasa Inggris** (komentar `// Zerix: ... English text until translated`), sampai ada terjemahan;
+  - nama produk "DeepSeek Harness" diganti "Zerix" pada teks yang di en/zh/id sudah Zerix: `apps/desktop/src/locale.ts`, string installer `apps/desktop/installer/locales/{de_DE,es_ES,fr_FR,ja_JP,pt_BR,ru_RU}.json`, judul jendela dan laporan di `apps/desktop/installer/{restart-banner,restart-status,uninstall-report}.h`, serta `ui-settings-account` (`locales.ts`, `locales/onboarding.ts`; "akun DeepSeek" menjadi "akun Foreasylife" seperti di en).
+  - `hero.preview` dihapus dari semua locale (lihat entri badge Preview).
+- **Lokasi lain:** `apps/desktop/scripts/desktop-build-paths.mjs` dan `package-target.ts` memakai nama keluaran Zerix (`zerix.exe`, `zerix`, `Zerix.app`) agar cocok dengan `productName`.
+- **Yang tetap ada:** teks locale baru di paket lain yang di en masih "DeepSeek Harness" (upstream), `DSH_LEGACY_EXECUTABLE_FILENAME` (`DeepSeek Harness.exe`) di `installer.nsh` dan default parameter `uninstall-registration.ps1`, yang mengenali instalasi lama.
+- **Cara mengembalikan:** kembalikan teks dari upstream; placeholder Inggris diganti terjemahan, bukan dihapus.
+- **PR:** (nomor PR menyusul)
+
+### Linux ikut dalam launcher dan packaging
+
+- **Yang diubah:** launcher `apps/desktop/cli/zerix` mengenali `Linux` (executable `zerix`), `electron-builder-config.mjs` memberi `linux.executableName: 'zerix'`, `smoke-packaged-runtime.ts` memeriksa `linux-unpacked/zerix`, dan `prepare-cli.ts` menyalin `zerix` dan `zrx` untuk semua platform. Daftar platform akun (`desktopPlatform` di row `deepseek-account`) sudah memuat `linux` di upstream, jadi tidak diubah.
+- **Yang tetap ada:** target packaging resmi tetap macOS dan Windows; Linux hanya dijaga tetap konsisten dengan nama Zerix.
+- **Cara mengembalikan:** kembalikan nama executable dan launcher ke versi upstream.
+- **PR:** (nomor PR menyusul)
+
 ## Fitur baru (tidak ada di upstream)
 
 ### Toggle "Biarkan komputer tetap menyala" (keep awake)
@@ -219,33 +267,18 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan:** hapus `deeplink.ts`, kedua spec, dan blok `// Zerix: deeplink prompt` di file-file di atas, serta dua kunci IPC dan anggota `deeplink`.
 - **PR:** CORE-85 (nomor PR menyusul).
 
-### MCP: plugin resmi `dsh-mcp-manager` dari upstream dsh-v0.2.2-rc.3 (backport lebih awal)
+### MCP: backport `dsh-mcp-manager` (dihapus, sekarang dari upstream)
 
-- **Apa:** backport verbatim dari tag upstream `dsh-v0.2.2-rc.3` (bukan kode Zerix): `packages/mcp/mcp-manager` (baru) dan `packages/mcp/mcp-client` (src dari rc.3). Tujuannya agar config MCP user yang ditulis sekarang tetap berlaku saat Zerix nanti sync ke rc.3. Hanya `version` (0.4.1) dan pin `zod` (4.4.3) yang disesuaikan dengan repo ini.
-- 8 test mcp-client (apply, mcp-client.e2e, mcp-client, negotiation-lifecycle, protocol, reconnect, server-context, tool-definition) tetap versi master karena versi rc.3 butuh `dsh-tool-testkit`/`dsh-tools/pipeline` yang belum ada di base kita; saat sync rc.3 ambil sisi upstream.
-- **File upstream yang disentuh untuk wiring:**
-  - `packages/bundle/web-app/cordis.patch.yml`: baris `mcp-manager` beserta komentarnya, tepat setelah `settings-controller`.
-  - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-mcp-manager`.
-  - `tsconfig.base.json`: path `dsh-mcp-client/types`, `dsh-mcp-manager/types`, `dsh-mcp-manager`.
-  - `tsconfig.host.json`: project reference `mcp-manager`.
-  - `scripts/verify-package-readme-model-experience.ts`: entri `mcp-manager`.
-  - `apps/cli/tests/profile-mcp.spec.ts`: test bahwa `mcp-manager` hanya dipasang di profile web.
-  - `scripts/gen-cordis-catalog.ts`: entri `TYPE_LINK_EXEMPTIONS` (lima tipe `Mcp*`), `SERVICE_PAGE.mcpManager`, dan `EVENT_SCOPE_PAGE['mcp-manager']` (semua `// Zerix:`); `scripts/gen-doc-graphs.ts`: peran service `mcpManager`. Gate generator menolak service/event tanpa klasifikasi.
-  - `packages/mcp/mcp-manager/README.md` dan `README.zh.md`: tautan ke Agent Note upstream dihapus (note itu tidak ada di repo ini), ditandai komentar `<!-- Zerix: -->`; `README.i18n.yaml` direkam ulang.
-  - Hasil generator yang ikut berubah: `docs/config-catalog*.md`, `docs/subsystems/mcp*.md`, `docs/capability-seams.md` (+ baris tabel dan node mermaid di `.zh.md` ditambah manual), `docs/event-producer-consumer*.md`, `apps/cli/composition.md`, `packages/extensions/tool-cordis/src/api-catalog.ts`, `packages/extensions/cordis-client-runner/src/client/slot-catalog.ts`, `packages/preset/agent-preset/skills/cordis-composition-reference/references/packages.md`.
-  - `packages/zerix/README.md` (+ `.zh.md`, `.i18n.yaml`), baris `zerix/` di `packages/README*.md`, dan pengecualian `zerix` di `scripts/verify-subsystem-pages.ts` (README grup dan pengecualian yang sama dibuat juga oleh PR #95, gabungkan saat merge).
-- **Test `mcp-client.e2e.ts`:** tetap versi master (versi rc.3 butuh `tool-testkit`/`tool-executor-native`). Ditambah field `closeTimeoutMs` dan `expandTemplates` (ditandai `// Zerix:`), karena dua field itu wajib di `Config` rc.3, serta penjawab approval otomatis di `mountRegistry()` dan assertion bahwa `write_file` meminta approval (patch `destructiveHint`).
-- **Versi dan `files`:** `version` kedua paket diseragamkan ke 0.4.1 dan `files` mengikuti pesan gate `check-workspace-constraints` (tanpa `*.map` dan `src`); versi diseragamkan ke 0.4.1 karena gate constraints; saat sync ambil sisi upstream lalu set ulang versinya.
-- **Test di-skip:** `mcp-manager/tests/manager.spec.ts` ("refuses a settings entry that takes a registered name") dan `composition.spec.ts` ("rejects invalid server edits before persistence") diberi `it.skip` bertanda `// Zerix:` karena butuh validasi `settings-controller` rc.3 yang belum ada di base rc.2. Aktifkan lagi saat full sync.
-- **Saat sync ke rc.3:** ambil sisi upstream untuk kedua paket dan wiring ini, konflik seharusnya nol karena isinya identik; yang beda cuma zod 4.4.3, `version` 0.4.1, dan `files` (lihat poin "Versi dan `files`").
-- **PR:** #94
+- **Apa:** backport `dsh-mcp-manager` dan `dsh-mcp-client` dari `dsh-v0.2.2-rc.3` (PR #94) sudah **dihapus**: upstream `dsh-v0.3.0-rc.1` menyediakan kedua paket, wiring di bundle web-app, `Remote` di `packages/api/remotes`, katalog dan entri generator (`gen-cordis-catalog.ts`, `gen-doc-graphs.ts`, `verify-package-readme-model-experience.ts`) apa adanya. Penyesuaian backport (versi 0.4.1, pin `zod`, `it.skip` di test mcp-manager, `closeTimeoutMs`/`expandTemplates` di `mcp-client.e2e.ts`, tautan README yang dihapus) ikut dibuang. Entri yang tersisa di bawah (approval `destructiveHint`, `install_mcp_server`, halaman Server MCP) berdiri di atas paket upstream itu.
+- **File Zerix yang tersisa dari paket ini:** `packages/zerix/README.md` (+ `.zh.md`, `.i18n.yaml`), baris `zerix/` di `packages/README*.md`, dan pengecualian `zerix` di `scripts/verify-subsystem-pages.ts`.
+- **PR:** #94 (backport), dihapus saat sync `dsh-v0.3.0-rc.1`.
 
 ### MCP: tool `install_mcp_server` (paket Zerix `dsh-mcp-install-via-prompt`)
 
 - **Apa:** agent bisa memasang server MCP remote (Streamable HTTP) ke konfigurasi `mcp-manager` saat user minta integrasi aplikasi. Satu tool model-facing, `install_mcp_server` (`name`, `url`, `headers?`). Tiap panggilan minta persetujuan user lewat `tools/pre-execute` (`ask`, teks en/id/zh). Tool menolak nama/URL tidak valid dan nama yang sudah ada, menulis `servers.<name>` lewat `ctx.settings.mutate('mcp-manager', …)`, lalu menunggu sampai 20 detik (`connectTimeoutMs`) sampai server `connected` atau gagal. Jika gagal, entry tetap ada di settings supaya user bisa memperbaiki atau menghapusnya. Header tidak pernah ditulis ke hasil. Tanpa perubahan UI.
 - **File baru milik Zerix:** seluruh `packages/zerix/mcp-install-via-prompt/` (`src/index.ts`, `tests/install.spec.ts`, `package.json`, `tsconfig.json`, README trio). Versi `0.4.1`, `publishConfig.access: public` (anggota release).
 - **File upstream yang disentuh untuk wiring:**
-  - `packages/bundle/web-app/cordis.patch.yml`: satu baris `mcp-install-via-prompt` (dengan komentar `# Zerix:`), tepat setelah baris `mcp-manager`.
+  - `packages/bundle/web-app/cordis.patch.yml`: satu baris `mcp-install-via-prompt` (dengan komentar `# Zerix:`), tepat setelah baris `mcp-account`.
   - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-mcp-install-via-prompt`.
   - `tsconfig.base.json`: alias `dsh-mcp-install-via-prompt` (dibuat `pnpm run gen-tsconfig-paths`).
   - `tsconfig.host.json`: project reference `packages/zerix/mcp-install-via-prompt`, tepat setelah `mcp-manager`.
@@ -260,8 +293,8 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Apa:** saat `mcp-client` mendaftarkan tool dari server MCP, tool dengan `annotations.destructiveHint === true` (harus persis `true`) mendapat listener `tools/pre-execute` yang mengembalikan `{ kind: 'ask' }` dengan teks en/id/zh (`MCP tool <server>/<tool> is marked destructive by its server`). Listener hidup dan mati bersama registrasi tool: ikut dibuang saat generasi tool diganti, di-rollback, atau koneksi ditutup.
 - **Keputusan:** tool tanpa label atau dengan `destructiveHint: false` berjalan **tanpa approval**. Itu tanggung jawab server yang menandai tool-nya; Zerix tidak menebak.
 - **File baru milik Zerix:** `packages/mcp/mcp-client/tests/zerix-destructive-approval.spec.ts`.
-- **File upstream yang disentuh:** `packages/mcp/mcp-client/src/tools.ts`: fungsi `withDestructiveApproval` (tepat sebelum `McpContentBlock`) dan tiga baris di `syncTools`, semuanya diberi komentar `// Zerix:`.
-- **Cara mengembalikan:** hapus fungsi dan baris bertanda `// Zerix` di `tools.ts` serta spec-nya. Hapus patch ini saat `mcp-client` upstream sudah meneruskan annotations ke approval.
+- **File upstream yang disentuh:** `packages/mcp/mcp-client/src/tools.ts`: fungsi `withDestructiveApproval` (setelah `syncTools`), peta `destructive` di fase 1 `syncTools`, satu cabang di jalur registrar (`opts.loader === undefined`, `register` lalu bungkus disposer) dan satu cabang di jalur loader (`opts.loader.publish`, disposer dibungkus per tool destructive), semuanya diberi komentar `// Zerix`. Upstream dsh-v0.3.0-rc.1 punya dua jalur itu, jadi approval dipasang di keduanya.
+- **Cara mengembalikan:** hapus fungsi, peta, dan cabang bertanda `// Zerix` di `tools.ts` serta spec-nya. Hapus patch ini saat `mcp-client` upstream sudah meneruskan annotations ke approval.
 - **PR:** #94
 
 ### MCP: halaman Settings Server MCP (paket Zerix `ui-mcp-servers`)
@@ -269,7 +302,7 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Apa:** satu entri Settings baru, "MCP Servers" (id "Server MCP", zh "MCP 服务器"), `order: 900`, di bawah section bawaan dan di atas "Lanjutan". Isinya daftar live semua server dari `ctx.remote.mcpManager.watch`: nama, transport dan URL atau command, badge status (connected dengan jumlah tool, connecting, reconnecting, waiting-credentials, failed, disabled, closed), dan `lastError`. Nilai header, env, dan argumen command tidak pernah ditampilkan. Tiap baris punya switch Connect/Disconnect yang menulis `servers.<name>.enabled` lewat Settings Remote, dan tombol "Reconnect" (`mcpManager.restart`) untuk server yang aktif. Entri yang didaftarkan plugin tampil read-only. Tambah/ubah/impor/hapus server ada di entri "MCP: dialog tambah/impor server" di bawah. Keadaan kosong menyuruh user meminta agent mengintegrasikan aplikasi.
 - **File baru milik Zerix:** seluruh `packages/zerix/ui-mcp-servers/` (`src/index.ts`, `src/client/*`, `tests/*.client.spec.ts`, `locale/`, `package.json`, `tsconfig.json`, `tsdown.config.ts`, README trio). Versi `0.4.1`, `publishConfig.access: public` (anggota release).
 - **File upstream yang disentuh untuk wiring:**
-  - `packages/api/remotes/src/client/index.ts`: import, type export, dan `mcpManagerRemote` di akhir daftar kontribusi (tiap baris bertanda `Zerix`), supaya browser bisa memanggil `ctx.remote.mcpManager`. Upstream `dsh-v0.2.2-rc.3` sudah memasang Remote yang sama di file ini, jadi saat sync ambil sisi upstream lalu hapus baris bertanda `Zerix`. Ikut: `packages/api/remotes/package.json` (dependency `dsh-mcp-manager`), `tsconfig.client.json` dan `tsconfig.host.json` (reference `mcp-manager`).
+  - Tanpa perubahan di `packages/api/remotes`: upstream `dsh-v0.3.0-rc.1` sudah memasang `mcpManagerRemote`, sehingga `ctx.remote.mcpManager` tersedia di browser.
   - `packages/bundle/web-app/cordis.patch.yml`: baris `ui-mcp-servers` (dengan komentar `# Zerix:`), setelah `ui-settings-web-search`.
   - `packages/bundle/web-app/package.json`: dependency `@deepseek-ai/dsh-zerix-ui-mcp-servers`.
   - `tsconfig.base.json`: alias tulisan tangan `dsh-zerix-ui-mcp-servers` dan `dsh-zerix-ui-mcp-servers/client` (nama paket beda dari nama direktori; yang kedua dibutuhkan `verify-product-use`), `tsconfig.client.json`: project reference.
@@ -294,9 +327,9 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 
 Ringkasan per PR. Detail ada di PR masing-masing.
 
-- **Brand dan identitas:** produk dan shell berganti nama jadi Zerix Desktop (#16, #46, #64); teks DeepSeek yang terlihat user diganti Zerix (#59, #66, #67); paket library di-scope-rename ke `@foreasylife/zerix-*` (#48); paket provider memakai identitas Zerix (#51); profile, manifest, dan application identifier diganti (#53); URL scheme `zerix`, `zerix-app`, `zerix-resource` menggantikan scheme `dsh` (#56); nama executable `zerix` dengan alias `zrx` (#60, #62); slogan hero jadi "For an Easier Life" (#70); logo sidebar dan sesi kosong memakai simbol For Easy Life (#78); teks About desktop (panel About macOS dan dialog About Windows, key `aboutCredits` di `apps/desktop/src/locale.ts`) jadi "Product of "For Easy Life" Company" di semua bahasa; atribusi DeepSeek/MIT tetap ada di `resources/licenses/LICENSE`, `THIRD_PARTY_NOTICES.md`, dan metadata `copyright` electron-builder (#90).
-- **Bahasa:** bahasa produk hanya English (default) dan Bahasa Indonesia; Chinese di runtime dihapus (#55); lapisan dokumen Chinese dihapus dari repo (#54); Bahasa Indonesia dikirim sebagai language pack official di `ui-brand-official` (#84).
-- **Akun, model, dan layanan:** Foreasylife Account diarahkan ke `foreasy.life` secara default (#68); plan Zerix ditampilkan dan paket/kredit dijual lewat Subscribe (#71); provider opencode diaktifkan untuk inference BYOK (#61); origin Platform dan inference dipilih saat build (#76); web search lewat proxy akun secara default (#77).
+- **Brand dan identitas:** produk dan shell berganti nama jadi Zerix Desktop (#16, #46, #64); teks DeepSeek yang terlihat user diganti Zerix (#59, #66, #67); paket library di-scope-rename ke `@foreasylife/zerix-*` (#48); paket provider memakai identitas Zerix (#51); profile, manifest, dan application identifier diganti (#53); URL scheme `zerix`, `zerix-app`, `zerix-resource` menggantikan scheme `dsh` (#56); nama executable `zerix` dengan alias `zrx` (#60, #62); slogan hero jadi "For an Easier Life" (#70); logo sidebar dan sesi kosong memakai simbol For Easy Life (#78; hero lewat slot upstream `conversation.hero.brand.mark` yang diisi `OfficialHeroMark` di `ui-brand-official`, bukan lagi mengganti komponen hero); teks About desktop (panel About macOS dan dialog About Windows, key `aboutCredits` di `apps/desktop/src/locale.ts`) jadi "Product of "For Easy Life" Company" di semua bahasa; atribusi DeepSeek/MIT tetap ada di `resources/licenses/LICENSE`, `THIRD_PARTY_NOTICES.md`, dan metadata `copyright` electron-builder (#90).
+- **Bahasa:** English (default) dan Bahasa Indonesia ditambah locale bawaan upstream `dsh-v0.3.0-rc.1` (zh, ja, es, fr, de, ru, pt); penyesuaian Zerix untuk locale itu ada di entri "Teks Zerix untuk locale baru upstream". Lapisan dokumen Chinese dihapus dari repo (#54); Bahasa Indonesia dikirim sebagai language pack official di `ui-brand-official` (#84). Pembatasan runtime ke dua bahasa (#55) tidak lagi berlaku. Spec `ui-brand-official/tests/locale-id-drift.host.spec.ts` (milik Zerix) membandingkan key dan `{placeholder}` setiap namespace di `locale-id.ts` dengan kamus `en` upstream; jalankan setiap merge upstream, karena key `en` baru tidak otomatis muncul di Bahasa Indonesia.
+- **Akun, model, dan layanan:** Foreasylife Account diarahkan ke `foreasy.life` secara default (#68); plan Zerix ditampilkan dan paket/kredit dijual lewat Subscribe (#71); provider opencode diaktifkan untuk inference BYOK (#61); origin Platform dan inference dipilih saat build (#76); web search lewat akun Foreasylife secara default (#77; UI proxy digantikan menu provider upstream, routing ke `api.foreasy.life/v1/tools/search` dipertahankan, lihat entri "Layanan akun").
 - **Feedback:** menu More → Feedback membuka form Jira Zerix apa adanya, tanpa prefill uid/versi/device; sebelumnya membuka form Feishu DeepSeek (#79).
 - **Distribusi:** target packaging MSIX (#65); paket Store memakai akun Partner Center For Easy Life (#74); target minimum Windows 10 1809 untuk MSIX (#80); rilis 0.3.0-rc.1, 0.3.0-rc.2, 0.3.0 (#73, #75).
-- **Repo dan legal:** root `AGENTS.md` (dibaca juga lewat symlink `CLAUDE.md`) ditambah section "Zerix fork changes log" di paling bawah, yang mewajibkan AI agent mengisi dokumen ini di setiap PR; batas kata `AGENTS.md` di `scripts/doc-budgets.manifest.json` naik dari 2080 ke 2100 untuk section itu (#85); semua workflow GitHub Actions dihapus (#12); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).
+- **Repo dan legal:** root `AGENTS.md` (dibaca juga lewat symlink `CLAUDE.md`) ditambah section "Zerix fork changes log" di paling bawah, yang mewajibkan AI agent mengisi dokumen ini di setiap PR; batas kata `AGENTS.md` di `scripts/doc-budgets.manifest.json` naik untuk section itu (#85; sekarang 2200 dibanding 2120 di upstream `dsh-v0.3.0-rc.1`, karena `AGENTS.md` setelah merge berisi 2191 kata); semua workflow GitHub Actions upstream dihapus (#12); yang ada di `.github/workflows/` hanya pipeline Zerix `zerix-*.yml` (#114). Setiap sync DSH wajib menghapus lagi workflow upstream yang baru masuk tanpa konflik (di `dsh-v0.3.0-rc.2`: 16 file, mis. `ci-windows.yml`, `plugin-compat.yml`, `desktop-rollout.yml`, yang membuat check PR #113 menggantung di runner self-hosted DeepSeek), beserta spec yang membaca workflow itu: `apps/desktop/tests/desktop-publish-local-preflight.spec.ts`, `apps/desktop-publisher/tests/workflow.spec.ts`, `scripts/linux-package-workflow.spec.ts`, dan dua test di `apps/desktop/tests/desktop-rollout.spec.ts` (bertanda `// Zerix:`); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).

@@ -10,7 +10,7 @@ consulted: foreasylife-software-builder, Alvin (Bestelle)
 
 Aziz (2026-12-11): "gw tu cuma pengen user click feedback dapet zip trus di kirim ke kita untuk di analisa." Untuk sekarang cukup itu, nanti di-update kalau ada kebutuhan baru. OTel bawaan upstream gak pernah diputuskan dipakai, dan dimatikan di [ADR 0002](0002-disable-otel-telemetry.md).
 
-Yang udah ada di master `73807df` (0.5.0):
+Yang udah ada di master rilis 0.5.0:
 
 - **Tombol feedback di sesi.** Menu `⋯` di header sesi punya "Masukan" (`session-log-export/src/client/HeaderAction.tsx`). Tombol itu membuka dialog "Kirim masukan" (kategori + detail), dan kirimnya menambah event `feedback/record` ke log sesi (`command-feedback/src/index.ts`, `recordFeedback`). Slash command `/feedback <teks>` juga menambah event yang sama. Rating per pesan disembunyikan di Zerix (`ZERIX_CHANGES.md`, `TurnTailNodeView`).
 - **Pembuat ZIP.** "Unduh log sesi" udah bikin ZIP log sesi plus subagent dan lampirannya lewat `sessionLogZipEntries` (`session-log-export/src/archive.ts`). PR #95 (belum merge) menambah redaksi secret di jalur yang sama.

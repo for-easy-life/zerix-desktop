@@ -1,8 +1,8 @@
 /** Resumable desktop onboarding and preference application over Host settings. */
 import type { TranscriptViewMode } from '@deepseek-ai/dsh-client-ui-chat/client'
 import { createSnapshotStore, shallowEqual } from '@deepseek-ai/dsh-client-store'
-import { isOnboardingFunded } from './onboarding-balance.ts'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots'
+import { isOnboardingFunded } from './onboarding-balance.ts' // Zerix: a plan also funds
+import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { SettingsDescribeFace, ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { OnboardingProgress, OnboardingSettings } from '../onboarding-settings.ts'
 import type { AccountSnapshot } from './AccountSection.tsx'

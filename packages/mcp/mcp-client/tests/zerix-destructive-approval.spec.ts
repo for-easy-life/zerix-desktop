@@ -6,16 +6,25 @@ import { Context } from '@deepseek-ai/cordis'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { McpServer } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import type { PreToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import { syncTools } from '../src/tools.ts'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { McpStatusCell } from '../src/status.ts'
+import { syncTools, type ToolBridgeOptions } from '../src/tools.ts'
 
 async function setup() {
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
+  // ToolRuntime starts only once the session data and projection services exist.
+  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  // The status cell registers each tool through ctx.tools, which needs the native registry mounted.
+  await ctx.plugin(NativeToolRegistry)
   const server = new McpServer({ name: 'fixture', version: '1' })
   const input = { inputSchema: z.object({}) }
   const result = async () => ({ content: [] })
@@ -27,7 +36,9 @@ async function setup() {
   const client = new Client({ name: 'c', version: '1' })
   await client.connect(clientTransport)
   onTestFinished(async () => { await client.close(); await serving.close() })
-  const opts = { serverName: 'fixture', toolCallTimeoutMs: 1_000, signal: new AbortController().signal }
+  const opts: ToolBridgeOptions = {
+    serverName: 'fixture', toolCallTimeoutMs: 1_000, signal: new AbortController().signal, registrar: new McpStatusCell(() => {}),
+  }
   const gate = (name: string) => ctx.waterfall(
     'tools/pre-execute', { name } as ToolExecution, () => Promise.resolve<PreToolDecision>({ kind: 'allow' }),
   )

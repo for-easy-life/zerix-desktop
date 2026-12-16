@@ -1,0 +1,35 @@
+- insert:
+    - id: ui-cua
+      name: '@deepseek-ai/dsh-cua'
+      # Zerix: off on every platform. Computer Use operates the user's mouse and keyboard and is not
+      # offered to Zerix users; its toggle lives on the Plugins page, which Zerix hides. Without this
+      # row nothing provides `cuaEnabled`, so the runtime group below never loads.
+      disabled: true
+    - id: cua-runtime
+      name: '@deepseek-ai/dsh-cua/runtime-group'
+      group: true
+      config:
+        - id: cua-provider-registry
+          name: '@deepseek-ai/dsh-computer-use'
+          inject: [cuaEnabled]
+        - id: cua-macos
+          name: '@deepseek-ai/dsh-cua-macos'
+          inject: [cuaEnabled]
+          disabled: !!js process.platform !== 'darwin'
+          config:
+            agentPreset: ptc
+        - id: cua-windows
+          name: '@deepseek-ai/dsh-cua-windows'
+          inject: [cuaEnabled]
+          disabled: !!js process.platform !== 'win32'
+          config:
+            agentPreset: ptc
+        - id: frame-forwarding
+          name: '@deepseek-ai/dsh-frame-forwarding'
+          inject: [cuaEnabled]
+        - id: app-cast
+          name: '@deepseek-ai/dsh-app-cast'
+          inject: [cuaEnabled]
+        - id: cua-animations
+          name: '@deepseek-ai/dsh-cua-animations'
+          inject: [cuaEnabled]
