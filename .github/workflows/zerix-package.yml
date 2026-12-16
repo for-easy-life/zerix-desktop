@@ -1,0 +1,177 @@
+name: Zerix · package unsigned installers
+
+# Reusable build for every channel. Ported from albasyir-group/zerix-desktop-dist build-unsigned.yml:
+# the source is this repository, so no deploy key and no cross-repo checkout.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag the assets are uploaded to (zerix-vX.Y.Z[-pre] or zerix-nightly-<version>)
+        type: string
+        required: true
+      source_sha:
+        type: string
+        required: true
+      channel:
+        description: stable, develop or nightly (DSH_DESKTOP_UPDATE_CHANNEL)
+        type: string
+        required: true
+      app_version:
+        description: Version the installer carries; differs from package.json only for nightly
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  build:
+    name: ${{ matrix.target }} (unsigned, ${{ inputs.channel }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: win-x64
+            runner: windows-2025
+            script: package:desktop:win:x64:unsigned
+            extension: exe
+            timeout: 180
+          - target: mac-arm64
+            runner: macos-15
+            script: package:desktop:mac:arm64:unsigned
+            extension: dmg
+            timeout: 120
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.timeout }}
+    environment: production
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      DSH_TELEMETRY_DISABLED: "1"
+      CI: "true"
+      TAG: ${{ inputs.tag }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      SOURCE_REPOSITORY: ${{ github.repository }}
+      UPDATE_CHANNEL: ${{ inputs.channel }}
+      APP_VERSION: ${{ inputs.app_version }}
+      DSH_DESKTOP_UPDATE_CHANNEL: ${{ inputs.channel }}
+      DEFAULT_PLATFORM_ORIGIN: ${{ vars.DEFAULT_PLATFORM_ORIGIN }}
+      DEFAULT_INFERENCE_ORIGIN: ${{ vars.DEFAULT_INFERENCE_ORIGIN }}
+    steps:
+      - name: Validate inputs and origins
+        run: |
+          set -euo pipefail
+          case "$UPDATE_CHANNEL" in stable|develop|nightly) ;; *) echo "::error::channel '$UPDATE_CHANNEL' tidak valid"; exit 1 ;; esac
+          printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::source_sha tidak valid"; exit 1; }
+          for name in DEFAULT_PLATFORM_ORIGIN DEFAULT_INFERENCE_ORIGIN; do
+            value="${!name}"
+            if ! printf '%s' "$value" | grep -Eq '^https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?$'; then
+              echo "::error::$name kosong/tidak valid: '$value' (environment production belum di-set?)"
+              exit 1
+            fi
+            echo "$name=$value"
+          done
+      - name: Checkout source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Stage helpers outside the source tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA" || { echo "::error::Checkout != $SOURCE_SHA"; exit 1; }
+          tmp="$(cygpath -u "$RUNNER_TEMP" 2>/dev/null || printf '%s' "$RUNNER_TEMP")"
+          mkdir -p "$tmp/zerix-tools"
+          cp -R .github/zerix/scripts "$tmp/zerix-tools/"
+      - name: Verify version
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./apps/desktop/package.json').version")"
+          if [ "$UPDATE_CHANNEL" = nightly ]; then
+            case "$APP_VERSION" in "$version".*|"$version"-test.*) ;; *) echo "::error::Versi nightly $APP_VERSION tidak memperluas $version"; exit 1 ;; esac
+            echo "DSH_DESKTOP_BUILD_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          elif [ "$version" != "$APP_VERSION" ]; then
+            echo "::error::Versi package $version != versi tag $APP_VERSION ($TAG); bump apps/desktop/package.json dulu"
+            exit 1
+          fi
+          echo "Versi: package=$version app=$APP_VERSION channel=$UPDATE_CHANNEL"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          expected="$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
+          test "$(pnpm --version)" = "$expected"
+          pnpm install --frozen-lockfile
+      - name: Configure Windows env
+        if: matrix.target == 'win-x64'
+        run: node "$RUNNER_TEMP/zerix-tools/scripts/configure-windows-env.mjs"
+      - name: Configure tar
+        if: matrix.target == 'win-x64'
+        run: |
+          set -euo pipefail
+          echo "TAR_OPTIONS=--force-local" >> "$GITHUB_ENV"
+      - name: Preflight tar
+        if: matrix.target == 'win-x64'
+        run: node "$RUNNER_TEMP/zerix-tools/scripts/tar-preflight.mjs"
+      - name: Validate target
+        run: pnpm run ${{ matrix.script }} --check
+      - name: Package and smoke-test
+        run: pnpm run ${{ matrix.script }}
+      - name: Verify origins in app bundle
+        run: |
+          set -euo pipefail
+          bundle=apps/desktop/lib/main.js
+          test -f "$bundle" || { echo "::error::$bundle tidak ada"; exit 1; }
+          for name in DEFAULT_PLATFORM_ORIGIN DEFAULT_INFERENCE_ORIGIN; do
+            value="${!name}"
+            grep -qF "$value" "$bundle" || { echo "::error::$name=$value tidak ter-bake di $bundle"; exit 1; }
+          done
+          if grep -qF 'staging-platform' "$bundle"; then
+            echo "::error::build production memuat origin staging"
+            exit 1
+          fi
+      - name: Stage installer
+        env:
+          DESKTOP_TARGET: ${{ matrix.target }}
+          DESKTOP_EXTENSION: ${{ matrix.extension }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: node "$RUNNER_TEMP/zerix-tools/scripts/stage-installer.mjs"
+      - name: Write update feed (Windows)
+        if: matrix.target == 'win-x64'
+        run: node "$RUNNER_TEMP/zerix-tools/scripts/write-feed.mjs"
+      - name: Term guard (staged files)
+        run: |
+          set -euo pipefail
+          stage="$(cygpath -u "$RUNNER_TEMP" 2>/dev/null || printf '%s' "$RUNNER_TEMP")/zerix-stage"
+          args=()
+          for f in "$stage"/*; do
+            case "$f" in
+              *.txt|*.json) args+=(--file "staged=$f") ;;
+              *) args+=(--text "staged name=$(basename "$f")") ;;
+            esac
+          done
+          node "$RUNNER_TEMP/zerix-tools/scripts/term-guard.mjs" "${args[@]}"
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd "$(cygpath -u "$RUNNER_TEMP" 2>/dev/null || printf '%s' "$RUNNER_TEMP")/zerix-stage"
+          ls -l
+          for f in ./*; do
+            for attempt in 1 2 3 4 5; do
+              if gh release upload "$TAG" "$f" --clobber; then break; fi
+              if [ "$attempt" = 5 ]; then echo "::error::upload $f gagal 5x"; exit 1; fi
+              echo "::warning::upload $f gagal (percobaan $attempt), ulang dalam $((attempt * 15))s"
+              sleep $((attempt * 15))
+            done
+          done
