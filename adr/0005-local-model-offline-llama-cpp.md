@@ -74,7 +74,11 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 - Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
 - **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya datang dari katalog (`help_url`), jadi bisa diganti tanpa rilis app. Artikelnya ditulis Hardi (CMO).
-- Isi grup: model yang sudah diunduh plus model katalog yang belum diunduh. Yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Tercepat (GPU)". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
+- Isi grup dibuat pendek (Aziz, 2026-12-16: "jgn terlalu banyak, yang di recommend aja sesuai spec PC dia"):
+  - model yang sudah diunduh, selalu tampil;
+  - **Rekomendasi**: maksimal 3 model yang belum diunduh, yaitu tiga teratas hasil "Rekomendasi untuk PC ini" (lihat bagian GPU/CPU);
+  - baris **"Lainnya…"** di paling bawah grup. Baris ini membuka daftar di luar rekomendasi (lihat "Daftar Lainnya"). Karena pemilihnya milik plugin, baris ini gak butuh perubahan upstream.
+- Model yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Tercepat (GPU)". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
 - **Nol perubahan di komponen UI upstream** (Aziz, 2026-12-16: "gw gk mau sampe ke UI, plugin aja gantinya"). Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
 - Pemilih milik plugin memakai data yang sama dengan upstream: `ModelDirectoryResolver` (`ctx.modelDirectories`, diekspor `ui-model-selection`) dan `select` yang sama. Jadi pilihan model tetap tersimpan di sesi dan tetap sinkron dengan perintah `/model`. Pemilih ini menampilkan grup Foreasylife Account dan Local model (dengan ikon `?`), plus panel effort, dan memakai primitive `ui-primitives` (`MenuGroup`, `MenuSurface`) supaya tampilannya sama.
 - File upstream yang tetap tersentuh cuma wiring yang dibutuhkan semua paket Zerix, persis seperti `ui-mcp-servers`: row di bundle `web-app` + `package.json`, `tsconfig` paths/references, dan katalog yang di-generate. Mount Remote dicoba dari dalam paket sendiri. Kalau gak bisa, baru pakai satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts`, pola yang sama dengan MCP.
@@ -133,6 +137,32 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
 - Isi daftar model awal menunggu keputusan Aziz/Alvin. Engineering menyiapkan format dan satu contoh.
 
+### Daftar Lainnya
+
+- Isinya dua bagian, dan setiap baris tetap diberi label Tercepat/Lancar/Lambat/Gak cukup dengan rumus yang sama:
+  - sisa model di index kita yang gak masuk tiga besar, termasuk yang lebih lambat buat PC itu;
+  - model populer dari ekosistem llama.cpp, diambil langsung dari Hugging Face (`GET /api/models?apps=llama.cpp&author=ggml-org&sort=downloads&direction=-1&limit=20`), lalu disaring ke model yang chat template-nya mendukung tool (`tool` ada di `gguf.chat_template`) dan muat di PC itu.
+- `ggml-org` adalah organisasi resmi llama.cpp di Hugging Face. Daftar author ini field `Config` (`moreAuthors`). Repo komunitas acak gak ditampilkan, karena daftar trending HF penuh varian "uncensored"/"abliterated" (dicek 2026-12-16).
+- Data Hugging Face baru diambil saat "Lainnya…" dibuka, lalu di-cache. Jadi pemilih biasa gak menunggu internet.
+- Model dari Hugging Face ditandai "di luar kurasi". Copy-nya ditulis Hardi.
+
+### Index awal (usulan engineering)
+
+Semua dari repo resmi `ggml-org` (kecuali satu dari `unsloth`), lisensi Apache-2.0, dan chat template-nya mendukung tool. Ukuran file diambil dari HF API pada 2026-12-16:
+
+| rank | repo | kuantisasi | ukuran | catatan |
+|---|---|---|---|---|
+| 1 | `ggml-org/Qwen3.8-27B-GGUF` | Q4_K_M | 19,4 GB | GPU 24 GB |
+| 2 | `ggml-org/gemma-4-26B-A4B-it-GGUF` | Q4_0 | 14,6 GB | MoE, enak di GPU + CPU |
+| 3 | `ggml-org/gpt-oss-20b-GGUF` | MXFP4 | 12,1 GB | MoE, GPU 16 GB |
+| 4 | `ggml-org/gemma-4-12B-it-GGUF` | Q4_0 | 7,2 GB | GPU 12 GB |
+| 5 | `unsloth/Qwen3.5-9B-GGUF` | Q4_K_M | 5,7 GB | GPU 8 GB |
+| 6 | `ggml-org/gemma-4-E4B-it-GGUF` | Q4_0 | 4,6 GB | `cpu_ok` |
+| 7 | `ggml-org/Qwen3.5-4B-GGUF` | Q4_K_M | 3,0 GB | `cpu_ok`, paling ringan |
+
+- `ggml-org/Qwen4-35B-A3B-GGUF` (Q4_K_M sekitar 33 GB, MoE) gak masuk index awal. Model ini tetap bisa muncul di "Lainnya" untuk PC dengan RAM besar.
+- Urutan `rank` di atas `[Asumsi Belum Teruji]`: berdasarkan ukuran dan generasi model, belum diuji untuk tool calling Zerix. Sebelum rilis, tiap model diuji satu skenario agent yang sama (baca file, panggil tool, jawab), lalu urutannya dikoreksi. Keputusan akhir isi dan urutannya ada di Aziz/Alvin.
+
 ### Kenapa `llama-server`, dan siapa yang memilih model
 
 Aziz (2026-12-16) bertanya: kenapa `llama-server`, ada gak yang cukup satu executable, apakah llama bisa mendeteksi yang terbaik sendiri sehingga index bisa dibuang, dan apakah llama bisa membantu memilih model atau mencarinya di Hugging Face.
@@ -177,6 +207,12 @@ Ada tiga mode jalan, dan yang menentukan llama.cpp sendiri saat model dimuat:
 
 Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah field `Config`, jadi bisa diubah tanpa ubah kode.
 
+**Rekomendasi untuk PC ini, dan apa yang berasal dari llama.cpp.** Aziz (2026-12-16) minta rekomendasinya dari llama.cpp. Pembagiannya:
+
+- **Dari llama.cpp:** daftar GPU dan VRAM yang bisa dipakai (`--list-devices`), cara model dijalankan di PC itu (`--fit`), dan setelah model diunduh, memori yang benar-benar dibutuhkan (`GET /models` → `memory.min`/`max`). Begitu angka asli ini ada, labelnya memakai angka llama.cpp, bukan estimasi.
+- **Gak bisa dari llama.cpp:** model mana yang layak ditawarkan sebelum diunduh. Pengukuran router dan `llama-fit-params` butuh file GGUF ada di disk. README menulis: "a model whose measurement fails (for example … an `-hf` model that is not downloaded yet)". Jadi sebelum unduh, label dihitung dari VRAM/RAM hasil llama.cpp + ukuran file dari HF dengan rumus di atas.
+- Tiga besar rekomendasi diurutkan menurut label (Tercepat → Lancar → Lambat), lalu `rank`. Model teratas diberi tanda "Pilihan terbaik".
+
 **"Pilihan terbaik"** diambil dari model ber-`rank` tertinggi di katalog yang dapat label terbaik yang tersedia di PC itu. Urutannya Tercepat dulu, lalu Lancar, lalu Lambat. Jadi kurasi tetap di tangan kita lewat `rank` (misalnya kualitas tool calling), dan PC user cuma menentukan model mana yang lolos. `cpu_ok` juga diisi kita: hanya model kecil yang masih enak dipakai tanpa GPU.
 
 **User gak memilih GPU/CPU sendiri di fase 1.** Pilihan otomatis dari llama.cpp sudah cukup untuk user awam, dan satu toggle lagi berarti kode dan teks tambahan. Kalau nanti ada keluhan (misalnya GPU dipakai game), tambah lewat ADR baru dengan `--device none` di preset.
@@ -213,6 +249,7 @@ Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah fi
   - grup "Local model" tampil di bawah "Foreasylife Account";
   - ikon `?` membuka URL blog (dicek lewat stub `window.open`);
   - memilih model yang belum diunduh memulai unduhan, dan progresnya tampil di tombol pemilih.
+  - grup cuma berisi model terunduh + maksimal 3 rekomendasi + "Lainnya…"; "Lainnya…" menampilkan sisa index dan daftar `ggml-org` dari HF (HF di-stub di QA).
 - Uji hardware asli oleh Alvin: Windows (GPU NVIDIA lewat Vulkan, dan tanpa GPU), macOS Apple Silicon, installer NSIS dan MSIX.
 - Tes unit: metadata dari HF (`tree` + `expand[]=gguf`) diparsing jadi ukuran file per kuantisasi, dari respons HF yang direkam.
 - `git diff origin/master --stat -- packages/client` cuma memuat file wiring, tanpa satu pun file `.tsx` upstream.
