@@ -1,0 +1,192 @@
+name: Zerix · release (stable / develop)
+
+# ADR 0004 channels: tag zerix-vX.Y.Z -> stable (GitHub Release, latest, MSIX)
+#                    tag zerix-vX.Y.Z-rc.N (any prerelease suffix) -> develop (GitHub prerelease)
+# Ported from albasyir-group/zerix-desktop-dist release.yml + build-unsigned.yml.
+# apps/desktop/package.json must already carry the exact tag version.
+
+on:
+  push:
+    tags:
+      - "zerix-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag zerix-v... yang SUDAH ada, untuk build ulang"
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: zerix-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    name: Resolve tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      version: ${{ steps.tag.outputs.version }}
+      title: ${{ steps.tag.outputs.title }}
+      channel: ${{ steps.tag.outputs.channel }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - name: Validate tag name
+        id: tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$TAG" | grep -Eq '^zerix-v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+            echo "::error::Tag '$TAG' tidak valid; format wajib zerix-vX.Y.Z[-suffix]"
+            exit 1
+          fi
+          version="${TAG#zerix-v}"
+          if [ "$version" = "${version%%-*}" ]; then channel=stable; prerelease=false; else channel=develop; prerelease=true; fi
+          {
+            echo "tag=$TAG"
+            echo "version=$version"
+            echo "title=Zerix $TAG (unsigned)"
+            echo "channel=$channel"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+          echo "Tag: $TAG version=$version channel=$channel"
+      - name: Resolve tag commit
+        id: sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)"
+          printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::Tag $TAG tidak ditemukan"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Source: $TAG -> $sha"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+          sparse-checkout: .github/zerix
+          persist-credentials: false
+      - name: Term guard (title)
+        env:
+          TITLE: ${{ steps.tag.outputs.title }}
+        run: node .github/zerix/scripts/term-guard.mjs --text "planned title=$TITLE"
+
+  prepare-release:
+    name: Prepare release
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create draft release or reuse existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+          TITLE: ${{ needs.resolve.outputs.title }}
+          PRERELEASE: ${{ needs.resolve.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if draft="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)"; then
+            if [ "$draft" != true ]; then echo "::error::$TAG sudah dipublish; bump versi untuk rilis baru"; exit 1; fi
+            echo "Draft $TAG sudah ada (percobaan sebelumnya gagal); lanjut"
+            exit 0
+          fi
+          flags=(--draft --verify-tag --title "$TITLE" --notes "Build in progress.")
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          gh release create "$TAG" "${flags[@]}"
+
+  build:
+    name: Build
+    needs: [resolve, prepare-release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/zerix-package.yml
+    with:
+      tag: ${{ needs.resolve.outputs.tag }}
+      source_sha: ${{ needs.resolve.outputs.sha }}
+      channel: ${{ needs.resolve.outputs.channel }}
+      app_version: ${{ needs.resolve.outputs.version }}
+
+  msix:
+    name: MSIX (Microsoft Store)
+    needs: [resolve]
+    if: needs.resolve.outputs.channel == 'stable'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/zerix-msix.yml
+    with:
+      source_sha: ${{ needs.resolve.outputs.sha }}
+      label: ${{ needs.resolve.outputs.tag }}
+
+  finalize:
+    name: Finalize release
+    needs: [resolve, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
+      PRERELEASE: ${{ needs.resolve.outputs.prerelease }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          sparse-checkout: .github/zerix
+          persist-credentials: false
+      - name: Merge SHA256SUMS and provenance
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/parts" --pattern 'sha256-*.txt' --pattern 'provenance-*.json' --clobber
+          node .github/zerix/scripts/finalize-release.mjs "$RUNNER_TEMP/parts" "$RUNNER_TEMP/final"
+      - name: Term guard (SHA256SUMS, provenance, notes)
+        run: |
+          set -euo pipefail
+          node .github/zerix/scripts/term-guard.mjs \
+            --file "SHA256SUMS=$RUNNER_TEMP/final/SHA256SUMS" \
+            --file "provenance.json=$RUNNER_TEMP/final/provenance.json" \
+            --file "release notes=$RUNNER_TEMP/final/NOTES.md"
+      - name: Upload SHA256SUMS and provenance
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" "$RUNNER_TEMP/final/SHA256SUMS" "$RUNNER_TEMP/final/provenance.json" --clobber
+          for f in "$RUNNER_TEMP"/parts/*; do gh release delete-asset "$TAG" "$(basename "$f")" --yes; done
+      - name: Term guard (release title, asset names)
+        run: |
+          set -euo pipefail
+          title="$(gh release view "$TAG" --json name --jq .name)"
+          args=(--text "release title=$title")
+          while IFS= read -r name; do args+=(--text "asset name=$name"); done \
+            < <(gh release view "$TAG" --json assets --jq '.assets[].name')
+          node .github/zerix/scripts/term-guard.mjs "${args[@]}"
+      - name: Publish release
+        run: |
+          set -euo pipefail
+          latest=true; [ "$PRERELEASE" = true ] && latest=false
+          gh release edit "$TAG" --draft=false --prerelease="$PRERELEASE" --latest="$latest" \
+            --notes-file "$RUNNER_TEMP/final/NOTES.md"
+          gh release view "$TAG" --json tagName,isDraft,isPrerelease,url,assets \
+            --jq '{tagName,isDraft,isPrerelease,url,assets:[.assets[]|{name,size}]}'
+
+  feed:
+    name: Feed
+    needs: [resolve, finalize]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/zerix-feed.yml
+    with:
+      tag: ${{ needs.resolve.outputs.tag }}
+      channel: ${{ needs.resolve.outputs.channel }}
