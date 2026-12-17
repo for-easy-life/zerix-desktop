@@ -53,6 +53,19 @@ export interface SessionLogExportReady {
   readonly sessionPersistence: SessionPersistence
   readonly attachments: AttachmentStore
   readonly sessions: SessionStore | undefined
+  // Zerix: masks secrets in every exported log text; absent when no redaction service is mounted.
+  readonly redact?: SessionLogRedactor | undefined
+}
+
+// Zerix: redaction hook; `@deepseek-ai/dsh-session-log-redact` provides the service.
+/** Redacts one complete Session-log text before it is written into the archive. */
+export type SessionLogRedactor = (text: string) => string
+
+declare module '@deepseek-ai/cordis' {
+  interface Context {
+    // Zerix: optional redaction service; `prepare()` reads the credential store and returns the redactor.
+    sessionLogRedact?: { prepare(): Promise<SessionLogRedactor> }
+  }
 }
 
 /**
@@ -359,7 +372,9 @@ export async function* sessionLogZipEntries(
     for (const [id, ref] of refs.files) files.set(id, ref)
   }
   rememberAttachments(rootContent)
-  yield { path: SESSION_LOG_FILENAME, content: rootContent }
+  // Zerix: redact after attachment refs are collected; only secret values change.
+  const redact = deps.redact ?? (text => text)
+  yield { path: SESSION_LOG_FILENAME, content: redact(rootContent) }
   if (includeDescendants) {
     const seen = new Set<SessionId>([sessionId])
     const collect = async function* (
@@ -379,7 +394,7 @@ export async function* sessionLogZipEntries(
         rememberAttachments(content)
         yield {
           path: `subagents/${safeSessionIdSegment(id)}/${SESSION_LOG_FILENAME}`,
-          content,
+          content: redact(content), // Zerix: redact
         }
         yield* collect(node.descendants)
       }
