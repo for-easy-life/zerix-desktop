@@ -14,7 +14,7 @@ Aziz (2026-12-15/16) mau model yang benar-benar lokal, dengan alur buat user sep
 - di pemilih model ada model offline;
 - kalau belum diunduh, tinggal klik unduh, lalu langsung bisa dipakai.
 
-Syaratnya tanpa dependency lain: "kita gk pakek ollama", "dari zerixnya install sendiri pasang sendiri". Daftar model dan rekomendasinya datang dari kita, dan rekomendasi disesuaikan dengan spek komputer user. Alvin (2026-12-15): "kita nggak cari duit dari local model", jadi fitur ini gratis. Konsepnya nanti dipakai ulang di Zorva.
+Syaratnya tanpa dependency lain dan tanpa backend (Aziz, 2026-12-19: "gw gk mau ada backend"): "kita gk pakek ollama", "dari zerixnya install sendiri pasang sendiri". Daftar model dan rekomendasinya datang dari kita, dan rekomendasi disesuaikan dengan spek komputer user. Alvin (2026-12-15): "kita nggak cari duit dari local model", jadi fitur ini gratis. Konsepnya nanti dipakai ulang di Zorva.
 
 Yang sudah ada di master `0be074b`:
 
@@ -34,7 +34,7 @@ Pertanyaannya: mesin inference apa yang dipasang dan dijalankan Zerix sendiri, d
 - Installer Zerix gak boleh membengkak buat user yang gak pakai model offline.
 - Pakai yang sudah jadi. Gak menulis mesin inference, adapter LLM, atau downloader model sendiri.
 - Diff ke upstream sekecil mungkin. Logikanya masuk paket `packages/zerix/`.
-- Daftar model dikontrol dari backend, jadi ganti daftar gak perlu rilis app.
+- Tanpa backend For Easy Life sama sekali. Index ikut di dalam plugin.
 - Spek komputer user gak dikirim ke server.
 
 ## Considered Options
@@ -65,7 +65,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
   - macOS Apple Silicon: build `macos-arm64` (Metal, sekitar 16 MB).
   - macOS Intel: gak didukung, karena rilis llama.cpp gak menyediakan build `macos-x64`. Model offline gak ditampilkan.
   - Docker: dimatikan. Docker itu jalur cloud dan biasanya tanpa GPU.
-- Versi build (tag `bNNNNN`), URL, dan `sha256` tiap varian datang dari katalog backend, bukan hardcode. File yang `sha256`-nya gak cocok dibuang dan gak dijalankan.
+- Versi build (tag `bNNNNN`), URL, dan `sha256` tiap varian ditulis di index bawaan plugin (`src/default-catalog.ts`). `sha256` diambil dari field `digest` aset rilis GitHub. File yang `sha256`-nya gak cocok dibuang dan gak dijalankan.
 - Prosesnya di-spawn oleh Host saat model offline pertama dipakai, di `127.0.0.1` dengan port acak dan `--api-key` acak per sesi app. Proses dimatikan saat Zerix keluar, dan juga dimatikan setelah 10 menit tanpa request (field `Config`), supaya RAM/VRAM user lepas.
 - Argumen: `--models-dir $DSH_HOME/local-models/models`, `--models-preset <file preset yang ditulis plugin>` (berisi `ctx-size` per model dari katalog), dan `--models-max 1`.
 
@@ -73,7 +73,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 - Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
-- **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya datang dari katalog (`help_url`), jadi bisa diganti tanpa rilis app. Artikelnya ditulis Hardi (CMO).
+- **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya ada di index bawaan plugin (`helpUrl`). Artikelnya ditulis Hardi (CMO).
 - Isi grup dibuat pendek (Aziz, 2026-12-16: "jgn terlalu banyak, yang di recommend aja sesuai spec PC dia"):
   - model yang sudah diunduh, selalu tampil;
   - **Rekomendasi**: maksimal 3 model yang belum diunduh, yaitu tiga teratas hasil "Rekomendasi untuk PC ini" (lihat bagian GPU/CPU);
@@ -124,18 +124,18 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
 - Memakai ulang `ModelSelect.tsx` upstream lewat export `./src/*`. Komponen itu menyaring grup selain Foreasylife Account kalau BYOK mati (`ModelSelect.tsx:97-101`). Grup Local model baru lolos kalau kita menyalakan flag global `__ZERIX_BYOK__`, padahal flag itu juga membuka fitur BYOK di Settings dan Sign-in. Jadi ditolak.
 - Downloader model sendiri dengan dukungan resume. Router `llama-server` sudah menyediakannya.
 
-### Katalog dan rekomendasi
+### Index model (tanpa backend)
 
-- Backend platform-web-service menyediakan `GET /api/v0/local-models`, publik tanpa login, dengan header cache. Isinya:
-  - `runtime`: tag build llama.cpp, plus URL dan `sha256` per varian;
-  - `help_url`: URL artikel blog untuk ikon `?`;
-  - `models`: daftar tipis `{ hf_repo, hf_quant, rank, cpu_ok, preset_args? }`. Cuma itu yang kita isi tangan.
-- Semua data lain gak kita ketik, tapi diambil dari Hugging Face:
+- Index ada di dalam plugin: `packages/zerix/local-models/src/default-catalog.ts`. Isinya:
+  - `runtime`: tag build llama.cpp, plus nama aset dan `sha256` per platform;
+  - `helpUrl`: URL artikel blog untuk ikon `?`;
+  - `models`: daftar tipis `{ hfRepo, quant, displayName, rank, cpuOk, presetArgs? }`. Cuma itu yang kita isi tangan.
+- Semua data lain diambil langsung dari Hugging Face, bukan dari server kita:
   - ukuran file per kuantisasi dari `GET https://huggingface.co/api/models/<repo>/tree/main` (field `size` tiap `.gguf`);
-  - arsitektur dan context maksimal dari `GET https://huggingface.co/api/models/<repo>?expand[]=gguf` (`architecture`, `context_length`).
-  Hasilnya ikut di-cache bareng katalog.
-- Sumbernya file JSON di repo backend, diubah lewat PR. Katalog terakhir di-cache di `$DSH_HOME`, jadi model yang sudah diunduh tetap jalan tanpa internet.
-- Isi daftar model awal menunggu keputusan Aziz/Alvin. Engineering menyiapkan format dan satu contoh.
+  - arsitektur, context maksimal, dan dukungan tool dari `GET https://huggingface.co/api/models/<repo>?expand[]=gguf`.
+  Hasilnya di-cache di `$DSH_HOME/local-models/`, jadi model yang sudah diunduh tetap jalan tanpa internet.
+- Ganti isi index atau versi llama.cpp = rilis Zerix baru (stable/develop/nightly). Gak ada endpoint, gak ada PR ke repo backend.
+- Isi index awal ditentukan engineering dulu (Aziz, 2026-12-19: "untuk rekomendasi lu bisa bebas dari lu dlu aja"), lihat "Index awal".
 
 ### Daftar Lainnya
 
@@ -167,7 +167,7 @@ Semua dari repo resmi `ggml-org` (kecuali satu dari `unsloth`), lisensi Apache-2
 
 Aziz (2026-12-16) bertanya: kenapa `llama-server`, ada gak yang cukup satu executable, apakah llama bisa mendeteksi yang terbaik sendiri sehingga index bisa dibuang, dan apakah llama bisa membantu memilih model atau mencarinya di Hugging Face.
 
-- **`llama-server` memang executable.** Rilis resminya berupa satu `llama-server.exe` plus DLL backend (Vulkan/CPU) dalam satu zip di Windows, dan satu binary di macOS. Gak ada installer dan gak ada runtime lain. `llama-server` adalah server resmi dari proyek llama.cpp sendiri, jadi selalu dapat fitur terbaru (mode router, `--fit`).
+- **`llama-server` memang executable.** Rilis resminya berupa satu `llama-server.exe` plus DLL Vulkan/CPU dalam satu zip di Windows, dan satu binary di macOS. Gak ada installer dan gak ada runtime lain. `llama-server` adalah server resmi dari proyek llama.cpp sendiri, jadi selalu dapat fitur terbaru (mode router, `--fit`).
 - **Alternatif satu file: `llamafile` (Mozilla, Apache 2.0).** Satu file yang jalan di semua OS, isinya juga llama.cpp. Gak dipilih karena:
   - mengikuti llama.cpp dengan jeda, dan mode router + unduh lewat `POST /models` belum dipastikan ada `[Asumsi Belum Teruji]`;
   - di Windows, executable di atas 4 GB gak bisa jalan (README llamafile), jadi bobot model tetap harus terpisah, sama seperti `llama-server`.
@@ -221,14 +221,16 @@ Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah fi
 
 ### Consequences
 
+- Good: gak ada backend baru. Semua kerja di PC user plus Hugging Face dan GitHub Releases.
 - Good: user gak install apa-apa di luar Zerix, dan installer gak membengkak. Yang cuma pakai Zerix Account gak mengunduh apa pun.
 - Good: unduh model, progres, jeda/lanjut, ganti model, dan tool calling semuanya dari `llama-server`. Kode kita sebatas pengelola proses dan UI.
 - Good: chat lewat `llm-pi-ai` yang sudah teruji upstream. Gak ada adapter LLM baru.
 - Good: komponen UI upstream gak disentuh, jadi gak ada konflik git di UI saat sync DSH. Mencabut plugin dari bundle otomatis mengembalikan pemilih upstream.
 - Bad: kita punya pemilih model sendiri. Perbaikan upstream di `ModelSelect.tsx` (pencarian, navigasi keyboard, effort) gak otomatis ikut. Ini risiko penyesuaian, bukan konflik: setiap sync DSH, diff `ModelSelect.tsx` dibandingkan dan yang perlu diporting ke pemilih Zerix. Langkahnya dicatat di `ZERIX_CHANGES.md`.
 - Bad: pemilih Zerix bergantung ke API `ModelDirectoryResolver` dan `ModelSelectInjected`. Kalau upstream mengubah bentuknya, typecheck akan gagal setelah sync dan harus disesuaikan.
-- Bad: binary llama.cpp diunduh dari GitHub dan dijalankan dari folder user. Ini dijaga lewat `sha256` dari backend. Belum teruji: Defender/SmartScreen di Windows, Gatekeeper di macOS untuk binary yang diunduh lewat Node tanpa atribut karantina, dan apakah paket MSIX boleh spawn exe dari `$DSH_HOME`. Alvin perlu cek di hardware asli sebelum fitur ini dirilis.
+- Bad: binary llama.cpp diunduh dari GitHub dan dijalankan dari folder user. Ini dijaga lewat `sha256` di index bawaan plugin. Belum teruji: Defender/SmartScreen di Windows, Gatekeeper di macOS untuk binary yang diunduh lewat Node tanpa atribut karantina, dan apakah paket MSIX boleh spawn exe dari `$DSH_HOME`. Alvin perlu cek di hardware asli sebelum fitur ini dirilis.
 - Bad: model offline kecil lemah di tool calling dan instruksi agent yang panjang, jadi kualitasnya jauh di bawah Zerix Basic/Pro. Copy UI harus jujur soal ini (ditulis Hardi).
+- Bad: ganti daftar model atau versi llama.cpp butuh rilis Zerix baru, karena gak ada backend.
 - Bad: model diunduh langsung dari Hugging Face. Kalau HF lambat atau diblokir di jaringan user, unduhan gagal. Pindah ke mirror milik kita lewat ADR baru kalau ini kejadian.
 - Bad: build Vulkan bisa lebih lambat dari CUDA di GPU NVIDIA. Build CUDA 200–400 MB terlalu besar untuk unduhan pertama, jadi ditunda.
 - Neutral: route `zerix-offline` ditulis lewat format profil `llm-pi-ai`. Kalau upstream mengubah format itu, gak ada konflik git, tapi plugin perlu disesuaikan setelah sync.
