@@ -8,13 +8,16 @@ consulted: foreasylife-software-builder, Alvin (Bestelle)
 
 ## Context and Problem Statement
 
-Aziz (2026-12-15/16) mau model yang benar-benar lokal, dengan alur buat user seperti ini:
+Kebutuhan dari Aziz dan Alvin (Discord, 2026-12-15 s.d. 2026-12-19):
 
-- buka Zerix;
-- di pemilih model ada model offline;
-- kalau belum diunduh, tinggal klik unduh, lalu langsung bisa dipakai.
-
-Syaratnya tanpa dependency lain dan tanpa backend (Aziz, 2026-12-19: "gw gk mau ada backend"): "kita gk pakek ollama", "dari zerixnya install sendiri pasang sendiri". Daftar model dan rekomendasinya datang dari kita, dan rekomendasi disesuaikan dengan spek komputer user. Alvin (2026-12-15): "kita nggak cari duit dari local model", jadi fitur ini gratis. Konsepnya nanti dipakai ulang di Zorva.
+- Model berjalan benar-benar lokal. User membuka Zerix, memilih model offline di pemilih model, mengunduhnya kalau belum ada, lalu langsung memakainya.
+- Tanpa dependency lain: Zerix sendiri yang mengunduh dan memasang mesinnya. Ollama gak dipakai.
+- Tanpa backend For Easy Life.
+- Model offline tampil sebagai grup "Local model", setara dengan "Foreasylife Account", dengan ikon `?` yang membuka artikel blog tentang model lokal.
+- Daftarnya pendek: cuma model yang direkomendasikan untuk spek PC user, plus pilihan "Lainnya…" untuk model di luar rekomendasi.
+- Rekomendasi otomatis mengikuti PC user dan memakai GPU, CPU, atau keduanya. Gak harus sempurna, yang penting mekanismenya ada. Isi rekomendasi awal ditentukan engineering dulu, lalu dicek Alvin.
+- Semua kode ada di plugin. Komponen UI upstream gak diubah, dan perubahan kode sekecil mungkin.
+- Fitur ini gratis, gak dimonetisasi. Konsepnya nanti dipakai ulang di Zorva.
 
 Yang sudah ada di master `0be074b`:
 
@@ -73,13 +76,13 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 - Plugin menulis route `zerix-offline` ke namespace `llm-pi-ai` lewat `settings.mutate`: `api: openai-completions`, `baseURL: http://127.0.0.1:<port>/v1`, header `Authorization: Bearer <key sesi>`, dan daftar model (yang sudah diunduh plus model katalog yang belum).
 - Daftar ini diambil dari `GET /models` milik router, jadi semua model di folder model ikut muncul, termasuk yang bukan dari katalog (sesuai catatan Alvin, 2026-12-15). Daftar ditulis ulang tiap app start, tiap unduhan selesai, dan tiap model dihapus. Port dan key baru per start juga ikut tertulis di sini.
-- **Grup "Local model" setara dengan "Foreasylife Account"** (Aziz, 2026-12-16). Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya ada di index bawaan plugin (`helpUrl`). Artikelnya ditulis Hardi (CMO).
-- Isi grup dibuat pendek (Aziz, 2026-12-16: "jgn terlalu banyak, yang di recommend aja sesuai spec PC dia"):
+- **Grup "Local model" setara dengan "Foreasylife Account".** Route `zerix-offline` punya `displayName: Local model`, jadi tampil sebagai grup sendiri di dropdown, dengan model-modelnya di bawahnya. Di sebelah judul grup ada ikon `?` yang membuka artikel blog foreasy.life tentang model lokal di browser. URL-nya ada di index bawaan plugin (`helpUrl`). Artikelnya ditulis Hardi (CMO).
+- Isi grup dibuat pendek:
   - model yang sudah diunduh, selalu tampil;
   - **Rekomendasi**: maksimal 3 model yang belum diunduh, yaitu tiga teratas hasil "Rekomendasi untuk PC ini" (lihat bagian GPU/CPU);
   - baris **"Lainnya…"** di paling bawah grup. Baris ini membuka daftar di luar rekomendasi (lihat "Daftar Lainnya"). Karena pemilihnya milik plugin, baris ini gak butuh perubahan upstream.
 - Model yang belum diunduh tetap bisa dipilih. Pemilih milik plugin (lihat di bawah) menampilkan ukuran dan label rekomendasi di samping nama, contohnya "4,5 GB · Tercepat (GPU)". Begitu model yang belum diunduh dipilih, unduhan langsung jalan, dan progresnya tampil di label tombol pemilih ("Mengunduh 34%"). Kalau user kirim pesan sebelum unduhan selesai, router menolak request karena modelnya belum ada di disk. Pesan error persis yang sampai ke user dicek saat implementasi, dan diganti jadi "model masih diunduh" kalau ada seam-nya. Model yang berlabel "Gak cukup" gak dimasukkan ke grup.
-- **Nol perubahan di komponen UI upstream** (Aziz, 2026-12-16: "gw gk mau sampe ke UI, plugin aja gantinya"). Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
+- **Nol perubahan di komponen UI upstream.** Plugin mendaftarkan pemilih model miliknya sendiri ke slot `conversation.input.model` dengan `priority: -1`. Ini mekanisme shadowing resmi di `ui-slots`: kalau ada beberapa isian di satu slot, yang priority-nya paling rendah yang dirender, dan upstream sendiri memakainya (`ui-subagent`, `priority: -10`). Pemilih upstream (`ModelSelect.tsx`) tetap ada tapi gak tampil, dan filter BYOK maupun `MenuGroup` gak disentuh.
 - Pemilih milik plugin memakai data yang sama dengan upstream: `ModelDirectoryResolver` (`ctx.modelDirectories`, diekspor `ui-model-selection`) dan `select` yang sama. Jadi pilihan model tetap tersimpan di sesi dan tetap sinkron dengan perintah `/model`. Pemilih ini menampilkan grup Foreasylife Account dan Local model (dengan ikon `?`), plus panel effort, dan memakai primitive `ui-primitives` (`MenuGroup`, `MenuSurface`) supaya tampilannya sama.
 - File upstream yang tetap tersentuh cuma wiring yang dibutuhkan semua paket Zerix, persis seperti `ui-mcp-servers`: row di bundle `web-app` + `package.json`, `tsconfig` paths/references, dan katalog yang di-generate. Mount Remote dicoba dari dalam paket sendiri. Kalau gak bisa, baru pakai satu baris `// Zerix` di `packages/api/remotes/src/client/index.ts`, pola yang sama dengan MCP.
 - Hapus model dilakukan lewat ikon hapus di baris model yang sudah diunduh, di dalam pemilih. Gak ada halaman Settings terpisah (lihat bagian berikut).
@@ -87,7 +90,7 @@ Dengan begitu yang kita tulis cuma pengelola proses, katalog, aturan rekomendasi
 
 ### Biar kode plugin sesedikit mungkin
 
-Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemampuan yang sudah dimiliki `llama-server`, upstream DSH, Node, atau OS dipakai apa adanya. Kode baru cuma lem penghubungnya.
+Aturannya: setiap kemampuan yang sudah dimiliki `llama-server`, upstream DSH, Node, atau OS dipakai apa adanya. Kode baru cuma lem penghubungnya.
 
 **Gak kita tulis, karena sudah ada:**
 
@@ -135,7 +138,7 @@ Aziz (2026-12-16) minta perubahan kode sekecil mungkin. Aturannya: setiap kemamp
   - arsitektur, context maksimal, dan dukungan tool dari `GET https://huggingface.co/api/models/<repo>?expand[]=gguf`.
   Hasilnya di-cache di `$DSH_HOME/local-models/`, jadi model yang sudah diunduh tetap jalan tanpa internet.
 - Ganti isi index atau versi llama.cpp = rilis Zerix baru (stable/develop/nightly). Gak ada endpoint, gak ada PR ke repo backend.
-- Isi index awal ditentukan engineering dulu (Aziz, 2026-12-19: "untuk rekomendasi lu bisa bebas dari lu dlu aja"), lihat "Index awal".
+- Isi index awal ditentukan engineering dulu, lihat "Index awal".
 
 ### Daftar Lainnya
 
@@ -165,7 +168,7 @@ Semua dari repo resmi `ggml-org` (kecuali satu dari `unsloth`), lisensi Apache-2
 
 ### Kenapa `llama-server`, dan siapa yang memilih model
 
-Aziz (2026-12-16) bertanya: kenapa `llama-server`, ada gak yang cukup satu executable, apakah llama bisa mendeteksi yang terbaik sendiri sehingga index bisa dibuang, dan apakah llama bisa membantu memilih model atau mencarinya di Hugging Face.
+Pertanyaan yang dijawab di sini: kenapa `llama-server`, ada gak yang cukup satu executable, apakah llama bisa mendeteksi yang terbaik sendiri sehingga index bisa dibuang, dan apakah llama bisa membantu memilih model atau mencarinya di Hugging Face.
 
 - **`llama-server` memang executable.** Rilis resminya berupa satu `llama-server.exe` plus DLL Vulkan/CPU dalam satu zip di Windows, dan satu binary di macOS. Gak ada installer dan gak ada runtime lain. `llama-server` adalah server resmi dari proyek llama.cpp sendiri, jadi selalu dapat fitur terbaru (mode router, `--fit`).
 - **Alternatif satu file: `llamafile` (Mozilla, Apache 2.0).** Satu file yang jalan di semua OS, isinya juga llama.cpp. Gak dipilih karena:
@@ -182,7 +185,7 @@ Aziz (2026-12-16) bertanya: kenapa `llama-server`, ada gak yang cukup satu execu
 
 ### GPU, CPU, atau keduanya
 
-Aziz (2026-12-16): "pikirin jg pakek GPU / CPU, bisa gk pakek ke2nya, klo pakek salah satu gmn", dan index (katalog) harus tahu model mana yang cocok buat PC user.
+Pertanyaannya: apakah model bisa jalan di GPU dan CPU sekaligus, bagaimana kalau cuma salah satu, dan bagaimana index tahu model mana yang cocok untuk PC user.
 
 **Bisa pakai keduanya, dan itu bawaan `llama-server`.** Default-nya `-ngl auto` dan `--fit on`: sebanyak mungkin layer model ditaruh di VRAM, sisanya jalan di RAM/CPU, dan context otomatis diatur supaya muat di memori yang ada (minimal 4096, `--fit-ctx`). Untuk model MoE, `--cpu-moe`/`--n-cpu-moe` menyimpan bobot expert di CPU sementara bagian lain tetap di GPU. Jadi plugin **gak** mengatur pembagian GPU/CPU sendiri. Kalau ada model yang perlu argumen khusus, nilainya ditaruh di `preset_args` katalog dan ditulis apa adanya ke file preset router. Gak perlu kode.
 
@@ -207,7 +210,7 @@ Ada tiga mode jalan, dan yang menentukan llama.cpp sendiri saat model dimuat:
 
 Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah field `Config`, jadi bisa diubah tanpa ubah kode.
 
-**Rekomendasi untuk PC ini, dan apa yang berasal dari llama.cpp.** Aziz (2026-12-16) minta rekomendasinya dari llama.cpp. Pembagiannya:
+**Rekomendasi untuk PC ini, dan apa yang berasal dari llama.cpp.** Rekomendasi diminta sebisa mungkin berasal dari llama.cpp. Pembagiannya:
 
 - **Dari llama.cpp:** daftar GPU dan VRAM yang bisa dipakai (`--list-devices`), cara model dijalankan di PC itu (`--fit`), dan setelah model diunduh, memori yang benar-benar dibutuhkan (`GET /models` → `memory.min`/`max`). Begitu angka asli ini ada, labelnya memakai angka llama.cpp, bukan estimasi.
 - **Gak bisa dari llama.cpp:** model mana yang layak ditawarkan sebelum diunduh. Pengukuran router dan `llama-fit-params` butuh file GGUF ada di disk. README menulis: "a model whose measurement fails (for example … an `-hf` model that is not downloaded yet)". Jadi sebelum unduh, label dihitung dari VRAM/RAM hasil llama.cpp + ukuran file dari HF dengan rumus di atas.
@@ -279,7 +282,7 @@ Angka 1024 MB sama dengan margin bawaan `--fit-target`. Margin 4096 MB adalah fi
 ### 4. Ollama yang di-install user
 
 - Good: kode paling sedikit.
-- Bad: user harus install aplikasi lain. Ini melanggar syarat "tanpa dependency lain", jadi ditolak Aziz (2026-12-16).
+- Bad: user harus install aplikasi lain. Ini melanggar syarat tanpa dependency lain, jadi ditolak.
 
 ### 5. `llamafile` (satu executable untuk semua OS)
 
