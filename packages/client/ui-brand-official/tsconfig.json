@@ -24,7 +24,10 @@
       "path": "../ui-slots"
     },
     {
-      "path": "../ui-workspace"
+      "path": "../ui-theme/tsconfig.client.json"
+    },
+    {
+      "path": "../ui-workspace/tsconfig.client.json"
     }
   ]
 }

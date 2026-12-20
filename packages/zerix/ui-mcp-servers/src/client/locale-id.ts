@@ -27,6 +27,7 @@ export const indonesianMcpServers: Readonly<Record<McpServersKey, string>> = {
   'status.connecting': 'Menghubungkan',
   'status.reconnecting': 'Menyambung ulang',
   'status.waiting-credentials': 'Menunggu kredensial',
+  'status.waiting-authorization': 'Menunggu otorisasi',
   'status.failed': 'Gagal',
   'status.disabled': 'Terputus',
   'status.closed': 'Ditutup',

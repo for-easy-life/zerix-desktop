@@ -10,7 +10,7 @@ consulted: foreasylife-software-builder
 
 User Zerix jarang update manual, termasuk user MSIX yang update-nya lewat Store. Rem paling keras udah ada: layar wajib update dari backend (`GET /api/v0/check_client_update` + `NUXT_DESKTOP_MIN_VERSION`, platform-web-service #59, dist #7). Masalahnya, layar itu cuma ngasih tombol download. Belum ada yang bikin app update sendiri.
 
-Di master Zerix (`73807df`, 0.5.0) auto-update mati karena dua hal:
+Di master Zerix (rilis 0.5.0) auto-update mati karena dua hal:
 
 - Feed production upstream di-hardcode ke `https://download.deepseek.com` (bucket COS DeepSeek), `apps/desktop/scripts/desktop-auto-update-environment.mjs`.
 - Build unsigned gak dapet feed sama sekali: `const update = unsigned ? undefined : resolveDesktopAutoUpdateConfig(...)` (`apps/desktop/scripts/electron-builder-config.mjs`), padahal semua build `zerix-desktop-dist` itu unsigned.

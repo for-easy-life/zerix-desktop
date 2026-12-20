@@ -1,7 +1,7 @@
 /** Settings control for keeping the computer awake while the desktop shell runs. */
-import { useEffect, useState } from 'react'
-import { Switch } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { useCallback, useEffect, useState } from 'react'
+import { Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { DesktopKeepAwakeBridge } from '../types.ts'
 import css from './KeepAwakeRow.module.css'
 
@@ -32,6 +32,11 @@ export function KeepAwakeRow({ bridge, t }:
     })
     return () => { live = false }
   }, [bridge])
+  const change = useCallback((next: boolean) => {
+    setFailed(false)
+    setBusy(true)
+    bridge.setEnabled(next).then(setEnabled, () => { setFailed(true) }).finally(() => { setBusy(false) })
+  }, [bridge])
   return <div className={css.row}>
     <div className={css.text}>
       <div className={css.title}>{t('keepAwake.title')}</div>
@@ -40,10 +45,6 @@ export function KeepAwakeRow({ bridge, t }:
       {failed && <div role="alert" className={css.error}>{t('keepAwake.error')}</div>}
     </div>
     <Switch checked={enabled} disabled={!loaded || busy} label={t('keepAwake.title')}
-      onChange={(next) => {
-        setFailed(false)
-        setBusy(true)
-        bridge.setEnabled(next).then(setEnabled, () => { setFailed(true) }).finally(() => { setBusy(false) })
-      }} />
+      onChange={change} />
   </div>
 }
