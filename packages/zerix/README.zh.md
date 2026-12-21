@@ -9,7 +9,7 @@ kind: "package-group"
 
 ## 概述
 
-zerix 组收纳只存在于 Zerix Desktop 分支的包。每个包都通过上游包的注册接口添加行为，而不是修改上游包的逻辑，因此合并新的上游标签时成本很低。目前它提供 MCP 服务器安装工具和列出 MCP 服务器的设置页面。
+zerix 组收纳只存在于 Zerix Desktop 分支的包。每个包都通过上游包的注册接口添加行为，而不是修改上游包的逻辑，因此合并新的上游标签时成本很低。目前它提供 MCP 服务器安装工具、列出 MCP 服务器的设置页面，以及会话日志导出的密钥遮蔽。
 
 ## 目录
 
@@ -26,6 +26,7 @@ zerix 组收纳只存在于 Zerix Desktop 分支的包。每个包都通过上�
 |---|---|---|
 | [`mcp-install-via-prompt`](mcp-install-via-prompt/README.zh.md) | `install_mcp_server` 工具，经用户批准后向 `mcp-manager` 添加远程 MCP 服务器 | — |
 | [`ui-mcp-servers`](ui-mcp-servers/README.zh.md) | 列出 MCP 服务器并提供连接、断开、重新连接控制的设置页面 | — |
+| [`session-log-redact`](session-log-redact/README.zh.md) | 遮蔽导出会话日志中凭据存储的密钥和常见密钥模式 | `ctx.sessionLogRedact` |
 
 -----
 

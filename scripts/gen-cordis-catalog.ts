@@ -263,6 +263,8 @@ export const SERVICE_WALK_EXEMPTIONS: Record<string, string> = {
   forgeChanges: 'client-side changes view face for other plugins — docs/subsystems/forge.md#extension-api owns the API',
   documentPreviews: 'client-side document renderer registry — docs/subsystems/sidebar-right.md owns the API',
   frameForwarding: 'Desktop frame channel service — packages/shared-texture/frame-forwarding/README.md owns the API',
+  // Zerix: optional export hook declared by session-log-export; the Zerix package provides it.
+  sessionLogRedact: 'optional Zerix export hook — packages/zerix/session-log-redact/README.md owns the API',
 }
 
 /**
