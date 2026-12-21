@@ -1,8 +1,8 @@
 /** Add/edit dialog of one remote MCP server; secret header values are write-only. */
 
-import { useId, useState } from 'react'
+import { useCallback, useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, Checkbox, IconCloseOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Checkbox, IconCloseOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { McpServersKey } from './locales.ts'
 import { blankHeader, isSecretHeaderName, validateDraft } from './server-form.ts'
 import type { DraftIssue, HeaderDraft, ServerDraft } from './server-form.ts'
@@ -30,83 +30,104 @@ interface HeadersProps {
   t: ServerDialogProps['t']
 }
 
+interface HeaderRowProps {
+  header: HeaderDraft
+  index: number
+  disabled: boolean
+  onUpdate: (index: number, patch: Partial<HeaderDraft>) => void
+  onRemove: (index: number) => void
+  t: ServerDialogProps['t']
+}
+
+function HeaderRow({ header, index, disabled, onUpdate, onRemove, t }: HeaderRowProps): ReactNode {
+  const hidden = header.stored && !header.replacing
+  const replace = useCallback(() => { onUpdate(index, { replacing: true }) }, [onUpdate, index])
+  const keep = useCallback(() => { onUpdate(index, { replacing: false, value: '' }) }, [onUpdate, index])
+  const remove = useCallback(() => { onRemove(index) }, [onRemove, index])
+  const setSecret = useCallback((secret: boolean) => { onUpdate(index, { secret }) }, [onUpdate, index])
+  return (
+    <div className={styles['pair']}>
+      <input
+        className={styles['input']}
+        aria-label={`${t('headerName')} ${String(index + 1)}`}
+        value={header.name}
+        readOnly={header.stored}
+        disabled={disabled}
+        autoComplete="off"
+        spellCheck={false}
+        onChange={(event) => {
+          const name = event.target.value
+          onUpdate(index, { name, secret: isSecretHeaderName(name) })
+        }}
+      />
+      {hidden
+        ? (
+          <span className={styles['saved']}>
+            <span>{t('headerSaved')}</span>
+            <Button variant="ghost" size="sm" disabled={disabled} onClick={replace}>
+              {t('headerReplace')}
+            </Button>
+          </span>
+        )
+        : (
+          <input
+            className={styles['input']}
+            type={header.secret ? 'password' : 'text'}
+            aria-label={`${t('headerValue')} ${String(index + 1)}`}
+            value={header.value}
+            disabled={disabled}
+            autoComplete="new-password"
+            spellCheck={false}
+            onChange={(event) => { onUpdate(index, { value: event.target.value }) }}
+          />
+        )}
+      <Button
+        variant="ghost"
+        size="sm"
+        disabled={disabled}
+        aria-label={t('headerRemove', { index: index + 1 })}
+        onClick={remove}
+      >
+        <IconCloseOutlineRegular size={14} />
+      </Button>
+      <span className={styles['pairOptions']}>
+        {header.stored && header.replacing
+          ? (
+            <Button variant="ghost" size="sm" disabled={disabled} onClick={keep}>
+              {t('headerKeep')}
+            </Button>
+          )
+          : null}
+        <Checkbox
+          checked={header.secret}
+          disabled={disabled || header.stored}
+          label={t('headerSecret')}
+          onChange={setSecret}
+        />
+      </span>
+    </div>
+  )
+}
+
 function Headers({ headers, issues, disabled, onChange, t }: HeadersProps): ReactNode {
   const groupId = useId()
-  const update = (index: number, patch: Partial<HeaderDraft>): void => {
+  const update = useCallback((index: number, patch: Partial<HeaderDraft>): void => {
     onChange(headers.map((header, position) => position === index ? { ...header, ...patch } : header))
-  }
+  }, [headers, onChange])
+  const remove = useCallback((index: number): void => {
+    onChange(headers.filter((_header, position) => position !== index))
+  }, [headers, onChange])
+  const add = useCallback(() => { onChange([...headers, blankHeader()]) }, [headers, onChange])
   return (
     <fieldset className={styles['field']} aria-describedby={issues.length > 0 ? `${groupId}-error` : undefined}>
       <legend className={styles['fieldLabel']}>{t('headers')}</legend>
       <div className={styles['pairs']}>
-        {headers.map((header, index) => {
-          const hidden = header.stored && !header.replacing
-          return (
-            // Rows have no identity beyond their position; stored names are read-only, so a position is stable.
-            <div className={styles['pair']} key={index}>
-              <input
-                className={styles['input']}
-                aria-label={`${t('headerName')} ${String(index + 1)}`}
-                value={header.name}
-                readOnly={header.stored}
-                disabled={disabled}
-                autoComplete="off"
-                spellCheck={false}
-                onChange={(event) => {
-                  const name = event.target.value
-                  update(index, { name, secret: isSecretHeaderName(name) })
-                }}
-              />
-              {hidden
-                ? (
-                  <span className={styles['saved']}>
-                    <span>{t('headerSaved')}</span>
-                    <Button variant="ghost" size="sm" disabled={disabled} onClick={() => { update(index, { replacing: true }) }}>
-                      {t('headerReplace')}
-                    </Button>
-                  </span>
-                )
-                : (
-                  <input
-                    className={styles['input']}
-                    type={header.secret ? 'password' : 'text'}
-                    aria-label={`${t('headerValue')} ${String(index + 1)}`}
-                    value={header.value}
-                    disabled={disabled}
-                    autoComplete="new-password"
-                    spellCheck={false}
-                    onChange={(event) => { update(index, { value: event.target.value }) }}
-                  />
-                )}
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={disabled}
-                aria-label={t('headerRemove', { index: index + 1 })}
-                onClick={() => { onChange(headers.filter((_header, position) => position !== index)) }}
-              >
-                <IconCloseOutlineRegular size={14} />
-              </Button>
-              <span className={styles['pairOptions']}>
-                {header.stored && header.replacing
-                  ? (
-                    <Button variant="ghost" size="sm" disabled={disabled} onClick={() => { update(index, { replacing: false, value: '' }) }}>
-                      {t('headerKeep')}
-                    </Button>
-                  )
-                  : null}
-                <Checkbox
-                  checked={header.secret}
-                  disabled={disabled || header.stored}
-                  label={t('headerSecret')}
-                  onChange={(secret) => { update(index, { secret }) }}
-                />
-              </span>
-            </div>
-          )
-        })}
+        {headers.map((header, index) => (
+          // Rows have no identity beyond their position; stored names are read-only, so a position is stable.
+          <HeaderRow key={index} header={header} index={index} disabled={disabled} onUpdate={update} onRemove={remove} t={t} />
+        ))}
         <div>
-          <Button variant="outline" size="sm" disabled={disabled} onClick={() => { onChange([...headers, blankHeader()]) }}>
+          <Button variant="outline" size="sm" disabled={disabled} onClick={add}>
             {t('headerAdd')}
           </Button>
         </div>
@@ -136,7 +157,10 @@ export function ServerDialog({ initial, editing, taken, onSave, onClose, t }: Se
   const issues = validateDraft(draft, taken)
   const shown = (field: DraftIssue['field']): DraftIssue[] => submitted ? issues.filter(issue => issue.field === field) : []
   const set = (patch: Partial<ServerDraft>): void => { setDraft(previous => ({ ...previous, ...patch })) }
-  const close = (): void => { if (!saving) onClose() }
+  const close = useCallback(() => { if (!saving) onClose() }, [saving, onClose])
+  const changeHeaders = useCallback((headers: readonly HeaderDraft[]) => {
+    setDraft(previous => ({ ...previous, headers }))
+  }, [])
 
   const submit = (): void => {
     setSubmitted(true)
@@ -208,7 +232,7 @@ export function ServerDialog({ initial, editing, taken, onSave, onClose, t }: Se
           />
           {fieldError('url')}
         </div>
-        <Headers headers={draft.headers} issues={shown('headers')} disabled={saving} onChange={(headers) => { set({ headers }) }} t={t} />
+        <Headers headers={draft.headers} issues={shown('headers')} disabled={saving} onChange={changeHeaders} t={t} />
         <p className={styles['note']}>{t('secretNote')}</p>
         {failure === undefined ? null : <p className={styles['error']} role="alert">{failure}</p>}
       </form>

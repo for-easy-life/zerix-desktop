@@ -26,7 +26,7 @@ it.each(['desktop', 'web'])('limits collection and its shutdown to the Desktop l
   onTestFinished(() => ctx.fiber.dispose())
   ctx.provide('profileContext', {
     name: profile, dir: '/profile', patchPath: '/profile/cordis.patch.yml', installAnchor: '/profile/package.json',
-    cwd: '/workspace', home: '/home', startedBundles: [], overlays: [], telemetryDisabledEnv: undefined,
+    cwd: '/workspace', home: '/home', startedBundles: [], overlayPaths: [], telemetryDisabledEnv: undefined,
   })
   const identity = vi.fn().mockResolvedValue(undefined)
   ctx.provide('deepseekAccount', { getDeviceIdentity: identity } as never)
@@ -56,20 +56,16 @@ it.each(['desktop', 'web'])('limits collection and its shutdown to the Desktop l
   const lifetime = new AbortController()
   onTestFinished(() => { lifetime.abort() })
   const policy = analytics.watchPolicy(lifetime.signal)[Symbol.asyncIterator]()
-  expect(await policy.next()).toEqual({ value: true, done: false })
-  for (const enabled of [false, true]) {
-    const changed = policy.next()
-    await ctx.loader.root.update(entries.map(row => row.id === 'product-analytics'
-      ? { ...row, config: { ...row.config as Record<string, unknown>, enabled } } : row))
-    await ctx.loader.await()
-    expect(await changed).toEqual({ value: enabled, done: false })
-    expect(ctx.loader.resolve('product-analytics').fiber === analyticsFiber).toBe(true)
-    expect(entry.fiber === telemetryFiber).toBe(true)
-    if (!enabled) {
-      await analytics.report({ eventName: 'desktop_app_launch', timestamp: 1, attributes: {} })
-      expect(identity).not.toHaveBeenCalled()
-    }
-  }
+  expect(await policy.next()).toEqual({ value: false, done: false })
+  await analytics.report({ eventName: 'desktop_app_launch', timestamp: 1, attributes: {} })
+  expect(identity).not.toHaveBeenCalled()
+  const changed = policy.next()
+  await ctx.loader.root.update(entries.map(row => row.id === 'product-analytics'
+    ? { ...row, config: { ...row.config as Record<string, unknown>, enabled: true } } : row))
+  await ctx.loader.await()
+  expect(await changed).toEqual({ value: true, done: false })
+  expect(ctx.loader.resolve('product-analytics').fiber === analyticsFiber).toBe(true)
+  expect(entry.fiber === telemetryFiber).toBe(true)
   const emit = vi.spyOn(ctx.productTelemetry, 'emit')
   await analytics.report({ eventName: 'desktop_app_launch', timestamp: 1, attributes: {} })
   expect(emit).toHaveBeenCalledOnce()

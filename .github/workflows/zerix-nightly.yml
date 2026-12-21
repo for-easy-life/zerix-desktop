@@ -1,0 +1,180 @@
+name: Zerix · nightly (every master commit)
+
+# ADR 0004: every new master SHA -> GitHub prerelease zerix-nightly-<version> + nightly feed.
+# Version: <product>-test.<YYYYMMDD>.<run> (stable product) or <product>.<YYYYMMDD>.<run> (prerelease product),
+# the upstream DSH_DESKTOP_BUILD_VERSION format, so electron-updater always sees a newer build.
+# Only the 10 newest nightly releases are kept.
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - "adr/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions: {}
+
+# One nightly at a time; a newer push replaces any queued (not running) one, so only the latest SHA is built.
+concurrency:
+  group: zerix-nightly
+  cancel-in-progress: false
+
+env:
+  KEEP_NIGHTLIES: 10
+
+jobs:
+  resolve:
+    name: Resolve nightly version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            apps/desktop/package.json
+            .github/zerix
+          persist-credentials: false
+      - name: Compute build version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != refs/heads/master ]; then echo "::error::Nightly hanya dari master"; exit 1; fi
+          product="$(node -p "require('./apps/desktop/package.json').version")"
+          base="${product%%-*}"
+          # Konsekuensi ADR 0004: X.Y.Z-test.* < X.Y.Z (semver). Kalau X.Y.Z sudah rilis stable,
+          # nightly dari versi yang sama tidak akan pernah ditawarkan ke tester. Gagal keras, jangan diam-diam.
+          if [ "$product" = "$base" ] && gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/zerix-v$product" >/dev/null 2>&1; then
+            echo "::error::zerix-v$product sudah dirilis; bump apps/desktop/package.json di master ke versi berikutnya sebelum nightly bisa jalan"
+            exit 1
+          fi
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          latest="${latest#zerix-v}"
+          if [ -n "$latest" ] && [ "$(printf '%s\n%s\n' "$latest" "$base" | sort -V | tail -n1)" != "$base" ]; then
+            echo "::error::Versi master $product lebih rendah dari stable terakhir $latest"
+            exit 1
+          fi
+          date="$(date -u +%Y%m%d)"
+          if [ "$product" = "$base" ]; then version="$product-test.$date.$RUN"; else version="$product.$date.$RUN"; fi
+          {
+            echo "version=$version"
+            echo "tag=zerix-nightly-$version"
+          } >> "$GITHUB_OUTPUT"
+          echo "Nightly $version dari $GITHUB_SHA"
+      - name: Term guard (tag)
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: node .github/zerix/scripts/term-guard.mjs --text "planned tag=$TAG"
+
+  prepare-release:
+    name: Prepare nightly release
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+          SHA: ${{ needs.resolve.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json tagName >/dev/null 2>&1; then echo "Release $TAG sudah ada"; exit 0; fi
+          gh release create "$TAG" --draft --prerelease --target "$SHA" \
+            --title "Zerix $TAG (nightly, unsigned)" --notes "Build in progress."
+
+  build:
+    name: Build
+    needs: [resolve, prepare-release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/zerix-package.yml
+    with:
+      tag: ${{ needs.resolve.outputs.tag }}
+      source_sha: ${{ needs.resolve.outputs.sha }}
+      channel: nightly
+      app_version: ${{ needs.resolve.outputs.version }}
+
+  finalize:
+    name: Finalize nightly
+    needs: [resolve, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          sparse-checkout: .github/zerix
+          persist-credentials: false
+      - name: Merge SHA256SUMS and provenance
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/parts" --pattern 'sha256-*.txt' --pattern 'provenance-*.json' --clobber
+          node .github/zerix/scripts/finalize-release.mjs "$RUNNER_TEMP/parts" "$RUNNER_TEMP/final"
+          node .github/zerix/scripts/term-guard.mjs \
+            --file "SHA256SUMS=$RUNNER_TEMP/final/SHA256SUMS" \
+            --file "provenance.json=$RUNNER_TEMP/final/provenance.json" \
+            --file "release notes=$RUNNER_TEMP/final/NOTES.md"
+          gh release upload "$TAG" "$RUNNER_TEMP/final/SHA256SUMS" "$RUNNER_TEMP/final/provenance.json" --clobber
+          for f in "$RUNNER_TEMP"/parts/*; do gh release delete-asset "$TAG" "$(basename "$f")" --yes; done
+      - name: Publish prerelease (never latest)
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --draft=false --prerelease=true --latest=false --notes-file "$RUNNER_TEMP/final/NOTES.md"
+
+  feed:
+    name: Feed
+    needs: [resolve, finalize]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/zerix-feed.yml
+    with:
+      tag: ${{ needs.resolve.outputs.tag }}
+      channel: nightly
+
+  prune:
+    name: Keep newest nightlies
+    needs: feed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Delete old nightly releases and tags
+        run: |
+          set -euo pipefail
+          # Only zerix-nightly-* prereleases are candidates; stable/develop releases can never match.
+          mapfile -t old < <(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.prerelease and (.draft|not) and (.tag_name|startswith("zerix-nightly-"))) | [.created_at, .tag_name] | @tsv' \
+            | sort -r | tail -n +"$((KEEP_NIGHTLIES + 1))" | cut -f2)
+          for tag in "${old[@]}"; do
+            case "$tag" in zerix-nightly-*) ;; *) echo "::error::refuse to delete $tag"; exit 1 ;; esac
+            echo "Hapus $tag"
+            gh release delete "$tag" --cleanup-tag --yes
+          done
+          echo "Dihapus: ${#old[@]}"

@@ -1,9 +1,10 @@
-/** Official Zerix occupants for the generic browser-brand slots. */
+/** Official Zerix occupants: the profile-gated sidebar and hero brand slots and the home whale frame layer. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import { PixelWhale } from './home-whale/PixelWhale.tsx'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import { indonesianDictionaries } from './locale-id.ts'
 import { OfficialBrandMark, OfficialBrandName, OfficialHeroMark } from './Brand.tsx'
@@ -14,15 +15,20 @@ interface DesktopDeeplinkBridge {
   subscribe(listener: () => void): () => void
 }
 
-/** Required service: the UI slot registry. */
-export const inject = ['slots']
+/** Required services: the UI slot registry, and `theme`, whose owner publishes the `useTheme` prop the whale reads. */
+export const inject = ['slots', 'theme']
 
 /**
- * Fill the sidebar brand slots as one declaration-aware registration set, and
- * replace the conversation hero's fallback artwork with the same monogram.
+ * Fill the sidebar brand slots as one declaration-aware registration set, replace
+ * the conversation hero's fallback artwork with the same monogram, and frame the
+ * blank home with the whale decoration.
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
+  ctx.slots.inject('conversation.hero.frame', () => ctx.slots.register({
+    name: 'conversation.hero.frame',
+    id: 'pixel-whale',
+  }, PixelWhale))
   if (process.env.DSH_CLIENT_BUILD_PROFILE !== 'official') return
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', function* () {

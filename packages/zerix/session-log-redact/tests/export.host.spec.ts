@@ -1,6 +1,5 @@
 import { Context } from '@deepseek-ai/cordis'
-import { HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import type { BrowserAuth } from '@deepseek-ai/dsh-client-connection/src/browser-auth.ts'
+import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
 import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
 import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
 import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
@@ -50,7 +49,7 @@ async function mount(options: { redact: 'real' | 'failing' | 'absent'; subagent?
   ctx.provide('sessionQuery', {
     traceSession: async () => ({
       descendants: options.subagent === true
-        ? [{ session: { header: handleOf('child', '').header }, descendants: [] }]
+        ? [{ session: { header: { ...handleOf('child', '').header, origin: 'subagent' } }, descendants: [] }]
         : [],
     }),
   } as never)
@@ -59,7 +58,8 @@ async function mount(options: { redact: 'real' | 'failing' | 'absent'; subagent?
     open: async (id: SessionId) => handleOf(String(id), leak(String(id))),
   } as never)
   ctx.provide('attachments', { readImage: async () => { throw new Error('no media') } } as never)
-  const connection = new HostConnectionService(ctx, [], {} as BrowserAuth)
+  new ConnectionAuthentication(ctx)
+  const connection = new HostConnectionService(ctx, [])
   const fibers: Array<ReturnType<Context['plugin']>> = []
   if (options.redact === 'real') {
     ctx.provide('credentials', {

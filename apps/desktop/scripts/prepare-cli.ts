@@ -8,13 +8,14 @@ import { join } from 'node:path'
  * @param destination - Physical runtime/cli directory prepared for the application.
  * @param platform - Target Desktop operating system.
  */
-export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win32'): void {
+export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win32' | 'linux'): void {
+  // Zerix: `zerix` plus the short `zrx` alias, both copies of one launcher.
   const source = join(import.meta.dirname, '..', 'cli', platform === 'win32' ? 'zerix.cmd' : 'zerix')
   const names = platform === 'win32' ? ['zerix.cmd', 'zrx.cmd'] : ['zerix', 'zrx']
   mkdirSync(join(destination, 'bin'), { recursive: true })
   for (const name of names) {
     const command = join(destination, 'bin', name)
     copyFileSync(source, command)
-    if (platform === 'darwin') chmodSync(command, 0o755)
+    if (platform !== 'win32') chmodSync(command, 0o755)
   }
 }

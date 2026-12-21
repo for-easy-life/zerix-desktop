@@ -12,68 +12,68 @@
   en: 7bc8bf30de693222
   zh: e85993d8852b6cab
 /zerix-desktop/table-of-contents:
-  en: 05fd227f99ee535a
-  zh: 60d7d62bc0026973
+  en: 127ea90553cb6af7
+  zh: 7b1c5aec8558c684
 /zerix-desktop/application-overview:
-  en: 6efc3a41d72cbedc
-  zh: 4b5faa06ee2c21ba
+  en: 4df46a48f15327ed
+  zh: c5ddf62de4420963
 /zerix-desktop/terminal-command:
-  en: 75ab367b585fcd4d
-  zh: 2acb5c5d7d1917e2
+  en: 4e429c2bf3640e0b
+  zh: 28cefc949c7f52ce
 /zerix-desktop/closing-the-window-and-quitting:
-  en: bddd63ed7cd9d9ea
-  zh: fa6af48ebf8a1a16
+  en: 2372555b0e8d20e6
+  zh: 61cd2124f1b4376f
 /zerix-desktop/key-technical-decisions:
-  en: 7861482e6aef7113
-  zh: 2ae4d2b81b8838d3
+  en: eb761dc3dbb26c59
+  zh: ef804c1b5dccb68b
 /zerix-desktop/key-technical-decisions/bundled-workspace-dependencies:
-  en: 3368ff9b955ada69
-  zh: e9209ef6ad4fd305
+  en: 2a78ce533d2a9a2b
+  zh: b8d94edf93bbd089
 /zerix-desktop/bundled-command-runtime:
   en: 07e4000c8a298efc
   zh: 074a635ac17e4362
 /zerix-desktop/installation-ownership:
-  en: 22153a298a6662e1
-  zh: 3600803c8c9d0274
+  en: b9eff63ca25bb96d
+  zh: 50feb6af9cb8c54d
 /zerix-desktop/installation-ownership/runtime-and-plugin-activation:
-  en: 06a30406375101d4
-  zh: 640c462c9d624ffb
+  en: 4951cd3ee659eb33
+  zh: 96bdd6358dad587a
 /zerix-desktop/installation-ownership/host-environment:
   en: 98cf848762482d48
   zh: 74f9100a39ec8c2f
 /zerix-desktop/develop:
-  en: fe6d23e6a3d3bc66
-  zh: d60c8d3a55747916
+  en: 3918667164e0f93e
+  zh: 2e5c2f8de9e715ee
 /zerix-desktop/develop/startup-onboarding:
-  en: 289f2ab49fd1a06e
-  zh: b39765d8bbfe7559
+  en: f2ca4a008c1cbe0f
+  zh: 4e85543bd9a221d4
 /zerix-desktop/develop/welcome-window-appearance:
   en: 617a89aeb28131b9
   zh: 4d84bd5d86501c86
 /zerix-desktop/package:
-  en: e992172eb0bbd936
-  zh: e412b5e2bdaf0624
+  en: 9b174bd240b17d40
+  zh: 5db65b60c0cc350e
 /zerix-desktop/windows-installer-interface:
-  en: 8cb4b7babbd8714d
-  zh: b4aebc1d2d152e01
+  en: 80f8f18b571864b6
+  zh: 45af1d593b7e1b64
 /zerix-desktop/updates:
-  en: 4788b6b60489ef92
-  zh: 6312c5590efa27f1
+  en: 67f615edb169c8c9
+  zh: a03f706c65005486
 /zerix-desktop/updates/local-desktop-settings:
-  en: 2e57457c44c85b5f
-  zh: 5b8510a3dc4c6c9d
+  en: 4309fec655fed1a7
+  zh: 776a10e90a9ce5da
 /zerix-desktop/updates/mandatory-update-policy:
-  en: 54596bef0706d305
-  zh: 48737302dcf3c939
+  en: 27992faa0c2fc30b
+  zh: d0fcf60a3c776553
 /zerix-desktop/updates/local-updater-qualification:
-  en: 68ec2f8bd5763ea6
-  zh: 23b932dfe8503602
+  en: 46e16d14db4d3382
+  zh: 661c49dda2706a8b
 /zerix-desktop/low-level-development-overrides:
   en: 8264b135871e8978
   zh: 0939aafb1b2961fc
 /zerix-desktop/known-limitations:
-  en: cae185d0c30057cc
-  zh: 291ffd8a4ea63ec5
+  en: f11da35c8e5bfdd2
+  zh: 581e2bed00fb515a
 /zerix-desktop/dev-note:
   en: 8e26b460ba31f21b
   zh: fbcd0307b3867125

@@ -17,4 +17,8 @@ case ${DSH_HOME-} in
   *) DSH_HOME=$HOME/.zrx ;;
 esac
 export DSH_HOME
-ELECTRON_RUN_AS_NODE=1 exec "$resources/../MacOS/Zerix" --expose-internals "$resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js" "$@"
+case "$(uname -s)" in
+  Linux) executable="$resources/../zerix" ;;
+  *) executable="$resources/../MacOS/Zerix" ;;
+esac
+ELECTRON_RUN_AS_NODE=1 exec "$executable" --expose-internals "$resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js" "$@"

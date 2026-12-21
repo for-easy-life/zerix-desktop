@@ -15,13 +15,11 @@ export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
 
 /**
  * Render the For Easy Life symbol in place of the blank-session hero artwork.
- * @param props - Host-supplied edge and geometry class.
+ * @param props - Host-supplied edge.
  * @returns the For Easy Life symbol image.
  */
-export function OfficialHeroMark({ size, className }: HeroBrandMarkOwnerProps) {
-  return (
-    <img className={className} src={forEasyLifeSymbol} width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ objectFit: 'contain' }} />
-  )
+export function OfficialHeroMark({ size }: HeroBrandMarkOwnerProps) {
+  return <OfficialBrandMark size={size} />
 }
 
 /**
