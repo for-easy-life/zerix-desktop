@@ -59,7 +59,8 @@ jobs:
             echo "::error::zerix-v$product sudah dirilis; bump apps/desktop/package.json di master ke versi berikutnya sebelum nightly bisa jalan"
             exit 1
           fi
-          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          # gh api prints the 404 JSON body on stdout when the repo has no stable release yet, so discard it on failure.
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null)" || latest=""
           latest="${latest#zerix-v}"
           if [ -n "$latest" ] && [ "$(printf '%s\n%s\n' "$latest" "$base" | sort -V | tail -n1)" != "$base" ]; then
             echo "::error::Versi master $product lebih rendah dari stable terakhir $latest"
