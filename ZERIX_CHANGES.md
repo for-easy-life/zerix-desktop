@@ -183,6 +183,18 @@ Dokumen ini mencatat **semua** perbedaan Zerix Desktop dibanding upstream DeepSe
 - **Cara mengembalikan / konflik saat sync DSH:** hapus baris itu kalau upstream sudah pindah ke `/std:c++20` atau build lulus tanpa define ini.
 - **PR:** #113.
 
+### Installer Windows unsigned tetap punya feed auto-update (GitHub Pages)
+
+- **Yang diubah:** upstream tidak memasang feed di build unsigned. `electron-builder-config.mjs` sekarang memanggil `resolveZerixWindowsUpdateFeed` (`apps/desktop/scripts/zerix-update-feed.mjs`) untuk NSIS unsigned, sehingga installer berisi `app-update.yml` dengan URL `<ZERIX_UPDATE_BASE_URL>/dsh-desk/feeds/win-x64/`, folder yang diisi `zerix-feed.yml` (ADR 0001). `zerix-package.yml` mengisi `ZERIX_UPDATE_BASE_URL` dari variable repo, default `https://<owner>.github.io/<repo>`. Build lokal tanpa variable ini tetap tanpa feed. macOS unsigned dan MSIX tidak berubah.
+- **Cara mengembalikan / konflik saat sync DSH:** kalau upstream mengubah baris `const update = …`, pertahankan cabang `unsigned` untuk Windows.
+- **PR:** (nomor PR menyusul).
+
+### CLI tetap bernama `zerix`/`zrx`
+
+- **Yang diubah:** sync rc.2 (#113) ikut mengembalikan `bin` di `apps/cli/package.json` ke `dsh`, sehingga image Docker gagal (`expected exactly one tarball with a zerix bin`). `bin` dikembalikan ke `zerix` dan `zrx` (#60, #62).
+- **Konflik saat sync DSH:** saat menerima `apps/cli/package.json` upstream, jangan ambil field `bin`-nya.
+- **PR:** (nomor PR menyusul).
+
 ### Layanan akun: origin default Foreasylife, notifikasi akun dan impor chat DeepSeek dimatikan
 
 - **Yang diubah:**
@@ -351,4 +363,5 @@ Ringkasan per PR. Detail ada di PR masing-masing.
 - **Akun, model, dan layanan:** Foreasylife Account diarahkan ke `foreasy.life` secara default (#68); plan Zerix ditampilkan dan paket/kredit dijual lewat Subscribe (#71); provider opencode diaktifkan untuk inference BYOK (#61); origin Platform dan inference dipilih saat build (#76); web search lewat akun Foreasylife secara default (#77; UI proxy digantikan menu provider upstream, routing ke `api.foreasy.life/v1/tools/search` dipertahankan, lihat entri "Layanan akun").
 - **Feedback:** menu More → Feedback membuka form Jira Zerix apa adanya, tanpa prefill uid/versi/device; sebelumnya membuka form Feishu DeepSeek (#79).
 - **Distribusi:** target packaging MSIX (#65); paket Store memakai akun Partner Center For Easy Life (#74); target minimum Windows 10 1809 untuk MSIX (#80); rilis 0.3.0-rc.1, 0.3.0-rc.2, 0.3.0 (#73, #75).
+- **Dependabot:** entri `uv` untuk `/python/sdk` dihapus dari `.github/dependabot.yml`. Zerix tidak merilis Python SDK, dan job-nya selalu gagal karena `deepseek-harness-runtime-bin==0.2.2rc2` tidak ada di PyPI. Entri `npm` tetap (PR menyusul).
 - **Repo dan legal:** root `AGENTS.md` (dibaca juga lewat symlink `CLAUDE.md`) ditambah section "Zerix fork changes log" di paling bawah, yang mewajibkan AI agent mengisi dokumen ini di setiap PR; batas kata `AGENTS.md` di `scripts/doc-budgets.manifest.json` naik untuk section itu (#85; sekarang 2200 dibanding 2120 di upstream `dsh-v0.3.0-rc.1`, karena `AGENTS.md` setelah merge berisi 2191 kata); semua workflow GitHub Actions upstream dihapus (#12); yang ada di `.github/workflows/` hanya pipeline Zerix `zerix-*.yml` (#114). Setiap sync DSH wajib menghapus lagi workflow upstream yang baru masuk tanpa konflik (di `dsh-v0.3.0-rc.2`: 16 file, mis. `ci-windows.yml`, `plugin-compat.yml`, `desktop-rollout.yml`, yang membuat check PR #113 menggantung di runner self-hosted DeepSeek), beserta spec yang membaca workflow itu: `apps/desktop/tests/desktop-publish-local-preflight.spec.ts`, `apps/desktop-publisher/tests/workflow.spec.ts`, `scripts/linux-package-workflow.spec.ts`, dan dua test di `apps/desktop/tests/desktop-rollout.spec.ts` (bertanda `// Zerix:`); baseline legal dan atribusi (#44); dokumen root dan template GitHub Zerix (#42); pedoman merek Zerix (#45, #52).
