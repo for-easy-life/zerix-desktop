@@ -1,0 +1,8 @@
+version: 0.6.0-test.20261224.7
+files:
+  - url: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20261224.7/Zerix-Setup-x64.exe
+    sha512: UeRKC5/YeyLd/gXvE1tKMvjdMZj0VCwIDy/s0Z8vCfFJMnzfe3nuRKHnCn4AFCOtH3zqaO3a7MK9rGAwBeTEjw==
+    size: 338080981
+path: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20261224.7/Zerix-Setup-x64.exe
+sha512: UeRKC5/YeyLd/gXvE1tKMvjdMZj0VCwIDy/s0Z8vCfFJMnzfe3nuRKHnCn4AFCOtH3zqaO3a7MK9rGAwBeTEjw==
+releaseDate: '2026-12-24T15:10:35.082Z'
