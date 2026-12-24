@@ -129,10 +129,20 @@ jobs:
       - name: Preflight tar
         if: matrix.target == 'win-x64'
         run: node "$RUNNER_TEMP/zerix-tools/scripts/tar-preflight.mjs"
+      # package-target.ts takes the build version only from --build-version and overwrites
+      # DSH_DESKTOP_BUILD_VERSION with it, so nightly versions must go through the argument.
       - name: Validate target
-        run: pnpm run ${{ matrix.script }} --check
+        run: |
+          set -euo pipefail
+          args=(--check)
+          [ -n "${DSH_DESKTOP_BUILD_VERSION:-}" ] && args+=(--build-version "$DSH_DESKTOP_BUILD_VERSION")
+          pnpm run ${{ matrix.script }} "${args[@]}"
       - name: Package and smoke-test
-        run: pnpm run ${{ matrix.script }}
+        run: |
+          set -euo pipefail
+          args=()
+          [ -n "${DSH_DESKTOP_BUILD_VERSION:-}" ] && args+=(--build-version "$DSH_DESKTOP_BUILD_VERSION")
+          pnpm run ${{ matrix.script }} "${args[@]}"
       - name: Verify origins in app bundle
         run: |
           set -euo pipefail
