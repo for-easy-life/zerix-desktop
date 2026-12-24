@@ -25,6 +25,7 @@ import {
   resolveDesktopAutoUpdateConfig,
   resolveDesktopUpdateChannel,
 } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
+import { resolveZerixWindowsUpdateFeed } from './zerix-update-feed.mjs'
 import { resolveDesktopBuildCommit } from './desktop-build-commit.mjs'
 import { resolveDesktopBuildVersion } from './desktop-build-version.mjs'
 import { resolveDesktopPolicyEnvironment } from './desktop-policy-environment.mjs'
@@ -118,7 +119,10 @@ export function createElectronBuilderConfig(
   if (windowsSigner !== undefined) {
     installWindowsNsisBootstrapSigner({ sign: windowsSigner })
   }
-  const update = unsigned || storePackage ? undefined : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
+  // Zerix: unsigned NSIS installers still get a feed (GitHub Pages, ADR 0001); unsigned macOS stays manual and Store has its own.
+  const update = storePackage ? undefined
+    : unsigned ? (packagesWindows ? resolveZerixWindowsUpdateFeed(env) : undefined)
+      : resolveDesktopAutoUpdateConfig(env, resolvedPlatform, resolvedArch)
   if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
   // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
   // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.

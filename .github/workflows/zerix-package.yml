@@ -60,11 +60,19 @@ jobs:
       DSH_DESKTOP_UPDATE_CHANNEL: ${{ inputs.channel }}
       DEFAULT_PLATFORM_ORIGIN: ${{ vars.DEFAULT_PLATFORM_ORIGIN }}
       DEFAULT_INFERENCE_ORIGIN: ${{ vars.DEFAULT_INFERENCE_ORIGIN }}
+      # Base URL baked into unsigned Windows installers; zerix-feed.yml publishes <base>/dsh-desk/feeds/win-x64/<channel>.yml.
+      ZERIX_UPDATE_BASE_URL: ${{ vars.ZERIX_UPDATE_BASE_URL }}
     steps:
       - name: Validate inputs and origins
         run: |
           set -euo pipefail
           case "$UPDATE_CHANNEL" in stable|develop|nightly) ;; *) echo "::error::channel '$UPDATE_CHANNEL' tidak valid"; exit 1 ;; esac
+          if [ -z "$ZERIX_UPDATE_BASE_URL" ]; then
+            ZERIX_UPDATE_BASE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+            echo "ZERIX_UPDATE_BASE_URL=$ZERIX_UPDATE_BASE_URL" >> "$GITHUB_ENV"
+          fi
+          printf '%s' "$ZERIX_UPDATE_BASE_URL" | grep -Eq '^https://[a-z0-9.-]+(/[A-Za-z0-9._-]+)*/?$' || { echo "::error::ZERIX_UPDATE_BASE_URL tidak valid: '$ZERIX_UPDATE_BASE_URL'"; exit 1; }
+          echo "ZERIX_UPDATE_BASE_URL=$ZERIX_UPDATE_BASE_URL"
           printf '%s' "$SOURCE_SHA" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::source_sha tidak valid"; exit 1; }
           for name in DEFAULT_PLATFORM_ORIGIN DEFAULT_INFERENCE_ORIGIN; do
             value="${!name}"

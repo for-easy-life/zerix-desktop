@@ -12,7 +12,8 @@
   },
   "type": "module",
   "bin": {
-    "dsh": "lib/bin.js"
+    "zerix": "lib/bin.js",
+    "zrx": "lib/bin.js"
   },
   "files": [
     "lib/*.js",

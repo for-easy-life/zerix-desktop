@@ -68,6 +68,20 @@ jobs:
           printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::Tag $TAG tidak ditemukan"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Source: $TAG -> $sha"
+      - name: Verify tag version matches apps/desktop/package.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.sha.outputs.sha }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # Fail before any release object is touched; the build job repeats this check on the checked-out tree.
+          package="$(gh api "repos/$GITHUB_REPOSITORY/contents/apps/desktop/package.json?ref=$SHA" -H 'Accept: application/vnd.github.raw' | jq -r .version)"
+          if [ "$package" != "$VERSION" ]; then
+            echo "::error::$TAG menunjuk commit dengan apps/desktop/package.json versi $package; tag harus di commit yang versinya $VERSION (prerelease butuh commit bump versi sendiri)"
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.sha.outputs.sha }}
@@ -95,9 +109,14 @@ jobs:
           PRERELEASE: ${{ needs.resolve.outputs.prerelease }}
         run: |
           set -euo pipefail
-          if draft="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)"; then
-            if [ "$draft" != true ]; then echo "::error::$TAG sudah dipublish; bump versi untuk rilis baru"; exit 1; fi
-            echo "Draft $TAG sudah ada (percobaan sebelumnya gagal); lanjut"
+          if state="$(gh release view "$TAG" --json isDraft,assets --jq '"\(.isDraft) \(.assets|length)"' 2>/dev/null)"; then
+            read -r draft assets <<< "$state"
+            if [ "$draft" = true ]; then echo "Draft $TAG sudah ada (percobaan sebelumnya gagal); lanjut"; exit 0; fi
+            if [ "$assets" != 0 ]; then echo "::error::$TAG sudah dipublish dengan asset; bump versi untuk rilis baru"; exit 1; fi
+            # A release created by hand in the GitHub UI (it creates the tag that started this run) has no assets yet:
+            # hide it as a draft until finalize publishes it; finalize keeps its notes.
+            gh release edit "$TAG" --draft=true --prerelease="$PRERELEASE"
+            echo "Release $TAG dibuat manual tanpa asset; dijadikan draft sampai build selesai"
             exit 0
           fi
           flags=(--draft --verify-tag --title "$TITLE" --notes "Build in progress.")
@@ -152,6 +171,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/parts"
           gh release download "$TAG" --dir "$RUNNER_TEMP/parts" --pattern 'sha256-*.txt' --pattern 'provenance-*.json' --clobber
           node .github/zerix/scripts/finalize-release.mjs "$RUNNER_TEMP/parts" "$RUNNER_TEMP/final"
+      - name: Keep hand-written release notes
+        run: |
+          set -euo pipefail
+          # Notes typed in the GitHub UI before the tag push stay on top; the generated checksum notes follow.
+          body="$(gh release view "$TAG" --json body --jq .body)"
+          if [ -n "$body" ] && [ "$body" != "Build in progress." ]; then
+            { printf '%s\n\n---\n\n' "$body"; cat "$RUNNER_TEMP/final/NOTES.md"; } > "$RUNNER_TEMP/final/NOTES.merged.md"
+            mv "$RUNNER_TEMP/final/NOTES.merged.md" "$RUNNER_TEMP/final/NOTES.md"
+          fi
       - name: Term guard (SHA256SUMS, provenance, notes)
         run: |
           set -euo pipefail
