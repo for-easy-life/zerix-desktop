@@ -140,9 +140,12 @@ jobs:
       - name: Package and smoke-test
         run: |
           set -euo pipefail
-          args=()
-          [ -n "${DSH_DESKTOP_BUILD_VERSION:-}" ] && args+=(--build-version "$DSH_DESKTOP_BUILD_VERSION")
-          pnpm run ${{ matrix.script }} "${args[@]}"
+          # macOS runs bash 3.2, where "${args[@]}" on an empty array fails under set -u; branch instead.
+          if [ -n "${DSH_DESKTOP_BUILD_VERSION:-}" ]; then
+            pnpm run ${{ matrix.script }} --build-version "$DSH_DESKTOP_BUILD_VERSION"
+          else
+            pnpm run ${{ matrix.script }}
+          fi
       - name: Verify origins in app bundle
         run: |
           set -euo pipefail
