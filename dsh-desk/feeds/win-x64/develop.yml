@@ -1,0 +1,8 @@
+version: 0.6.0-rc.1
+files:
+  - url: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-v0.6.0-rc.1/Zerix-Setup-x64.exe
+    sha512: eAQ3NKF8V56ZssA5cLZ8nS+PBLn64fO89DZE+NFJX8YVuIFFi3WMwfzHDJNgDvMywaXNV6j0gBMlM6VbU3z2EA==
+    size: 338059444
+path: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-v0.6.0-rc.1/Zerix-Setup-x64.exe
+sha512: eAQ3NKF8V56ZssA5cLZ8nS+PBLn64fO89DZE+NFJX8YVuIFFi3WMwfzHDJNgDvMywaXNV6j0gBMlM6VbU3z2EA==
+releaseDate: '2026-12-27T15:57:21.089Z'
