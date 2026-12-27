@@ -100,7 +100,8 @@ jobs:
           VERSION: ${{ steps.resolve.outputs.version }}
         run: |
           set -euo pipefail
-          expected="${VERSION%%-*}"
+          # Prerelease tags point at their own bump commit (zerix-release.yml checks the same), so compare the full version.
+          expected="$VERSION"
           actual="$(node -p "require('./source/package.json').version")"
           if [ "$actual" != "$expected" ]; then
             echo "::error::Versi package.json source ($actual) tidak sama dengan versi tag ($expected)"
