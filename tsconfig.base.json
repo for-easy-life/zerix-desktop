@@ -546,6 +546,7 @@
       "@deepseek-ai/dsh-ptc-runtime-node/configuration": ["./packages/ptc-runtime/ptc-runtime-node/src/configuration.ts"],
       "@deepseek-ai/dsh-message-feedback/types": ["./packages/feedback/message-feedback/src/types.ts"],
       "@deepseek-ai/dsh-webhook/types": ["./packages/experimental/webhook/src/types.ts"],
+      "@deepseek-ai/dsh-cua-animations/client": ["./packages/computer-use/cua-animations/src/client/index.ts"],
       "@deepseek-ai/dsh-app-cast/client": ["./packages/computer-use/app-cast/src/client/index.ts"],
       // Zerix: package named dsh-zerix-ui-mcp-servers lives in ui-mcp-servers, so the generator cannot map it.
       "@deepseek-ai/dsh-zerix-ui-mcp-servers": ["./packages/zerix/ui-mcp-servers/src"],
