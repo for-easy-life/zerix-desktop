@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-zerix-ui-mcp-servers",
   "description": "Zerix-owned Settings page listing MCP servers with connect, disconnect, and reconnect controls",
-  "version": "0.6.0",
+  "version": "0.6.0-rc.2",
   "publishConfig": {
     "access": "public"
   },
