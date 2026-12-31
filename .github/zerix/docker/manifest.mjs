@@ -48,13 +48,21 @@ visit(root.name)
 const subprocessLocal = [...selected].filter(name => name.endsWith('/dsh-subprocess-local'))
 if (subprocessLocal.length !== 1) throw new Error(`expected exactly one selected */dsh-subprocess-local package, found ${subprocessLocal.length}`)
 
-const dependencies = Object.fromEntries([...selected].sort().map(name => [name, `file:${packed.get(name).tarball}`]))
+// Packages restricted to other platforms (for example dsh-cua-macos, an
+// optionalDependency of dsh-cua-mcp) go to optionalDependencies, so npm skips
+// them on linux instead of failing with EBADPLATFORM.
+const fitsImage = ({ os, cpu }) => (!os || os.includes('linux')) && (!cpu || cpu.includes('x64'))
+const pin = names => Object.fromEntries(names.map(name => [name, `file:${packed.get(name).tarball}`]))
+const sorted = [...selected].sort()
+const dependencies = pin(sorted.filter(name => fitsImage(packed.get(name).manifest)))
+const optionalDependencies = pin(sorted.filter(name => !fitsImage(packed.get(name).manifest)))
 writeFileSync(join(outDir, 'package.json'), `${JSON.stringify({
   name: 'zerix-image',
   version: root.version,
   private: true,
   type: 'module',
   dependencies,
+  optionalDependencies,
   allowScripts: {
     koffi: true,
     'node-pty': true,
