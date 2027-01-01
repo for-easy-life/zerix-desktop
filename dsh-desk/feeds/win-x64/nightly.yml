@@ -1,8 +1,8 @@
-version: 0.6.0-test.20261228.9
+version: 0.6.0-test.20270101.10
 files:
-  - url: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20261228.9/Zerix-Setup-x64.exe
-    sha512: ESSYgQP3cOj3XfH6bzaS8hwSExnOQDn/XcINfimnd8cXhEWxP/dg8TTXPC5kWqQZa97KIiOXh3TYsdQMccskGA==
-    size: 338115200
-path: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20261228.9/Zerix-Setup-x64.exe
-sha512: ESSYgQP3cOj3XfH6bzaS8hwSExnOQDn/XcINfimnd8cXhEWxP/dg8TTXPC5kWqQZa97KIiOXh3TYsdQMccskGA==
-releaseDate: '2026-12-28T03:34:54.337Z'
+  - url: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20270101.10/Zerix-Setup-x64.exe
+    sha512: q3KhELfCSMaHvR6eUXFsZqymjJpqv4ckGE0n1BaRigbzOT298mJj6Ir1E7EeICcS9MKKtvcODCSReSK5WgJ3jw==
+    size: 338316068
+path: https://github.com/for-easy-life/zerix-desktop/releases/download/zerix-nightly-0.6.0-test.20270101.10/Zerix-Setup-x64.exe
+sha512: q3KhELfCSMaHvR6eUXFsZqymjJpqv4ckGE0n1BaRigbzOT298mJj6Ir1E7EeICcS9MKKtvcODCSReSK5WgJ3jw==
+releaseDate: '2027-01-01T09:36:35.428Z'
